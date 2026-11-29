@@ -199,3 +199,380 @@ model OnboardingRequest {
   @@unique([accountId, idempotencyKey])
   @@map("onboarding_request")
 }
+
+enum FoodForm {
+  RAW
+  COOKED
+  DRIED
+  CANNED_DRAINED
+  CANNED_WITH_LIQUID
+  FROZEN
+  READY
+}
+
+enum CatalogStatus {
+  DRAFT
+  REVIEWED
+  PUBLISHED
+  RETIRED
+}
+
+enum RetiredReason {
+  SUPERSEDED
+  QUALITY
+  LICENSE
+  SAFETY_DEFECT
+}
+
+enum FoodSourceKind {
+  USDA_FDC
+  LABEL
+  DERIVED
+}
+
+enum AllergenKnowledge {
+  KNOWN
+  UNKNOWN
+}
+
+enum AllergenEvidence {
+  INHERENT
+  FORMULATION
+  LABEL
+}
+
+enum UnknownAllergenReason {
+  BRAND_DEPENDENT
+  DATA_GAP
+}
+
+enum GlutenStatus {
+  NOT_ASSESSED
+  KNOWN
+  UNKNOWN
+}
+
+enum GlutenSource {
+  WHEAT
+  BARLEY
+  RYE
+  TRITICALE
+  OATS
+}
+
+enum UnitWeightStatus {
+  PENDING_SOURCE
+  CONFIRMED
+}
+
+enum RecipeKind {
+  DISH
+  COMPONENT
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+enum IngredientRole {
+  MAIN
+  SIDE
+  SAUCE
+  SEASONING
+  FAT
+  GARNISH
+}
+
+enum StepPhase {
+  PREP
+  COOK
+  REST
+  SERVE
+}
+
+enum SwapStatus {
+  PROPOSED
+  VERIFIED
+}
+
+model Food {
+  key       String           @id
+  createdAt DateTime         @default(now()) @db.Timestamptz(3)
+  items     FoodItem[]
+  aliases   FoodAlias[]
+  yieldedBy ComponentYield[]
+
+  @@map("food")
+}
+
+model FoodItem {
+  foodKey             String
+  revision            Int
+  status              CatalogStatus          @default(DRAFT)
+  form                FoodForm
+  foodGroup           String
+  kcalPer100g         Decimal?               @db.Decimal(7, 3)
+  kcalDerivation      String?
+  kcalSamples         Int?
+  proteinGPer100g     Decimal?               @db.Decimal(7, 3)
+  proteinDerivation   String?
+  proteinSamples      Int?
+  fatGPer100g         Decimal?               @db.Decimal(7, 3)
+  fatDerivation       String?
+  fatSamples          Int?
+  carbsGPer100g       Decimal?               @db.Decimal(7, 3)
+  carbsDerivation     String?
+  carbsSamples        Int?
+  sourceKind          FoodSourceKind
+  sourceExternalId    String?
+  sourceDataType      String?
+  sourceRelease       String?
+  sourceDescription   String
+  sourceRetrievedAt   DateTime               @db.Date
+  sourceUrl           String?
+  allergenKnowledge   AllergenKnowledge
+  allergenEvidence    AllergenEvidence?
+  unknownReason       UnknownAllergenReason?
+  allergens           AllergenCode[]         @default([])
+  mayContain          AllergenCode[]         @default([])
+  otherAllergenLabels String[]               @default([])
+  possibleAllergens   Json                   @default("[]")
+  glutenStatus        GlutenStatus           @default(NOT_ASSESSED)
+  glutenSources       GlutenSource[]         @default([])
+  densityGPerMl       Decimal?               @db.Decimal(6, 3)
+  reviewedBy          String?
+  reviewedAt          DateTime?              @db.Timestamptz(3)
+  retiredAt           DateTime?              @db.Timestamptz(3)
+  retiredReason       RetiredReason?
+  createdAt           DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime               @updatedAt @db.Timestamptz(3)
+  food                Food                   @relation(fields: [foodKey], references: [key], onDelete: Restrict)
+  unitWeights         FoodUnitWeight[]
+  ingredients         RecipeIngredient[]
+  swapTargets         RecipeSwap[]
+
+  @@id([foodKey, revision])
+  @@map("food_item")
+}
+
+model FoodAlias {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  foodKey       String
+  language      String
+  term          String
+  normalizedKey String
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  food          Food     @relation(fields: [foodKey], references: [key], onDelete: Cascade)
+
+  @@unique([language, normalizedKey, foodKey])
+  @@map("food_alias")
+}
+
+model FoodUnitWeight {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  foodKey      String
+  foodRevision Int
+  unit         String
+  gramsPerUnit Decimal?         @db.Decimal(8, 3)
+  approximate  Boolean          @default(false)
+  source       String?
+  status       UnitWeightStatus
+  foodItem     FoodItem         @relation(fields: [foodKey, foodRevision], references: [foodKey, revision], onDelete: Restrict)
+
+  @@unique([foodKey, foodRevision, unit])
+  @@map("food_unit_weight")
+}
+
+model Recipe {
+  id        String          @id @default(uuid(7)) @db.Uuid
+  slug      String          @unique
+  kind      RecipeKind
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  versions  RecipeVersion[]
+
+  @@map("recipe")
+}
+
+model RecipeVersion {
+  id                    String              @id @default(uuid(7)) @db.Uuid
+  recipeId              String              @db.Uuid
+  version               Int
+  status                CatalogStatus       @default(DRAFT)
+  mealType              MealType
+  cuisine               String
+  difficulty            Int                 @db.SmallInt
+  servings              Int                 @db.SmallInt
+  activeMinutes         Int
+  unattendedMinutes     Int
+  totalMinutes          Int
+  isVegetarian          Boolean
+  isVegan               Boolean
+  containsAllergens     AllergenCode[]      @default([])
+  mayContainAllergens   AllergenCode[]      @default([])
+  possibleAllergens     AllergenCode[]      @default([])
+  compositionUnverified Boolean
+  computed              Json?
+  inputHash             String?
+  origin                String
+  reviewedBy            String?
+  reviewedAt            DateTime?           @db.Timestamptz(3)
+  kitchenTestedAt       DateTime?           @db.Timestamptz(3)
+  testedBy              String?
+  retiredAt             DateTime?           @db.Timestamptz(3)
+  retiredReason         RetiredReason?
+  createdAt             DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime            @updatedAt @db.Timestamptz(3)
+  recipe                Recipe              @relation(fields: [recipeId], references: [id], onDelete: Restrict)
+  components            RecipeComponent[]
+  ingredients           RecipeIngredient[]
+  swaps                 RecipeSwap[]
+  steps                 RecipeStep[]
+  translations          RecipeTranslation[]
+  safetyRules           RecipeSafety[]
+  blockers              RecipeBlocker[]
+  componentYield        ComponentYield?
+
+  @@unique([recipeId, version])
+  @@map("recipe_version")
+}
+
+model RecipeComponent {
+  id              String             @id @default(uuid(7)) @db.Uuid
+  recipeVersionId String             @db.Uuid
+  key             String
+  position        Int
+  recipeVersion   RecipeVersion      @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+  ingredients     RecipeIngredient[]
+
+  @@unique([recipeVersionId, key])
+  @@unique([id, recipeVersionId])
+  @@map("recipe_component")
+}
+
+model RecipeIngredient {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  recipeVersionId String           @db.Uuid
+  localId         String
+  position        Int
+  foodKey         String
+  foodRevision    Int
+  grams           Decimal          @db.Decimal(8, 2)
+  form            FoodForm
+  yieldFactor     Decimal?         @db.Decimal(6, 3)
+  yieldBasis      String?
+  role            IngredientRole
+  required        Boolean          @default(true)
+  componentId     String?          @db.Uuid
+  displayAmount   Decimal?         @db.Decimal(8, 3)
+  displayUnit     String?
+  recipeVersion   RecipeVersion    @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+  foodItem        FoodItem         @relation(fields: [foodKey, foodRevision], references: [foodKey, revision], onDelete: Restrict)
+  component       RecipeComponent? @relation(fields: [componentId, recipeVersionId], references: [id, recipeVersionId], onDelete: Restrict)
+  swaps           RecipeSwap[]
+  safetyRules     RecipeSafety[]
+
+  @@unique([recipeVersionId, localId])
+  @@unique([id, recipeVersionId])
+  @@index([foodKey, foodRevision])
+  @@map("recipe_ingredient")
+}
+
+model RecipeSwap {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  recipeVersionId String           @db.Uuid
+  ingredientId    String           @db.Uuid
+  toFoodKey       String
+  toFoodRevision  Int
+  ratio           Decimal          @db.Decimal(6, 3)
+  status          SwapStatus       @default(PROPOSED)
+  recipeVersion   RecipeVersion    @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+  ingredient      RecipeIngredient @relation(fields: [ingredientId, recipeVersionId], references: [id, recipeVersionId], onDelete: Cascade)
+  toFoodItem      FoodItem         @relation(fields: [toFoodKey, toFoodRevision], references: [foodKey, revision], onDelete: Restrict)
+
+  @@unique([ingredientId, toFoodKey, toFoodRevision])
+  @@index([recipeVersionId])
+  @@map("recipe_swap")
+}
+
+model RecipeStep {
+  id              String                  @id @default(uuid(7)) @db.Uuid
+  recipeVersionId String                  @db.Uuid
+  localId         String
+  n               Int
+  phase           StepPhase
+  attended        Boolean
+  durationMinutes Int
+  after           String[]                @default([])
+  uses            String[]                @default([])
+  ingredientIds   String[]                @default([])
+  recipeVersion   RecipeVersion           @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+  translations    RecipeStepTranslation[]
+
+  @@unique([recipeVersionId, localId])
+  @@unique([recipeVersionId, n])
+  @@map("recipe_step")
+}
+
+model RecipeTranslation {
+  recipeVersionId String        @db.Uuid
+  language        String
+  title           String
+  summary         String
+  recipeVersion   RecipeVersion @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+
+  @@id([recipeVersionId, language])
+  @@map("recipe_translation")
+}
+
+model RecipeStepTranslation {
+  recipeStepId String     @db.Uuid
+  language     String
+  text         String
+  recipeStep   RecipeStep @relation(fields: [recipeStepId], references: [id], onDelete: Cascade)
+
+  @@id([recipeStepId, language])
+  @@map("recipe_step_translation")
+}
+
+model RecipeSafety {
+  id                String           @id @default(uuid(7)) @db.Uuid
+  recipeVersionId   String           @db.Uuid
+  ingredientId      String           @db.Uuid
+  productClass      String
+  minInternalTempF  Int              @db.SmallInt
+  restMinutes       Int              @default(0) @db.SmallInt
+  sourceName        String
+  sourceUrl         String?
+  sourceRetrievedAt DateTime         @db.Date
+  recipeVersion     RecipeVersion    @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+  ingredient        RecipeIngredient @relation(fields: [ingredientId, recipeVersionId], references: [id, recipeVersionId], onDelete: Cascade)
+
+  @@unique([ingredientId])
+  @@index([recipeVersionId])
+  @@map("recipe_safety")
+}
+
+model RecipeBlocker {
+  id              String        @id @default(uuid(7)) @db.Uuid
+  recipeVersionId String        @db.Uuid
+  code            String
+  details         Json?
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  recipeVersion   RecipeVersion @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+
+  @@index([recipeVersionId])
+  @@map("recipe_blocker")
+}
+
+model ComponentYield {
+  recipeVersionId String        @id @db.Uuid
+  finishedMassG   Decimal       @db.Decimal(9, 2)
+  derivedFoodKey  String
+  recipeVersion   RecipeVersion @relation(fields: [recipeVersionId], references: [id], onDelete: Cascade)
+  derivedFood     Food          @relation(fields: [derivedFoodKey], references: [key], onDelete: Restrict)
+
+  @@map("component_yield")
+}
