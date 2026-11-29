@@ -1,0 +1,20 @@
+[
+  {
+    "name": "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "bytes": 6074592,
+    "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+    "release": "April 2018 (final SR Legacy release), FDC publication 2019-04-01",
+    "license": "CC0 1.0",
+    "page": "https://fdc.nal.usda.gov/download-datasets",
+    "retrievedOn": "2026-11-29"
+  },
+  {
+    "name": "FoodData_Central_foundation_food_csv_2025-12-18.zip",
+    "bytes": 3559820,
+    "sha256": "3850de85effd6d9aa471f48aab2a76c20f9bc5feb3f2f52c8ce693f9cf75d52b",
+    "release": "December 2025 (Foundation Foods)",
+    "license": "CC0 1.0",
+    "page": "https://fdc.nal.usda.gov/download-datasets",
+    "retrievedOn": "2026-11-29"
+  }
+]

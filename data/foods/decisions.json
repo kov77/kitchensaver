@@ -1,0 +1,1160 @@
+{
+  "bread": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174924,
+    "form": "READY",
+    "note": "Generic white sandwich bread; composition unknown (U): possibleAllergens WHEAT, label check"
+  },
+  "tortilla_corn": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 175036,
+    "form": "READY",
+    "note": "Ready-to-bake corn tortilla; a ready tortilla differs slightly"
+  },
+  "breadcrumbs": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174928,
+    "form": "READY",
+    "note": "Dry grated plain"
+  },
+  "tortilla_flour": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 167535,
+    "form": "READY",
+    "note": "Shelf-stable vs refrigerated flour tortilla (175037); proposed shelf-stable"
+  },
+  "buns": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172796,
+    "form": "READY",
+    "note": "Hamburger or hotdog roll, plain"
+  },
+  "pita": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174915,
+    "form": "READY",
+    "note": "White enriched (unenriched 172816 exists)"
+  },
+  "bagel": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174899,
+    "form": "READY",
+    "note": "Plain enriched with calcium propionate; other variants exist"
+  },
+  "butter": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173410,
+    "form": "READY",
+    "note": "Salted"
+  },
+  "milk": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171265,
+    "form": "READY",
+    "note": "Whole 3.25 percent with vitamin D"
+  },
+  "parmesan": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170848,
+    "form": "READY",
+    "note": "Hard vs grated (171247); proposed hard"
+  },
+  "cheddar": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170899,
+    "form": "READY",
+    "note": "No plain cheddar record in SR Legacy; sharp sliced is the closest"
+  },
+  "yogurt_greek": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171304,
+    "form": "READY",
+    "note": "Whole milk plain; lowfat 170903 and nonfat 170894 exist"
+  },
+  "feta": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173420,
+    "form": "READY",
+    "note": null
+  },
+  "mozzarella": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170845,
+    "form": "READY",
+    "note": "Whole milk vs low moisture whole milk (170846)"
+  },
+  "cream": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170859,
+    "form": "READY",
+    "note": "Fluid heavy whipping"
+  },
+  "jack_cheese": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170844,
+    "form": "READY",
+    "note": "Monterey"
+  },
+  "cream_cheese": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173418,
+    "form": "READY",
+    "note": null
+  },
+  "paneer": {
+    "decision": "UNRESOLVED",
+    "reason": "No paneer record in SR Legacy or Foundation Foods; no similar product is nutritionally equivalent."
+  },
+  "queso_fresco": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172223,
+    "form": "READY",
+    "note": null
+  },
+  "ricotta": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170851,
+    "form": "READY",
+    "note": "Whole milk"
+  },
+  "egg": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171287,
+    "form": "RAW",
+    "note": "Whole raw fresh; unit weight (large egg) from food_portion"
+  },
+  "salmon": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 175167,
+    "form": "RAW",
+    "note": "Atlantic farmed vs wild; proposed farmed (common retail)"
+  },
+  "cod": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171955,
+    "form": "RAW",
+    "note": "Atlantic"
+  },
+  "salmon_canned": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 175175,
+    "form": "CANNED_DRAINED",
+    "note": "Pink canned drained solids; sockeye 173693 exists"
+  },
+  "salmon_smoked": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171985,
+    "form": "READY",
+    "note": "Chinook smoked (lox) regular; other smoked records exist"
+  },
+  "tuna_canned": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173709,
+    "form": "CANNED_DRAINED",
+    "note": "Light, in water, drained solids"
+  },
+  "lemon": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 167746,
+    "form": "RAW",
+    "note": "Raw without peel; juice is a different product"
+  },
+  "lime": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168155,
+    "form": "RAW",
+    "note": null
+  },
+  "banana": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173944,
+    "form": "RAW",
+    "note": null
+  },
+  "blueberries": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171711,
+    "form": "RAW",
+    "note": null
+  },
+  "orange": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169097,
+    "form": "RAW",
+    "note": "All commercial varieties; navel and Valencia records exist"
+  },
+  "apricots_dried": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173941,
+    "form": "DRIED",
+    "note": "Sulfured, uncooked: sulphites expected"
+  },
+  "grapes": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174683,
+    "form": "RAW",
+    "note": "Red or green European type"
+  },
+  "mango": {
+    "decision": "PROXY",
+    "source": "FOUNDATION",
+    "fdcId": 2710833,
+    "form": "FROZEN",
+    "reason": "Frozen mango is not in either dataset. Raw mango (Tommy Atkins, peeled) used as an estimate for unsweetened frozen mango pieces; sweetened products are not covered."
+  },
+  "strawberries": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 167762,
+    "form": "RAW",
+    "note": null
+  },
+  "rice_white_raw": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168877,
+    "form": "RAW",
+    "note": "Long-grain regular enriched (used in the C1 example)"
+  },
+  "cornstarch": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169698,
+    "form": "RAW",
+    "note": "Used in the C1 example"
+  },
+  "oats": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173904,
+    "form": "RAW",
+    "note": "Regular and quick, not fortified, dry"
+  },
+  "flour": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168894,
+    "form": "RAW",
+    "note": "Bleached vs unbleached (168936)"
+  },
+  "rice_white_cooked": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168878,
+    "form": "COOKED",
+    "note": "Used in the C1 example as the yield basis"
+  },
+  "quinoa": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168874,
+    "form": "RAW",
+    "note": "Uncooked"
+  },
+  "rice_arborio": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168879,
+    "form": "RAW",
+    "note": "No arborio record; medium-grain enriched is the closest"
+  },
+  "chickpea_flour": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174288,
+    "form": "RAW",
+    "note": "Besan"
+  },
+  "cornmeal": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168922,
+    "form": "RAW",
+    "note": "Degermed enriched white vs yellow (168867)"
+  },
+  "granola": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171646,
+    "form": "READY",
+    "note": "Homemade granola; C1 plans a COMPONENT recipe, so this is only a proxy (SIMILAR_PRODUCT)"
+  },
+  "cilantro": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169997,
+    "form": "RAW",
+    "note": "Coriander leaves"
+  },
+  "parsley": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170416,
+    "form": "RAW",
+    "note": null
+  },
+  "thyme": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173470,
+    "form": "RAW",
+    "note": "Fresh"
+  },
+  "basil": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172232,
+    "form": "RAW",
+    "note": "Fresh"
+  },
+  "sage": {
+    "decision": "UNRESOLVED",
+    "reason": "Only ground sage exists; fresh sage is a different product."
+  },
+  "rosemary": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173473,
+    "form": "RAW",
+    "note": "Fresh"
+  },
+  "black_beans": {
+    "decision": "INCLUDED",
+    "source": "FOUNDATION",
+    "fdcId": 2644285,
+    "form": "CANNED_DRAINED",
+    "note": "Foundation: canned black beans, sodium added, drained and rinsed; SR record 175188 is total can contents"
+  },
+  "chickpeas": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173800,
+    "form": "CANNED_DRAINED",
+    "note": "Drained solids (rinsed variant 173801 exists)"
+  },
+  "kidney_beans": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174285,
+    "form": "CANNED_DRAINED",
+    "note": "Red, drained solids"
+  },
+  "lentils_green": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172420,
+    "form": "DRIED",
+    "note": "Lentils, raw (dry); brown or green not distinguished"
+  },
+  "lentils_red": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174284,
+    "form": "DRIED",
+    "note": "Pink or red, raw (dry)"
+  },
+  "white_beans": {
+    "decision": "INCLUDED",
+    "source": "FOUNDATION",
+    "fdcId": 2644286,
+    "form": "CANNED_DRAINED",
+    "note": "Foundation: canned navy beans drained and rinsed; SR 175204 is total can contents"
+  },
+  "lentils_yellow": {
+    "decision": "PROXY",
+    "source": "FOUNDATION",
+    "fdcId": 2644283,
+    "form": "DRIED",
+    "reason": "Yellow split lentils are not in SR Legacy or Foundation Foods. Official generic record \"Lentils, dry\" used as an estimate: both are dehulled or whole seeds of the same species, values per 100 g of dry seed."
+  },
+  "beef_ground": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174030,
+    "form": "RAW",
+    "note": "90 percent lean"
+  },
+  "beef_sirloin": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174055,
+    "form": "RAW",
+    "note": "Top sirloin lean only trimmed 1/8, all grades; choice and select exist"
+  },
+  "pork_ground": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 167902,
+    "form": "RAW",
+    "note": "Generic ground pork; 84/16 and 96/4 records exist"
+  },
+  "beef_chuck": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174051,
+    "form": "RAW",
+    "note": "Arm pot roast lean only, all grades"
+  },
+  "beef_flank": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174776,
+    "form": "RAW",
+    "note": "Lean only trimmed to 0 inch fat, all grades"
+  },
+  "lamb_ground": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174370,
+    "form": "RAW",
+    "note": null
+  },
+  "pork_shoulder": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 167845,
+    "form": "RAW",
+    "note": "Shoulder whole lean only; lean and fat may be needed for braising cuts"
+  },
+  "pork_tenderloin": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168249,
+    "form": "RAW",
+    "note": "Lean only; lean and fat 168312 exists"
+  },
+  "sesame_seeds": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170150,
+    "form": "READY",
+    "note": "Whole dried"
+  },
+  "tahini": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170189,
+    "form": "READY",
+    "note": "Roasted and toasted kernels (most common type); three other kernel types exist"
+  },
+  "chia": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170554,
+    "form": "READY",
+    "note": "Dried"
+  },
+  "peanut_butter": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174266,
+    "form": "READY",
+    "note": "Smooth with salt; without salt 172470 exists"
+  },
+  "peanuts": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173806,
+    "form": "READY",
+    "note": "Dry-roasted without salt; with salt 174262 exists"
+  },
+  "almonds": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170567,
+    "form": "READY",
+    "note": "Whole"
+  },
+  "olive_oil": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171413,
+    "form": "READY",
+    "note": null
+  },
+  "veg_oil": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172336,
+    "form": "READY",
+    "note": "Generic vegetable oil: canola (used in the C1 example) vs soybean"
+  },
+  "sesame_oil": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171016,
+    "form": "READY",
+    "note": "Used in the C1 example"
+  },
+  "honey": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169640,
+    "form": "READY",
+    "note": null
+  },
+  "vinegar_rice": {
+    "decision": "PROXY",
+    "source": "SR",
+    "fdcId": 172237,
+    "form": "READY",
+    "reason": "Rice vinegar is not in SR Legacy or Foundation Foods. Distilled vinegar used as an estimate: both are unseasoned vinegars with negligible energy; seasoned rice vinegar with sugar is not covered."
+  },
+  "brown_sugar": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168833,
+    "form": "READY",
+    "note": null
+  },
+  "maple_syrup": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169661,
+    "form": "READY",
+    "note": null
+  },
+  "baking_powder": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172804,
+    "form": "READY",
+    "note": "Double-acting straight phosphate vs sodium aluminum sulfate (172803)"
+  },
+  "vinegar_red_wine": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172240,
+    "form": "READY",
+    "note": null
+  },
+  "vinegar_balsamic": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172241,
+    "form": "READY",
+    "note": null
+  },
+  "sugar": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169655,
+    "form": "READY",
+    "note": "Granulated"
+  },
+  "spaghetti": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169736,
+    "form": "DRIED",
+    "note": "One generic dry enriched pasta record for all shapes (SR does not separate shapes); shared with rotini, lasagna, linguine, orzo, ditalini"
+  },
+  "rice_noodles": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169742,
+    "form": "DRIED",
+    "note": null
+  },
+  "couscous": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169699,
+    "form": "DRIED",
+    "note": "Dry (C0 listed it as raw)"
+  },
+  "rotini": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169736,
+    "form": "DRIED",
+    "note": "Shared generic dry enriched pasta"
+  },
+  "egg_noodles": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169731,
+    "form": "DRIED",
+    "note": "Dry enriched"
+  },
+  "lasagna": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169736,
+    "form": "DRIED",
+    "note": "Shared generic dry enriched pasta"
+  },
+  "linguine": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169736,
+    "form": "DRIED",
+    "note": "Shared generic dry enriched pasta"
+  },
+  "orzo": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169736,
+    "form": "DRIED",
+    "note": "Shared generic dry enriched pasta"
+  },
+  "gnocchi": {
+    "decision": "UNRESOLVED",
+    "reason": "No gnocchi record; packaged gnocchi composition varies."
+  },
+  "ramen": {
+    "decision": "UNRESOLVED",
+    "reason": "No instant noodle block record without seasoning; fried noodle blocks have no close official record."
+  },
+  "ditalini": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169736,
+    "form": "DRIED",
+    "note": "Shared generic dry enriched pasta"
+  },
+  "chicken_thigh": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173627,
+    "form": "RAW",
+    "note": "Dark meat thigh meat only"
+  },
+  "chicken_breast": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171077,
+    "form": "RAW",
+    "note": "Skinless boneless meat only (used in the C1 example)"
+  },
+  "turkey_ground": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171505,
+    "form": "RAW",
+    "note": "Generic ground turkey; 93/7 and 85/15 exist"
+  },
+  "chicken_cooked": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171477,
+    "form": "COOKED",
+    "note": "Breast meat only roasted"
+  },
+  "pork_sausage": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171631,
+    "form": "RAW",
+    "note": "Italian pork mild; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "turkey_deli": {
+    "decision": "UNRESOLVED",
+    "reason": "No sliced deli turkey record; a component recipe is planned."
+  },
+  "tomatoes_canned": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170051,
+    "form": "CANNED_WITH_LIQUID",
+    "note": "Packed in tomato juice, solids and liquids"
+  },
+  "soy_sauce": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174277,
+    "form": "READY",
+    "note": "Shoyu (used in the C1 example); UNKNOWN BRAND_DEPENDENT"
+  },
+  "broth_veg": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171583,
+    "form": "READY",
+    "note": "Ready-to-serve vegetable broth; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "mustard_dijon": {
+    "decision": "PROXY",
+    "source": "SR",
+    "fdcId": 172234,
+    "form": "READY",
+    "reason": "Dijon mustard is not in either dataset. Prepared yellow mustard used as an estimate: both are prepared mustards with low energy per 100 g; the sodium and seed profile differ."
+  },
+  "coconut_milk": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170173,
+    "form": "CANNED_WITH_LIQUID",
+    "note": "Canned coconut milk (liquid expressed)"
+  },
+  "salsa": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174524,
+    "form": "READY",
+    "note": null
+  },
+  "broth_chicken": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174536,
+    "form": "READY",
+    "note": "Ready-to-serve; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "tomato_paste": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170459,
+    "form": "CANNED_WITH_LIQUID",
+    "note": "Canned paste without salt"
+  },
+  "broth_beef": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172923,
+    "form": "READY",
+    "note": "Cubed prepared with water; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "fish_sauce": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174531,
+    "form": "READY",
+    "note": null
+  },
+  "gochujang": {
+    "decision": "UNRESOLVED",
+    "reason": "No gochujang record; label data would be needed."
+  },
+  "mayonnaise": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171009,
+    "form": "READY",
+    "note": "Regular"
+  },
+  "bbq_sauce": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174523,
+    "form": "READY",
+    "note": "Generic barbecue sauce; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "pesto": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171579,
+    "form": "READY",
+    "note": "Refrigerated pesto; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "caesar_dressing": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169055,
+    "form": "READY",
+    "note": "Regular caesar dressing; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "doubanjiang": {
+    "decision": "UNRESOLVED",
+    "reason": "No doubanjiang record; label data would be needed."
+  },
+  "enchilada_sauce": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174074,
+    "form": "READY",
+    "note": "Red mild ready to serve; C1 plans a COMPONENT recipe, so this is only a proxy"
+  },
+  "hummus": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 174289,
+    "form": "READY",
+    "note": "Commercial"
+  },
+  "curry_roux": {
+    "decision": "UNRESOLVED",
+    "reason": "No Japanese curry roux record; a component recipe is planned."
+  },
+  "miso": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172442,
+    "form": "READY",
+    "note": null
+  },
+  "salsa_verde": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171824,
+    "form": "READY",
+    "note": null
+  },
+  "curry_paste_green": {
+    "decision": "UNRESOLVED",
+    "reason": "No Thai green curry paste record; a component recipe is planned."
+  },
+  "shrimp": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 175179,
+    "form": "RAW",
+    "note": "Raw (mixed species with additives 174210 also exists)"
+  },
+  "tofu": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172475,
+    "form": "READY",
+    "note": "Raw firm with calcium sulfate"
+  },
+  "edamame": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168410,
+    "form": "FROZEN",
+    "note": "Frozen unprepared"
+  },
+  "cumin": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170923,
+    "form": "DRIED",
+    "note": "Seed"
+  },
+  "chili_powder": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171319,
+    "form": "DRIED",
+    "note": null
+  },
+  "paprika": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171329,
+    "form": "DRIED",
+    "note": null
+  },
+  "turmeric": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172231,
+    "form": "DRIED",
+    "note": "Ground"
+  },
+  "oregano": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171328,
+    "form": "DRIED",
+    "note": null
+  },
+  "chili_flakes": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170932,
+    "form": "DRIED",
+    "note": "Red or cayenne pepper spice; crushed flakes are not a separate record"
+  },
+  "cinnamon": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171320,
+    "form": "DRIED",
+    "note": "Ground"
+  },
+  "garam_masala": {
+    "decision": "UNRESOLVED",
+    "reason": "No garam masala record."
+  },
+  "vanilla": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 173471,
+    "form": "READY",
+    "note": "Extract"
+  },
+  "curry_powder": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170924,
+    "form": "DRIED",
+    "note": "Spices, curry powder; C1 plans a COMPONENT recipe for a blend, composition is U"
+  },
+  "jerk_seasoning": {
+    "decision": "UNRESOLVED",
+    "reason": "No jerk seasoning record; a component recipe is planned."
+  },
+  "taco_seasoning": {
+    "decision": "UNRESOLVED",
+    "reason": "No taco seasoning record; a component recipe is planned."
+  },
+  "garlic": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169230,
+    "form": "RAW",
+    "note": "Used in the C1 example; clove weight from food_portion"
+  },
+  "onion": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170000,
+    "form": "RAW",
+    "note": "Raw"
+  },
+  "carrot": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170393,
+    "form": "RAW",
+    "note": null
+  },
+  "bell_pepper": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170108,
+    "form": "RAW",
+    "note": "Red sweet pepper (used in the C1 example); green and yellow differ"
+  },
+  "tomato": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170457,
+    "form": "RAW",
+    "note": "Red ripe raw year-round average"
+  },
+  "ginger": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169231,
+    "form": "RAW",
+    "note": "Used in the C1 example"
+  },
+  "green_onion": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170005,
+    "form": "RAW",
+    "note": "Spring onions or scallions, tops and bulb"
+  },
+  "cucumber": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168409,
+    "form": "RAW",
+    "note": "With peel"
+  },
+  "potato": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170026,
+    "form": "RAW",
+    "note": "Flesh and skin raw; russet 170027, red and white exist"
+  },
+  "spinach": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168462,
+    "form": "RAW",
+    "note": null
+  },
+  "avocado": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 171705,
+    "form": "RAW",
+    "note": "All commercial varieties"
+  },
+  "celery": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169988,
+    "form": "RAW",
+    "note": null
+  },
+  "broccoli": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170379,
+    "form": "RAW",
+    "note": "Used in the C1 example"
+  },
+  "romaine": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169247,
+    "form": "RAW",
+    "note": "Cos or romaine"
+  },
+  "cherry_tomato": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170457,
+    "form": "RAW",
+    "note": "No cherry record; shares the red ripe tomato record"
+  },
+  "zucchini": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169291,
+    "form": "RAW",
+    "note": "With skin"
+  },
+  "red_onion": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170000,
+    "form": "RAW",
+    "note": "No red onion record; shares the raw onion record"
+  },
+  "sweet_potato": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168482,
+    "form": "RAW",
+    "note": "Raw unprepared"
+  },
+  "mushroom": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168434,
+    "form": "RAW",
+    "note": "Brown, italian or crimini"
+  },
+  "peas": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170016,
+    "form": "FROZEN",
+    "note": "Green frozen unprepared"
+  },
+  "olives": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169094,
+    "form": "READY",
+    "note": "Ripe canned small to extra large; jumbo 169095 exists"
+  },
+  "capers": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 172238,
+    "form": "READY",
+    "note": "Canned"
+  },
+  "corn": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168398,
+    "form": "FROZEN",
+    "note": "Yellow sweet frozen kernels unprepared"
+  },
+  "eggplant": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169228,
+    "form": "RAW",
+    "note": null
+  },
+  "green_beans": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169961,
+    "form": "RAW",
+    "note": "Snap green"
+  },
+  "cabbage": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169975,
+    "form": "RAW",
+    "note": "Cabbage, raw"
+  },
+  "salad_greens": {
+    "decision": "PROXY",
+    "source": "SR",
+    "fdcId": 169249,
+    "form": "RAW",
+    "reason": "Mixed salad greens are not a record. Green leaf lettuce used as an estimate; a mix with other leaves may differ slightly."
+  },
+  "nori": {
+    "decision": "UNRESOLVED",
+    "reason": "Only raw laver exists; dried nori sheets differ strongly per 100 g, so no proxy is used."
+  },
+  "red_cabbage": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169977,
+    "form": "RAW",
+    "note": null
+  },
+  "asparagus": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 168389,
+    "form": "RAW",
+    "note": null
+  },
+  "bean_sprouts": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169957,
+    "form": "RAW",
+    "note": "Mung bean sprouts"
+  },
+  "cauliflower": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 169986,
+    "form": "RAW",
+    "note": null
+  },
+  "coleslaw": {
+    "decision": "PROXY",
+    "source": "SR",
+    "fdcId": 169975,
+    "form": "RAW",
+    "reason": "Undressed coleslaw mix is not a record. Raw cabbage used as an estimate; the mix usually adds some carrot."
+  },
+  "kimchi": {
+    "decision": "INCLUDED",
+    "source": "SR",
+    "fdcId": 170392,
+    "form": "READY",
+    "note": "Cabbage, kimchi; composition varies by brand (U)"
+  }
+}
