@@ -11,6 +11,11 @@ import {
   type LeftoverCategory,
 } from './constants.js'
 
+function hasAtMostDecimals(value: number, places: number) {
+  const factor = 10 ** places
+  return Math.abs(value * factor - Math.round(value * factor)) < 1e-6
+}
+
 const localId = zod.string().regex(/^[a-z0-9][a-z0-9_-]*$/)
 
 const foodReference = zod
@@ -44,9 +49,22 @@ export const ingredientSchema = zod
   .object({
     id: localId,
     food: foodReference,
-    grams: zod.number().min(0).max(5000),
+    grams: zod
+      .number()
+      .min(0)
+      .max(5000)
+      .refine((value) => hasAtMostDecimals(value, 2), {
+        message: 'grams are stored with two decimals',
+      }),
     form: zod.enum(FOOD_STATES),
-    yieldFactor: zod.number().min(0.05).max(10).optional(),
+    yieldFactor: zod
+      .number()
+      .min(0.05)
+      .max(10)
+      .refine((value) => hasAtMostDecimals(value, 3), {
+        message: 'a yield factor is stored with three decimals',
+      })
+      .optional(),
     yieldBasis: zod.string().trim().min(1).optional(),
     role: zod.enum(['MAIN', 'SIDE', 'SAUCE', 'SEASONING', 'FAT', 'GARNISH']),
     required: zod.boolean(),
@@ -138,7 +156,13 @@ export const recipeRecordSchema = zod
         .object({
           ingredientId: localId,
           to: foodReference,
-          ratio: zod.number().positive().max(10),
+          ratio: zod
+            .number()
+            .positive()
+            .max(10)
+            .refine((value) => hasAtMostDecimals(value, 3), {
+              message: 'a swap ratio is stored with three decimals',
+            }),
         })
         .strict(),
     ),

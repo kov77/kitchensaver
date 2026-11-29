@@ -148,6 +148,23 @@ describe('the committed USDA food dataset', () => {
     )
   })
 
+  test('every raw animal food carries a safety class', () => {
+    expect(
+      records.filter(
+        ({ form, excludesVegetarian, safetyClass }) =>
+          form === 'RAW' && excludesVegetarian && safetyClass === null,
+      ),
+    ).toEqual([])
+  })
+
+  test('the schema refuses a raw animal food without a safety class', () => {
+    const chicken = records.find(({ c0Key }) => c0Key === 'chicken_breast')
+
+    expect(
+      foodRecordSchema.safeParse({ ...chicken, safetyClass: null }).success,
+    ).toBe(false)
+  })
+
   test('plant foods carry no safety class', () => {
     const plants = [
       'broccoli',

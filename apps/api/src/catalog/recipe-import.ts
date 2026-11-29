@@ -236,21 +236,18 @@ export async function importRecipes(
       for (const record of records) {
         const validation = validateRecipe(record, foods)
         const { slug, version } = record
-        if (validation.blockers.length > 0) {
-          report.blocked.push({
-            slug,
-            codes: validation.blockers.map(({ code }) => code),
-          })
-        }
         const recipe = await transaction.recipe.upsert({
           where: { slug },
           create: { slug, kind: record.kind },
           update: {},
         })
         if (recipe.kind !== record.kind) {
-          throw new Error(
-            `Recipe ${slug} already exists with kind ${recipe.kind}`,
-          )
+          report.conflicts.push({
+            slug,
+            version,
+            status: `KIND_${recipe.kind}`,
+          })
+          continue
         }
         const existing = await transaction.recipeVersion.findUnique({
           where: { recipeId_version: { recipeId: recipe.id, version } },
@@ -266,6 +263,7 @@ export async function importRecipes(
           report.unchanged.push(slug)
         } else if (existing.status !== 'DRAFT') {
           report.conflicts.push({ slug, version, status: existing.status })
+          continue
         } else {
           await transaction.recipeIngredient.deleteMany({
             where: { recipeVersionId: existing.id },
@@ -285,6 +283,12 @@ export async function importRecipes(
           })
           await writeChildren(transaction, existing.id, record, validation)
           report.updated.push(slug)
+        }
+        if (validation.blockers.length > 0) {
+          report.blocked.push({
+            slug,
+            codes: validation.blockers.map(({ code }) => code),
+          })
         }
       }
       return report

@@ -24,6 +24,24 @@ function baseRecipe(): RecipeRecord {
   return structuredClone(stirFry)
 }
 
+function ingredientOf(record: RecipeRecord, id: string) {
+  const found = record.ingredients.find((ingredient) => ingredient.id === id)
+  if (!found) throw new Error(`Missing ingredient ${id}`)
+  return found
+}
+
+function stepOf(record: RecipeRecord, id: string) {
+  const found = record.steps.find((step) => step.id === id)
+  if (!found) throw new Error(`Missing step ${id}`)
+  return found
+}
+
+function firstOf<Item>(items: readonly Item[]) {
+  const [first] = items
+  if (first === undefined) throw new Error('The list is empty')
+  return first
+}
+
 function codesOf(record: RecipeRecord, available = foods) {
   return validateRecipe(record, available).blockers.map(({ code }) => code)
 }
@@ -106,8 +124,8 @@ describe('the committed stir-fry recipe', () => {
     expect(validateRecipe(baseRecipe(), foods).inputHash).toBe(hash)
 
     const heavier = baseRecipe()
-    const [first] = heavier.ingredients
-    if (first) first.grams += 1
+    const first = firstOf(heavier.ingredients)
+    first.grams += 1
     expect(validateRecipe(heavier, foods).inputHash).not.toBe(hash)
 
     const newRevision = withFood('food:chicken-breast', (food) => ({
@@ -115,8 +133,8 @@ describe('the committed stir-fry recipe', () => {
       revision: 2,
     }))
     const pinned = baseRecipe()
-    const chicken = pinned.ingredients.find(({ id }) => id === 'chicken')
-    if (chicken) chicken.food.revision = 2
+    const chicken = ingredientOf(pinned, 'chicken')
+    chicken.food.revision = 2
     expect(validateRecipe(pinned, newRevision).inputHash).not.toBe(hash)
   })
 })
@@ -137,16 +155,16 @@ describe('the blockers of a recipe', () => {
     ],
   ])('%s blocks', (_name, change) => {
     const record = baseRecipe()
-    const [rule] = record.safety
-    if (rule) Object.assign(rule, change)
+    const rule = firstOf(record.safety)
+    Object.assign(rule, change)
 
     expect(codesOf(record)).toContain('SAFETY_TEMPERATURE_TOO_LOW')
   })
 
   test('a quantity form that differs from the food form blocks', () => {
     const record = baseRecipe()
-    const chicken = record.ingredients.find(({ id }) => id === 'chicken')
-    if (chicken) chicken.form = 'COOKED'
+    const chicken = ingredientOf(record, 'chicken')
+    chicken.form = 'COOKED'
 
     expect(codesOf(record)).toContain('FORM_MISMATCH')
   })
@@ -155,15 +173,15 @@ describe('the blockers of a recipe', () => {
     [
       'an unknown food',
       (record: RecipeRecord) => {
-        const [first] = record.ingredients
-        if (first) first.food.key = 'food:does-not-exist'
+        const first = firstOf(record.ingredients)
+        first.food.key = 'food:does-not-exist'
       },
     ],
     [
       'a revision that does not exist',
       (record: RecipeRecord) => {
-        const [first] = record.ingredients
-        if (first) first.food.revision = 9
+        const first = firstOf(record.ingredients)
+        first.food.revision = 9
       },
     ],
   ])('%s blocks', (_name, change) => {
@@ -188,8 +206,8 @@ describe('the blockers of a recipe', () => {
 
   test('overlapping burner use above the limit blocks', () => {
     const record = baseRecipe()
-    const rice = record.steps.find(({ id }) => id === 's2')
-    if (rice) rice.durationMinutes = 40
+    const rice = stepOf(record, 's2')
+    rice.durationMinutes = 40
 
     expect(codesOf(record)).toContain('RESOURCE_LIMIT_EXCEEDED')
   })
@@ -198,43 +216,43 @@ describe('the blockers of a recipe', () => {
     [
       'an ingredient that no step uses',
       (record: RecipeRecord) => {
-        const [first] = record.ingredients
-        if (first) record.ingredients.push({ ...first, id: 'extra' })
+        const first = firstOf(record.ingredients)
+        record.ingredients.push({ ...first, id: 'extra' })
       },
     ],
     [
       'a step that depends on a later step',
       (record: RecipeRecord) => {
-        const second = record.steps.find(({ id }) => id === 's2')
-        if (second) second.after = ['s5']
+        const second = stepOf(record, 's2')
+        second.after = ['s5']
       },
     ],
     [
       'a step that depends on a missing step',
       (record: RecipeRecord) => {
-        const second = record.steps.find(({ id }) => id === 's2')
-        if (second) second.after = ['s99']
+        const second = stepOf(record, 's2')
+        second.after = ['s99']
       },
     ],
     [
       'a repeated step number',
       (record: RecipeRecord) => {
-        const second = record.steps.find(({ id }) => id === 's2')
-        if (second) second.n = 1
+        const second = stepOf(record, 's2')
+        second.n = 1
       },
     ],
     [
       'a repeated ingredient id',
       (record: RecipeRecord) => {
-        const [first] = record.ingredients
-        if (first) record.ingredients.push({ ...first })
+        const first = firstOf(record.ingredients)
+        record.ingredients.push({ ...first })
       },
     ],
     [
       'an ingredient in a component that does not exist',
       (record: RecipeRecord) => {
-        const [first] = record.ingredients
-        if (first) first.component = 'missing'
+        const first = firstOf(record.ingredients)
+        first.component = 'missing'
       },
     ],
     [
@@ -303,19 +321,188 @@ describe('the blockers of a recipe', () => {
   })
 })
 
+describe('swaps, optional raw foods and duplicates', () => {
+  test('a swap to raw poultry without a covering temperature blocks', () => {
+    const record = baseRecipe()
+    record.swaps = [
+      {
+        ingredientId: 'broccoli',
+        to: { key: 'food:chicken-breast', revision: 1 },
+        ratio: 1,
+      },
+    ]
+
+    expect(codesOf(record)).toContain('SAFETY_TEMPERATURE_MISSING')
+  })
+
+  test('a swap to raw poultry for a poultry ingredient is covered by its rule', () => {
+    const record = baseRecipe()
+    record.swaps = [
+      {
+        ingredientId: 'chicken',
+        to: { key: 'food:turkey-ground', revision: 1 },
+        ratio: 1,
+      },
+    ]
+
+    expect(codesOf(record)).toEqual([])
+  })
+
+  test('a swap to a stricter class than the rule covers blocks', () => {
+    const record = baseRecipe()
+    record.swaps = [
+      {
+        ingredientId: 'chicken',
+        to: { key: 'food:beef-sirloin', revision: 1 },
+        ratio: 1,
+      },
+    ]
+
+    expect(codesOf(record)).toContain('SAFETY_TEMPERATURE_MISSING')
+  })
+
+  test('a swap to a plant food needs no temperature', () => {
+    const record = baseRecipe()
+    record.swaps = [
+      {
+        ingredientId: 'broccoli',
+        to: { key: 'food:cauliflower', revision: 1 },
+        ratio: 1,
+      },
+    ]
+
+    expect(codesOf(record)).toEqual([])
+  })
+
+  test('an optional raw egg still needs its temperature', () => {
+    const record = baseRecipe()
+    record.ingredients.push({
+      id: 'egg',
+      food: { key: 'food:egg', revision: 1 },
+      grams: 50,
+      form: 'RAW',
+      role: 'GARNISH',
+      required: false,
+    })
+
+    expect(codesOf(record)).toContain('SAFETY_TEMPERATURE_MISSING')
+  })
+
+  test('a rest time below the red meat requirement blocks', () => {
+    const record = baseRecipe()
+    const chicken = ingredientOf(record, 'chicken')
+    chicken.food.key = 'food:beef-sirloin'
+    firstOf(record.safety).productClass = 'WHOLE_CUT_RED_MEAT'
+    firstOf(record.safety).minInternalTempF = 145
+    firstOf(record.safety).restMinutes = 0
+
+    const blockers = validateRecipe(record, foods).blockers
+
+    expect(blockers.map(({ code }) => code)).toContain(
+      'SAFETY_TEMPERATURE_TOO_LOW',
+    )
+  })
+
+  test('a wrong product class is reported as such', () => {
+    const record = baseRecipe()
+    firstOf(record.safety).productClass = 'GROUND_MEAT'
+
+    const blocker = validateRecipe(record, foods).blockers.find(
+      ({ code }) => code === 'SAFETY_TEMPERATURE_TOO_LOW',
+    )
+
+    expect(blocker?.details['problem']).toBe('wrong product class')
+  })
+
+  test.each([
+    [
+      'a repeated component',
+      (record: RecipeRecord) => {
+        record.components.push({ key: firstOf(record.components).key })
+      },
+    ],
+    [
+      'a repeated safety rule',
+      (record: RecipeRecord) => {
+        record.safety.push({ ...firstOf(record.safety) })
+      },
+    ],
+    [
+      'a repeated swap',
+      (record: RecipeRecord) => {
+        const swap = {
+          ingredientId: 'broccoli',
+          to: { key: 'food:cauliflower', revision: 1 },
+          ratio: 1,
+        }
+        record.swaps = [swap, { ...swap }]
+      },
+    ],
+  ])('%s blocks', (_name, change) => {
+    const record = baseRecipe()
+    change(record)
+
+    expect(codesOf(record)).toContain('STRUCTURE_INVALID')
+  })
+
+  test('an unresolved food is listed as unverified in the allergen summary', () => {
+    const record = baseRecipe()
+    ingredientOf(record, 'chicken').food.key = 'food:does-not-exist'
+
+    const { allergens } = validateRecipe(record, foods)
+
+    expect(allergens.unverifiedIngredients).toContain('chicken')
+  })
+
+  test('a corrected food in the same revision changes the input hash', () => {
+    const record = baseRecipe()
+    const before = validateRecipe(record, foods).inputHash
+    const corrected = withFood('food:soy-sauce', (food) => ({
+      ...food,
+      allergenMetadata: {
+        status: 'UNKNOWN',
+        reason: 'BRAND_DEPENDENT',
+        possibleAllergens: [{ code: 'SOY', basis: 'INGREDIENT_NAME' }],
+      },
+    }))
+
+    expect(validateRecipe(record, corrected).inputHash).not.toBe(before)
+  })
+})
+
 describe('the recipe record schema', () => {
   test('refuses a yield factor without its basis', () => {
     const record = baseRecipe()
-    const rice = record.ingredients.find(({ id }) => id === 'rice')
-    if (rice) delete rice.yieldBasis
+    const rice = ingredientOf(record, 'rice')
+    delete rice.yieldBasis
 
     expect(recipeRecordSchema.safeParse(record).success).toBe(false)
   })
 
   test('refuses a yield factor on cooked grams', () => {
     const record = baseRecipe()
-    const rice = record.ingredients.find(({ id }) => id === 'rice')
-    if (rice) rice.form = 'COOKED'
+    const rice = ingredientOf(record, 'rice')
+    rice.form = 'COOKED'
+
+    expect(recipeRecordSchema.safeParse(record).success).toBe(false)
+  })
+
+  test.each([
+    [
+      'grams with three decimals',
+      (record: RecipeRecord) => {
+        ingredientOf(record, 'chicken').grams = 8.333
+      },
+    ],
+    [
+      'a yield factor with four decimals',
+      (record: RecipeRecord) => {
+        ingredientOf(record, 'rice').yieldFactor = 2.8085
+      },
+    ],
+  ])('refuses %s that the database would round', (_name, change) => {
+    const record = baseRecipe()
+    change(record)
 
     expect(recipeRecordSchema.safeParse(record).success).toBe(false)
   })

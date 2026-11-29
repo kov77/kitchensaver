@@ -101,7 +101,7 @@ function canonicalJson(value: unknown) {
     nested !== null && typeof nested === 'object' && !Array.isArray(nested)
       ? Object.fromEntries(
           Object.entries(nested).sort(([first], [second]) =>
-            first.localeCompare(second),
+            first < second ? -1 : first > second ? 1 : 0,
           ),
         )
       : nested,
@@ -116,7 +116,9 @@ interface Comparable {
 function sortedUnitWeights(
   weights: readonly (readonly [string, number | null])[],
 ) {
-  return [...weights].sort(([first], [second]) => first.localeCompare(second))
+  return [...weights].sort(([first], [second]) =>
+    first < second ? -1 : first > second ? 1 : 0,
+  )
 }
 
 function comparable(record: FoodRecord): Comparable {

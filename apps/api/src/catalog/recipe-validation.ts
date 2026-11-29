@@ -93,6 +93,17 @@ function structureBlockers(record: RecipeRecord): RecipeBlocker[] {
     if (!ingredientIds.includes(ingredientId))
       add('safety rule names a missing ingredient', ingredientId)
   }
+  duplicates(componentKeys).forEach((key) =>
+    add('duplicate component key', key),
+  )
+  duplicates(record.safety.map(({ ingredientId }) => ingredientId)).forEach(
+    (id) => add('more than one safety rule for an ingredient', id),
+  )
+  duplicates(
+    record.swaps.map(
+      ({ ingredientId, to }) => `${ingredientId}>${to.key}#${to.revision}`,
+    ),
+  ).forEach((swap) => add('duplicate swap', swap))
   const { leftovers, mealPrep } = record
   if (mealPrep && leftovers === null) add('meal prep needs leftovers')
   if (leftovers) {
@@ -142,34 +153,65 @@ function foodBlockers(
   return blockers
 }
 
+function coversClass(
+  rule: { minInternalTempF: number; restMinutes: number },
+  required: keyof typeof SAFETY_CLASSES,
+) {
+  const limit = SAFETY_CLASSES[required]
+  return (
+    rule.minInternalTempF >= limit.minInternalTempF &&
+    rule.restMinutes >= limit.restMinutes
+  )
+}
+
 function safetyBlockers(
   record: RecipeRecord,
   foods: ReadonlyMap<string, FoodRecord>,
 ): RecipeBlocker[] {
   const blockers: RecipeBlocker[] = []
-  for (const { id, food, form } of record.ingredients) {
+  for (const { id, food } of record.ingredients) {
     const required = foods.get(food.key)?.safetyClass
-    if (!required || form !== 'RAW') continue
+    if (!required) continue
     const rule = record.safety.find(({ ingredientId }) => ingredientId === id)
     if (!rule) {
       blockers.push({
         code: 'SAFETY_TEMPERATURE_MISSING',
         details: { ingredient: id, productClass: required },
       })
-      continue
-    }
-    const limit = SAFETY_CLASSES[required]
-    if (
-      rule.productClass !== required ||
-      rule.minInternalTempF < limit.minInternalTempF ||
-      rule.restMinutes < limit.restMinutes
-    ) {
+    } else if (rule.productClass !== required) {
+      blockers.push({
+        code: 'SAFETY_TEMPERATURE_TOO_LOW',
+        details: {
+          ingredient: id,
+          problem: 'wrong product class',
+          productClass: required,
+        },
+      })
+    } else if (!coversClass(rule, required)) {
       blockers.push({
         code: 'SAFETY_TEMPERATURE_TOO_LOW',
         details: {
           ingredient: id,
           productClass: required,
-          minInternalTempF: limit.minInternalTempF,
+          minInternalTempF: SAFETY_CLASSES[required].minInternalTempF,
+          restMinutes: SAFETY_CLASSES[required].restMinutes,
+        },
+      })
+    }
+  }
+  for (const { ingredientId, to } of record.swaps) {
+    const required = foods.get(to.key)?.safetyClass
+    if (!required) continue
+    const rule = record.safety.find(
+      (candidate) => candidate.ingredientId === ingredientId,
+    )
+    if (!rule || !coversClass(rule, required)) {
+      blockers.push({
+        code: 'SAFETY_TEMPERATURE_MISSING',
+        details: {
+          ingredient: ingredientId,
+          swapTo: to.key,
+          productClass: required,
         },
       })
     }
@@ -262,28 +304,38 @@ function toPortion(
   }
 }
 
+export const VALIDATION_VERSION = 1
+
+function canonical(value: unknown) {
+  return JSON.stringify(value, (_key, nested: unknown) =>
+    nested !== null && typeof nested === 'object' && !Array.isArray(nested)
+      ? Object.fromEntries(
+          Object.entries(nested).sort(([first], [second]) =>
+            first < second ? -1 : first > second ? 1 : 0,
+          ),
+        )
+      : nested,
+  )
+}
+
 export function inputHashOf(
   record: RecipeRecord,
   foods: ReadonlyMap<string, FoodRecord>,
 ) {
-  const used = [
-    ...record.ingredients.map(({ food }) => food.key),
-    ...record.swaps.map(({ to }) => to.key),
+  const usedKeys = [
+    ...new Set([
+      ...record.ingredients.map(({ food }) => food.key),
+      ...record.swaps.map(({ to }) => to.key),
+    ]),
   ].sort()
-  const foodRevisions = Object.fromEntries(
-    [...new Set(used)].map((key) => [key, foods.get(key)?.revision ?? null]),
-  )
+  const usedFoods = usedKeys.map((key) => [key, foods.get(key) ?? null])
   return createHash('sha256')
     .update(
-      JSON.stringify({ record, foodRevisions }, (_key, value: unknown) =>
-        value !== null && typeof value === 'object' && !Array.isArray(value)
-          ? Object.fromEntries(
-              Object.entries(value).sort(([first], [second]) =>
-                first.localeCompare(second),
-              ),
-            )
-          : value,
-      ),
+      canonical({
+        validationVersion: VALIDATION_VERSION,
+        record,
+        foods: usedFoods,
+      }),
     )
     .digest('hex')
     .slice(0, 16)
@@ -359,6 +411,10 @@ export function validateRecipe(
     }
   }
 
+  const resolvedIds = new Set(resolved.map(({ ingredient }) => ingredient.id))
+  const unresolvedIds = record.ingredients
+    .map(({ id }) => id)
+    .filter((id) => !resolvedIds.has(id))
   return {
     blockers,
     inputHash: inputHashOf(record, foods),
@@ -367,7 +423,10 @@ export function validateRecipe(
       contains: badge.allergens,
       mayContain: badge.mayContainAllergens,
       possible: badge.possibleAllergens,
-      unverifiedIngredients: badge.unverifiedIngredientIds,
+      unverifiedIngredients: [
+        ...badge.unverifiedIngredientIds,
+        ...unresolvedIds,
+      ],
     },
     nutrition,
   }

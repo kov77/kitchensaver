@@ -121,9 +121,22 @@ export const foodRecordSchema = zod
   .strict()
   .superRefine(
     (
-      { nutrients, unitWeights, excludesVegetarian, excludesVegan },
+      {
+        nutrients,
+        unitWeights,
+        excludesVegetarian,
+        excludesVegan,
+        form,
+        safetyClass,
+      },
       context,
     ) => {
+      if (form === 'RAW' && excludesVegetarian && safetyClass === null) {
+        context.addIssue({
+          code: 'custom',
+          message: 'a raw animal food needs a safety class',
+        })
+      }
       if (excludesVegetarian && !excludesVegan) {
         context.addIssue({
           code: 'custom',

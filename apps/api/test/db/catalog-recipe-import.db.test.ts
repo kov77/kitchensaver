@@ -237,6 +237,134 @@ describe('importing the committed stir-fry recipe', () => {
   })
 })
 
+describe('what a re-import notices', () => {
+  test('rewrites the blockers when a food is corrected in the same revision', async () => {
+    const prisma = createCatalogClient()
+    const { foods, recipe } = isolatedWorld()
+    const broken = new Map<string, FoodRecord>(
+      foods.map((food) =>
+        food.c0Key === 'soy_sauce'
+          ? [
+              food.key,
+              {
+                ...food,
+                allergenMetadata: {
+                  status: 'UNKNOWN' as const,
+                  reason: 'DATA_GAP' as const,
+                  possibleAllergens: [],
+                },
+              },
+            ]
+          : [food.key, food],
+      ),
+    )
+    await importFoods(prisma, foods)
+    const first = await importRecipes(prisma, [recipe], broken)
+    const fixed = new Map<string, FoodRecord>(
+      foods.map((food) => [food.key, food]),
+    )
+
+    const second = await importRecipes(prisma, [recipe], fixed)
+
+    expect(first.blocked).toEqual([
+      { slug: recipe.slug, codes: ['ALLERGEN_DATA_GAP'] },
+    ])
+    expect(second.updated).toEqual([recipe.slug])
+    expect(second.blocked).toEqual([])
+    const version = await versionOf(prisma, recipe.slug)
+    expect(version.blockers).toEqual([])
+  })
+
+  test('reports a kind change as a conflict and keeps going', async () => {
+    const prisma = createCatalogClient()
+    const { foods, recipe, byKey } = isolatedWorld()
+    await importFoods(prisma, foods)
+    await importRecipes(prisma, [recipe], byKey)
+
+    const report = await importRecipes(
+      prisma,
+      [{ ...recipe, kind: 'COMPONENT' }],
+      byKey,
+    )
+
+    expect(report.conflicts).toEqual([
+      { slug: recipe.slug, version: 1, status: 'KIND_DISH' },
+    ])
+    expect(report.blocked).toEqual([])
+  })
+
+  test('does not call a conflicting reviewed recipe blocked', async () => {
+    const { prisma, recipe, byKey, foods } = await importedWorld()
+    for (const food of foods) {
+      await reviewFood(prisma, { foodKey: food.key, revision: food.revision })
+    }
+    const version = await versionOf(prisma, recipe.slug)
+    await prisma.recipeVersion.update({
+      where: { id: version.id },
+      data: {
+        status: 'REVIEWED',
+        reviewedBy: 'tester',
+        reviewedAt: new Date(),
+      },
+    })
+    const changed = structuredClone(recipe)
+    changed.safety = []
+
+    const report = await importRecipes(prisma, [changed], byKey)
+
+    expect(report.conflicts).toHaveLength(1)
+    expect(report.blocked).toEqual([])
+  })
+})
+
+describe('a recipe with blockers cannot leave draft', () => {
+  test('the database refuses to review it', async () => {
+    const prisma = createCatalogClient()
+    const { foods, recipe, byKey } = isolatedWorld()
+    await importFoods(prisma, foods)
+    for (const food of foods) {
+      await reviewFood(prisma, { foodKey: food.key, revision: food.revision })
+    }
+    const unsafe = structuredClone(recipe)
+    unsafe.safety = []
+    await importRecipes(prisma, [unsafe], byKey)
+    const version = await versionOf(prisma, recipe.slug)
+
+    await expect(
+      prisma.recipeVersion.update({
+        where: { id: version.id },
+        data: {
+          status: 'REVIEWED',
+          reviewedBy: 'tester',
+          reviewedAt: new Date(),
+        },
+      }),
+    ).rejects.toThrow(/with blockers cannot leave DRAFT/)
+  })
+
+  test('the same recipe can be reviewed once its blockers are gone', async () => {
+    const prisma = createCatalogClient()
+    const { foods, recipe, byKey } = isolatedWorld()
+    await importFoods(prisma, foods)
+    for (const food of foods) {
+      await reviewFood(prisma, { foodKey: food.key, revision: food.revision })
+    }
+    await importRecipes(prisma, [recipe], byKey)
+    const version = await versionOf(prisma, recipe.slug)
+
+    const reviewed = await prisma.recipeVersion.update({
+      where: { id: version.id },
+      data: {
+        status: 'REVIEWED',
+        reviewedBy: 'tester',
+        reviewedAt: new Date(),
+      },
+    })
+
+    expect(reviewed.status).toBe('REVIEWED')
+  })
+})
+
 describe('importing the whole committed wave of recipes', () => {
   test('every recipe passes the database constraints and stays a draft', async () => {
     const prisma = createCatalogClient()
