@@ -1,20 +1,29 @@
 import { normalizeName } from '@kitchensaver/nutrition'
 
-import type { Prisma, PrismaClient } from '../generated/prisma/client.js'
+import { Prisma, type PrismaClient } from '../generated/prisma/client.js'
 import type { FoodRecord } from './food-record.schema.js'
 
 const IMPORT_TIMEOUT_MILLISECONDS = 120_000
+
+export interface FoodImportOptions {
+  updateDrafts?: boolean
+}
 
 export interface FoodImportReport {
   created: string[]
   updated: string[]
   unchanged: string[]
+  changedDrafts: { key: string; revision: number; fields: string[] }[]
   conflicts: { key: string; revision: number; status: string }[]
 }
 
-function sourceDescriptionOf({ source, estimate }: FoodRecord) {
-  if (!estimate) return source.description
-  return `Estimate from a similar product (${estimate.method}). ${estimate.reason} Basis record: ${estimate.basisDescription}`
+function sourceDescriptionOf({ source, estimate, selectionNote }: FoodRecord) {
+  if (estimate) {
+    return `Estimate from a similar product (${estimate.method}). ${estimate.reason} Basis record: ${estimate.basisDescription}`
+  }
+  return selectionNote
+    ? `${source.description}. Selection note: ${selectionNote}`
+    : source.description
 }
 
 function derivationOf(
@@ -84,7 +93,7 @@ function toUnitWeights({ key, revision, unitWeights }: FoodRecord) {
 function atColumnScale(value: number | null) {
   return value === null
     ? null
-    : Math.round((value + Number.EPSILON) * 1000) / 1000
+    : new Prisma.Decimal(value).toDecimalPlaces(3).toNumber()
 }
 
 function canonicalJson(value: unknown) {
@@ -99,9 +108,20 @@ function canonicalJson(value: unknown) {
   )
 }
 
-function comparable(record: FoodRecord) {
+interface Comparable {
+  columns: Record<string, unknown>
+  unitWeights: (readonly [string, number | null])[]
+}
+
+function sortedUnitWeights(
+  weights: readonly (readonly [string, number | null])[],
+) {
+  return [...weights].sort(([first], [second]) => first.localeCompare(second))
+}
+
+function comparable(record: FoodRecord): Comparable {
   const { sourceRetrievedAt, ...columns } = toFoodItemColumns(record)
-  return canonicalJson({
+  return {
     columns: {
       ...columns,
       kcalPer100g: atColumnScale(columns.kcalPer100g),
@@ -111,18 +131,31 @@ function comparable(record: FoodRecord) {
       densityGPerMl: atColumnScale(columns.densityGPerMl),
       sourceRetrievedAt: sourceRetrievedAt.toISOString(),
     },
-    unitWeights: toUnitWeights(record)
-      .map(
+    unitWeights: sortedUnitWeights(
+      toUnitWeights(record).map(
         ({ unit, gramsPerUnit }) =>
           [unit, atColumnScale(gramsPerUnit)] as const,
-      )
-      .sort(([first], [second]) => first.localeCompare(second)),
-  })
+      ),
+    ),
+  }
+}
+
+function differingFields(stored: Comparable, wanted: Comparable) {
+  const fields = Object.keys(wanted.columns).filter(
+    (name) =>
+      canonicalJson(stored.columns[name]) !==
+      canonicalJson(wanted.columns[name]),
+  )
+  if (canonicalJson(stored.unitWeights) !== canonicalJson(wanted.unitWeights)) {
+    fields.push('unitWeights')
+  }
+  return fields
 }
 
 export async function importFoods(
   prisma: PrismaClient,
   records: readonly FoodRecord[],
+  { updateDrafts = false }: FoodImportOptions = {},
 ): Promise<FoodImportReport> {
   return prisma.$transaction(
     async (transaction) => {
@@ -130,6 +163,7 @@ export async function importFoods(
         created: [],
         updated: [],
         unchanged: [],
+        changedDrafts: [],
         conflicts: [],
       }
       for (const record of records) {
@@ -152,11 +186,17 @@ export async function importFoods(
           })
           report.created.push(key)
         } else {
-          const stored = await storedComparable(transaction, record)
-          if (stored === comparable(record)) {
+          const fields = differingFields(
+            await storedComparable(transaction, record),
+            comparable(record),
+          )
+          if (fields.length === 0) {
             report.unchanged.push(key)
           } else if (existing.status !== 'DRAFT') {
             report.conflicts.push({ key, revision, status: existing.status })
+            continue
+          } else if (!updateDrafts) {
+            report.changedDrafts.push({ key, revision, fields })
           } else {
             await transaction.foodItem.update({
               where: { foodKey_revision: { foodKey: key, revision } },
@@ -197,39 +237,33 @@ export async function importFoods(
 async function storedComparable(
   transaction: Prisma.TransactionClient,
   record: FoodRecord,
-) {
+): Promise<Comparable> {
   const { key, revision } = record
   const row = await transaction.foodItem.findUniqueOrThrow({
     where: { foodKey_revision: { foodKey: key, revision } },
     include: { unitWeights: true },
   })
-  const {
-    foodKey: _foodKey,
-    revision: _revision,
-    status: _status,
-    reviewedBy: _reviewedBy,
-    reviewedAt: _reviewedAt,
-    retiredAt: _retiredAt,
-    retiredReason: _retiredReason,
-    createdAt: _createdAt,
-    updatedAt: _updatedAt,
-    unitWeights,
-    ...columns
-  } = row
-  return canonicalJson({
+  const { unitWeights, ...stored } = row
+  const wanted = Object.keys(toFoodItemColumns(record))
+  const picked = Object.fromEntries(
+    Object.entries(stored).filter(([name]) => wanted.includes(name)),
+  )
+  return {
     columns: {
-      ...columns,
-      kcalPer100g: toNumber(columns.kcalPer100g),
-      proteinGPer100g: toNumber(columns.proteinGPer100g),
-      fatGPer100g: toNumber(columns.fatGPer100g),
-      carbsGPer100g: toNumber(columns.carbsGPer100g),
-      densityGPerMl: toNumber(columns.densityGPerMl),
-      sourceRetrievedAt: columns.sourceRetrievedAt.toISOString(),
+      ...picked,
+      kcalPer100g: toNumber(stored.kcalPer100g),
+      proteinGPer100g: toNumber(stored.proteinGPer100g),
+      fatGPer100g: toNumber(stored.fatGPer100g),
+      carbsGPer100g: toNumber(stored.carbsGPer100g),
+      densityGPerMl: toNumber(stored.densityGPerMl),
+      sourceRetrievedAt: stored.sourceRetrievedAt.toISOString(),
     },
-    unitWeights: unitWeights
-      .map(({ unit, gramsPerUnit }) => [unit, toNumber(gramsPerUnit)] as const)
-      .sort(([first], [second]) => first.localeCompare(second)),
-  })
+    unitWeights: sortedUnitWeights(
+      unitWeights.map(
+        ({ unit, gramsPerUnit }) => [unit, toNumber(gramsPerUnit)] as const,
+      ),
+    ),
+  }
 }
 
 function toNumber(value: { toNumber(): number } | null) {

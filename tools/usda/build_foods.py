@@ -4,12 +4,14 @@ import collections
 import hashlib
 import json
 import os
+import re
 import sys
 
 NUTRIENT_IDS = {1008: 'energyKcal', 1003: 'proteinG', 1004: 'fatG', 1005: 'carbsG'}
 ATWATER_SPECIFIC = 2048
 ATWATER_GENERAL = 2047
 CUP_ML = 236.588
+CUP_LABEL = re.compile(r'^(cup|cup, fluid.*|serving 1 cup)$')
 LIQUID_KEYS = {
     'milk', 'cream', 'olive_oil', 'veg_oil', 'sesame_oil', 'honey', 'maple_syrup', 'soy_sauce',
     'fish_sauce', 'vinegar_rice', 'vinegar_red_wine', 'vinegar_balsamic', 'broth_veg', 'broth_chicken',
@@ -28,7 +30,6 @@ DATASETS = {
         'release': 'December 2025 (Foundation Foods)',
     },
 }
-RETRIEVED_ON = '2026-11-29'
 ALLERGEN_BASIS = 'TYPICAL_FORMULATION'
 
 
@@ -58,6 +59,8 @@ def load_dataset(root, tag, ids):
             continue
         fdc, nutrient = int(row['fdc_id']), int(row['nutrient_id'])
         if fdc in wanted and (nutrient in NUTRIENT_IDS or nutrient in (ATWATER_GENERAL, ATWATER_SPECIFIC)):
+            if nutrient in nutrients[fdc]:
+                sys.exit(f'duplicate nutrient {nutrient} for fdc id {fdc}')
             nutrients[fdc][nutrient] = row
     for row in read_csv(os.path.join(base, 'food_portion.csv')):
         if row['fdc_id'] and int(row['fdc_id']) in wanted:
@@ -75,6 +78,8 @@ def load_derivations(root):
 def nutrient_record(row, derivations, label=None):
     derivation_id = int(row['derivation_id']) if row['derivation_id'] else None
     derivation = derivations.get(derivation_id)
+    if derivation_id is not None and derivation is None:
+        sys.exit(f'derivation id {derivation_id} is not in the derivation table')
     samples = int(row['data_points']) if row['data_points'] else None
     if label:
         derivation = f'{label}' + (f'; {derivation}' if derivation else '')
@@ -114,10 +119,14 @@ def portion_units(portions, units):
     return result
 
 
-def allergen_metadata(c0):
+PROCESSED_WHOLE_KEYS = {'salmon_smoked'}
+
+
+def allergen_metadata(c0, form):
     codes = c0['allergens']
     if c0['composition'] == 'W':
-        return {'status': 'KNOWN', 'evidence': 'INHERENT', 'allergens': codes, 'mayContain': [], 'otherAllergenLabels': []}
+        processed = form in ('CANNED_DRAINED', 'CANNED_WITH_LIQUID') or c0['key'] in PROCESSED_WHOLE_KEYS
+        return {'status': 'KNOWN', 'evidence': 'FORMULATION' if processed else 'INHERENT', 'allergens': codes, 'mayContain': [], 'otherAllergenLabels': []}
     return {
         'status': 'UNKNOWN',
         'reason': 'BRAND_DEPENDENT',
@@ -144,7 +153,9 @@ def main():
     parser.add_argument('--c0', required=True)
     parser.add_argument('--decisions', required=True)
     parser.add_argument('--out', required=True)
+    parser.add_argument('--retrieved-on', required=True)
     args = parser.parse_args()
+    retrieved_on = args.retrieved_on
 
     catalog = {item['key']: item for item in json.load(open(args.c0, encoding='utf-8'))['ingredients']}
     decisions = json.load(open(args.decisions, encoding='utf-8'))
@@ -173,11 +184,13 @@ def main():
             if name == 'energyKcal':
                 continue
             values[name] = nutrient_record(rows[nutrient_id], derivations) if nutrient_id in rows else {'amount': None, 'derivation': None, 'samples': None}
+        if values['energyKcal']['amount'] is None:
+            problems.append(f'{key}: no energy value in USDA data')
         problems.extend(check_ranges(key, values))
         unit_weights = portion_units(portions[fdc], units)
         density = None
         if key in LIQUID_KEYS:
-            cup = [u for u in unit_weights if u['unit'] == 'cup' and u['amount'] == 1.0]
+            cup = [u for u in unit_weights if u['amount'] == 1.0 and CUP_LABEL.match(u['unit'])]
             if cup:
                 density = round(cup[0]['gramsPerUnit'] / CUP_ML, 3)
         name = c0['name']
@@ -187,7 +200,7 @@ def main():
             'dataType': food['data_type'],
             'release': DATASETS[tag]['release'],
             'description': food['description'],
-            'retrievedAt': RETRIEVED_ON,
+            'retrievedAt': retrieved_on,
             'retrievedFrom': f'https://fdc.nal.usda.gov/food-details/{fdc}/nutrients',
             'dataset': DATASETS[tag]['zip'],
         }
@@ -202,9 +215,10 @@ def main():
             'foodGroup': c0['category'],
             'nutrients': values,
             'source': source,
+            'selectionNote': decision.get('note') if decision['decision'] == 'INCLUDED' else None,
             'estimate': None if decision['decision'] == 'INCLUDED' else {'method': 'SIMILAR_PRODUCT', 'reason': decision['reason'], 'basisFdcId': fdc, 'basisDescription': food['description']},
             'energyNote': atwater_label,
-            'allergenMetadata': allergen_metadata(c0),
+            'allergenMetadata': allergen_metadata(c0, decision['form']),
             'gluten': {'status': 'NOT_ASSESSED', 'sources': []},
             'densityGPerMl': density,
             'unitWeights': [{'unit': u['unit'], 'gramsPerUnit': u['gramsPerUnit'], 'source': f'USDA FoodData Central food_portion, fdc_id {fdc}'} for u in unit_weights],
@@ -218,8 +232,10 @@ def main():
     sources = []
     for tag, info in DATASETS.items():
         zip_path = os.path.join(args.usda_root, info['zip'])
-        sources.append({'name': info['zip'], 'bytes': os.path.getsize(zip_path), 'sha256': sha256_of(zip_path), 'release': info['release'], 'license': 'CC0 1.0', 'page': 'https://fdc.nal.usda.gov/download-datasets', 'retrievedOn': RETRIEVED_ON})
+        sources.append({'name': info['zip'], 'bytes': os.path.getsize(zip_path), 'sha256': sha256_of(zip_path), 'release': info['release'], 'license': 'CC0 1.0', 'page': 'https://fdc.nal.usda.gov/download-datasets', 'retrievedOn': retrieved_on})
     json.dump(sources, open(os.path.join(args.out, 'sources.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+    lacking = sorted(r['c0Key'] for r in records if r['c0Key'] in LIQUID_KEYS and r['densityGPerMl'] is None)
+    print('liquids without density (ml to grams stays refused):', ', '.join(lacking) or 'none')
     print(f'foods {len(records)}, estimates {sum(1 for r in records if r["estimate"])}, unresolved {len(unresolved)}, unit weights {sum(len(r["unitWeights"]) for r in records)}')
 
 

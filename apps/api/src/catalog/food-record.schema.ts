@@ -89,6 +89,7 @@ export const foodRecordSchema = zod
         dataset: zod.string().trim().min(1),
       })
       .strict(),
+    selectionNote: zod.string().trim().min(1).nullable(),
     estimate: estimateSchema.nullable(),
     energyNote: zod.string().nullable(),
     allergenMetadata: zod.discriminatedUnion('status', [

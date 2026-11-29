@@ -1,28 +1,51 @@
 export interface ImportArguments {
   file: string
   confirmDatabase: string
+  confirmHost: string
+  updateDrafts: boolean
 }
+
+const VALUE_OPTIONS = ['--file', '--confirm-database', '--confirm-host']
+const FLAG_OPTIONS = ['--update-drafts']
+const USAGE =
+  'Usage: --file <path> --confirm-database <name> --confirm-host <host[:port]> [--update-drafts]'
 
 export function parseImportArguments(argv: readonly string[]): ImportArguments {
   const values = new Map<string, string>()
-  for (let index = 0; index < argv.length; index += 2) {
-    const name = argv[index]
+  const flags = new Set<string>()
+  for (let index = 0; index < argv.length; index += 1) {
+    const name = argv[index] ?? ''
+    if (FLAG_OPTIONS.includes(name)) {
+      flags.add(name)
+      continue
+    }
     const value = argv[index + 1]
-    if (name === undefined || !name.startsWith('--') || value === undefined) {
-      throw new Error(
-        'Arguments must be pairs: --file <path> --confirm-database <name>',
-      )
+    if (
+      !VALUE_OPTIONS.includes(name) ||
+      value === undefined ||
+      values.has(name)
+    ) {
+      throw new Error(USAGE)
     }
     values.set(name, value)
+    index += 1
   }
   const file = values.get('--file')
   const confirmDatabase = values.get('--confirm-database')
-  if (!file || !confirmDatabase || values.size !== 2) {
-    throw new Error('Both --file and --confirm-database are required')
+  const confirmHost = values.get('--confirm-host')
+  if (!file || !confirmDatabase || !confirmHost) throw new Error(USAGE)
+  return {
+    file,
+    confirmDatabase,
+    confirmHost,
+    updateDrafts: flags.has('--update-drafts'),
   }
-  return { file, confirmDatabase }
 }
 
 export function databaseNameOf(connectionUrl: string) {
   return new URL(connectionUrl).pathname.slice(1)
+}
+
+export function hostOf(connectionUrl: string) {
+  return new URL(connectionUrl).host
 }

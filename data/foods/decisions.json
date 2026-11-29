@@ -284,11 +284,11 @@
     "note": "Uncooked"
   },
   "rice_arborio": {
-    "decision": "INCLUDED",
+    "decision": "PROXY",
     "source": "SR",
     "fdcId": 168879,
     "form": "RAW",
-    "note": "No arborio record; medium-grain enriched is the closest"
+    "reason": "Arborio rice has no record. Medium-grain white rice, raw, enriched is used as an estimate; arborio is a short-grain rice with a similar composition."
   },
   "chickpea_flour": {
     "decision": "INCLUDED",
@@ -309,7 +309,7 @@
     "source": "SR",
     "fdcId": 171646,
     "form": "READY",
-    "note": "Homemade granola; C1 plans a COMPONENT recipe, so this is only a proxy (SIMILAR_PRODUCT)"
+    "note": "Homemade granola; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent (SIMILAR_PRODUCT)"
   },
   "cilantro": {
     "decision": "INCLUDED",
@@ -386,11 +386,11 @@
     "note": "Pink or red, raw (dry)"
   },
   "white_beans": {
-    "decision": "INCLUDED",
+    "decision": "PROXY",
     "source": "FOUNDATION",
     "fdcId": 2644286,
     "form": "CANNED_DRAINED",
-    "note": "Foundation: canned navy beans drained and rinsed; SR 175204 is total can contents"
+    "reason": "White beans are not a separate record. Canned navy beans, drained and rinsed (Foundation Foods) are used as an estimate; cannellini and great northern beans differ slightly."
   },
   "lentils_yellow": {
     "decision": "PROXY",
@@ -678,7 +678,7 @@
     "source": "SR",
     "fdcId": 171631,
     "form": "RAW",
-    "note": "Italian pork mild; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Italian pork mild; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "turkey_deli": {
     "decision": "UNRESOLVED",
@@ -703,7 +703,7 @@
     "source": "SR",
     "fdcId": 171583,
     "form": "READY",
-    "note": "Ready-to-serve vegetable broth; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Ready-to-serve vegetable broth; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "mustard_dijon": {
     "decision": "PROXY",
@@ -731,7 +731,7 @@
     "source": "SR",
     "fdcId": 174536,
     "form": "READY",
-    "note": "Ready-to-serve; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Ready-to-serve; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "tomato_paste": {
     "decision": "INCLUDED",
@@ -745,7 +745,7 @@
     "source": "SR",
     "fdcId": 172923,
     "form": "READY",
-    "note": "Cubed prepared with water; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Cubed prepared with water; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "fish_sauce": {
     "decision": "INCLUDED",
@@ -770,21 +770,21 @@
     "source": "SR",
     "fdcId": 174523,
     "form": "READY",
-    "note": "Generic barbecue sauce; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Generic barbecue sauce; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "pesto": {
     "decision": "INCLUDED",
     "source": "SR",
     "fdcId": 171579,
     "form": "READY",
-    "note": "Refrigerated pesto; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Refrigerated pesto; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "caesar_dressing": {
     "decision": "INCLUDED",
     "source": "SR",
     "fdcId": 169055,
     "form": "READY",
-    "note": "Regular caesar dressing; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Regular caesar dressing; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "doubanjiang": {
     "decision": "UNRESOLVED",
@@ -795,7 +795,7 @@
     "source": "SR",
     "fdcId": 174074,
     "form": "READY",
-    "note": "Red mild ready to serve; C1 plans a COMPONENT recipe, so this is only a proxy"
+    "note": "Red mild ready to serve; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent"
   },
   "hummus": {
     "decision": "INCLUDED",
@@ -1021,11 +1021,11 @@
     "note": "Cos or romaine"
   },
   "cherry_tomato": {
-    "decision": "INCLUDED",
+    "decision": "PROXY",
     "source": "SR",
     "fdcId": 170457,
     "form": "RAW",
-    "note": "No cherry record; shares the red ripe tomato record"
+    "reason": "Cherry tomatoes have no record. The red ripe tomato year-round average is used as an estimate; the small fruit differ slightly in sugar and water."
   },
   "zucchini": {
     "decision": "INCLUDED",
@@ -1035,11 +1035,11 @@
     "note": "With skin"
   },
   "red_onion": {
-    "decision": "INCLUDED",
+    "decision": "PROXY",
     "source": "SR",
     "fdcId": 170000,
     "form": "RAW",
-    "note": "No red onion record; shares the raw onion record"
+    "reason": "Red onion has no record. The raw onion record is used as an estimate; the colour variety differs slightly in sugar."
   },
   "sweet_potato": {
     "decision": "INCLUDED",

@@ -169,13 +169,84 @@ describe('importing the same records again', () => {
       },
     }
 
-    const report = await importFoods(prisma, [changed])
+    const report = await importFoods(prisma, [changed], { updateDrafts: true })
 
     expect(report.updated).toEqual([butter.key])
     const stored = await prisma.foodItem.findUniqueOrThrow({
       where: { foodKey_revision: { foodKey: butter.key, revision: 1 } },
     })
     expect(stored.kcalPer100g?.toNumber()).toBe(700)
+  })
+
+  test('leaves a changed draft alone unless drafts may be updated, and names the fields', async () => {
+    const prisma = createCatalogClient()
+    const records = isolated(dataset)
+    await importFoods(prisma, records)
+    const miso = recordNamed(records, 'miso')
+    const corrected = {
+      ...miso,
+      allergenMetadata: {
+        status: 'UNKNOWN' as const,
+        reason: 'BRAND_DEPENDENT' as const,
+        possibleAllergens: [
+          { code: 'SOY' as const, basis: 'TYPICAL_FORMULATION' as const },
+          { code: 'WHEAT' as const, basis: 'INGREDIENT_NAME' as const },
+        ],
+      },
+    }
+
+    const report = await importFoods(prisma, [corrected])
+
+    expect(report.updated).toEqual([])
+    expect(report.changedDrafts).toEqual([
+      { key: miso.key, revision: 1, fields: ['possibleAllergens'] },
+    ])
+    const stored = await prisma.foodItem.findUniqueOrThrow({
+      where: { foodKey_revision: { foodKey: miso.key, revision: 1 } },
+    })
+    expect(stored.possibleAllergens).toEqual(
+      miso.allergenMetadata.status === 'UNKNOWN'
+        ? miso.allergenMetadata.possibleAllergens
+        : [],
+    )
+  })
+
+  test('a value that sits exactly between two stored digits does not look changed', async () => {
+    const prisma = createCatalogClient()
+    const [first] = isolated(dataset)
+    if (!first) throw new Error('The dataset is empty')
+    const record: FoodRecord = {
+      ...first,
+      nutrients: {
+        ...first.nutrients,
+        carbsG: { amount: 20.0005, derivation: null, samples: null },
+        fatG: { amount: 1.2345, derivation: null, samples: null },
+      },
+    }
+    await importFoods(prisma, [record])
+
+    const second = await importFoods(prisma, [record])
+
+    expect(second.unchanged).toEqual([record.key])
+    expect(second.changedDrafts).toEqual([])
+    const stored = await prisma.foodItem.findUniqueOrThrow({
+      where: { foodKey_revision: { foodKey: record.key, revision: 1 } },
+    })
+    expect(stored.carbsGPer100g?.toNumber()).toBe(20.001)
+    expect(stored.fatGPer100g?.toNumber()).toBe(1.235)
+  })
+
+  test('keeps the selection note of a food in the stored source description', async () => {
+    const prisma = createCatalogClient()
+    const records = isolated(dataset)
+    await importFoods(prisma, records)
+    const cheddar = recordNamed(records, 'cheddar')
+
+    const stored = await prisma.foodItem.findUniqueOrThrow({
+      where: { foodKey_revision: { foodKey: cheddar.key, revision: 1 } },
+    })
+
+    expect(stored.sourceDescription).toContain('Selection note:')
   })
 
   test('reports a conflict instead of changing a reviewed food', async () => {

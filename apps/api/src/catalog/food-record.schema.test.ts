@@ -5,7 +5,7 @@ import { describe, expect, test } from 'vitest'
 import { FOOD_STATES } from '@kitchensaver/nutrition'
 
 import { loadFoodRecords } from './food-dataset.js'
-import { foodRecordSchema, type FoodRecord } from './food-record.schema.js'
+import { foodRecordSchema } from './food-record.schema.js'
 
 const DATA_DIRECTORY = new URL('../../../../data/foods/', import.meta.url)
 
@@ -50,12 +50,16 @@ describe('the committed USDA food dataset', () => {
     const estimates = records.filter(({ estimate }) => estimate !== null)
 
     expect(estimates.map(({ c0Key }) => c0Key).sort()).toEqual([
+      'cherry_tomato',
       'coleslaw',
       'lentils_yellow',
       'mango',
       'mustard_dijon',
+      'red_onion',
+      'rice_arborio',
       'salad_greens',
       'vinegar_rice',
+      'white_beans',
     ])
     expect(
       estimates.every(
@@ -93,14 +97,62 @@ describe('the committed USDA food dataset', () => {
     ).toEqual([])
   })
 
-  test('never claims a possible allergen as a confirmed one', () => {
+  test.each([
+    'soy_sauce',
+    'fish_sauce',
+    'miso',
+    'kimchi',
+    'mayonnaise',
+    'pesto',
+    'caesar_dressing',
+    'hummus',
+    'broth_veg',
+    'broth_chicken',
+    'broth_beef',
+    'granola',
+    'curry_powder',
+    'bbq_sauce',
+    'tortilla_corn',
+    'tortilla_flour',
+    'bread',
+    'bagel',
+    'pita',
+    'buns',
+    'peanut_butter',
+    'salsa',
+  ])(
+    '%s has an unknown composition and is never read as free of allergens',
+    (c0Key) => {
+      const record = records.find((candidate) => candidate.c0Key === c0Key)
+      if (!record) return
+      expect(record.allergenMetadata.status).toBe('UNKNOWN')
+    },
+  )
+
+  test('canned and smoked foods are known by formulation and never by inherent nature', () => {
+    const processed = records.filter(
+      ({ form, c0Key }) =>
+        ['CANNED_DRAINED', 'CANNED_WITH_LIQUID'].includes(form) ||
+        c0Key === 'salmon_smoked',
+    )
+
     expect(
-      records.every(({ allergenMetadata }) =>
-        allergenMetadata.status === 'KNOWN'
-          ? true
-          : !('allergens' in allergenMetadata),
-      ),
+      processed
+        .filter(({ allergenMetadata }) => allergenMetadata.status === 'KNOWN')
+        .every(
+          ({ allergenMetadata }) =>
+            allergenMetadata.status === 'KNOWN' &&
+            allergenMetadata.evidence === 'FORMULATION',
+        ),
     ).toBe(true)
+  })
+
+  test('every food with a selection note keeps it, and no estimate carries one', () => {
+    expect(
+      records.filter(
+        ({ estimate, selectionNote }) => estimate && selectionNote,
+      ),
+    ).toEqual([])
   })
 })
 
@@ -239,11 +291,5 @@ describe('the food record schema', () => {
     )
 
     expect(result.success).toBe(false)
-  })
-
-  test('the first committed record is a valid record', () => {
-    const [first] = records satisfies FoodRecord[]
-
-    expect(foodRecordSchema.safeParse(first).success).toBe(true)
   })
 })

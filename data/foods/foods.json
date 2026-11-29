@@ -42,6 +42,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -132,6 +133,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173941/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Sulfured, uncooked: sulphites expected",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -205,6 +207,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168389/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -295,6 +298,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "All commercial varieties",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -380,6 +384,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174899/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Plain enriched with calcium propionate; other variants exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -473,6 +478,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172804/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Double-acting straight phosphate vs sodium aluminum sulfate (172803)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -536,6 +542,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -636,6 +643,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172232/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Fresh",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -711,6 +719,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174523/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Generic barbecue sauce; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -779,6 +788,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169957/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Mung bean sprouts",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -849,6 +859,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174051/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Arm pot roast lean only, all grades",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -919,6 +930,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174776/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Lean only trimmed to 0 inch fat, all grades",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -989,6 +1001,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174030/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "90 percent lean",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1054,6 +1067,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174055/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Top sirloin lean only trimmed 1/8, all grades; choice and select exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1124,6 +1138,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170108/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Red sweet pepper (used in the C1 example); green and yellow differ",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1219,11 +1234,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/2644285/nutrients",
       "dataset": "FoodData_Central_foundation_food_csv_2025-12-18.zip"
     },
+    "selectionNote": "Foundation: canned black beans, sodium added, drained and rinsed; SR record 175188 is total can contents",
     "estimate": null,
     "energyNote": "Energy (Atwater Specific Factors)",
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": [],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -1278,6 +1294,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171711/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1348,6 +1365,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174924/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Generic white sandwich bread; composition unknown (U): possibleAllergens WHEAT, label check",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1456,6 +1474,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174928/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Dry grated plain",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1529,6 +1548,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170379/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Used in the C1 example",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1619,6 +1639,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172923/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Cubed prepared with water; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1630,7 +1651,7 @@
       "status": "NOT_ASSESSED",
       "sources": []
     },
-    "densityGPerMl": null,
+    "densityGPerMl": 1.014,
     "unitWeights": [
       {
         "unit": "serving 1 cup",
@@ -1687,6 +1708,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174536/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Ready-to-serve; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1750,6 +1772,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171583/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Ready-to-serve vegetable broth; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1823,6 +1846,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168833/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1908,6 +1932,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172796/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Hamburger or hotdog roll, plain",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -1981,6 +2006,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173410/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Salted",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2061,6 +2087,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169975/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Cabbage, raw",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2161,6 +2188,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169055/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Regular caesar dressing; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2247,6 +2275,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172238/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Canned",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2312,6 +2341,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2417,6 +2447,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169986/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2502,6 +2533,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169988/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2597,6 +2629,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170899/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "No plain cheddar record in SR Legacy; sharp sliced is the closest",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2672,7 +2705,13 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
-    "estimate": null,
+    "selectionNote": null,
+    "estimate": {
+      "method": "SIMILAR_PRODUCT",
+      "reason": "Cherry tomatoes have no record. The red ripe tomato year-round average is used as an estimate; the small fruit differ slightly in sugar and water.",
+      "basisFdcId": 170457,
+      "basisDescription": "Tomatoes, red, ripe, raw, year round average"
+    },
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
@@ -2797,6 +2836,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170554/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Dried",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2862,6 +2902,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171077/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Skinless boneless meat only (used in the C1 example)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -2937,6 +2978,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Breast meat only roasted",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3012,6 +3054,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173627/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Dark meat thigh meat only",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3082,6 +3125,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174288/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Besan",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3147,11 +3191,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173800/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Drained solids (rinsed variant 173801 exists)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": [],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -3212,6 +3257,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170932/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Red or cayenne pepper spice; crushed flakes are not a separate record",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3282,6 +3328,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171319/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3350,6 +3397,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169997/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Coriander leaves",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3420,6 +3468,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171320/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Ground",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3490,6 +3539,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170173/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Canned coconut milk (liquid expressed)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3558,6 +3608,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171955/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Atlantic",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3628,6 +3679,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169975/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": {
       "method": "SIMILAR_PRODUCT",
       "reason": "Undressed coleslaw mix is not a record. Raw cabbage used as an estimate; the mix usually adds some carrot.",
@@ -3733,6 +3785,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168398/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Yellow sweet frozen kernels unprepared",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3803,6 +3856,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168922/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Degermed enriched white vs yellow (168867)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3868,6 +3922,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169698/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Used in the C1 example",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3933,6 +3988,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169699/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Dry (C0 listed it as raw)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -3998,6 +4054,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170859/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Fluid heavy whipping",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4011,7 +4068,7 @@
       "status": "NOT_ASSESSED",
       "sources": []
     },
-    "densityGPerMl": null,
+    "densityGPerMl": 1.006,
     "unitWeights": [
       {
         "unit": "cup, whipped",
@@ -4078,6 +4135,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173418/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4168,6 +4226,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "With peel",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4238,6 +4297,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170923/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Seed",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4308,6 +4368,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170924/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Spices, curry powder; C1 plans a COMPONENT recipe for a blend, composition is U",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4381,6 +4442,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169736/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shared generic dry enriched pasta",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4481,6 +4543,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168410/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Frozen unprepared",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4551,6 +4614,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole raw fresh; unit weight (large egg) from food_portion",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4641,6 +4705,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169731/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Dry enriched",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4711,6 +4776,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169228/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4786,6 +4852,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174074/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Red mild ready to serve; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4854,6 +4921,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173420/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4934,6 +5002,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174531/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5002,6 +5071,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168894/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Bleached vs unbleached (168936)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5067,6 +5137,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169230/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Used in the C1 example; clove weight from food_portion",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5147,6 +5218,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169231/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Used in the C1 example",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5222,6 +5294,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171646/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Homemade granola; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent (SIMILAR_PRODUCT)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5290,6 +5363,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Red or green European type",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5365,6 +5439,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169961/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Snap green",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5435,6 +5510,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170005/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Spring onions or scallions, tops and bulb",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5520,6 +5596,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169640/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5595,6 +5672,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174289/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Commercial",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5668,6 +5746,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170844/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Monterey",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5758,11 +5837,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174285/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Red, drained solids",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": [],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -5823,6 +5903,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170392/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Cabbage, kimchi; composition varies by brand (U)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5895,6 +5976,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174370/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5960,6 +6042,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169736/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shared generic dry enriched pasta",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6060,6 +6143,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/167746/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Raw without peel; juice is a different product",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6145,6 +6229,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172420/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Lentils, raw (dry); brown or green not distinguished",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6215,6 +6300,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174284/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Pink or red, raw (dry)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6280,6 +6366,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/2644283/nutrients",
       "dataset": "FoodData_Central_foundation_food_csv_2025-12-18.zip"
     },
+    "selectionNote": null,
     "estimate": {
       "method": "SIMILAR_PRODUCT",
       "reason": "Yellow split lentils are not in SR Legacy or Foundation Foods. Official generic record \"Lentils, dry\" used as an estimate: both are dehulled or whole seeds of the same species, values per 100 g of dry seed.",
@@ -6344,6 +6431,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168155/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6414,6 +6502,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169736/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shared generic dry enriched pasta",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6514,6 +6603,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/2710833/nutrients",
       "dataset": "FoodData_Central_foundation_food_csv_2025-12-18.zip"
     },
+    "selectionNote": null,
     "estimate": {
       "method": "SIMILAR_PRODUCT",
       "reason": "Frozen mango is not in either dataset. Raw mango (Tommy Atkins, peeled) used as an estimate for unsweetened frozen mango pieces; sweetened products are not covered.",
@@ -6578,6 +6668,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169661/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6653,6 +6744,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171009/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Regular",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6731,6 +6823,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole 3.25 percent with vitamin D",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6811,6 +6904,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172442/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6884,6 +6978,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170845/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole milk vs low moisture whole milk (170846)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -6959,6 +7054,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168434/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Brown, italian or crimini",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7034,6 +7130,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172234/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": {
       "method": "SIMILAR_PRODUCT",
       "reason": "Dijon mustard is not in either dataset. Prepared yellow mustard used as an estimate: both are prepared mustards with low energy per 100 g; the sodium and seed profile differ.",
@@ -7112,6 +7209,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Regular and quick, not fortified, dry",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7177,6 +7275,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7252,6 +7351,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169094/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Ripe canned small to extra large; jumbo 169095 exists",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7327,6 +7427,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Raw",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7437,6 +7538,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "All commercial varieties; navel and Valencia records exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7517,6 +7619,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171328/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7587,6 +7690,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169736/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shared generic dry enriched pasta",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7687,6 +7791,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171329/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7757,6 +7862,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170848/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Hard vs grated (171247); proposed hard",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7832,6 +7938,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170416/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7907,6 +8014,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174266/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Smooth with salt; without salt 172470 exists",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -7980,6 +8088,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173806/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Dry-roasted without salt; with salt 174262 exists",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8055,6 +8164,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170016/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Green frozen unprepared",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8125,6 +8235,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171579/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Refrigerated pesto; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8197,6 +8308,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174915/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "White enriched (unenriched 172816 exists)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8270,6 +8382,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/167902/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Generic ground pork; 84/16 and 96/4 records exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8335,6 +8448,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171631/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Italian pork mild; C1 plans a COMPONENT recipe, and until then this generic record of the same product type stands in for it; composition and allergens are brand dependent",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8398,6 +8512,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/167845/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shoulder whole lean only; lean and fat may be needed for braising cuts",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8468,6 +8583,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168249/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Lean only; lean and fat 168312 exists",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8543,6 +8659,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170026/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Flesh and skin raw; russet 170027, red and white exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8623,6 +8740,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172223/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8688,6 +8806,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168874/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Uncooked",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8753,6 +8872,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169977/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8843,7 +8963,13 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
-    "estimate": null,
+    "selectionNote": null,
+    "estimate": {
+      "method": "SIMILAR_PRODUCT",
+      "reason": "Red onion has no record. The raw onion record is used as an estimate; the colour variety differs slightly in sugar.",
+      "basisFdcId": 170000,
+      "basisDescription": "Onions, raw"
+    },
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
@@ -8953,7 +9079,13 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168879/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
-    "estimate": null,
+    "selectionNote": null,
+    "estimate": {
+      "method": "SIMILAR_PRODUCT",
+      "reason": "Arborio rice has no record. Medium-grain white rice, raw, enriched is used as an estimate; arborio is a short-grain rice with a similar composition.",
+      "basisFdcId": 168879,
+      "basisDescription": "Rice, white, medium-grain, raw, enriched"
+    },
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
@@ -9018,6 +9150,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169742/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9083,6 +9216,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168878/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Used in the C1 example as the yield basis",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9148,6 +9282,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168877/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Long-grain regular enriched (used in the C1 example)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9213,6 +9348,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170851/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole milk",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9278,6 +9414,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169247/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Cos or romaine",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9363,6 +9500,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173473/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Fresh",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9433,6 +9571,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169736/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shared generic dry enriched pasta",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9533,6 +9672,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169249/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": {
       "method": "SIMILAR_PRODUCT",
       "reason": "Mixed salad greens are not a record. Green leaf lettuce used as an estimate; a mix with other leaves may differ slightly.",
@@ -9618,6 +9758,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/175167/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Atlantic farmed vs wild; proposed farmed (common retail)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9688,11 +9829,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/175175/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Pink canned drained solids; sockeye 173693 exists",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": ["FISH"],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -9758,11 +9900,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171985/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Chinook smoked (lox) regular; other smoked records exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": ["FISH"],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -9823,6 +9966,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174524/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9891,6 +10035,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171824/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -9954,6 +10099,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171016/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Used in the C1 example",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10029,6 +10175,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170150/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole dried",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10099,6 +10246,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/175179/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Raw (mixed species with additives 174210 also exists)",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10164,6 +10312,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/174277/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shoyu (used in the C1 example); UNKNOWN BRAND_DEPENDENT",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10251,6 +10400,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169736/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "One generic dry enriched pasta record for all shapes (SR does not separate shapes); shared with rotini, lasagna, linguine, orzo, ditalini",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10351,6 +10501,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168462/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10431,6 +10582,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10541,6 +10693,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Granulated",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10621,6 +10774,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/168482/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Raw unprepared",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10691,6 +10845,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170189/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Roasted and toasted kernels (most common type); three other kernel types exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10761,6 +10916,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173470/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Fresh",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10826,6 +10982,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172475/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Raw firm with calcium sulfate",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10896,6 +11053,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Red ripe raw year-round average",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11021,11 +11179,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170459/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Canned paste without salt",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": [],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -11096,11 +11255,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/170051/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Packed in tomato juice, solids and liquids",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": [],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -11186,6 +11346,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/175036/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Ready-to-bake corn tortilla; a ready tortilla differs slightly",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11259,6 +11420,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/167535/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Shelf-stable vs refrigerated flour tortilla (175037); proposed shelf-stable",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11332,11 +11494,12 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173709/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Light, in water, drained solids",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": ["FISH"],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -11412,6 +11575,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171505/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Generic ground turkey; 93/7 and 85/15 exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11487,6 +11651,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172231/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Ground",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11557,6 +11722,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/173471/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Extract",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11630,6 +11796,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172336/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Generic vegetable oil: canola (used in the C1 example) vs soybean",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11705,6 +11872,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172241/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11783,6 +11951,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172240/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -11861,6 +12030,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/172237/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": null,
     "estimate": {
       "method": "SIMILAR_PRODUCT",
       "reason": "Rice vinegar is not in SR Legacy or Foundation Foods. Distilled vinegar used as an estimate: both are unseasoned vinegars with negligible energy; seasoned rice vinegar with sugar is not covered.",
@@ -11941,11 +12111,17 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/2644286/nutrients",
       "dataset": "FoodData_Central_foundation_food_csv_2025-12-18.zip"
     },
-    "estimate": null,
+    "selectionNote": null,
+    "estimate": {
+      "method": "SIMILAR_PRODUCT",
+      "reason": "White beans are not a separate record. Canned navy beans, drained and rinsed (Foundation Foods) are used as an estimate; cannellini and great northern beans differ slightly.",
+      "basisFdcId": 2644286,
+      "basisDescription": "Beans, navy, canned, sodium added, drained and rinsed"
+    },
     "energyNote": "Energy (Atwater Specific Factors)",
     "allergenMetadata": {
       "status": "KNOWN",
-      "evidence": "INHERENT",
+      "evidence": "FORMULATION",
       "allergens": [],
       "mayContain": [],
       "otherAllergenLabels": []
@@ -12000,6 +12176,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/171304/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "Whole milk plain; lowfat 170903 and nonfat 170894 exist",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -12059,6 +12236,7 @@
       "retrievedFrom": "https://fdc.nal.usda.gov/food-details/169291/nutrients",
       "dataset": "FoodData_Central_sr_legacy_food_csv_2018-04.zip"
     },
+    "selectionNote": "With skin",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {

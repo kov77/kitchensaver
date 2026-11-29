@@ -3,16 +3,22 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '../generated/prisma/client.js'
 import { loadFoodRecords } from './food-dataset.js'
 import { importFoods } from './food-import.js'
-import { databaseNameOf, parseImportArguments } from './import-arguments.js'
+import {
+  databaseNameOf,
+  hostOf,
+  parseImportArguments,
+} from './import-arguments.js'
 
 async function main() {
-  const { file, confirmDatabase } = parseImportArguments(process.argv.slice(2))
+  const { file, confirmDatabase, confirmHost, updateDrafts } =
+    parseImportArguments(process.argv.slice(2))
   const connectionString = process.env['DATABASE_URL']
   if (!connectionString) throw new Error('DATABASE_URL is required')
   const databaseName = databaseNameOf(connectionString)
-  if (databaseName !== confirmDatabase) {
+  const host = hostOf(connectionString)
+  if (databaseName !== confirmDatabase || host !== confirmHost) {
     throw new Error(
-      'The confirmed database name does not match DATABASE_URL; nothing was imported',
+      'The confirmed database name or host does not match DATABASE_URL; nothing was imported',
     )
   }
 
@@ -21,9 +27,17 @@ async function main() {
     adapter: new PrismaPg({ connectionString }),
   })
   try {
-    const report = await importFoods(prisma, records)
+    const report = await importFoods(prisma, records, { updateDrafts })
     process.stdout.write(
-      `database ${databaseName}: created ${report.created.length}, updated ${report.updated.length}, unchanged ${report.unchanged.length}, conflicts ${report.conflicts.length}\n`,
+      `database ${databaseName} on ${host}: created ${report.created.length}, updated ${report.updated.length}, unchanged ${report.unchanged.length}, drafts that differ ${report.changedDrafts.length}, conflicts ${report.conflicts.length}\n`,
+    )
+    for (const { key, revision, fields } of report.changedDrafts) {
+      process.stdout.write(
+        `draft differs, not changed (use --update-drafts): ${key} revision ${revision}: ${fields.join(', ')}\n`,
+      )
+    }
+    process.stdout.write(
+      'Records without a conflict are committed even when the exit code is 1.\n',
     )
     for (const { key, revision, status } of report.conflicts) {
       process.stdout.write(
