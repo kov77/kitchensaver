@@ -14,6 +14,7 @@ import {
   validFoodArbitrary,
   validGramsArbitrary,
 } from './test-support/arbitraries.js'
+import { amountOf } from './test-support/narrow.js'
 import type { FoodItem, NutritionInputErrorCode } from './types.js'
 
 const rice: FoodItem = {
@@ -45,6 +46,53 @@ describe('calculateIngredientNutrition', () => {
       fatG: 0,
       carbsG: 0,
     })
+  })
+
+  test('keeps a missing nutrient missing instead of making it zero', () => {
+    const food: FoodItem = {
+      ...rice,
+      per100g: { kcal: 360, proteinG: null, fatG: 0.6, carbsG: 80 },
+    }
+
+    expect(ingredient(50, food)()).toEqual({
+      kcal: 180,
+      proteinG: null,
+      fatG: 0.3,
+      carbsG: 40,
+    })
+  })
+
+  test('keeps every nutrient missing for a food without values', () => {
+    const food: FoodItem = {
+      ...rice,
+      per100g: { kcal: null, proteinG: null, fatG: null, carbsG: null },
+    }
+
+    expect(ingredient(0, food)()).toEqual({
+      kcal: null,
+      proteinG: null,
+      fatG: null,
+      carbsG: null,
+    })
+  })
+
+  test.each<[string, FoodItem['per100g']]>([
+    [
+      'negative present value',
+      { kcal: null, proteinG: -1, fatG: 0, carbsG: 0 },
+    ],
+    [
+      'energy above 900 next to a missing macro',
+      { kcal: 901, proteinG: null, fatG: 0, carbsG: 0 },
+    ],
+    [
+      'present macros above 101 g next to missing energy',
+      { kcal: null, proteinG: 60, fatG: 50, carbsG: null },
+    ],
+  ])('rejects a %s', (_name, per100g) => {
+    expect(codeOf(ingredient(100, { ...rice, per100g }))).toBe(
+      'FOOD_VALUES_INVALID',
+    )
   })
 
   test('accepts the largest allowed amount', () => {
@@ -208,7 +256,7 @@ describe('properties of calculateIngredientNutrition', () => {
         validGramsArbitrary,
         (food, grams) =>
           Object.values(ingredient(grams, food)()).every(
-            (value) => Number.isFinite(value) && value >= 0,
+            (value) => value !== null && Number.isFinite(value) && value >= 0,
           ),
       ),
     )
@@ -220,11 +268,9 @@ describe('properties of calculateIngredientNutrition', () => {
         validFoodArbitrary,
         fastCheck.double({ min: 0, max: 2500, noNaN: true }),
         (food, grams) => {
-          const single = ingredient(grams, food)()
-          const double = ingredient(grams * 2, food)()
-          return (
-            Math.abs(double.kcal - single.kcal * 2) <= 1e-9 * (1 + double.kcal)
-          )
+          const single = amountOf(ingredient(grams, food)().kcal)
+          const double = amountOf(ingredient(grams * 2, food)().kcal)
+          return Math.abs(double - single * 2) <= 1e-9 * (1 + double)
         },
       ),
     )

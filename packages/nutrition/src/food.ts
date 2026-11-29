@@ -1,10 +1,11 @@
 import { FOOD_LIMITS } from './constants.js'
 import { NutritionInputError } from './errors.js'
+import { mapNutrients } from './nullable-nutrition.js'
 import type {
   AmountUnit,
   FoodItem,
   IngredientPortion,
-  NutritionTotals,
+  NullableNutrition,
 } from './types.js'
 
 function isNonNegativeFinite(value: number) {
@@ -18,15 +19,21 @@ function assertValidGrams(grams: number) {
   }
 }
 
+function presentAmounts(amounts: Record<string, number | null>) {
+  return Object.values(amounts).filter((amount) => amount !== null)
+}
+
 function assertValidFood({ id, per100g, source }: FoodItem) {
-  const { kcal, proteinG, fatG, carbsG } = per100g
-  const values = [kcal, proteinG, fatG, carbsG]
-  const macroGrams = proteinG + fatG + carbsG
+  const { kcal, ...macros } = per100g
+  const macroGrams = presentAmounts(macros).reduce(
+    (sum, grams) => sum + grams,
+    0,
+  )
   const hasProvenance = id !== '' && source.name !== '' && source.version !== ''
   const isValid =
     hasProvenance &&
-    values.every(isNonNegativeFinite) &&
-    kcal <= FOOD_LIMITS.maxKcalPer100g &&
+    presentAmounts(per100g).every(isNonNegativeFinite) &&
+    (kcal === null || kcal <= FOOD_LIMITS.maxKcalPer100g) &&
     macroGrams <=
       FOOD_LIMITS.maxMacroGramsPer100g + FOOD_LIMITS.macroGramsTolerance
   if (!isValid) throw new NutritionInputError('FOOD_VALUES_INVALID')
@@ -44,20 +51,16 @@ export function calculateIngredientNutrition({
   food,
   grams,
   gramsState,
-}: Omit<IngredientPortion, 'yieldFactor'>): NutritionTotals {
+}: Omit<IngredientPortion, 'yieldFactor'>): NullableNutrition {
   assertValidGrams(grams)
   assertValidFood(food)
   if (food.state !== gramsState) {
     throw new NutritionInputError('FOOD_STATE_MISMATCH')
   }
-  const { kcal, proteinG, fatG, carbsG } = food.per100g
   const share = grams / 100
-  return {
-    kcal: kcal * share,
-    proteinG: proteinG * share,
-    fatG: fatG * share,
-    carbsG: carbsG * share,
-  }
+  return mapNutrients(food.per100g, (amount) =>
+    amount === null ? null : amount * share,
+  )
 }
 
 export function convertToGrams({
