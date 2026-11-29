@@ -293,6 +293,11 @@ enum StepPhase {
   SERVE
 }
 
+enum PortioningMode {
+  COMPONENT_BASED
+  WHOLE_DISH
+}
+
 enum SwapStatus {
   PROPOSED
   VERIFIED
@@ -405,6 +410,13 @@ model RecipeVersion {
   cuisine               String
   difficulty            Int                 @db.SmallInt
   servings              Int                 @db.SmallInt
+  servingsMin           Int                 @db.SmallInt
+  servingsMax           Int                 @db.SmallInt
+  portioningMode        PortioningMode
+  mealPrep              Boolean             @default(false)
+  familyFriendly        Boolean             @default(false)
+  classification        Json?
+  leftovers             Json?
   activeMinutes         Int
   unattendedMinutes     Int
   totalMinutes          Int

@@ -4,6 +4,14 @@ import { PrismaPg } from '@prisma/adapter-pg'
 import { onTestFinished } from 'vitest'
 
 import { PrismaClient, type Prisma } from '../../src/generated/prisma/client.js'
+import {
+  CLASSIFICATION_SCHEMA_VERSION,
+  LEFTOVER_CATEGORIES,
+  LEFTOVER_SOURCES,
+  LEFTOVERS_MIN_REHEAT_TEMPERATURE_F,
+  LEFTOVERS_SCHEMA_VERSION,
+  type LeftoverCategory,
+} from '../../src/catalog/constants.js'
 import { resolveTestDatabaseUrl } from './test-database-url.js'
 
 export function createCatalogClient() {
@@ -16,6 +24,31 @@ export function createCatalogClient() {
   })
   onTestFinished(() => prisma.$disconnect())
   return prisma
+}
+
+export const VALID_CLASSIFICATION = {
+  schemaVersion: CLASSIFICATION_SCHEMA_VERSION,
+  technique: 'STIR_FRY',
+  structure: 'RICE_DISH',
+  flavorBase: 'soy-ginger',
+  culinaryFamily: 'stir-fry',
+} satisfies Prisma.InputJsonObject
+
+export function validLeftovers(
+  category: LeftoverCategory,
+  overrides: Prisma.InputJsonObject = {},
+): Prisma.InputJsonObject {
+  const { fridgeDaysMax, freezerMonthsMax, source } =
+    LEFTOVER_CATEGORIES[category]
+  return {
+    schemaVersion: LEFTOVERS_SCHEMA_VERSION,
+    category,
+    fridgeDays: fridgeDaysMax,
+    freezerMonths: freezerMonthsMax,
+    reheatMinInternalTempF: LEFTOVERS_MIN_REHEAT_TEMPERATURE_F,
+    source: LEFTOVER_SOURCES[source],
+    ...overrides,
+  }
 }
 
 export function uniqueFoodKey(name = 'item') {
@@ -93,6 +126,9 @@ export async function createRecipeVersion(
       cuisine: 'American',
       difficulty: 1,
       servings: 2,
+      servingsMin: 1,
+      servingsMax: 6,
+      portioningMode: 'COMPONENT_BASED',
       activeMinutes: 10,
       unattendedMinutes: 20,
       totalMinutes: 25,
@@ -117,6 +153,7 @@ export function reviewRecipeVersion(prisma: PrismaClient, id: string) {
       reviewedAt: new Date(),
       computed: {},
       inputHash: 'hash',
+      classification: VALID_CLASSIFICATION,
     },
   })
 }
