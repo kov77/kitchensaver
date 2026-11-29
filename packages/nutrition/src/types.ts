@@ -6,6 +6,7 @@ import type {
   CHECK_REASON_CODES,
   CHECK_VERDICTS,
   FOOD_STATES,
+  NUTRIENT_KEYS,
   NUTRITION_INPUT_ERROR_CODES,
   POSSIBLE_ALLERGEN_BASES,
   UNKNOWN_ALLERGEN_REASONS,
@@ -25,10 +26,14 @@ export interface NutritionTotals {
   carbsG: number
 }
 
+export type NutrientKey = (typeof NUTRIENT_KEYS)[number]
+
+export type NullableNutrition = Record<NutrientKey, number | null>
+
 export interface FoodItem {
   id: string
   state: FoodState
-  per100g: NutritionTotals
+  per100g: NullableNutrition
   source: { name: string; version: string }
 }
 

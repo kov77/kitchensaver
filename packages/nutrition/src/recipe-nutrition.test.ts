@@ -11,7 +11,8 @@ import {
   validFoodArbitrary,
   validGramsArbitrary,
 } from './test-support/arbitraries.js'
-import type { FoodState, IngredientPortion } from './types.js'
+import { amountOf } from './test-support/narrow.js'
+import type { FoodItem, FoodState, IngredientPortion } from './types.js'
 
 interface GoldenPortion {
   food: string
@@ -174,12 +175,17 @@ const portionsArbitrary = fastCheck.array(portionArbitrary, {
   maxLength: 8,
 })
 
-function closeEnough(actual: number, expected: number) {
-  return Math.abs(actual - expected) <= 1e-9 * (1 + Math.abs(expected))
+function closeEnough(actual: number | null, expected: number | null) {
+  const actualAmount = amountOf(actual)
+  const expectedAmount = amountOf(expected)
+  return (
+    Math.abs(actualAmount - expectedAmount) <=
+    1e-9 * (1 + Math.abs(expectedAmount))
+  )
 }
 
-function sumOf(values: readonly number[]) {
-  return values.reduce((sum, value) => sum + value, 0)
+function sumOf(values: readonly (number | null)[]) {
+  return values.reduce<number>((sum, value) => sum + amountOf(value), 0)
 }
 
 describe('properties of calculateRecipeNutrition', () => {
@@ -250,7 +256,7 @@ describe('properties of calculateRecipeNutrition', () => {
         )
         const expectedPer100gKcal =
           cooked.finishedMassG > 0
-            ? (cooked.totals.kcal * 100) / cooked.finishedMassG
+            ? (amountOf(cooked.totals.kcal) * 100) / cooked.finishedMassG
             : null
         return (
           closeEnough(plain.totals.kcal, cooked.totals.kcal) &&
@@ -270,8 +276,135 @@ describe('properties of calculateRecipeNutrition', () => {
     fastCheck.assert(
       fastCheck.property(portionsArbitrary, (list) =>
         Object.values(calculateRecipeNutrition(list).totals).every(
-          (value) => Number.isFinite(value) && value >= 0,
+          (value) => value !== null && Number.isFinite(value) && value >= 0,
         ),
+      ),
+    )
+  })
+})
+
+describe('calculateRecipeNutrition with missing nutrient values', () => {
+  const complete: FoodItem = {
+    id: 'complete',
+    state: 'RAW',
+    per100g: { kcal: 100, proteinG: 10, fatG: 5, carbsG: 20 },
+    source: TEST_SOURCE,
+  }
+  const withoutFat: FoodItem = {
+    id: 'without-fat',
+    state: 'RAW',
+    per100g: { kcal: 50, proteinG: 2, fatG: null, carbsG: 8 },
+    source: TEST_SOURCE,
+  }
+  const portionOf = (food: FoodItem, grams: number): IngredientPortion => ({
+    food,
+    grams,
+    gramsState: 'RAW',
+  })
+
+  test('a missing value makes only that total missing and lists it', () => {
+    const result = calculateRecipeNutrition([
+      portionOf(complete, 100),
+      portionOf(withoutFat, 100),
+    ])
+
+    expect(result.totals).toEqual({
+      kcal: 150,
+      proteinG: 12,
+      fatG: null,
+      carbsG: 28,
+    })
+    expect(result.missing).toEqual(['fatG'])
+  })
+
+  test('the missing value stays missing after scaling to 100 g of the finished dish', () => {
+    const result = calculateRecipeNutrition([
+      portionOf(complete, 100),
+      portionOf(withoutFat, 100),
+    ])
+
+    expect(result.per100gFinished).toEqual({
+      kcal: 75,
+      proteinG: 6,
+      fatG: null,
+      carbsG: 14,
+    })
+  })
+
+  test('no energy cross-check is reported when a macro is missing', () => {
+    const result = calculateRecipeNutrition([portionOf(withoutFat, 100)])
+
+    expect(result.energyCheck).toEqual({
+      statedKcal: 50,
+      macroKcal: null,
+      differenceRatio: null,
+    })
+  })
+
+  test('no energy cross-check is reported when the stated energy is missing', () => {
+    const withoutEnergy: FoodItem = {
+      ...complete,
+      per100g: { ...complete.per100g, kcal: null },
+    }
+    const result = calculateRecipeNutrition([portionOf(withoutEnergy, 100)])
+
+    expect(result.totals.kcal).toBeNull()
+    expect(result.energyCheck.differenceRatio).toBeNull()
+    expect(result.missing).toEqual(['kcal'])
+  })
+
+  test('a missing value is not hidden by a zero gram portion of that food', () => {
+    const result = calculateRecipeNutrition([
+      portionOf(complete, 100),
+      portionOf(withoutFat, 0),
+    ])
+
+    expect(result.totals.fatG).toBeNull()
+  })
+
+  test('a complete recipe lists no missing nutrient', () => {
+    expect(
+      calculateRecipeNutrition([portionOf(complete, 100)]).missing,
+    ).toEqual([])
+  })
+
+  test('a total is a number exactly when no ingredient misses that value', () => {
+    const nullableAmount = fastCheck.option(
+      fastCheck.double({ min: 0, max: 30, noNaN: true }),
+      { nil: null },
+    )
+    const nullableFood = fastCheck
+      .record({
+        kcal: nullableAmount,
+        proteinG: nullableAmount,
+        fatG: nullableAmount,
+        carbsG: nullableAmount,
+      })
+      .map((per100g): FoodItem => ({
+        id: 'generated',
+        state: 'RAW',
+        per100g,
+        source: TEST_SOURCE,
+      }))
+
+    fastCheck.assert(
+      fastCheck.property(
+        fastCheck.array(nullableFood, { minLength: 1, maxLength: 5 }),
+        (foods) => {
+          const result = calculateRecipeNutrition(
+            foods.map((food) => portionOf(food, 100)),
+          )
+          const keys = ['kcal', 'proteinG', 'fatG', 'carbsG'] as const
+          return keys.every((key) => {
+            const anyMissing = foods.some(
+              ({ per100g }) => per100g[key] === null,
+            )
+            return (
+              (result.totals[key] === null) === anyMissing &&
+              result.missing.includes(key) === anyMissing
+            )
+          })
+        },
       ),
     )
   })

@@ -26,6 +26,8 @@ export const FOOD_STATES = [
   'READY',
 ] as const
 
+export const NUTRIENT_KEYS = ['kcal', 'proteinG', 'fatG', 'carbsG'] as const
+
 export const AMOUNT_UNITS = ['G', 'ML'] as const
 
 export const FOOD_LIMITS = {
