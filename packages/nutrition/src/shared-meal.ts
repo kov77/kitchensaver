@@ -33,6 +33,7 @@ function addOnConflicts(
               code: 'ADD_ON_CONFLICTS_WITH_PARTICIPANT' as const,
               ingredientId: addOn.id,
               allergenCode: reason.allergenCode,
+              ...(reason.basis ? { basis: reason.basis } : {}),
               otherPersonId: personId,
             },
       )

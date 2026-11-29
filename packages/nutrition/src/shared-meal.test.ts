@@ -156,6 +156,7 @@ describe('checkSharedMeal', () => {
         code: 'ADD_ON_CONFLICTS_WITH_PARTICIPANT',
         ingredientId: 'house-sauce',
         allergenCode: 'SOY',
+        basis: 'TYPICAL_FORMULATION',
         otherPersonId: 'anna',
       },
       {
@@ -164,6 +165,23 @@ describe('checkSharedMeal', () => {
         otherPersonId: 'anna',
       },
     ])
+  })
+
+  test('a confirmed add-on conflict carries no basis', () => {
+    const results = checkSharedMeal(base, [
+      participant('anna', allergicTo('PEANUT')),
+      participant('ben', noAllergies, [known('satay', ['PEANUT'])]),
+    ])
+
+    expect(resultOf(results, 'ben')?.reasons).toEqual([
+      {
+        code: 'ADD_ON_CONFLICTS_WITH_PARTICIPANT',
+        ingredientId: 'satay',
+        allergenCode: 'PEANUT',
+        otherPersonId: 'anna',
+      },
+    ])
+    expect(resultOf(results, 'ben')?.reasons[0]).not.toHaveProperty('basis')
   })
 
   test('ignores the exclusions of another participant for an add-on', () => {
