@@ -17,9 +17,9 @@ import {
 const foodRecords = loadFoodRecords(
   new URL('../../../../data/foods/foods.json', import.meta.url),
 )
-const [stirFry] = loadRecipeRecords(
+const stirFry = loadRecipeRecords(
   new URL('../../../../data/recipes/', import.meta.url).pathname,
-)
+).find(({ slug }) => slug === 'chicken-broccoli-stir-fry')
 
 function isolatedWorld() {
   if (!stirFry) throw new Error('The stir-fry recipe is missing')
@@ -234,5 +234,40 @@ describe('importing the committed stir-fry recipe', () => {
         },
       }),
     ).rejects.toThrow(/every food it uses is reviewed or published/)
+  })
+})
+
+describe('importing the whole committed wave of recipes', () => {
+  test('every recipe passes the database constraints and stays a draft', async () => {
+    const prisma = createCatalogClient()
+    const tag = randomBytes(4).toString('hex')
+    const foods = foodRecords.map((food) => ({
+      ...food,
+      key: `${food.key}-${tag}`,
+    }))
+    const byKey = new Map<string, FoodRecord>(
+      foods.map((food) => [food.key, food]),
+    )
+    const recipes = loadRecipeRecords(
+      new URL('../../../../data/recipes/', import.meta.url).pathname,
+    ).map((recipe) => ({
+      ...recipe,
+      slug: `${recipe.slug}-${tag}`,
+      ingredients: recipe.ingredients.map((ingredient) => ({
+        ...ingredient,
+        food: { ...ingredient.food, key: `${ingredient.food.key}-${tag}` },
+      })),
+    }))
+    await importFoods(prisma, foods)
+
+    const report = await importRecipes(prisma, recipes, byKey)
+
+    expect(report.created).toHaveLength(recipes.length)
+    expect(report.blocked).toEqual([])
+    const stored = await prisma.recipeVersion.findMany({
+      where: { recipe: { slug: { in: recipes.map(({ slug }) => slug) } } },
+    })
+    expect(stored.every(({ status }) => status === 'DRAFT')).toBe(true)
+    expect(stored.filter(({ mealPrep }) => mealPrep)).toHaveLength(1)
   })
 })

@@ -15,9 +15,9 @@ const foods = new Map(
   ).map((food) => [food.key, food]),
 )
 
-const [stirFry] = loadRecipeRecords(
+const stirFry = loadRecipeRecords(
   new URL('../../../../data/recipes/', import.meta.url).pathname,
-)
+).find(({ slug }) => slug === 'chicken-broccoli-stir-fry')
 
 function baseRecipe(): RecipeRecord {
   if (!stirFry) throw new Error('The stir-fry recipe is missing')
