@@ -6,6 +6,8 @@ import {
 } from '@kitchensaver/nutrition'
 import * as zod from 'zod'
 
+import { SAFETY_CLASS_NAMES } from './constants.js'
+
 const nutrientSchema = zod
   .object({
     amount: zod.number().min(0).nullable(),
@@ -66,6 +68,9 @@ export const foodRecordSchema = zod
     status: zod.literal('DRAFT'),
     c0Key: zod.string().min(1),
     composition: zod.enum(['W', 'T', 'U']),
+    safetyClass: zod.enum(SAFETY_CLASS_NAMES).nullable(),
+    excludesVegetarian: zod.boolean(),
+    excludesVegan: zod.boolean(),
     name: zod.object({ en: zod.string().trim().min(1) }).strict(),
     form: zod.enum(FOOD_STATES),
     foodGroup: zod.string().trim().min(1),
@@ -114,23 +119,34 @@ export const foodRecordSchema = zod
     ),
   })
   .strict()
-  .superRefine(({ nutrients, unitWeights }, context) => {
-    const { energyKcal, proteinG, fatG, carbsG } = nutrients
-    if (energyKcal.amount !== null && energyKcal.amount > 900) {
-      context.addIssue({ code: 'custom', message: 'energy above 900 kcal' })
-    }
-    const macros = [proteinG, fatG, carbsG].map(({ amount }) => amount ?? 0)
-    if (
-      macros.some((grams) => grams > 100) ||
-      macros.reduce((a, b) => a + b, 0) > 101
-    ) {
-      context.addIssue({ code: 'custom', message: 'macros above the limit' })
-    }
-    const units = unitWeights.map(({ unit }) => unit)
-    if (new Set(units).size !== units.length) {
-      context.addIssue({ code: 'custom', message: 'a unit is listed twice' })
-    }
-  })
+  .superRefine(
+    (
+      { nutrients, unitWeights, excludesVegetarian, excludesVegan },
+      context,
+    ) => {
+      if (excludesVegetarian && !excludesVegan) {
+        context.addIssue({
+          code: 'custom',
+          message: 'a food that excludes vegetarians excludes vegans',
+        })
+      }
+      const { energyKcal, proteinG, fatG, carbsG } = nutrients
+      if (energyKcal.amount !== null && energyKcal.amount > 900) {
+        context.addIssue({ code: 'custom', message: 'energy above 900 kcal' })
+      }
+      const macros = [proteinG, fatG, carbsG].map(({ amount }) => amount ?? 0)
+      if (
+        macros.some((grams) => grams > 100) ||
+        macros.reduce((a, b) => a + b, 0) > 101
+      ) {
+        context.addIssue({ code: 'custom', message: 'macros above the limit' })
+      }
+      const units = unitWeights.map(({ unit }) => unit)
+      if (new Set(units).size !== units.length) {
+        context.addIssue({ code: 'custom', message: 'a unit is listed twice' })
+      }
+    },
+  )
 
 export const foodRecordsSchema = zod
   .array(foodRecordSchema)

@@ -120,6 +120,22 @@ def portion_units(portions, units):
 
 
 PROCESSED_WHOLE_KEYS = {'salmon_smoked'}
+SAFETY_CLASS_BY_KEY = {
+    'chicken_breast': 'POULTRY', 'chicken_thigh': 'POULTRY', 'turkey_ground': 'GROUND_POULTRY',
+    'beef_ground': 'GROUND_MEAT', 'pork_ground': 'GROUND_MEAT', 'lamb_ground': 'GROUND_MEAT', 'pork_sausage': 'GROUND_MEAT',
+    'beef_sirloin': 'WHOLE_CUT_RED_MEAT', 'beef_chuck': 'WHOLE_CUT_RED_MEAT', 'beef_flank': 'WHOLE_CUT_RED_MEAT',
+    'pork_shoulder': 'WHOLE_CUT_RED_MEAT', 'pork_tenderloin': 'WHOLE_CUT_RED_MEAT',
+    'salmon': 'FISH_SEAFOOD', 'cod': 'FISH_SEAFOOD', 'shrimp': 'FISH_SEAFOOD', 'egg': 'EGGS',
+}
+EXCLUDES_VEGETARIAN = (set(SAFETY_CLASS_BY_KEY) - {'egg'}) | {
+    'salmon_canned', 'salmon_smoked', 'tuna_canned', 'chicken_cooked', 'turkey_deli', 'broth_chicken',
+    'broth_beef', 'fish_sauce', 'caesar_dressing', 'kimchi', 'curry_paste_green',
+}
+EXCLUDES_VEGAN = EXCLUDES_VEGETARIAN | {
+    'egg', 'egg_noodles', 'honey', 'butter', 'milk', 'parmesan', 'cheddar', 'yogurt_greek', 'feta', 'mozzarella',
+    'cream', 'jack_cheese', 'cream_cheese', 'paneer', 'queso_fresco', 'ricotta', 'mayonnaise', 'pesto', 'granola',
+    'gnocchi', 'curry_roux',
+}
 
 
 def allergen_metadata(c0, form):
@@ -210,6 +226,9 @@ def main():
             'status': 'DRAFT',
             'c0Key': key,
             'composition': c0['composition'],
+            'safetyClass': SAFETY_CLASS_BY_KEY.get(key),
+            'excludesVegetarian': key in EXCLUDES_VEGETARIAN,
+            'excludesVegan': key in EXCLUDES_VEGAN,
             'name': {'en': name},
             'form': decision['form'],
             'foodGroup': c0['category'],

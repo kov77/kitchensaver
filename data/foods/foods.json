@@ -5,6 +5,9 @@
     "status": "DRAFT",
     "c0Key": "almonds",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Almonds"
     },
@@ -96,6 +99,9 @@
     "status": "DRAFT",
     "c0Key": "apricots_dried",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Dried apricots"
     },
@@ -170,6 +176,9 @@
     "status": "DRAFT",
     "c0Key": "asparagus",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Asparagus"
     },
@@ -261,6 +270,9 @@
     "status": "DRAFT",
     "c0Key": "avocado",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Avocado"
     },
@@ -347,6 +359,9 @@
     "status": "DRAFT",
     "c0Key": "bagel",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Bagel"
     },
@@ -441,6 +456,9 @@
     "status": "DRAFT",
     "c0Key": "baking_powder",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Baking powder"
     },
@@ -505,6 +523,9 @@
     "status": "DRAFT",
     "c0Key": "banana",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Banana"
     },
@@ -606,6 +627,9 @@
     "status": "DRAFT",
     "c0Key": "basil",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Fresh basil"
     },
@@ -682,6 +706,9 @@
     "status": "DRAFT",
     "c0Key": "bbq_sauce",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Barbecue sauce"
     },
@@ -751,6 +778,9 @@
     "status": "DRAFT",
     "c0Key": "bean_sprouts",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Bean sprouts"
     },
@@ -822,6 +852,9 @@
     "status": "DRAFT",
     "c0Key": "beef_chuck",
     "composition": "W",
+    "safetyClass": "WHOLE_CUT_RED_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Beef chuck, cubed (raw)"
     },
@@ -893,6 +926,9 @@
     "status": "DRAFT",
     "c0Key": "beef_flank",
     "composition": "W",
+    "safetyClass": "WHOLE_CUT_RED_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Beef flank steak (raw)"
     },
@@ -964,6 +1000,9 @@
     "status": "DRAFT",
     "c0Key": "beef_ground",
     "composition": "W",
+    "safetyClass": "GROUND_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Ground beef 90% lean (raw)"
     },
@@ -1030,6 +1069,9 @@
     "status": "DRAFT",
     "c0Key": "beef_sirloin",
     "composition": "W",
+    "safetyClass": "WHOLE_CUT_RED_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Beef sirloin steak (raw)"
     },
@@ -1101,6 +1143,9 @@
     "status": "DRAFT",
     "c0Key": "bell_pepper",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Bell pepper"
     },
@@ -1197,6 +1242,9 @@
     "status": "DRAFT",
     "c0Key": "black_beans",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Black beans, canned, drained"
     },
@@ -1257,6 +1305,9 @@
     "status": "DRAFT",
     "c0Key": "blueberries",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Blueberries"
     },
@@ -1328,6 +1379,9 @@
     "status": "DRAFT",
     "c0Key": "bread",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Sandwich bread"
     },
@@ -1437,6 +1491,9 @@
     "status": "DRAFT",
     "c0Key": "breadcrumbs",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Breadcrumbs, plain"
     },
@@ -1511,6 +1568,9 @@
     "status": "DRAFT",
     "c0Key": "broccoli",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Broccoli"
     },
@@ -1602,6 +1662,9 @@
     "status": "DRAFT",
     "c0Key": "broth_beef",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Beef broth"
     },
@@ -1671,6 +1734,9 @@
     "status": "DRAFT",
     "c0Key": "broth_chicken",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Chicken broth"
     },
@@ -1735,6 +1801,9 @@
     "status": "DRAFT",
     "c0Key": "broth_veg",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Vegetable broth"
     },
@@ -1809,6 +1878,9 @@
     "status": "DRAFT",
     "c0Key": "brown_sugar",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Brown sugar"
     },
@@ -1895,6 +1967,9 @@
     "status": "DRAFT",
     "c0Key": "buns",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Hamburger buns"
     },
@@ -1969,6 +2044,9 @@
     "status": "DRAFT",
     "c0Key": "butter",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Butter"
     },
@@ -2050,6 +2128,9 @@
     "status": "DRAFT",
     "c0Key": "cabbage",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Green cabbage"
     },
@@ -2151,6 +2232,9 @@
     "status": "DRAFT",
     "c0Key": "caesar_dressing",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Caesar dressing"
     },
@@ -2238,6 +2322,9 @@
     "status": "DRAFT",
     "c0Key": "capers",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Capers"
     },
@@ -2304,6 +2391,9 @@
     "status": "DRAFT",
     "c0Key": "carrot",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Carrot"
     },
@@ -2410,6 +2500,9 @@
     "status": "DRAFT",
     "c0Key": "cauliflower",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cauliflower"
     },
@@ -2496,6 +2589,9 @@
     "status": "DRAFT",
     "c0Key": "celery",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Celery"
     },
@@ -2592,6 +2688,9 @@
     "status": "DRAFT",
     "c0Key": "cheddar",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Cheddar cheese"
     },
@@ -2668,6 +2767,9 @@
     "status": "DRAFT",
     "c0Key": "cherry_tomato",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cherry tomatoes"
     },
@@ -2799,6 +2901,9 @@
     "status": "DRAFT",
     "c0Key": "chia",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Chia seeds"
     },
@@ -2865,6 +2970,9 @@
     "status": "DRAFT",
     "c0Key": "chicken_breast",
     "composition": "W",
+    "safetyClass": "POULTRY",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Chicken breast, boneless skinless (raw)"
     },
@@ -2941,6 +3049,9 @@
     "status": "DRAFT",
     "c0Key": "chicken_cooked",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Chicken breast, cooked and shredded"
     },
@@ -3017,6 +3128,9 @@
     "status": "DRAFT",
     "c0Key": "chicken_thigh",
     "composition": "W",
+    "safetyClass": "POULTRY",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Chicken thigh, boneless skinless (raw)"
     },
@@ -3088,6 +3202,9 @@
     "status": "DRAFT",
     "c0Key": "chickpea_flour",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Chickpea flour (besan)"
     },
@@ -3154,6 +3271,9 @@
     "status": "DRAFT",
     "c0Key": "chickpeas",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Chickpeas, canned, drained"
     },
@@ -3220,6 +3340,9 @@
     "status": "DRAFT",
     "c0Key": "chili_flakes",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Chili flakes"
     },
@@ -3291,6 +3414,9 @@
     "status": "DRAFT",
     "c0Key": "chili_powder",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Chili powder"
     },
@@ -3360,6 +3486,9 @@
     "status": "DRAFT",
     "c0Key": "cilantro",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Fresh cilantro"
     },
@@ -3431,6 +3560,9 @@
     "status": "DRAFT",
     "c0Key": "cinnamon",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cinnamon"
     },
@@ -3502,6 +3634,9 @@
     "status": "DRAFT",
     "c0Key": "coconut_milk",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Coconut milk, canned"
     },
@@ -3571,6 +3706,9 @@
     "status": "DRAFT",
     "c0Key": "cod",
     "composition": "W",
+    "safetyClass": "FISH_SEAFOOD",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Cod fillet (raw)"
     },
@@ -3642,6 +3780,9 @@
     "status": "DRAFT",
     "c0Key": "coleslaw",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Coleslaw mix, undressed"
     },
@@ -3748,6 +3889,9 @@
     "status": "DRAFT",
     "c0Key": "corn",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Corn kernels (frozen)"
     },
@@ -3819,6 +3963,9 @@
     "status": "DRAFT",
     "c0Key": "cornmeal",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cornmeal / polenta"
     },
@@ -3885,6 +4032,9 @@
     "status": "DRAFT",
     "c0Key": "cornstarch",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cornstarch"
     },
@@ -3951,6 +4101,9 @@
     "status": "DRAFT",
     "c0Key": "couscous",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Couscous (raw)"
     },
@@ -4017,6 +4170,9 @@
     "status": "DRAFT",
     "c0Key": "cream",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Heavy cream"
     },
@@ -4098,6 +4254,9 @@
     "status": "DRAFT",
     "c0Key": "cream_cheese",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Cream cheese"
     },
@@ -4189,6 +4348,9 @@
     "status": "DRAFT",
     "c0Key": "cucumber",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cucumber"
     },
@@ -4260,6 +4422,9 @@
     "status": "DRAFT",
     "c0Key": "cumin",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cumin"
     },
@@ -4331,6 +4496,9 @@
     "status": "DRAFT",
     "c0Key": "curry_powder",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Curry powder"
     },
@@ -4405,6 +4573,9 @@
     "status": "DRAFT",
     "c0Key": "ditalini",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Small pasta (ditalini), dry"
     },
@@ -4506,6 +4677,9 @@
     "status": "DRAFT",
     "c0Key": "edamame",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Edamame, shelled (frozen)"
     },
@@ -4577,6 +4751,9 @@
     "status": "DRAFT",
     "c0Key": "egg",
     "composition": "W",
+    "safetyClass": "EGGS",
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Egg, large (raw)"
     },
@@ -4668,6 +4845,9 @@
     "status": "DRAFT",
     "c0Key": "egg_noodles",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Egg noodles, dry"
     },
@@ -4739,6 +4919,9 @@
     "status": "DRAFT",
     "c0Key": "eggplant",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Eggplant"
     },
@@ -4815,6 +4998,9 @@
     "status": "DRAFT",
     "c0Key": "enchilada_sauce",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Enchilada sauce"
     },
@@ -4884,6 +5070,9 @@
     "status": "DRAFT",
     "c0Key": "feta",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Feta"
     },
@@ -4965,6 +5154,9 @@
     "status": "DRAFT",
     "c0Key": "fish_sauce",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Fish sauce"
     },
@@ -5034,6 +5226,9 @@
     "status": "DRAFT",
     "c0Key": "flour",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "All-purpose flour"
     },
@@ -5100,6 +5295,9 @@
     "status": "DRAFT",
     "c0Key": "garlic",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Garlic cloves"
     },
@@ -5181,6 +5379,9 @@
     "status": "DRAFT",
     "c0Key": "ginger",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Fresh ginger"
     },
@@ -5257,6 +5458,9 @@
     "status": "DRAFT",
     "c0Key": "granola",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Granola"
     },
@@ -5326,6 +5530,9 @@
     "status": "DRAFT",
     "c0Key": "grapes",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Grapes"
     },
@@ -5402,6 +5609,9 @@
     "status": "DRAFT",
     "c0Key": "green_beans",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Green beans"
     },
@@ -5473,6 +5683,9 @@
     "status": "DRAFT",
     "c0Key": "green_onion",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Green onion"
     },
@@ -5559,6 +5772,9 @@
     "status": "DRAFT",
     "c0Key": "honey",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Honey"
     },
@@ -5635,6 +5851,9 @@
     "status": "DRAFT",
     "c0Key": "hummus",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Hummus"
     },
@@ -5709,6 +5928,9 @@
     "status": "DRAFT",
     "c0Key": "jack_cheese",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Monterey Jack cheese"
     },
@@ -5800,6 +6022,9 @@
     "status": "DRAFT",
     "c0Key": "kidney_beans",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Kidney beans, canned, drained"
     },
@@ -5866,6 +6091,9 @@
     "status": "DRAFT",
     "c0Key": "kimchi",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Kimchi"
     },
@@ -5939,6 +6167,9 @@
     "status": "DRAFT",
     "c0Key": "lamb_ground",
     "composition": "W",
+    "safetyClass": "GROUND_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Ground lamb (raw)"
     },
@@ -6005,6 +6236,9 @@
     "status": "DRAFT",
     "c0Key": "lasagna",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Lasagna noodles, dry"
     },
@@ -6106,6 +6340,9 @@
     "status": "DRAFT",
     "c0Key": "lemon",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Lemon"
     },
@@ -6192,6 +6429,9 @@
     "status": "DRAFT",
     "c0Key": "lentils_green",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Green lentils, dried"
     },
@@ -6263,6 +6503,9 @@
     "status": "DRAFT",
     "c0Key": "lentils_red",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Red lentils, dried"
     },
@@ -6329,6 +6572,9 @@
     "status": "DRAFT",
     "c0Key": "lentils_yellow",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Yellow split lentils, dried"
     },
@@ -6394,6 +6640,9 @@
     "status": "DRAFT",
     "c0Key": "lime",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Lime"
     },
@@ -6465,6 +6714,9 @@
     "status": "DRAFT",
     "c0Key": "linguine",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Linguine, dry"
     },
@@ -6566,6 +6818,9 @@
     "status": "DRAFT",
     "c0Key": "mango",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Mango (frozen)"
     },
@@ -6631,6 +6886,9 @@
     "status": "DRAFT",
     "c0Key": "maple_syrup",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Maple syrup"
     },
@@ -6707,6 +6965,9 @@
     "status": "DRAFT",
     "c0Key": "mayonnaise",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Mayonnaise"
     },
@@ -6786,6 +7047,9 @@
     "status": "DRAFT",
     "c0Key": "milk",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Milk, whole"
     },
@@ -6867,6 +7131,9 @@
     "status": "DRAFT",
     "c0Key": "miso",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Miso paste"
     },
@@ -6941,6 +7208,9 @@
     "status": "DRAFT",
     "c0Key": "mozzarella",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Mozzarella"
     },
@@ -7017,6 +7287,9 @@
     "status": "DRAFT",
     "c0Key": "mushroom",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Cremini mushrooms"
     },
@@ -7093,6 +7366,9 @@
     "status": "DRAFT",
     "c0Key": "mustard_dijon",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Dijon mustard"
     },
@@ -7172,6 +7448,9 @@
     "status": "DRAFT",
     "c0Key": "oats",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Rolled oats (raw)"
     },
@@ -7238,6 +7517,9 @@
     "status": "DRAFT",
     "c0Key": "olive_oil",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Olive oil"
     },
@@ -7314,6 +7596,9 @@
     "status": "DRAFT",
     "c0Key": "olives",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Olives"
     },
@@ -7390,6 +7675,9 @@
     "status": "DRAFT",
     "c0Key": "onion",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Yellow onion"
     },
@@ -7501,6 +7789,9 @@
     "status": "DRAFT",
     "c0Key": "orange",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Orange"
     },
@@ -7582,6 +7873,9 @@
     "status": "DRAFT",
     "c0Key": "oregano",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Oregano"
     },
@@ -7653,6 +7947,9 @@
     "status": "DRAFT",
     "c0Key": "orzo",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Orzo, dry"
     },
@@ -7754,6 +8051,9 @@
     "status": "DRAFT",
     "c0Key": "paprika",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Paprika"
     },
@@ -7825,6 +8125,9 @@
     "status": "DRAFT",
     "c0Key": "parmesan",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Parmesan"
     },
@@ -7901,6 +8204,9 @@
     "status": "DRAFT",
     "c0Key": "parsley",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Fresh parsley"
     },
@@ -7977,6 +8283,9 @@
     "status": "DRAFT",
     "c0Key": "peanut_butter",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Peanut butter"
     },
@@ -8051,6 +8360,9 @@
     "status": "DRAFT",
     "c0Key": "peanuts",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Peanuts, roasted"
     },
@@ -8127,6 +8439,9 @@
     "status": "DRAFT",
     "c0Key": "peas",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Green peas (frozen)"
     },
@@ -8198,6 +8513,9 @@
     "status": "DRAFT",
     "c0Key": "pesto",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Basil pesto"
     },
@@ -8271,6 +8589,9 @@
     "status": "DRAFT",
     "c0Key": "pita",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Pita bread"
     },
@@ -8345,6 +8666,9 @@
     "status": "DRAFT",
     "c0Key": "pork_ground",
     "composition": "W",
+    "safetyClass": "GROUND_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Ground pork (raw)"
     },
@@ -8411,6 +8735,9 @@
     "status": "DRAFT",
     "c0Key": "pork_sausage",
     "composition": "U",
+    "safetyClass": "GROUND_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Italian pork sausage (raw)"
     },
@@ -8475,6 +8802,9 @@
     "status": "DRAFT",
     "c0Key": "pork_shoulder",
     "composition": "W",
+    "safetyClass": "WHOLE_CUT_RED_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Pork shoulder, cubed (raw)"
     },
@@ -8546,6 +8876,9 @@
     "status": "DRAFT",
     "c0Key": "pork_tenderloin",
     "composition": "W",
+    "safetyClass": "WHOLE_CUT_RED_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Pork tenderloin (raw)"
     },
@@ -8622,6 +8955,9 @@
     "status": "DRAFT",
     "c0Key": "potato",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Potato"
     },
@@ -8703,6 +9039,9 @@
     "status": "DRAFT",
     "c0Key": "queso_fresco",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Queso fresco"
     },
@@ -8769,6 +9108,9 @@
     "status": "DRAFT",
     "c0Key": "quinoa",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Quinoa (raw)"
     },
@@ -8835,6 +9177,9 @@
     "status": "DRAFT",
     "c0Key": "red_cabbage",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Red cabbage"
     },
@@ -8926,6 +9271,9 @@
     "status": "DRAFT",
     "c0Key": "red_onion",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Red onion"
     },
@@ -9042,6 +9390,9 @@
     "status": "DRAFT",
     "c0Key": "rice_arborio",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Arborio rice (raw)"
     },
@@ -9113,6 +9464,9 @@
     "status": "DRAFT",
     "c0Key": "rice_noodles",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Rice noodles, dry"
     },
@@ -9179,6 +9533,9 @@
     "status": "DRAFT",
     "c0Key": "rice_white_cooked",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "White rice, cooked"
     },
@@ -9245,6 +9602,9 @@
     "status": "DRAFT",
     "c0Key": "rice_white_raw",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "White rice, long-grain (raw)"
     },
@@ -9311,6 +9671,9 @@
     "status": "DRAFT",
     "c0Key": "ricotta",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Ricotta"
     },
@@ -9377,6 +9740,9 @@
     "status": "DRAFT",
     "c0Key": "romaine",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Romaine lettuce"
     },
@@ -9463,6 +9829,9 @@
     "status": "DRAFT",
     "c0Key": "rosemary",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Rosemary"
     },
@@ -9534,6 +9903,9 @@
     "status": "DRAFT",
     "c0Key": "rotini",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Rotini, dry"
     },
@@ -9635,6 +10007,9 @@
     "status": "DRAFT",
     "c0Key": "salad_greens",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Mixed salad greens"
     },
@@ -9721,6 +10096,9 @@
     "status": "DRAFT",
     "c0Key": "salmon",
     "composition": "W",
+    "safetyClass": "FISH_SEAFOOD",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Salmon fillet (raw)"
     },
@@ -9792,6 +10170,9 @@
     "status": "DRAFT",
     "c0Key": "salmon_canned",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Salmon, canned, drained"
     },
@@ -9863,6 +10244,9 @@
     "status": "DRAFT",
     "c0Key": "salmon_smoked",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Smoked salmon"
     },
@@ -9929,6 +10313,9 @@
     "status": "DRAFT",
     "c0Key": "salsa",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Salsa"
     },
@@ -9998,6 +10385,9 @@
     "status": "DRAFT",
     "c0Key": "salsa_verde",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Salsa verde"
     },
@@ -10062,6 +10452,9 @@
     "status": "DRAFT",
     "c0Key": "sesame_oil",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Sesame oil"
     },
@@ -10138,6 +10531,9 @@
     "status": "DRAFT",
     "c0Key": "sesame_seeds",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Sesame seeds"
     },
@@ -10209,6 +10605,9 @@
     "status": "DRAFT",
     "c0Key": "shrimp",
     "composition": "W",
+    "safetyClass": "FISH_SEAFOOD",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Shrimp, peeled (raw)"
     },
@@ -10275,6 +10674,9 @@
     "status": "DRAFT",
     "c0Key": "soy_sauce",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Soy sauce"
     },
@@ -10363,6 +10765,9 @@
     "status": "DRAFT",
     "c0Key": "spaghetti",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Spaghetti, dry"
     },
@@ -10464,6 +10869,9 @@
     "status": "DRAFT",
     "c0Key": "spinach",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Spinach"
     },
@@ -10545,6 +10953,9 @@
     "status": "DRAFT",
     "c0Key": "strawberries",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Strawberries"
     },
@@ -10656,6 +11067,9 @@
     "status": "DRAFT",
     "c0Key": "sugar",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Sugar"
     },
@@ -10737,6 +11151,9 @@
     "status": "DRAFT",
     "c0Key": "sweet_potato",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Sweet potato"
     },
@@ -10808,6 +11225,9 @@
     "status": "DRAFT",
     "c0Key": "tahini",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Tahini"
     },
@@ -10879,6 +11299,9 @@
     "status": "DRAFT",
     "c0Key": "thyme",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Thyme"
     },
@@ -10945,6 +11368,9 @@
     "status": "DRAFT",
     "c0Key": "tofu",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Firm tofu"
     },
@@ -11016,6 +11442,9 @@
     "status": "DRAFT",
     "c0Key": "tomato",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Tomato"
     },
@@ -11142,6 +11571,9 @@
     "status": "DRAFT",
     "c0Key": "tomato_paste",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Tomato paste"
     },
@@ -11218,6 +11650,9 @@
     "status": "DRAFT",
     "c0Key": "tomatoes_canned",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Diced tomatoes, canned"
     },
@@ -11309,6 +11744,9 @@
     "status": "DRAFT",
     "c0Key": "tortilla_corn",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Corn tortillas"
     },
@@ -11383,6 +11821,9 @@
     "status": "DRAFT",
     "c0Key": "tortilla_flour",
     "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Flour tortillas"
     },
@@ -11457,6 +11898,9 @@
     "status": "DRAFT",
     "c0Key": "tuna_canned",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Tuna in water, canned, drained"
     },
@@ -11538,6 +11982,9 @@
     "status": "DRAFT",
     "c0Key": "turkey_ground",
     "composition": "W",
+    "safetyClass": "GROUND_POULTRY",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Ground turkey (raw)"
     },
@@ -11614,6 +12061,9 @@
     "status": "DRAFT",
     "c0Key": "turmeric",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Turmeric"
     },
@@ -11685,6 +12135,9 @@
     "status": "DRAFT",
     "c0Key": "vanilla",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Vanilla extract"
     },
@@ -11759,6 +12212,9 @@
     "status": "DRAFT",
     "c0Key": "veg_oil",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Vegetable oil"
     },
@@ -11835,6 +12291,9 @@
     "status": "DRAFT",
     "c0Key": "vinegar_balsamic",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Balsamic vinegar"
     },
@@ -11914,6 +12373,9 @@
     "status": "DRAFT",
     "c0Key": "vinegar_red_wine",
     "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Red wine vinegar"
     },
@@ -11993,6 +12455,9 @@
     "status": "DRAFT",
     "c0Key": "vinegar_rice",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Rice vinegar"
     },
@@ -12074,6 +12539,9 @@
     "status": "DRAFT",
     "c0Key": "white_beans",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "White beans, canned, drained"
     },
@@ -12139,6 +12607,9 @@
     "status": "DRAFT",
     "c0Key": "yogurt_greek",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
     "name": {
       "en": "Greek yogurt, plain"
     },
@@ -12199,6 +12670,9 @@
     "status": "DRAFT",
     "c0Key": "zucchini",
     "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
     "name": {
       "en": "Zucchini"
     },

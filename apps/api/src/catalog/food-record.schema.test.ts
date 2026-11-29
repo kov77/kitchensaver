@@ -129,6 +129,57 @@ describe('the committed USDA food dataset', () => {
     },
   )
 
+  test.each([
+    ['chicken_breast', 'POULTRY'],
+    ['chicken_thigh', 'POULTRY'],
+    ['turkey_ground', 'GROUND_POULTRY'],
+    ['beef_ground', 'GROUND_MEAT'],
+    ['pork_ground', 'GROUND_MEAT'],
+    ['lamb_ground', 'GROUND_MEAT'],
+    ['beef_sirloin', 'WHOLE_CUT_RED_MEAT'],
+    ['pork_tenderloin', 'WHOLE_CUT_RED_MEAT'],
+    ['salmon', 'FISH_SEAFOOD'],
+    ['cod', 'FISH_SEAFOOD'],
+    ['shrimp', 'FISH_SEAFOOD'],
+    ['egg', 'EGGS'],
+  ])('%s needs the cooking temperature class %s', (c0Key, safetyClass) => {
+    expect(records.find((record) => record.c0Key === c0Key)?.safetyClass).toBe(
+      safetyClass,
+    )
+  })
+
+  test('plant foods carry no safety class', () => {
+    const plants = [
+      'broccoli',
+      'rice_white_raw',
+      'tofu',
+      'olive_oil',
+      'chickpeas',
+    ]
+
+    expect(
+      records
+        .filter(({ c0Key }) => plants.includes(c0Key))
+        .map(({ safetyClass }) => safetyClass),
+    ).toEqual([null, null, null, null, null])
+  })
+
+  test.each([
+    ['chicken_breast', true, true],
+    ['broth_chicken', true, true],
+    ['fish_sauce', true, true],
+    ['egg', false, true],
+    ['milk', false, true],
+    ['honey', false, true],
+    ['broccoli', false, false],
+    ['tofu', false, false],
+  ])('%s excludes vegetarians %s and vegans %s', (c0Key, vegetarian, vegan) => {
+    const record = records.find((candidate) => candidate.c0Key === c0Key)
+
+    expect(record?.excludesVegetarian).toBe(vegetarian)
+    expect(record?.excludesVegan).toBe(vegan)
+  })
+
   test('canned and smoked foods are known by formulation and never by inherent nature', () => {
     const processed = records.filter(
       ({ form, c0Key }) =>

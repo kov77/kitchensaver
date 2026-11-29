@@ -119,3 +119,50 @@ export const LEFTOVER_CATEGORIES = {
 } as const
 
 export type LeftoverCategory = keyof typeof LEFTOVER_CATEGORIES
+
+export const SAFETY_CLASSES = {
+  POULTRY: {
+    minInternalTempF: 165,
+    restMinutes: 0,
+    statement: 'All poultry: 165 F',
+  },
+  GROUND_POULTRY: {
+    minInternalTempF: 165,
+    restMinutes: 0,
+    statement: 'Ground poultry: 165 F',
+  },
+  GROUND_MEAT: {
+    minInternalTempF: 160,
+    restMinutes: 0,
+    statement: 'Ground beef, pork, lamb and veal: 160 F',
+  },
+  WHOLE_CUT_RED_MEAT: {
+    minInternalTempF: 145,
+    restMinutes: 3,
+    statement:
+      'Beef, pork, veal and lamb steaks, chops and roasts: 145 F and a 3 minute rest',
+  },
+  FISH_SEAFOOD: {
+    minInternalTempF: 145,
+    restMinutes: 0,
+    statement: 'Fish and shellfish: 145 F',
+  },
+  EGGS: {
+    minInternalTempF: 160,
+    restMinutes: 0,
+    statement: 'Egg dishes: 160 F',
+  },
+} as const
+
+export const SAFETY_CLASS_NAMES = Object.keys(SAFETY_CLASSES) as [
+  keyof typeof SAFETY_CLASSES,
+  ...(keyof typeof SAFETY_CLASSES)[],
+]
+
+export type SafetyClass = keyof typeof SAFETY_CLASSES
+
+export const SAFETY_SOURCE = {
+  name: 'USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)',
+  url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart',
+  retrievedOn: '2026-11-28',
+} as const
