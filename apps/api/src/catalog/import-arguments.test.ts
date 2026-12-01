@@ -5,6 +5,7 @@ import {
   hostOf,
   parseImportArguments,
   parseRecipeImportArguments,
+  parseReviewArguments,
 } from './import-arguments.js'
 
 const complete = [
@@ -98,5 +99,63 @@ describe('parseRecipeImportArguments', () => {
     [[...recipeArguments, '--recipes', 'other']],
   ])('rejects %j', (argv) => {
     expect(() => parseRecipeImportArguments(argv)).toThrow('Usage')
+  })
+})
+
+describe('parseReviewArguments', () => {
+  const confirmations = [
+    '--confirm-database',
+    'dev',
+    '--confirm-host',
+    'localhost:5432',
+  ]
+  const target = ['--slug', 'shakshuka', '--version', '1']
+  const hash = ['--input-hash', 'abcdef123456']
+
+  it('lists with only the confirmations', () => {
+    expect(parseReviewArguments(['list', ...confirmations]).command).toBe(
+      'list',
+    )
+  })
+
+  it('shows a version', () => {
+    expect(
+      parseReviewArguments(['show', ...target, ...confirmations]),
+    ).toMatchObject({ command: 'show', slug: 'shakshuka', version: 1 })
+  })
+
+  it('approves with a reviewer and the shown hash', () => {
+    expect(
+      parseReviewArguments([
+        'approve',
+        ...target,
+        '--reviewer',
+        'Founder',
+        ...hash,
+        ...confirmations,
+      ]),
+    ).toMatchObject({ reviewer: 'Founder', inputHashPrefix: 'abcdef123456' })
+  })
+
+  it('publishes with the shown hash and no reviewer', () => {
+    expect(
+      parseReviewArguments(['publish', ...target, ...hash, ...confirmations])
+        .command,
+    ).toBe('publish')
+  })
+
+  it.each([
+    [[]],
+    [['remove', ...confirmations]],
+    [['list']],
+    [['show', '--slug', 'shakshuka', ...confirmations]],
+    [['show', ...target, ...confirmations, '--version', '2']],
+    [['show', '--slug', 'shakshuka', '--version', 'x', ...confirmations]],
+    [['approve', ...target, ...hash, ...confirmations]],
+    [['approve', ...target, '--reviewer', ' ', ...hash, ...confirmations]],
+    [['approve', ...target, '--reviewer', 'Founder', ...confirmations]],
+    [['publish', ...target, ...confirmations]],
+  ])('rejects %j', (argv) => {
+    expect(() => parseReviewArguments(argv)).toThrow('Usage')
   })
 })

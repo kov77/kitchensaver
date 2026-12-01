@@ -20,7 +20,8 @@
     "db:migrate:deploy": "prisma migrate deploy",
     "postinstall": "prisma generate",
     "catalog:import-foods": "node --env-file-if-exists=.env dist/catalog/import-foods.cli.js",
-    "catalog:import-recipes": "node --env-file-if-exists=.env dist/catalog/import-recipes.cli.js"
+    "catalog:import-recipes": "node --env-file-if-exists=.env dist/catalog/import-recipes.cli.js",
+    "catalog:review": "node --env-file-if-exists=.env dist/catalog/review.cli.js"
   },
   "dependencies": {
     "@kitchensaver/nutrition": "workspace:*",
