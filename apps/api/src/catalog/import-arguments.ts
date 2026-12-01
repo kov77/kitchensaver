@@ -93,3 +93,62 @@ export function databaseNameOf(connectionUrl: string) {
 export function hostOf(connectionUrl: string) {
   return new URL(connectionUrl).host
 }
+
+export const REVIEW_COMMANDS = ['list', 'show', 'approve', 'publish'] as const
+
+export type ReviewCommand = (typeof REVIEW_COMMANDS)[number]
+
+export interface ReviewArguments {
+  command: ReviewCommand
+  slug: string | undefined
+  version: number | undefined
+  reviewer: string | undefined
+  inputHashPrefix: string | undefined
+  confirmDatabase: string
+  confirmHost: string
+}
+
+function isReviewCommand(value: string | undefined): value is ReviewCommand {
+  return REVIEW_COMMANDS.some((command) => command === value)
+}
+
+export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
+  const usage = `Usage: <list|show|approve|publish> ${CONFIRMATION_USAGE} [--slug <slug> --version <number>] [--reviewer <name>] [--input-hash <first 12 characters>]`
+  const [command, ...rest] = argv
+  if (!isReviewCommand(command)) throw new Error(usage)
+  const { values } = parseOptions(rest, {
+    valueOptions: [
+      '--slug',
+      '--version',
+      '--reviewer',
+      '--input-hash',
+      ...CONFIRMATION_OPTIONS,
+    ],
+    flagOptions: [],
+    usage,
+  })
+  const confirmDatabase = values.get('--confirm-database')
+  const confirmHost = values.get('--confirm-host')
+  if (!confirmDatabase || !confirmHost) throw new Error(usage)
+  const rawVersion = values.get('--version')
+  const version = rawVersion === undefined ? undefined : Number(rawVersion)
+  if (version !== undefined && !Number.isInteger(version))
+    throw new Error(usage)
+  const parsed = {
+    command,
+    slug: values.get('--slug'),
+    version,
+    reviewer: values.get('--reviewer')?.trim(),
+    inputHashPrefix: values.get('--input-hash'),
+    confirmDatabase,
+    confirmHost,
+  }
+  if (command === 'list') return parsed
+  if (parsed.slug === undefined || parsed.version === undefined) {
+    throw new Error(usage)
+  }
+  if (command === 'show') return parsed
+  if (parsed.inputHashPrefix === undefined) throw new Error(usage)
+  if (command === 'approve' && !parsed.reviewer) throw new Error(usage)
+  return parsed
+}
