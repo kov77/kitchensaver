@@ -18,7 +18,7 @@
     "max": 6
   },
   "portioningMode": "WHOLE_DISH",
-  "mealPrep": false,
+  "mealPrep": true,
   "familyFriendly": false,
   "isVegetarian": true,
   "isVegan": false,
@@ -29,7 +29,18 @@
     "flavorBase": "creamy-mayo",
     "culinaryFamily": "egg-salad"
   },
-  "leftovers": null,
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_SALAD",
+    "fridgeDays": 3,
+    "freezerMonths": null,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
   "resources": {
     "burner": 1
@@ -119,7 +130,7 @@
       "uses": ["pot", "burner", "food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Put the eggs in a pot, cover them with cold water, bring to a boil, then cover, turn off the heat and leave them for 12 minutes so they are cooked hard; the yolks must be firm and fully set at 160°F (71°C) or more. Cool them under cold running water."
+        "en": "Put the eggs in a pot, cover them with cold water, bring to a boil, then cover, turn off the heat and leave them for 12 minutes so they are cooked hard; the yolks should be firm all the way through. Cool them under cold running water. Wash your hands after handling the raw eggs."
       }
     },
     {
@@ -132,7 +143,7 @@
       "uses": ["bowl", "fork", "cutting-board", "knife"],
       "ingredients": ["egg", "mayonnaise", "celery", "mustard-dijon"],
       "text": {
-        "en": "Peel the eggs, chop them and mix with the mayonnaise, the chopped celery and the mustard. Wash your hands afterwards."
+        "en": "Peel the eggs, chop them and mix with the mayonnaise, the chopped celery and the mustard."
       }
     },
     {
@@ -145,7 +156,7 @@
       "uses": ["plate"],
       "ingredients": ["romaine", "paprika"],
       "text": {
-        "en": "Spoon the egg salad into the romaine leaves and dust with the paprika if you are using it. Keep leftover egg salad refrigerated."
+        "en": "Spoon the egg salad into the romaine leaves and dust with the paprika if you are using it. Refrigerate leftover egg salad within two hours and eat it within three days."
       }
     }
   ],

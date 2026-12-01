@@ -172,7 +172,7 @@
       "uses": ["bowl"],
       "ingredients": ["beef-flank", "chili-powder", "cumin", "lime"],
       "text": {
-        "en": "Rub the steak with the chili powder, the cumin and half of the lime juice. Wash your hands and the bowl afterwards."
+        "en": "Rub the steak with the chili powder, the cumin and half of the lime juice."
       }
     },
     {
@@ -198,7 +198,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["veg-oil", "beef-flank"],
       "text": {
-        "en": "Heat the rest of the oil in the skillet and sear the steak for about four minutes per side until a food thermometer reads 145°F (63°C) in the thickest part."
+        "en": "Heat the rest of the oil in the skillet and sear the steak for about four minutes per side until a food thermometer reads 145°F (63°C) in the thickest part. Wash your hands, the bowl and the tongs as soon as the steak is in the skillet."
       }
     },
     {

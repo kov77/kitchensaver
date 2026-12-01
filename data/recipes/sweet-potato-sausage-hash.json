@@ -143,7 +143,7 @@
       "uses": ["skillet", "burner"],
       "ingredients": ["olive-oil", "sweet-potato", "paprika"],
       "text": {
-        "en": "Heat the oil in a large skillet over medium heat. Cook the sweet potato, covered, stirring now and then, until it is nearly tender."
+        "en": "Heat the oil in a large skillet over medium heat. Cook the sweet potato with the paprika, covered, stirring now and then, until it is nearly tender."
       }
     },
     {
@@ -169,7 +169,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Make four wells in the hash, crack an egg into each, cover and cook until the whites and the yolks are firm and the eggs read 160°F (71°C)."
+        "en": "Make one well for each egg in the hash, crack an egg into each, cover and cook until the whites and the yolks are firm and the eggs read 160°F (71°C). Wash your hands afterwards."
       }
     },
     {

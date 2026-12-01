@@ -189,11 +189,11 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 3,
-      "after": [],
+      "after": ["s3"],
       "uses": ["polenta-pot", "burner"],
       "ingredients": ["cornmeal"],
       "text": {
-        "en": "Bring about four cups of water to a boil in a pot and whisk in the cornmeal in a slow stream."
+        "en": "Bring water to a boil in a pot, using about four times the volume of the cornmeal, and whisk in the cornmeal in a slow stream."
       }
     },
     {

@@ -277,7 +277,14 @@
       "durationMinutes": 3,
       "after": ["s6"],
       "uses": ["skillet", "burner"],
-      "ingredients": ["tofu", "orange"],
+      "ingredients": [
+        "tofu",
+        "orange",
+        "soy-sauce",
+        "brown-sugar",
+        "vinegar-rice",
+        "rice-white-raw"
+      ],
       "text": {
         "en": "Return the tofu, pour in the sauce and toss until it thickens and coats everything. Serve over the rice."
       }

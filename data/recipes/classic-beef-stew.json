@@ -180,10 +180,10 @@
       "attended": true,
       "durationMinutes": 5,
       "after": ["s1"],
-      "uses": ["bowl"],
+      "uses": ["cutting-board", "knife", "bowl"],
       "ingredients": ["beef-chuck", "flour"],
       "text": {
-        "en": "Cut the beef into bite-size cubes and toss them with the flour. Wash your hands, the knife and the board with hot soapy water afterwards."
+        "en": "Cut the beef into bite-size cubes and toss them with the flour."
       }
     },
     {
@@ -196,7 +196,7 @@
       "uses": ["dutch-oven", "burner"],
       "ingredients": ["olive-oil", "beef-chuck"],
       "text": {
-        "en": "Heat the oil in a Dutch oven over medium-high heat and brown the beef in batches."
+        "en": "Heat the oil in a Dutch oven over medium-high heat and brown the beef in batches. Wash your hands, the bowl, the knife and the board with hot soapy water once the last batch is in the pot."
       }
     },
     {
@@ -230,7 +230,7 @@
       "n": 6,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 60,
+      "durationMinutes": 90,
       "after": ["s5"],
       "uses": ["dutch-oven", "burner"],
       "ingredients": [],
@@ -261,7 +261,7 @@
       "uses": ["dutch-oven", "food-thermometer"],
       "ingredients": ["beef-chuck"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in a piece of beef and let the stew stand for 3 minutes before serving. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Check that the beef is tender when pierced and that a food thermometer reads at least 145°F (63°C) in a piece; if it is not tender, keep simmering. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

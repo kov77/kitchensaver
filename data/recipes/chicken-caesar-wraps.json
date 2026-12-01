@@ -135,11 +135,11 @@
       "phase": "PREP",
       "attended": true,
       "durationMinutes": 3,
-      "after": [],
+      "after": ["s1"],
       "uses": ["cutting-board", "knife"],
       "ingredients": ["chicken-breast"],
       "text": {
-        "en": "Slice the chicken breast into thin strips. Wash your hands, the knife and the board with hot soapy water afterwards."
+        "en": "Slice the chicken breast into thin strips."
       }
     },
     {
@@ -152,7 +152,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["chicken-breast", "olive-oil"],
       "text": {
-        "en": "Heat the oil in a skillet over medium-high heat. Cook the chicken, stirring now and then, until it is browned and a food thermometer reads 165°F (74°C) in the thickest piece."
+        "en": "Heat the oil in a skillet over medium-high heat. Cook the chicken, stirring now and then, until it is browned and a food thermometer reads 165°F (74°C) in the thickest piece. Wash your hands, the knife and the board with hot soapy water as soon as the chicken is in the skillet."
       }
     },
     {

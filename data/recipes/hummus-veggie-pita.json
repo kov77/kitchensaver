@@ -125,7 +125,7 @@
       "attended": true,
       "durationMinutes": 4,
       "after": ["s1"],
-      "uses": ["plate"],
+      "uses": ["plate", "toaster"],
       "ingredients": [
         "pita",
         "hummus",

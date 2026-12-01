@@ -180,7 +180,7 @@
       "uses": ["bowl"],
       "ingredients": ["rice-white-raw", "tomatoes-canned", "turkey-ground"],
       "text": {
-        "en": "Stir the uncooked rice and the tomatoes with their liquid into the turkey mixture."
+        "en": "Stir the uncooked rice and the tomatoes with their liquid into the turkey mixture, adding a cup of broth or water for every half cup of rice."
       }
     },
     {
@@ -206,7 +206,7 @@
       "uses": ["oven", "baking-dish"],
       "ingredients": [],
       "text": {
-        "en": "Bake covered until the rice is tender."
+        "en": "Bake covered until the rice is tender; if the rice is still firm, add a splash of water and bake a few more minutes."
       }
     },
     {

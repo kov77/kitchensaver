@@ -185,13 +185,13 @@
       "id": "s4",
       "n": 4,
       "phase": "COOK",
-      "attended": false,
+      "attended": true,
       "durationMinutes": 15,
       "after": ["s3"],
       "uses": ["large-skillet", "burner"],
       "ingredients": ["broth-chicken", "lemon"],
       "text": {
-        "en": "Pour in the broth and the lemon juice and zest, bring to a boil, then cover, turn the heat down and simmer until the orzo is tender and the chicken is cooked through."
+        "en": "Pour in the broth and the lemon juice and zest, bring to a boil, then cover, turn the heat down and simmer, stirring once or twice, until the orzo is tender and the chicken is cooked through."
       }
     },
     {
@@ -204,7 +204,7 @@
       "uses": ["large-skillet", "burner", "food-thermometer"],
       "ingredients": ["chicken-thigh", "spinach"],
       "text": {
-        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh. Stir in the spinach until it wilts."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh; if it reads lower, cover and cook a few more minutes. Stir in the spinach until it wilts."
       }
     },
     {

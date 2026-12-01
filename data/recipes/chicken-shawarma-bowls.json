@@ -241,7 +241,7 @@
         "olive-oil"
       ],
       "text": {
-        "en": "Mix the yogurt, the spices, the garlic, the lemon juice and the oil and coat the chicken thighs with it. Marinate for at least 30 minutes in the refrigerator. Wash your hands and anything that touched the raw chicken afterwards."
+        "en": "Mix the yogurt, the spices, the garlic, the lemon juice and the oil and coat the chicken thighs with it."
       }
     },
     {
@@ -260,49 +260,36 @@
     {
       "id": "s4",
       "n": 4,
-      "phase": "PREP",
-      "attended": true,
-      "durationMinutes": 3,
-      "after": [],
-      "uses": ["pot", "burner"],
-      "ingredients": ["rice-white-raw"],
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": [],
       "text": {
-        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+        "en": "Heat the oven to 425°F (220°C) while the chicken marinates."
       }
     },
     {
       "id": "s5",
       "n": 5,
       "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 15,
-      "after": ["s4"],
-      "uses": ["pot", "burner"],
-      "ingredients": [],
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3", "s4"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["chicken-thigh"],
       "text": {
-        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+        "en": "Put the chicken on a sheet pan in the hot oven. Wash your hands, the bowl and anything that touched the raw chicken, and throw away the leftover marinade."
       }
     },
     {
       "id": "s6",
       "n": 6,
       "phase": "COOK",
-      "attended": true,
-      "durationMinutes": 2,
-      "after": ["s3"],
-      "uses": ["oven", "sheet-pan"],
-      "ingredients": ["chicken-thigh"],
-      "text": {
-        "en": "Heat the oven to 425°F (220°C) and put the chicken on a sheet pan."
-      }
-    },
-    {
-      "id": "s7",
-      "n": 7,
-      "phase": "COOK",
       "attended": false,
       "durationMinutes": 25,
-      "after": ["s6"],
+      "after": ["s5"],
       "uses": ["oven", "sheet-pan"],
       "ingredients": [],
       "text": {
@@ -310,26 +297,52 @@
       }
     },
     {
+      "id": "s7",
+      "n": 7,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
       "id": "s8",
       "n": 8,
       "phase": "COOK",
-      "attended": true,
-      "durationMinutes": 1,
+      "attended": false,
+      "durationMinutes": 15,
       "after": ["s7"],
-      "uses": ["food-thermometer"],
-      "ingredients": ["chicken-thigh"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
       "text": {
-        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh."
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
       }
     },
     {
       "id": "s9",
       "n": 9,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s6"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh; if it reads lower, roast a few more minutes and check again."
+      }
+    },
+    {
+      "id": "s10",
+      "n": 10,
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 4,
-      "after": ["s5", "s8"],
-      "uses": ["bowl"],
+      "after": ["s8", "s9"],
+      "uses": ["bowl", "cutting-board", "knife"],
       "ingredients": [
         "rice-white-raw",
         "chicken-thigh",

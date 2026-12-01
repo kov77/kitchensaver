@@ -64,7 +64,7 @@
         "key": "food:pesto",
         "revision": 1
       },
-      "grams": 100,
+      "grams": 140,
       "form": "READY",
       "role": "SAUCE",
       "required": true
@@ -147,7 +147,7 @@
         "olive-oil"
       ],
       "text": {
-        "en": "Toss the hot pasta with the pesto and a splash of the cooking water, then fold in the tomatoes and the mozzarella and add the oil if you are using it. Keep leftovers refrigerated."
+        "en": "Toss the hot pasta with the pesto and a splash of the cooking water, then fold in the tomatoes and the mozzarella and add the oil if you are using it. Refrigerate leftovers within two hours and eat them within three days."
       }
     }
   ],

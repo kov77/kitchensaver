@@ -171,7 +171,13 @@
       "durationMinutes": 3,
       "after": ["s1", "s2"],
       "uses": ["large-bowl"],
-      "ingredients": ["lemon", "olive-oil", "parsley"],
+      "ingredients": [
+        "shrimp",
+        "salad-greens",
+        "lemon",
+        "olive-oil",
+        "parsley"
+      ],
       "text": {
         "en": "Whisk the rest of the oil with the lemon juice, toss it with the salad, top with the warm shrimp and the parsley."
       }

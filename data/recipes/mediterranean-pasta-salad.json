@@ -202,9 +202,19 @@
       "durationMinutes": 3,
       "after": ["s1", "s2", "s3"],
       "uses": ["large-bowl"],
-      "ingredients": ["rotini"],
+      "ingredients": [
+        "rotini",
+        "cherry-tomato",
+        "cucumber",
+        "olives",
+        "feta",
+        "red-onion",
+        "olive-oil",
+        "vinegar-red-wine",
+        "oregano"
+      ],
       "text": {
-        "en": "Toss the pasta with the vegetables and the dressing. Serve cold or at room temperature; keep leftovers refrigerated."
+        "en": "Toss the pasta with the vegetables and the dressing. Serve cold or at room temperature. Refrigerate leftovers within two hours and eat them within three days."
       }
     }
   ],

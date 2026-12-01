@@ -159,7 +159,7 @@
       "id": "s3",
       "n": 3,
       "phase": "COOK",
-      "attended": false,
+      "attended": true,
       "durationMinutes": 40,
       "after": ["s2"],
       "uses": ["pot", "burner"],

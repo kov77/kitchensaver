@@ -7,7 +7,7 @@
     "en": "Tomato Soup with Grilled Cheese"
   },
   "summary": {
-    "en": "Creamy tomato soup with onion and garlic, served with a cheddar grilled cheese sandwich."
+    "en": "Smooth tomato soup with onion and garlic, served with a cheddar grilled cheese sandwich."
   },
   "mealType": "LUNCH",
   "cuisine": "American",
@@ -161,7 +161,7 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 8,
-      "after": ["s1"],
+      "after": ["s3"],
       "uses": ["skillet", "burner"],
       "ingredients": ["bread", "cheddar", "butter"],
       "text": {

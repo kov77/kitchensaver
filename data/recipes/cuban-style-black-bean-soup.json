@@ -247,10 +247,10 @@
       "attended": true,
       "durationMinutes": 3,
       "after": ["s4"],
-      "uses": ["bowl"],
+      "uses": ["bowl", "skillet"],
       "ingredients": ["rice-white-cooked", "lime"],
       "text": {
-        "en": "Reheat the rice until it is steaming hot, put it in bowls, ladle the soup over it and finish with a squeeze of lime. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Heat the cooked rice in a pan or a microwave until it is steaming hot (use rice that was refrigerated within two hours of cooking), put it in bowls, ladle the soup over it and finish with a squeeze of lime. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

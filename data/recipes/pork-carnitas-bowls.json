@@ -225,7 +225,7 @@
       "attended": true,
       "durationMinutes": 5,
       "after": ["s1"],
-      "uses": ["dutch-oven"],
+      "uses": ["dutch-oven", "oven"],
       "ingredients": [
         "pork-shoulder",
         "orange",
@@ -235,7 +235,7 @@
         "oregano"
       ],
       "text": {
-        "en": "Cut the pork into large chunks and put it in a Dutch oven with the orange juice, the onion, the garlic, the cumin and the oregano. Wash your hands, the knife and the board afterwards."
+        "en": "Heat the oven to 325°F (165°C). Cut the pork into large chunks and put it in a Dutch oven with the orange juice, the onion, the garlic, the cumin, the oregano and a splash of water. Wash your hands, the knife and the board afterwards."
       }
     },
     {
@@ -243,21 +243,21 @@
       "n": 3,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 90,
+      "durationMinutes": 150,
       "after": ["s2"],
       "uses": ["dutch-oven", "oven"],
       "ingredients": [],
       "text": {
-        "en": "Cover and cook in a 325°F (165°C) oven, or on the stove over low heat, until the pork is very tender."
+        "en": "Cover and cook in the oven until the pork is very tender."
       }
     },
     {
       "id": "s4",
       "n": 4,
-      "phase": "COOK",
+      "phase": "PREP",
       "attended": true,
       "durationMinutes": 3,
-      "after": [],
+      "after": ["s3"],
       "uses": ["pot", "burner"],
       "ingredients": ["rice-white-raw"],
       "text": {
@@ -274,7 +274,7 @@
       "uses": ["pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Let the rice simmer, covered, until the water is absorbed."
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
       }
     },
     {
@@ -287,7 +287,7 @@
       "uses": ["dutch-oven", "food-thermometer", "fork"],
       "ingredients": ["pork-shoulder"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in the pork, shred it with two forks and let it rest for 3 minutes in its juices."
+        "en": "Check that a food thermometer reads 145°F (63°C) in the pork, let it rest for 3 minutes, then shred it with two forks and mix it with its juices."
       }
     },
     {
@@ -297,10 +297,10 @@
       "attended": true,
       "durationMinutes": 3,
       "after": ["s6"],
-      "uses": ["skillet", "burner"],
-      "ingredients": ["black-beans"],
+      "uses": ["small-pot", "burner", "skillet"],
+      "ingredients": ["black-beans", "tortilla-corn"],
       "text": {
-        "en": "Warm the beans in a small pot."
+        "en": "Warm the beans in a small pot and the tortillas in a dry skillet."
       }
     },
     {

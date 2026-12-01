@@ -170,15 +170,9 @@
       "durationMinutes": 5,
       "after": [],
       "uses": ["cutting-board", "knife", "oven", "baking-sheet"],
-      "ingredients": [
-        "garlic",
-        "mozzarella",
-        "parmesan",
-        "tomatoes-canned",
-        "olive-oil"
-      ],
+      "ingredients": ["garlic", "mozzarella", "parmesan", "tomatoes-canned"],
       "text": {
-        "en": "Heat the oven to 425°F (220°C). Mince the garlic, grate the mozzarella and the parmesan and stir the garlic and the oil into the tomatoes for the sauce. Do this before the raw chicken."
+        "en": "Heat the oven to 425°F (220°C). Mince the garlic, grate the mozzarella and the parmesan and stir the garlic into the tomatoes for the sauce. Do this before the raw chicken."
       }
     },
     {
@@ -189,9 +183,15 @@
       "durationMinutes": 10,
       "after": ["s1"],
       "uses": ["cutting-board", "knife", "shallow-dishes"],
-      "ingredients": ["chicken-breast", "egg", "breadcrumbs", "parmesan"],
+      "ingredients": [
+        "chicken-breast",
+        "egg",
+        "breadcrumbs",
+        "parmesan",
+        "olive-oil"
+      ],
       "text": {
-        "en": "Cut the chicken breasts in half horizontally into cutlets. Dip them in the beaten egg, then in the breadcrumbs mixed with half of the parmesan, and put them on a baking sheet. Wash your hands, the knife, the board and the dishes with hot soapy water afterwards."
+        "en": "Cut the chicken breasts in half horizontally into cutlets. Beat the egg in a shallow dish, dip the cutlets in it, then in the breadcrumbs mixed with half of the parmesan, and put them on a baking sheet. Brush the tops with the olive oil. Wash your hands, the knife, the board and the dishes with hot soapy water afterwards."
       }
     },
     {
@@ -252,7 +252,7 @@
       "phase": "COOK",
       "attended": false,
       "durationMinutes": 10,
-      "after": [],
+      "after": ["s4"],
       "uses": ["pasta-pot", "burner"],
       "ingredients": ["spaghetti"],
       "text": {

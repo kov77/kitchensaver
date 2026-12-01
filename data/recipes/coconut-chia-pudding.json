@@ -115,9 +115,9 @@
       "durationMinutes": 360,
       "after": ["s1"],
       "uses": ["refrigerator"],
-      "ingredients": [],
+      "ingredients": ["mango"],
       "text": {
-        "en": "Cover the jar and leave it in the refrigerator for at least six hours, or overnight, until it is thick."
+        "en": "Cover the jar and leave it in the refrigerator for at least six hours, or overnight, until it is thick. Put the frozen mango in the refrigerator at the same time to thaw."
       }
     },
     {
@@ -130,7 +130,7 @@
       "uses": ["bowl", "spoon"],
       "ingredients": ["mango"],
       "text": {
-        "en": "Stir the pudding, add a splash of milk if it is too thick and top with the thawed mango."
+        "en": "Stir the pudding and top it with the thawed mango."
       }
     }
   ],

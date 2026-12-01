@@ -169,7 +169,7 @@
       "uses": ["oven", "muffin-tin"],
       "ingredients": [],
       "text": {
-        "en": "Bake until the eggs are set."
+        "en": "Bake for about 20 to 25 minutes until the eggs are set."
       }
     },
     {
@@ -182,7 +182,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Check that a food thermometer reads 160°F (71°C) in the center of an egg cup, then let the cups cool a few minutes before serving. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Check that a food thermometer reads 160°F (71°C) in the center of an egg cup. If it reads lower, bake a few more minutes and check again. Then let the cups cool a few minutes before serving. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

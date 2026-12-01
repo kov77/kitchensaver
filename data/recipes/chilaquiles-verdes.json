@@ -32,7 +32,7 @@
   "leftovers": null,
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
   "resources": {
-    "burner": 1
+    "burner": 2
   },
   "components": [],
   "ingredients": [
@@ -182,8 +182,8 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 5,
-      "after": ["s3"],
-      "uses": ["skillet", "burner", "food-thermometer"],
+      "after": ["s2"],
+      "uses": ["second-skillet", "burner", "food-thermometer"],
       "ingredients": ["egg", "veg-oil"],
       "text": {
         "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
@@ -195,7 +195,7 @@
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 2,
-      "after": ["s4"],
+      "after": ["s3", "s4"],
       "uses": ["plate"],
       "ingredients": ["egg", "onion", "cilantro", "queso-fresco", "avocado"],
       "text": {

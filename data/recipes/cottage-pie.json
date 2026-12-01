@@ -181,7 +181,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["potato", "carrot", "onion"],
       "text": {
-        "en": "Heat the oven to 400°F (200°C). Peel and cut the potatoes into chunks and dice the carrot and the onion. Do this before the raw beef."
+        "en": "Peel and cut the potatoes into chunks and dice the carrot and the onion. Do this before the raw beef."
       }
     },
     {
@@ -217,10 +217,10 @@
       "attended": true,
       "durationMinutes": 8,
       "after": ["s3"],
-      "uses": ["skillet", "burner"],
+      "uses": ["skillet", "burner", "oven"],
       "ingredients": ["flour", "tomato-paste", "broth-beef", "peas"],
       "text": {
-        "en": "Stir in the flour and the tomato paste, then the broth and the peas, and simmer until the gravy thickens."
+        "en": "Heat the oven to 400°F (200°C). Stir in the flour and the tomato paste, then the broth and the peas, and simmer until the gravy thickens."
       }
     },
     {
@@ -229,9 +229,9 @@
       "phase": "PREP",
       "attended": true,
       "durationMinutes": 5,
-      "after": ["s2"],
+      "after": ["s2", "s4"],
       "uses": ["pot", "masher", "baking-dish"],
-      "ingredients": ["potato", "butter", "milk"],
+      "ingredients": ["potato", "butter", "milk", "beef-ground"],
       "text": {
         "en": "Drain the potatoes and mash them with the butter and the milk. Spread the beef mixture in a baking dish and top it with the potatoes."
       }

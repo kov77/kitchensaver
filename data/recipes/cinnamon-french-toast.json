@@ -130,7 +130,7 @@
       "uses": ["shallow-dish", "whisk"],
       "ingredients": ["egg", "milk", "cinnamon", "vanilla"],
       "text": {
-        "en": "Whisk the eggs, the milk, the cinnamon and the vanilla in a shallow dish. Wash your hands afterwards."
+        "en": "Whisk the eggs, the milk, the cinnamon and the vanilla in a shallow dish."
       }
     },
     {
@@ -143,7 +143,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["bread", "butter"],
       "text": {
-        "en": "Melt a little butter in a skillet over medium heat. Dip each slice of bread in the custard until soaked and cook until golden on both sides and a food thermometer reads 160°F (71°C) in the center. Repeat with the rest of the butter and bread."
+        "en": "Melt a little butter in a skillet over medium heat. Dip each slice of bread in the custard until soaked and cook until golden on both sides and a food thermometer reads 160°F (71°C) in the center. Repeat with the rest of the butter and bread. Wash your hands afterwards and discard any leftover custard."
       }
     },
     {

@@ -206,7 +206,7 @@
       "uses": ["oven", "ovenproof-skillet"],
       "ingredients": [],
       "text": {
-        "en": "Bake until the center is set."
+        "en": "Bake for about 12 minutes until the center is set."
       }
     },
     {
@@ -219,7 +219,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Check that a food thermometer reads 160°F (71°C) in the center, then let it stand a few minutes before slicing. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Check that a food thermometer reads 160°F (71°C) in the center. If it reads lower, bake a few more minutes and check again. Then let it stand a few minutes before slicing. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

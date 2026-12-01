@@ -203,7 +203,7 @@
       "attended": true,
       "durationMinutes": 22,
       "after": ["s4", "s5"],
-      "uses": ["pot", "burner"],
+      "uses": ["pot", "broth-pot", "burner"],
       "ingredients": ["broth-veg"],
       "text": {
         "en": "Add the hot broth one ladle at a time, stirring and waiting until it is absorbed before adding the next, until the rice is creamy and just tender."

@@ -171,19 +171,6 @@
     {
       "id": "s1",
       "n": 1,
-      "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 8,
-      "after": [],
-      "uses": ["pot", "burner"],
-      "ingredients": ["rice-noodles"],
-      "text": {
-        "en": "Soak or boil the rice noodles as the package directs until just tender, then drain."
-      }
-    },
-    {
-      "id": "s2",
-      "n": 2,
       "phase": "PREP",
       "attended": true,
       "durationMinutes": 8,
@@ -203,12 +190,12 @@
       }
     },
     {
-      "id": "s3",
-      "n": 3,
+      "id": "s2",
+      "n": 2,
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 6,
-      "after": ["s2"],
+      "after": ["s1"],
       "uses": ["wok", "burner", "food-thermometer"],
       "ingredients": ["veg-oil", "shrimp", "garlic"],
       "text": {
@@ -216,16 +203,29 @@
       }
     },
     {
-      "id": "s4",
-      "n": 4,
+      "id": "s3",
+      "n": 3,
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 3,
-      "after": ["s3"],
-      "uses": ["wok", "burner", "food-thermometer"],
+      "after": ["s2"],
+      "uses": ["wok", "burner", "food-thermometer", "small-bowl"],
       "ingredients": ["veg-oil", "egg"],
       "text": {
-        "en": "Heat the rest of the oil, add the beaten eggs and scramble until firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
+        "en": "Crack and beat the eggs in a small bowl. Heat the rest of the oil, add the eggs and scramble until firm and a food thermometer reads 160°F (71°C). Wash your hands and the bowl afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-noodles"],
+      "text": {
+        "en": "Soak or boil the rice noodles as the package directs until just tender, then drain."
       }
     },
     {
@@ -234,9 +234,9 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 4,
-      "after": ["s1", "s4"],
+      "after": ["s3", "s4"],
       "uses": ["wok", "burner"],
-      "ingredients": ["rice-noodles", "fish-sauce"],
+      "ingredients": ["rice-noodles", "fish-sauce", "brown-sugar", "lime"],
       "text": {
         "en": "Add the noodles and the sauce and toss until the noodles are coated and hot."
       }

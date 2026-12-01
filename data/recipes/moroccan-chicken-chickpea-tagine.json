@@ -252,7 +252,7 @@
       "uses": ["dutch-oven", "food-thermometer"],
       "ingredients": ["chicken-thigh"],
       "text": {
-        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh; if it reads lower, simmer a few more minutes and check again."
       }
     },
     {
@@ -261,11 +261,11 @@
       "phase": "COOK",
       "attended": false,
       "durationMinutes": 8,
-      "after": [],
+      "after": ["s5"],
       "uses": ["pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Bring about two and a half cups of water to a boil in a pot."
+        "en": "Bring water to a boil in a pot, using the amount the package directs for the couscous."
       }
     },
     {
@@ -289,7 +289,7 @@
       "durationMinutes": 2,
       "after": ["s6", "s8"],
       "uses": ["plate"],
-      "ingredients": [],
+      "ingredients": ["chicken-thigh", "chickpeas", "couscous"],
       "text": {
         "en": "Serve the tagine over the couscous. Cool leftovers within two hours and store them covered in the refrigerator."
       }

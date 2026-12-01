@@ -166,11 +166,11 @@
       "phase": "PREP",
       "attended": true,
       "durationMinutes": 3,
-      "after": ["s1"],
+      "after": ["s2"],
       "uses": ["plate"],
       "ingredients": ["beef-ground"],
       "text": {
-        "en": "Divide the beef into four balls. Wash your hands afterwards."
+        "en": "Divide the beef into one ball per serving."
       }
     },
     {
@@ -183,7 +183,7 @@
       "uses": ["skillet", "burner", "spatula", "food-thermometer"],
       "ingredients": ["beef-ground", "cheddar"],
       "text": {
-        "en": "Heat a skillet over high heat, put the balls in and smash each one flat with a spatula. Cook for about three minutes per side until a food thermometer reads 160°F (71°C) in the center, adding the cheddar for the last minute. Wash the spatula and your hands afterwards."
+        "en": "Heat a skillet over high heat, put the balls in and smash each one flat with a spatula. Cook for about three minutes per side until a food thermometer reads 160°F (71°C) in the center, adding the cheddar for the last minute. Wash your hands, the spatula and the plate that held the raw beef afterwards."
       }
     },
     {

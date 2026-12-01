@@ -156,7 +156,7 @@
       "uses": ["oven", "sheet-pan"],
       "ingredients": ["broccoli", "olive-oil"],
       "text": {
-        "en": "Toss the broccoli with the rest of the oil, add it to the pan and roast for ten more minutes."
+        "en": "Toss the broccoli with the rest of the oil, add it to the pan and return it to the oven."
       }
     },
     {
@@ -178,11 +178,11 @@
       "phase": "PREP",
       "attended": true,
       "durationMinutes": 4,
-      "after": ["s1"],
+      "after": ["s3"],
       "uses": ["cutting-board", "knife"],
       "ingredients": ["beef-sirloin"],
       "text": {
-        "en": "Cut the steak into bite-size cubes and pat them dry. Wash your hands, the knife and the board afterwards."
+        "en": "Cut the steak into bite-size cubes and pat them dry."
       }
     },
     {
@@ -195,7 +195,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["butter", "beef-sirloin", "garlic"],
       "text": {
-        "en": "Melt the butter in a large skillet over high heat. Sear the steak in a single layer for about two minutes per side, add the garlic for the last minute and check that a food thermometer reads 145°F (63°C) in a larger piece."
+        "en": "Melt the butter in a large skillet over high heat. Sear the steak in a single layer for about two minutes per side, add the garlic for the last minute and check that a food thermometer reads 145°F (63°C) in a larger piece. Wash your hands, the knife and the board as soon as the steak is in the skillet."
       }
     },
     {
@@ -219,7 +219,7 @@
       "durationMinutes": 2,
       "after": ["s4", "s7"],
       "uses": ["plate"],
-      "ingredients": ["parsley"],
+      "ingredients": ["beef-sirloin", "potato", "broccoli", "parsley"],
       "text": {
         "en": "Serve the steak bites with the roasted vegetables and the parsley."
       }

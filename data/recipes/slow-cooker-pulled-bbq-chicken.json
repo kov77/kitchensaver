@@ -115,7 +115,7 @@
       "uses": ["slow-cooker"],
       "ingredients": ["chicken-breast", "bbq-sauce", "vinegar-red-wine"],
       "text": {
-        "en": "Put the chicken breasts in the slow cooker, pour the barbecue sauce and the vinegar if you are using it over them and turn them to coat. Wash your hands afterwards."
+        "en": "Use thawed chicken only. Put the chicken breasts in the slow cooker, pour the barbecue sauce and the vinegar if you are using it over them and turn them to coat. Wash your hands and any utensil that touched the raw chicken."
       }
     },
     {
@@ -123,12 +123,12 @@
       "n": 2,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 300,
+      "durationMinutes": 240,
       "after": ["s1"],
       "uses": ["slow-cooker"],
       "ingredients": [],
       "text": {
-        "en": "Cook on low until the chicken is very tender."
+        "en": "Cook on low for about four hours until the chicken is very tender."
       }
     },
     {
@@ -141,7 +141,7 @@
       "uses": ["slow-cooker", "food-thermometer", "fork"],
       "ingredients": ["chicken-breast"],
       "text": {
-        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a breast, then shred the chicken with two forks and stir it into the sauce."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a breast, then shred the chicken with two forks and stir it into the sauce. If it reads lower, keep cooking and check again."
       }
     },
     {

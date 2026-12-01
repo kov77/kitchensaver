@@ -187,7 +187,7 @@
       "uses": ["bowl", "spoon"],
       "ingredients": ["ricotta", "egg", "spinach"],
       "text": {
-        "en": "Mix the ricotta with the egg and the spinach. Wash your hands and the bowl afterwards."
+        "en": "Mix the ricotta with the egg and the spinach."
       }
     },
     {
@@ -219,7 +219,7 @@
         "parmesan"
       ],
       "text": {
-        "en": "Spread a little sauce in a baking dish, then layer noodles, ricotta mixture, sauce and mozzarella, ending with sauce, mozzarella and parmesan on top. Cover with foil."
+        "en": "Spread a little sauce in a baking dish, then layer noodles, ricotta mixture, sauce and mozzarella, ending with sauce, mozzarella and parmesan on top. Cover with foil. Wash your hands, the bowl and the spoon that touched the raw egg mixture."
       }
     },
     {

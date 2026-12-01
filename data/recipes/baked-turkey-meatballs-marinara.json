@@ -131,7 +131,7 @@
         "key": "food:tomatoes-canned",
         "revision": 1
       },
-      "grams": 400,
+      "grams": 800,
       "form": "CANNED_WITH_LIQUID",
       "role": "SAUCE",
       "required": true,
@@ -243,7 +243,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["turkey-ground"],
       "text": {
-        "en": "Check that a food thermometer reads 165°F (74°C) in the center of a meatball."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the center of a meatball. If it reads lower, bake a few more minutes and check again."
       }
     },
     {
@@ -278,7 +278,7 @@
       "phase": "COOK",
       "attended": false,
       "durationMinutes": 10,
-      "after": [],
+      "after": ["s3"],
       "uses": ["pasta-pot", "burner"],
       "ingredients": ["spaghetti"],
       "text": {
@@ -293,7 +293,7 @@
       "durationMinutes": 3,
       "after": ["s4", "s6", "s7"],
       "uses": ["pasta-pot"],
-      "ingredients": [],
+      "ingredients": ["spaghetti", "tomatoes-canned", "turkey-ground"],
       "text": {
         "en": "Toss the spaghetti with some of the sauce, top with the meatballs and the rest of the sauce. Cool leftovers within two hours and store them covered in the refrigerator."
       }

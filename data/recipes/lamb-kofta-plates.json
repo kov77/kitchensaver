@@ -195,7 +195,7 @@
       "uses": ["bowl"],
       "ingredients": ["lamb-ground", "onion", "garlic", "cumin", "parsley"],
       "text": {
-        "en": "Mix the lamb with the onion, the garlic, the cumin and the parsley and shape into oval patties. Wash your hands afterwards."
+        "en": "Mix the lamb with the onion, the garlic, the cumin and the parsley and shape into oval patties."
       }
     },
     {
@@ -208,7 +208,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["olive-oil", "lamb-ground"],
       "text": {
-        "en": "Heat the oil in a skillet over medium-high heat and cook the patties for about five minutes per side until browned and a food thermometer reads 160°F (71°C) in the center."
+        "en": "Heat the oil in a skillet over medium-high heat and cook the patties for about five minutes per side until browned and a food thermometer reads 160°F (71°C) in the center. Wash your hands and the bowl as soon as the patties are in the skillet."
       }
     },
     {

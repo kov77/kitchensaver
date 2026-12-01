@@ -177,32 +177,6 @@
       "n": 1,
       "phase": "PREP",
       "attended": true,
-      "durationMinutes": 3,
-      "after": [],
-      "uses": ["pot", "burner"],
-      "ingredients": ["rice-white-raw"],
-      "text": {
-        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
-      }
-    },
-    {
-      "id": "s2",
-      "n": 2,
-      "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 15,
-      "after": ["s1"],
-      "uses": ["pot", "burner"],
-      "ingredients": [],
-      "text": {
-        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
-      }
-    },
-    {
-      "id": "s3",
-      "n": 3,
-      "phase": "PREP",
-      "attended": true,
       "durationMinutes": 6,
       "after": [],
       "uses": ["cutting-board", "knife"],
@@ -212,12 +186,12 @@
       }
     },
     {
-      "id": "s4",
-      "n": 4,
+      "id": "s2",
+      "n": 2,
       "phase": "PREP",
       "attended": true,
       "durationMinutes": 5,
-      "after": ["s3"],
+      "after": ["s1"],
       "uses": ["cutting-board", "knife", "bowl"],
       "ingredients": [
         "beef-sirloin",
@@ -227,20 +201,46 @@
         "sesame-oil"
       ],
       "text": {
-        "en": "Slice the beef very thinly and toss it with the soy sauce, the sugar, the garlic and the sesame oil. Let it marinate in the refrigerator for 30 minutes. Wash your hands, the knife and the board afterwards."
+        "en": "Slice the beef very thinly and toss it with the soy sauce, the sugar, the garlic and the sesame oil."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Marinate the beef in the refrigerator."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
       }
     },
     {
       "id": "s5",
       "n": 5,
-      "phase": "REST",
+      "phase": "COOK",
       "attended": false,
-      "durationMinutes": 30,
+      "durationMinutes": 15,
       "after": ["s4"],
-      "uses": ["refrigerator"],
+      "uses": ["pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Marinate the beef in the refrigerator."
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
       }
     },
     {
@@ -249,20 +249,33 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 6,
-      "after": ["s5"],
+      "after": ["s3"],
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["beef-sirloin"],
       "text": {
-        "en": "Cook the beef in a hot skillet in a single layer until browned and a food thermometer reads 145°F (63°C), working in batches if needed. Let it rest for 3 minutes."
+        "en": "Cook the beef in a hot skillet in a single layer until browned and a food thermometer reads 145°F (63°C), working in batches if needed. Wash your hands, the bowl, the knife, the board and the tongs as soon as the beef is in the skillet, and throw away the leftover marinade; do not reuse it."
       }
     },
     {
       "id": "s7",
       "n": 7,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s6"],
+      "uses": ["plate"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the beef rest for 3 minutes."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 3,
-      "after": ["s2", "s6"],
+      "after": ["s5", "s7"],
       "uses": ["bowl"],
       "ingredients": [
         "rice-white-raw",

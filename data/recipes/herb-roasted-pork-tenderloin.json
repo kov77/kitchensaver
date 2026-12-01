@@ -168,7 +168,7 @@
         "olive-oil"
       ],
       "text": {
-        "en": "Mix the mustard, the garlic, the rosemary and half of the remaining oil and rub it over the pork. Wash your hands and the bowl afterwards."
+        "en": "Mix the mustard, the garlic, the rosemary and half of the remaining oil and rub it over the pork."
       }
     },
     {
@@ -181,7 +181,7 @@
       "uses": ["oven", "sheet-pan"],
       "ingredients": ["pork-tenderloin", "green-beans", "olive-oil"],
       "text": {
-        "en": "Toss the green beans with the last of the oil, add them and the pork to the pan and return it to the oven."
+        "en": "Take the pan out of the oven, toss the green beans with the last of the oil and add them and the pork to the pan. Wash your hands, the bowl and anything that touched the raw pork, then return the pan to the oven."
       }
     },
     {
@@ -207,7 +207,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["pork-tenderloin"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the pork."
+        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the pork. If it reads lower, roast a few more minutes and check again."
       }
     },
     {

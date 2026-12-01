@@ -114,6 +114,17 @@
       "required": true
     },
     {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
       "id": "cilantro",
       "food": {
         "key": "food:cilantro",
@@ -148,9 +159,9 @@
       "durationMinutes": 20,
       "after": ["s1"],
       "uses": ["oven", "sheet-pan"],
-      "ingredients": ["sweet-potato", "onion", "cumin"],
+      "ingredients": ["sweet-potato", "onion", "cumin", "olive-oil"],
       "text": {
-        "en": "Roast the sweet potato and the onion with the cumin on a sheet pan until the sweet potato is tender."
+        "en": "Toss the sweet potato and the onion with the oil and the cumin and roast them on a sheet pan until the sweet potato is tender."
       }
     },
     {

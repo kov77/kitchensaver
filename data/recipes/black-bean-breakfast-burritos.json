@@ -190,10 +190,10 @@
       "attended": true,
       "durationMinutes": 5,
       "after": ["s4"],
-      "uses": ["plate"],
+      "uses": ["plate", "skillet"],
       "ingredients": ["tortilla-flour", "cheddar", "salsa"],
       "text": {
-        "en": "Warm the tortillas, fill them with the egg mixture, the cheddar and the salsa, fold them into burritos and serve."
+        "en": "Warm the tortillas in a dry skillet, fill them with the egg mixture, the cheddar and the salsa, fold them into burritos and serve."
       }
     }
   ],

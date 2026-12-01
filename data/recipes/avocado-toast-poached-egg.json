@@ -131,10 +131,10 @@
       "attended": true,
       "durationMinutes": 5,
       "after": ["s1"],
-      "uses": ["pot", "burner", "food-thermometer"],
+      "uses": ["pot", "burner", "food-thermometer", "cup"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Bring a pot of water to a gentle simmer. Crack each egg into a cup, slide it into the water and cook until the whites and the yolks are firm and a food thermometer reads 160°F (71°C) in the egg. Lift out the eggs with a slotted spoon. Wash your hands afterwards."
+        "en": "Bring a pot of water to a gentle simmer. Crack each egg into a cup, slide it into the water and cook until the whites and the yolks are firm; eggs in a dish must reach 160°F (71°C). Lift out the eggs with a slotted spoon. Wash your hands afterwards."
       }
     },
     {
