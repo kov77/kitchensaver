@@ -23,7 +23,10 @@ const committedRecipes = loadRecipeRecords(
   new URL('../../../../data/recipes/', import.meta.url).pathname,
 )
 
-async function importedWorld(committedSlug = 'spinach-cheddar-omelet') {
+async function importedWorld(
+  committedSlug = 'spinach-cheddar-omelet',
+  withSwap = false,
+) {
   const omelet = committedRecipes.find(({ slug }) => slug === committedSlug)
   if (!omelet) throw new Error(`The recipe ${committedSlug} is missing`)
   const prisma = createCatalogClient()
@@ -35,6 +38,15 @@ async function importedWorld(committedSlug = 'spinach-cheddar-omelet') {
   const recipe: RecipeRecord = {
     ...structuredClone(omelet),
     slug: `${omelet.slug}-${tag}`,
+    swaps: withSwap
+      ? [
+          {
+            ingredientId: 'cheddar',
+            to: { key: `food:jack-cheese-${tag}`, revision: 1 },
+            ratio: 1,
+          },
+        ]
+      : [],
     ingredients: omelet.ingredients.map((ingredient) => ({
       ...ingredient,
       food: { ...ingredient.food, key: `${ingredient.food.key}-${tag}` },
@@ -139,6 +151,83 @@ describe('reviewing a draft recipe', () => {
         inputHashPrefix,
       }),
     ).rejects.toThrow('not found')
+  })
+})
+
+describe('foods that come with the recipe', () => {
+  test('reviews a swap target together with the recipe', async () => {
+    const { prisma, target, inputHashPrefix, recipe } = await importedWorld(
+      'spinach-cheddar-omelet',
+      true,
+    )
+    const swapTarget = recipe.swaps[0]?.to
+    if (!swapTarget) throw new Error('The swap is missing')
+
+    const result = await approveRecipe(prisma, {
+      ...target,
+      reviewer: 'Founder',
+      inputHashPrefix,
+    })
+
+    const food = await prisma.foodItem.findUniqueOrThrow({
+      where: {
+        foodKey_revision: {
+          foodKey: swapTarget.key,
+          revision: swapTarget.revision,
+        },
+      },
+    })
+    expect(food.status).toBe('REVIEWED')
+    expect(result.foodsReviewed).toContain(`${swapTarget.key}#1`)
+  })
+
+  test('shows the swap target with its flags', async () => {
+    const { prisma, target } = await importedWorld(
+      'spinach-cheddar-omelet',
+      true,
+    )
+
+    const text = (await describeRecipe(prisma, target)).join('\n')
+
+    expect(text).toContain('swaps:\n  to food:jack-cheese-')
+  })
+
+  test('refuses a retired food and leaves everything as it was', async () => {
+    const { prisma, target, inputHashPrefix, recipe } = await importedWorld()
+    const { key, revision } = recipe.ingredients[0]?.food ?? {
+      key: '',
+      revision: 0,
+    }
+    const moment = new Date()
+    await prisma.foodItem.update({
+      where: { foodKey_revision: { foodKey: key, revision } },
+      data: { status: 'REVIEWED', reviewedBy: 'Founder', reviewedAt: moment },
+    })
+    await prisma.foodItem.update({
+      where: { foodKey_revision: { foodKey: key, revision } },
+      data: {
+        status: 'RETIRED',
+        retiredAt: moment,
+        retiredReason: 'QUALITY',
+      },
+    })
+
+    await expect(
+      approveRecipe(prisma, {
+        ...target,
+        reviewer: 'Founder',
+        inputHashPrefix,
+      }),
+    ).rejects.toThrow('is RETIRED')
+
+    const stored = await prisma.recipeVersion.findFirstOrThrow({
+      where: { version: target.version, recipe: { slug: target.slug } },
+      include: { ingredients: { include: { foodItem: true } } },
+    })
+    expect(stored.status).toBe('DRAFT')
+    expect(
+      stored.ingredients.filter(({ foodItem }) => foodItem.status === 'DRAFT'),
+    ).not.toHaveLength(0)
   })
 })
 

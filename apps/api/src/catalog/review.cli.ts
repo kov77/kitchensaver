@@ -48,15 +48,20 @@ async function main() {
       }
       return
     }
-    if (slug === undefined || version === undefined) return
+    if (slug === undefined || version === undefined) {
+      throw new Error('A slug and a version are required')
+    }
     if (command === 'show') {
       for (const line of await describeRecipe(prisma, { slug, version })) {
         write(line)
       }
       return
     }
-    if (inputHashPrefix === undefined) return
-    if (command === 'approve' && reviewer !== undefined) {
+    if (inputHashPrefix === undefined) {
+      throw new Error('An input hash is required')
+    }
+    if (command === 'approve') {
+      if (reviewer === undefined) throw new Error('A reviewer is required')
       const { foodsReviewed } = await approveRecipe(prisma, {
         slug,
         version,
@@ -64,7 +69,7 @@ async function main() {
         inputHashPrefix,
       })
       write(
-        `${slug} version ${version} is REVIEWED in ${databaseName}; foods reviewed with it: ${foodsReviewed.length}`,
+        `${slug} version ${version} is REVIEWED in ${databaseName}; foods reviewed with it: ${foodsReviewed.length === 0 ? 'none' : foodsReviewed.join(', ')}`,
       )
       return
     }

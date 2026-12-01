@@ -44,6 +44,14 @@ export interface RecipeListRow {
 
 const HASH_PREFIX_LENGTH = 12
 
+interface FoodLineSource {
+  foodKey: string
+  revision: number
+  status: string
+  sourceDescription: string
+  allergenKnowledge: string
+}
+
 function assertShownHash(inputHash: string | null, inputHashPrefix: string) {
   if (
     inputHash === null ||
@@ -77,7 +85,7 @@ async function loadVersion(
         orderBy: { position: 'asc' },
         include: { foodItem: true },
       },
-      swaps: true,
+      swaps: { include: { toFoodItem: true } },
       steps: {
         orderBy: { n: 'asc' },
         include: { translations: { where: { language: 'en' } } },
@@ -88,6 +96,17 @@ async function loadVersion(
   })
   if (!found) throw new Error(`Recipe ${slug} version ${version} not found`)
   return found
+}
+
+function foodLine({
+  foodKey,
+  revision,
+  status,
+  sourceDescription,
+  allergenKnowledge,
+}: FoodLineSource) {
+  const estimated = sourceDescription.startsWith(ESTIMATE_PREFIX)
+  return `${foodKey} r${revision} [${status}]${estimated ? ' ESTIMATE FROM A SIMILAR PRODUCT' : ''}${allergenKnowledge === 'UNKNOWN' ? ' ALLERGENS UNKNOWN' : ''}`
 }
 
 export async function listRecipes(prisma: PrismaClient) {
@@ -108,8 +127,8 @@ export async function describeRecipe(
   target: ReviewTarget,
 ) {
   const recipe = await loadVersion(prisma, target)
-  const computed = computedSchema.parse(recipe.computed)
-  const nutrition = computed.nutrition
+  const computed = computedSchema.safeParse(recipe.computed)
+  const nutrition = computed.success ? computed.data.nutrition : null
   const title = recipe.translations[0]?.title ?? recipe.recipe.slug
   const lines = [
     `${title} (${recipe.recipe.slug} version ${recipe.version}, ${recipe.status})`,
@@ -118,7 +137,9 @@ export async function describeRecipe(
     `time: ${recipe.totalMinutes} min total, ${recipe.activeMinutes} min active, ${recipe.unattendedMinutes} min unattended`,
     nutrition
       ? `per serving: ${perServing(nutrition.perServing.kcal, 'kcal')}, protein ${perServing(nutrition.perServing.proteinG, 'g')}, fat ${perServing(nutrition.perServing.fatG, 'g')}, carbs ${perServing(nutrition.perServing.carbsG, 'g')}; missing nutrient data: ${nutrition.missing.length}`
-      : 'per serving: no nutrition result',
+      : computed.success
+        ? 'per serving: no nutrition result'
+        : 'per serving: the stored result is unreadable',
     `contains: ${listOf(recipe.containsAllergens)}`,
     `may contain: ${listOf(recipe.mayContainAllergens)}`,
     `possible (unverified composition): ${listOf(recipe.possibleAllergens)}`,
@@ -126,10 +147,13 @@ export async function describeRecipe(
     `leftovers: ${recipe.leftovers === null ? 'none' : JSON.stringify(recipe.leftovers)}`,
     'ingredients:',
     ...recipe.ingredients.map(
-      ({ localId, grams, form, required, foodItem }) => {
-        const estimated = foodItem.sourceDescription.startsWith(ESTIMATE_PREFIX)
-        return `  ${localId}: ${grams.toString()} g ${form} ${foodItem.foodKey} r${foodItem.revision} [${foodItem.status}]${required ? '' : ' optional'}${estimated ? ' ESTIMATE FROM A SIMILAR PRODUCT' : ''}${foodItem.allergenKnowledge === 'UNKNOWN' ? ' ALLERGENS UNKNOWN' : ''}`
-      },
+      ({ localId, grams, form, required, foodItem }) =>
+        `  ${localId}: ${grams.toString()} g ${form} ${foodLine(foodItem)}${required ? '' : ' optional'}`,
+    ),
+    'swaps:',
+    ...recipe.swaps.map(
+      ({ ratio, toFoodItem }) =>
+        `  to ${foodLine(toFoodItem)}, ratio ${ratio.toString()}`,
     ),
     'safety rules:',
     ...recipe.safetyRules.map(
@@ -160,31 +184,36 @@ export async function approveRecipe(
     }
     assertShownHash(recipe.inputHash, inputHashPrefix)
     const reviewedAt = new Date()
+    const usedFoods = [
+      ...recipe.ingredients.map(({ foodItem }) => foodItem),
+      ...recipe.swaps.map(({ toFoodItem }) => toFoodItem),
+    ]
+    const unusable = usedFoods.find(
+      ({ status }) =>
+        status !== 'DRAFT' && status !== 'REVIEWED' && status !== 'PUBLISHED',
+    )
+    if (unusable) {
+      throw new Error(
+        `Food ${unusable.foodKey}#${unusable.revision} is ${unusable.status}`,
+      )
+    }
     const draftFoods = new Map(
-      [
-        ...recipe.ingredients.map(({ foodItem }) => foodItem),
-        ...(await transaction.foodItem.findMany({
-          where: {
-            OR: recipe.swaps.map(({ toFoodKey, toFoodRevision }) => ({
-              foodKey: toFoodKey,
-              revision: toFoodRevision,
-            })),
-          },
-        })),
-      ]
+      usedFoods
         .filter(({ status }) => status === 'DRAFT')
         .map((food) => [`${food.foodKey}#${food.revision}`, food]),
     )
     for (const { foodKey, revision } of draftFoods.values()) {
-      await transaction.foodItem.update({
-        where: { foodKey_revision: { foodKey, revision } },
+      const { count } = await transaction.foodItem.updateMany({
+        where: { foodKey, revision, status: 'DRAFT' },
         data: { status: 'REVIEWED', reviewedBy: reviewer, reviewedAt },
       })
+      if (count !== 1) throw new Error('A food changed during the review')
     }
-    await transaction.recipeVersion.update({
-      where: { id: recipe.id },
+    const { count } = await transaction.recipeVersion.updateMany({
+      where: { id: recipe.id, status: 'DRAFT', inputHash: recipe.inputHash },
       data: { status: 'REVIEWED', reviewedBy: reviewer, reviewedAt },
     })
+    if (count !== 1) throw new Error('The version changed during the review')
     return {
       foodsReviewed: [...draftFoods.values()].map(
         ({ foodKey, revision }) => `${foodKey}#${revision}`,
@@ -214,10 +243,15 @@ export async function publishRecipe(
         retiredReason: 'SUPERSEDED',
       },
     })
-    await transaction.recipeVersion.update({
-      where: { id: recipe.id },
+    const { count } = await transaction.recipeVersion.updateMany({
+      where: { id: recipe.id, status: 'REVIEWED', inputHash: recipe.inputHash },
       data: { status: 'PUBLISHED' },
     })
-    return { retiredVersions: retired.map((row) => row.version) }
+    if (count !== 1) throw new Error('The version changed during publishing')
+    return {
+      retiredVersions: retired.map(
+        ({ version: retiredVersion }) => retiredVersion,
+      ),
+    }
   })
 }

@@ -138,7 +138,7 @@ export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
     command,
     slug: values.get('--slug'),
     version,
-    reviewer: values.get('--reviewer'),
+    reviewer: values.get('--reviewer')?.trim(),
     inputHashPrefix: values.get('--input-hash'),
     confirmDatabase,
     confirmHost,
@@ -149,6 +149,6 @@ export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
   }
   if (command === 'show') return parsed
   if (parsed.inputHashPrefix === undefined) throw new Error(usage)
-  if (command === 'approve' && !parsed.reviewer?.trim()) throw new Error(usage)
+  if (command === 'approve' && !parsed.reviewer) throw new Error(usage)
   return parsed
 }
