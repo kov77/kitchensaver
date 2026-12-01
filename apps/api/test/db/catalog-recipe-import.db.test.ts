@@ -396,6 +396,8 @@ describe('importing the whole committed wave of recipes', () => {
       where: { recipe: { slug: { in: recipes.map(({ slug }) => slug) } } },
     })
     expect(stored.every(({ status }) => status === 'DRAFT')).toBe(true)
-    expect(stored.filter(({ mealPrep }) => mealPrep)).toHaveLength(1)
+    expect(stored.filter(({ mealPrep }) => mealPrep)).toHaveLength(
+      recipes.filter(({ mealPrep }) => mealPrep).length,
+    )
   })
 })

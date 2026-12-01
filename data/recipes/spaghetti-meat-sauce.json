@@ -1,0 +1,265 @@
+{
+  "slug": "spaghetti-meat-sauce",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Spaghetti with Meat Sauce"
+  },
+  "summary": {
+    "en": "Spaghetti with a simple beef and tomato sauce with carrot and onion."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PASTA",
+    "flavorBase": "italian-tomato-herb",
+    "culinaryFamily": "spaghetti-meat-sauce"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "sauce"
+    },
+    {
+      "key": "pasta"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "beef",
+      "food": {
+        "key": "food:beef-ground",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "tomatoes",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "sauce",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": false,
+      "component": "sauce"
+    },
+    {
+      "id": "spaghetti",
+      "food": {
+        "key": "food:spaghetti",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "pasta"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "carrot", "garlic"],
+      "text": {
+        "en": "Finely chop the onion and the carrot and mince the garlic. Do the vegetables before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["pot", "burner", "food-thermometer"],
+      "ingredients": ["oil", "beef", "onion", "carrot"],
+      "text": {
+        "en": "Heat the oil in a large pot over medium-high heat. Cook the beef with the onion and the carrot, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and the spoon that touched the raw beef afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["garlic", "tomatoes"],
+      "text": {
+        "en": "Stir in the garlic and the tomatoes with their liquid and bring the sauce to a simmer."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 18,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the heat down and simmer the sauce, partly covered, until it thickens."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring a large pot of salted water to a boil."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s5"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["spaghetti"],
+      "text": {
+        "en": "Add the spaghetti and cook it until tender, following the package directions."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4", "s6"],
+      "uses": ["pasta-pot", "colander"],
+      "ingredients": ["spaghetti", "parmesan"],
+      "text": {
+        "en": "Drain the spaghetti, toss it with the sauce and serve with the grated parmesan."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}
