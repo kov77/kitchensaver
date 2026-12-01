@@ -1,0 +1,295 @@
+{
+  "slug": "chicken-burrito-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken Burrito Bowls"
+  },
+  "summary": {
+    "en": "Rice bowls with spiced chicken, black beans, corn, salsa, avocado and lime."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "BOWL",
+    "flavorBase": "mexican-chili-lime",
+    "culinaryFamily": "burrito-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "rice"
+    },
+    {
+      "key": "chicken"
+    },
+    {
+      "key": "toppings"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "rice",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "chicken",
+      "food": {
+        "key": "food:chicken-breast",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "chili",
+      "food": {
+        "key": "food:chili-powder",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "corn",
+      "food": {
+        "key": "food:corn",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "salsa",
+      "food": {
+        "key": "food:salsa",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 67,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "toppings",
+      "display": {
+        "amount": 1,
+        "unit": "fruit"
+      }
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false,
+      "component": "toppings"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["beans", "avocado", "lime", "cilantro"],
+      "text": {
+        "en": "Drain and rinse the beans, cut the avocado into cubes, cut the lime into wedges and chop the cilantro. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["chicken", "cumin", "chili"],
+      "text": {
+        "en": "Cut the chicken into bite-size pieces and toss it with the cumin and the chili powder. Wash your hands, the knife and the board with hot soapy water afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s4"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["oil", "chicken"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium-high heat. Cook the chicken, stirring now and then, until it is browned and a food thermometer reads 165°F (74°C) in the thickest piece."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s5"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["beans", "corn"],
+      "text": {
+        "en": "Add the beans and the corn and stir until they are hot."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s6", "s2"],
+      "uses": ["bowl"],
+      "ingredients": ["salsa", "avocado", "lime", "cilantro"],
+      "text": {
+        "en": "Divide the rice into bowls and top with the chicken mixture, the salsa, the avocado, a squeeze of lime and the cilantro."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

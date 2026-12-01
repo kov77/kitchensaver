@@ -1,0 +1,226 @@
+{
+  "slug": "sheet-pan-chicken-vegetables",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sheet-Pan Chicken Thighs with Vegetables"
+  },
+  "summary": {
+    "en": "Chicken thighs roasted with potatoes, carrots and broccoli, seasoned with garlic and paprika."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "SHEET_PAN",
+    "flavorBase": "garlic-paprika",
+    "culinaryFamily": "sheet-pan-chicken"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 4,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 4,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": ["potato", "carrot", "broccoli", "garlic", "oil"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes and the carrots into small pieces, cut the broccoli into florets and mince the garlic. Do the vegetables before the raw chicken. Toss the potatoes and the carrots with half of the oil on one or two sheet pans."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["potato", "carrot"],
+      "text": {
+        "en": "Roast the potatoes and the carrots until they start to soften."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["small-bowl"],
+      "ingredients": ["chicken", "garlic", "paprika", "oil"],
+      "text": {
+        "en": "Mix the rest of the oil with the garlic and the paprika and coat the chicken thighs with it. Wash your hands, the bowl and anything that touched the raw chicken afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s3"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["chicken", "broccoli"],
+      "text": {
+        "en": "Add the chicken and the broccoli to the pans and return them to the oven."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s4"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["chicken"],
+      "text": {
+        "en": "Roast until the chicken is browned and cooked through."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["chicken"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh, then serve."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

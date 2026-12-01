@@ -1,0 +1,258 @@
+{
+  "slug": "baked-cod-tomatoes-olives",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Baked Cod with Tomatoes, Olives and Couscous"
+  },
+  "summary": {
+    "en": "Cod baked over roasted cherry tomatoes with olives, capers, garlic and lemon, served with couscous."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mediterranean",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "mediterranean-lemon-herb",
+    "culinaryFamily": "baked-cod"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "fish"
+    },
+    {
+      "key": "couscous"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "cod",
+      "food": {
+        "key": "food:cod",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "fish"
+    },
+    {
+      "id": "tomatoes",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "fish"
+    },
+    {
+      "id": "olives",
+      "food": {
+        "key": "food:olives",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "fish"
+    },
+    {
+      "id": "capers",
+      "food": {
+        "key": "food:capers",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true,
+      "component": "fish"
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 58,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "fish",
+      "display": {
+        "amount": 1,
+        "unit": "fruit"
+      }
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "fish",
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "fish"
+    },
+    {
+      "id": "couscous",
+      "food": {
+        "key": "food:couscous",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "couscous"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "baking-dish"],
+      "ingredients": ["tomatoes", "olives", "capers", "garlic", "oil"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Halve the tomatoes and the olives and mince the garlic. Toss them with the capers and the oil in a baking dish."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["oven", "baking-dish"],
+      "ingredients": ["tomatoes"],
+      "text": {
+        "en": "Roast the tomato mixture until the tomatoes start to burst."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["baking-dish"],
+      "ingredients": ["cod", "lemon"],
+      "text": {
+        "en": "Pat the cod dry, nestle it into the hot tomatoes and squeeze the lemon over it. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s3"],
+      "uses": ["oven", "baking-dish"],
+      "ingredients": ["cod"],
+      "text": {
+        "en": "Bake until the fish flakes easily."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring water to a boil in a pot."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s5"],
+      "uses": ["pot"],
+      "ingredients": ["couscous"],
+      "text": {
+        "en": "Stir the couscous into the boiling water as the package directs, cover and take it off the heat until the water is absorbed."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4", "s6"],
+      "uses": ["food-thermometer", "fork"],
+      "ingredients": ["cod", "couscous"],
+      "text": {
+        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish. Fluff the couscous with a fork and serve it with the fish and the tomatoes."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "cod",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}
