@@ -172,7 +172,7 @@
       "durationMinutes": 8,
       "after": [],
       "uses": ["cutting-board", "knife"],
-      "ingredients": ["onion", "pepper", "garlic"],
+      "ingredients": ["onion", "pepper", "garlic", "beans"],
       "text": {
         "en": "Chop the onion and the pepper and mince the garlic. Do the vegetables before the raw beef. Drain and rinse the beans."
       }
@@ -187,7 +187,7 @@
       "uses": ["pot", "burner", "food-thermometer"],
       "ingredients": ["oil", "beef", "onion", "pepper"],
       "text": {
-        "en": "Heat the oil in a large pot over medium-high heat. Cook the beef with the onion and the pepper, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and the board afterwards."
+        "en": "Heat the oil in a large pot over medium-high heat. Cook the beef with the onion and the pepper, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and the spoon that touched the raw beef afterwards."
       }
     },
     {
@@ -207,26 +207,39 @@
       "id": "s4",
       "n": 4,
       "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 25,
+      "attended": true,
+      "durationMinutes": 3,
       "after": ["s3"],
       "uses": ["pot", "burner"],
       "ingredients": ["tomatoes", "beans"],
       "text": {
-        "en": "Add the tomatoes with their liquid, the beans and a cup of water. Bring to a simmer, cover partly and cook until thick."
+        "en": "Add the tomatoes with their liquid and the beans. Add water only if the pot looks dry and bring everything to a simmer."
       }
     },
     {
       "id": "s5",
       "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the heat down, cover the pot partly and simmer until the chili is thick."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 2,
-      "after": ["s4"],
-      "uses": ["pot"],
+      "after": ["s5"],
+      "uses": ["pot", "grater"],
       "ingredients": ["cheddar"],
       "text": {
-        "en": "Taste and adjust the seasoning. Serve topped with the grated cheddar."
+        "en": "Taste and adjust the seasoning. Grate the cheddar and serve it on top."
       }
     }
   ],

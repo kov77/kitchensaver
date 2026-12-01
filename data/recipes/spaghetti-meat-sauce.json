@@ -180,20 +180,20 @@
       "uses": ["pot", "burner", "food-thermometer"],
       "ingredients": ["oil", "beef", "onion", "carrot"],
       "text": {
-        "en": "Heat the oil in a large pot over medium-high heat. Cook the beef with the onion and the carrot, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and the board afterwards."
+        "en": "Heat the oil in a large pot over medium-high heat. Cook the beef with the onion and the carrot, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and the spoon that touched the raw beef afterwards."
       }
     },
     {
       "id": "s3",
       "n": 3,
       "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 20,
+      "attended": true,
+      "durationMinutes": 2,
       "after": ["s2"],
       "uses": ["pot", "burner"],
       "ingredients": ["garlic", "tomatoes"],
       "text": {
-        "en": "Stir in the garlic and the tomatoes with their liquid. Simmer, partly covered, until the sauce thickens."
+        "en": "Stir in the garlic and the tomatoes with their liquid and bring the sauce to a simmer."
       }
     },
     {
@@ -201,12 +201,12 @@
       "n": 4,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 8,
-      "after": ["s2"],
-      "uses": ["pasta-pot", "burner"],
+      "durationMinutes": 18,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Bring a large pot of salted water to a boil."
+        "en": "Turn the heat down and simmer the sauce, partly covered, until it thickens."
       }
     },
     {
@@ -214,8 +214,21 @@
       "n": 5,
       "phase": "COOK",
       "attended": false,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring a large pot of salted water to a boil."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
       "durationMinutes": 10,
-      "after": ["s4"],
+      "after": ["s5"],
       "uses": ["pasta-pot", "burner"],
       "ingredients": ["spaghetti"],
       "text": {
@@ -223,12 +236,12 @@
       }
     },
     {
-      "id": "s6",
-      "n": 6,
+      "id": "s7",
+      "n": 7,
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 3,
-      "after": ["s3", "s5"],
+      "after": ["s4", "s6"],
       "uses": ["pasta-pot", "colander"],
       "ingredients": ["spaghetti", "parmesan"],
       "text": {

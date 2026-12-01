@@ -75,12 +75,12 @@
         "key": "food:lemon",
         "revision": 1
       },
-      "grams": 58,
+      "grams": 116,
       "form": "RAW",
       "role": "SAUCE",
       "required": true,
       "display": {
-        "amount": 1,
+        "amount": 2,
         "unit": "fruit"
       }
     },
@@ -149,7 +149,7 @@
       "uses": ["small-bowl"],
       "ingredients": ["salmon", "lemon", "garlic", "oil"],
       "text": {
-        "en": "Mix the rest of the oil with the garlic and the juice and zest of the lemon. Pat the salmon dry and brush it with the mixture. Wash your hands and the board afterwards."
+        "en": "Mix the rest of the oil with the garlic and the juice and zest of one lemon. Pat the salmon dry and brush it with the mixture. Wash your hands, the brush and the plate that held the raw fish afterwards."
       }
     },
     {
@@ -188,7 +188,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["salmon"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish, then serve with the lemon wedges."
+        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish, then serve with wedges of the second lemon."
       }
     }
   ],

@@ -7,7 +7,7 @@
     "en": "Vegetable Egg Fried Rice"
   },
   "summary": {
-    "en": "Fried rice with egg, carrot, peas and green onion. A good way to use cold cooked rice."
+    "en": "Fried rice with egg, carrot, peas and green onion. Made with rice that was cooked fresh and chilled in the refrigerator within two hours, and used within three to four days."
   },
   "mealType": "LUNCH",
   "cuisine": "Chinese",
@@ -154,9 +154,9 @@
       "durationMinutes": 6,
       "after": [],
       "uses": ["cutting-board", "knife"],
-      "ingredients": ["carrot", "garlic", "onion"],
+      "ingredients": ["carrot", "garlic", "onion", "rice"],
       "text": {
-        "en": "Dice the carrot, mince the garlic and slice the green onion. Break up any clumps of cold rice with your hands."
+        "en": "Dice the carrot, mince the garlic and slice the green onion. Use rice that was refrigerated within two hours of cooking and is no more than three to four days old; throw away rice that was left out. Break up any clumps of cold rice with your hands."
       }
     },
     {
