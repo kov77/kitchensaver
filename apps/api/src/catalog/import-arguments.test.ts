@@ -4,6 +4,7 @@ import {
   databaseNameOf,
   hostOf,
   parseImportArguments,
+  parseRecipeImportArguments,
 } from './import-arguments.js'
 
 const complete = [
@@ -65,5 +66,37 @@ describe('the target of a connection address', () => {
   it('returns the host and port without the credentials', () => {
     expect(hostOf(url)).toBe('db.example.com:6543')
     expect(hostOf(url)).not.toContain('secret')
+  })
+})
+
+describe('parseRecipeImportArguments', () => {
+  const recipeArguments = [
+    '--foods',
+    'foods.json',
+    '--recipes',
+    'recipes',
+    '--confirm-database',
+    'dev',
+    '--confirm-host',
+    'localhost:5432',
+  ]
+
+  it('reads the foods file, the recipe folder and the confirmations', () => {
+    expect(parseRecipeImportArguments(recipeArguments)).toEqual({
+      foodsFile: 'foods.json',
+      recipesDirectory: 'recipes',
+      confirmDatabase: 'dev',
+      confirmHost: 'localhost:5432',
+    })
+  })
+
+  it.each([
+    [[]],
+    [recipeArguments.slice(2)],
+    [recipeArguments.slice(0, 6)],
+    [[...recipeArguments, '--update-drafts']],
+    [[...recipeArguments, '--recipes', 'other']],
+  ])('rejects %j', (argv) => {
+    expect(() => parseRecipeImportArguments(argv)).toThrow('Usage')
   })
 })

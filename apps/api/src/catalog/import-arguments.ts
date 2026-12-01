@@ -5,41 +5,85 @@ export interface ImportArguments {
   updateDrafts: boolean
 }
 
-const VALUE_OPTIONS = ['--file', '--confirm-database', '--confirm-host']
-const FLAG_OPTIONS = ['--update-drafts']
-const USAGE =
-  'Usage: --file <path> --confirm-database <name> --confirm-host <host[:port]> [--update-drafts]'
+const CONFIRMATION_OPTIONS = ['--confirm-database', '--confirm-host']
+const CONFIRMATION_USAGE =
+  '--confirm-database <name> --confirm-host <host[:port]>'
 
-export function parseImportArguments(argv: readonly string[]): ImportArguments {
+interface OptionSpecification {
+  valueOptions: readonly string[]
+  flagOptions: readonly string[]
+  usage: string
+}
+
+function parseOptions(
+  argv: readonly string[],
+  { valueOptions, flagOptions, usage }: OptionSpecification,
+) {
   const values = new Map<string, string>()
   const flags = new Set<string>()
   for (let index = 0; index < argv.length; index += 1) {
     const name = argv[index] ?? ''
-    if (FLAG_OPTIONS.includes(name)) {
+    if (flagOptions.includes(name)) {
       flags.add(name)
       continue
     }
     const value = argv[index + 1]
     if (
-      !VALUE_OPTIONS.includes(name) ||
+      !valueOptions.includes(name) ||
       value === undefined ||
       values.has(name)
     ) {
-      throw new Error(USAGE)
+      throw new Error(usage)
     }
     values.set(name, value)
     index += 1
   }
+  return { values, flags }
+}
+
+export function parseImportArguments(argv: readonly string[]): ImportArguments {
+  const usage = `Usage: --file <path> ${CONFIRMATION_USAGE} [--update-drafts]`
+  const { values, flags } = parseOptions(argv, {
+    valueOptions: ['--file', ...CONFIRMATION_OPTIONS],
+    flagOptions: ['--update-drafts'],
+    usage,
+  })
   const file = values.get('--file')
   const confirmDatabase = values.get('--confirm-database')
   const confirmHost = values.get('--confirm-host')
-  if (!file || !confirmDatabase || !confirmHost) throw new Error(USAGE)
+  if (!file || !confirmDatabase || !confirmHost) throw new Error(usage)
   return {
     file,
     confirmDatabase,
     confirmHost,
     updateDrafts: flags.has('--update-drafts'),
   }
+}
+
+export interface RecipeImportArguments {
+  foodsFile: string
+  recipesDirectory: string
+  confirmDatabase: string
+  confirmHost: string
+}
+
+export function parseRecipeImportArguments(
+  argv: readonly string[],
+): RecipeImportArguments {
+  const usage = `Usage: --foods <path> --recipes <directory> ${CONFIRMATION_USAGE}`
+  const { values } = parseOptions(argv, {
+    valueOptions: ['--foods', '--recipes', ...CONFIRMATION_OPTIONS],
+    flagOptions: [],
+    usage,
+  })
+  const foodsFile = values.get('--foods')
+  const recipesDirectory = values.get('--recipes')
+  const confirmDatabase = values.get('--confirm-database')
+  const confirmHost = values.get('--confirm-host')
+  if (!foodsFile || !recipesDirectory || !confirmDatabase || !confirmHost) {
+    throw new Error(usage)
+  }
+  return { foodsFile, recipesDirectory, confirmDatabase, confirmHost }
 }
 
 export function databaseNameOf(connectionUrl: string) {
