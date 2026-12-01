@@ -76,12 +76,16 @@ function checkIngredient(
   }
 
   if (allergenMetadata.status === 'UNKNOWN') {
-    const possibleCodes = new Set(
-      allergenMetadata.possibleAllergens.map(({ code }) => code),
-    )
     for (const { allergenCode } of allergies) {
-      if (possibleCodes.has(allergenCode)) {
-        reasons.push({ code: 'ALLERGEN_POSSIBLE', ingredientId, allergenCode })
+      for (const { code, basis } of allergenMetadata.possibleAllergens) {
+        if (code === allergenCode) {
+          reasons.push({
+            code: 'ALLERGEN_POSSIBLE',
+            ingredientId,
+            allergenCode,
+            basis,
+          })
+        }
       }
     }
     if (allergies.length > 0 || exclusions.length > 0) {

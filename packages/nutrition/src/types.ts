@@ -93,6 +93,7 @@ export interface CheckReason {
   code: CheckReasonCode
   ingredientId?: string
   allergenCode?: AllergenCode
+  basis?: PossibleAllergenBasis
   otherPersonId?: string
 }
 

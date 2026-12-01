@@ -198,6 +198,252 @@ describe('isEligibleForAutoPlan', () => {
   })
 })
 
+describe('the basis of a possible allergen', () => {
+  const soyAllergy: PersonRestrictions = {
+    allergyStatus: 'HAS_ALLERGIES',
+    allergies: [{ allergenCode: 'SOY', label: '' }],
+    exclusions: [],
+  }
+
+  test.each(POSSIBLE_ALLERGEN_BASES)(
+    'is passed on with the ingredient and the allergen for %s',
+    (basis) => {
+      const result = checkIngredientsForPerson(
+        [
+          toIngredient('rice'),
+          {
+            id: 'brand-sauce',
+            names: ['brand sauce'],
+            allergenMetadata: {
+              status: 'UNKNOWN',
+              reason: 'BRAND_DEPENDENT',
+              possibleAllergens: [{ code: 'SOY', basis }],
+            },
+          },
+        ],
+        soyAllergy,
+      )
+
+      expect(result.verdict).toBe('NEEDS_VERIFICATION')
+      expect(result.reasons).toEqual([
+        {
+          code: 'ALLERGEN_POSSIBLE',
+          ingredientId: 'brand-sauce',
+          allergenCode: 'SOY',
+          basis,
+        },
+        {
+          code: 'INGREDIENT_COMPOSITION_UNVERIFIED',
+          ingredientId: 'brand-sauce',
+        },
+      ])
+    },
+  )
+
+  test('keeps every basis when the same allergen is listed with two bases', () => {
+    const result = checkIngredientsForPerson(
+      [
+        {
+          id: 'brand-sauce',
+          names: ['brand sauce'],
+          allergenMetadata: {
+            status: 'UNKNOWN',
+            reason: 'BRAND_DEPENDENT',
+            possibleAllergens: [
+              { code: 'SOY', basis: 'TYPICAL_FORMULATION' },
+              { code: 'SOY', basis: 'INGREDIENT_NAME' },
+            ],
+          },
+        },
+      ],
+      soyAllergy,
+    )
+
+    expect(
+      result.reasons
+        .filter(({ code }) => code === 'ALLERGEN_POSSIBLE')
+        .map(({ basis }) => basis),
+    ).toEqual(['TYPICAL_FORMULATION', 'INGREDIENT_NAME'])
+  })
+
+  test('names the ingredient that caused each warning', () => {
+    const result = checkIngredientsForPerson(
+      [
+        possiblyContaining('first-sauce', 'SOY'),
+        possiblyContaining('second-sauce', 'SOY'),
+      ],
+      soyAllergy,
+    )
+
+    expect(
+      result.reasons
+        .filter(({ code }) => code === 'ALLERGEN_POSSIBLE')
+        .map(({ ingredientId }) => ingredientId),
+    ).toEqual(['first-sauce', 'second-sauce'])
+  })
+
+  test('is absent from confirmed allergen reasons', () => {
+    const result = checkIngredientsForPerson([toIngredient('peanutButter')], {
+      allergyStatus: 'HAS_ALLERGIES',
+      allergies: [{ allergenCode: 'PEANUT', label: '' }],
+      exclusions: [],
+    })
+
+    expect(result.reasons).toEqual([
+      {
+        code: 'ALLERGEN_PRESENT',
+        ingredientId: 'peanut-butter',
+        allergenCode: 'PEANUT',
+      },
+    ])
+    expect(result.reasons[0]).not.toHaveProperty('basis')
+  })
+
+  test('an allergen missing from the possible list gives no possible reason and still needs verification', () => {
+    const result = checkIngredientsForPerson(
+      [possiblyContaining('brand-sauce', 'SOY')],
+      {
+        allergyStatus: 'HAS_ALLERGIES',
+        allergies: [{ allergenCode: 'PEANUT', label: '' }],
+        exclusions: [],
+      },
+    )
+
+    expect(result.verdict).toBe('NEEDS_VERIFICATION')
+    expect(result.reasons.map(({ code }) => code)).toEqual([
+      'INGREDIENT_COMPOSITION_UNVERIFIED',
+    ])
+  })
+
+  test('a possible allergen always needs verification and carries its basis', () => {
+    fastCheck.assert(
+      fastCheck.property(
+        allergenCodeArbitrary,
+        fastCheck.constantFrom(...POSSIBLE_ALLERGEN_BASES),
+        (allergenCode, basis) => {
+          const result = checkIngredientsForPerson(
+            [
+              {
+                id: 'brand-sauce',
+                names: ['brand sauce'],
+                allergenMetadata: {
+                  status: 'UNKNOWN',
+                  reason: 'DATA_GAP',
+                  possibleAllergens: [{ code: allergenCode, basis }],
+                },
+              },
+            ],
+            {
+              allergyStatus: 'HAS_ALLERGIES',
+              allergies: [{ allergenCode, label: '' }],
+              exclusions: [],
+            },
+          )
+          return (
+            result.verdict === 'NEEDS_VERIFICATION' &&
+            result.reasons.some(
+              (reason) =>
+                reason.code === 'ALLERGEN_POSSIBLE' && reason.basis === basis,
+            )
+          )
+        },
+      ),
+    )
+  })
+})
+
+describe('the chosen variant of a recipe', () => {
+  const severity = { NO_KNOWN_CONFLICT: 0, NEEDS_VERIFICATION: 1, BLOCKED: 2 }
+
+  function severityOf(
+    ingredients: CheckedIngredient[],
+    restrictions: PersonRestrictions,
+  ) {
+    return severity[
+      checkIngredientsForPerson(ingredients, restrictions).verdict
+    ]
+  }
+
+  const peanutAllergy: PersonRestrictions = {
+    allergyStatus: 'HAS_ALLERGIES',
+    allergies: [{ allergenCode: 'PEANUT', label: '' }],
+    exclusions: [],
+  }
+
+  test('an allergenic optional ingredient blocks only while it is part of the variant', () => {
+    const base = [toIngredient('rice'), toIngredient('chicken')]
+    const withOptional = [...base, toIngredient('peanutButter')]
+
+    expect(checkIngredientsForPerson(withOptional, peanutAllergy).verdict).toBe(
+      'BLOCKED',
+    )
+    expect(checkIngredientsForPerson(base, peanutAllergy).verdict).toBe(
+      'NO_KNOWN_CONFLICT',
+    )
+  })
+
+  test('a swapped-in allergenic food blocks a recipe that was fine before the swap', () => {
+    const before = [toIngredient('rice'), toIngredient('chicken')]
+    const afterSwap = [toIngredient('rice'), toIngredient('peanutButter')]
+
+    expect(checkIngredientsForPerson(before, peanutAllergy).verdict).toBe(
+      'NO_KNOWN_CONFLICT',
+    )
+    expect(checkIngredientsForPerson(afterSwap, peanutAllergy).verdict).toBe(
+      'BLOCKED',
+    )
+  })
+
+  test('a swapped-in food of unknown composition needs verification', () => {
+    const afterSwap = [toIngredient('rice'), toIngredient('mysterySauce')]
+
+    expect(checkIngredientsForPerson(afterSwap, peanutAllergy).verdict).toBe(
+      'NEEDS_VERIFICATION',
+    )
+  })
+
+  test('adding an ingredient never improves the verdict', () => {
+    fastCheck.assert(
+      fastCheck.property(
+        fastCheck.array(anyIngredientArbitrary, { minLength: 1, maxLength: 4 }),
+        anyIngredientArbitrary,
+        allergiesArbitrary(1),
+        (variant, added, allergies) => {
+          const restrictions: PersonRestrictions = {
+            allergyStatus: 'HAS_ALLERGIES',
+            allergies,
+            exclusions: [],
+          }
+          return (
+            severityOf([...variant, added], restrictions) >=
+            severityOf(variant, restrictions)
+          )
+        },
+      ),
+    )
+  })
+
+  test('the verdict does not depend on the order of the variant', () => {
+    fastCheck.assert(
+      fastCheck.property(
+        fastCheck.array(anyIngredientArbitrary, { minLength: 1, maxLength: 5 }),
+        allergiesArbitrary(1),
+        (variant, allergies) => {
+          const restrictions: PersonRestrictions = {
+            allergyStatus: 'HAS_ALLERGIES',
+            allergies,
+            exclusions: [],
+          }
+          return (
+            severityOf(variant, restrictions) ===
+            severityOf([...variant].reverse(), restrictions)
+          )
+        },
+      ),
+    )
+  })
+})
+
 describe('checkIngredientsForPerson', () => {
   const rice = toIngredient('rice')
 
