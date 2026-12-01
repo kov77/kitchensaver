@@ -154,6 +154,14 @@ function differingFields(stored: Comparable, wanted: Comparable) {
   return fields
 }
 
+type StoredFoodItem = Prisma.FoodItemGetPayload<{
+  include: { unitWeights: true }
+}>
+
+function idOf({ key, revision }: { key: string; revision: number }) {
+  return `${key}#${revision}`
+}
+
 export async function importFoods(
   prisma: PrismaClient,
   records: readonly FoodRecord[],
@@ -168,83 +176,90 @@ export async function importFoods(
         changedDrafts: [],
         conflicts: [],
       }
+      const stored = new Map(
+        (
+          await transaction.foodItem.findMany({
+            where: {
+              OR: records.map(({ key, revision }) => ({
+                foodKey: key,
+                revision,
+              })),
+            },
+            include: { unitWeights: true },
+          })
+        ).map((item) => [
+          idOf({ key: item.foodKey, revision: item.revision }),
+          item,
+        ]),
+      )
+      await transaction.food.createMany({
+        data: records.map(({ key }) => ({ key })),
+        skipDuplicates: true,
+      })
+      const created: FoodRecord[] = []
+      const aliased: FoodRecord[] = []
       for (const record of records) {
         const { key, revision } = record
-        await transaction.food.upsert({
-          where: { key },
-          create: { key },
-          update: {},
-        })
-        const existing = await transaction.foodItem.findUnique({
-          where: { foodKey_revision: { foodKey: key, revision } },
-        })
-        const columns = toFoodItemColumns(record)
+        const existing = stored.get(idOf(record))
         if (!existing) {
-          await transaction.foodItem.create({
-            data: { foodKey: key, revision, status: 'DRAFT', ...columns },
+          created.push(record)
+          aliased.push(record)
+          continue
+        }
+        const fields = differingFields(
+          storedComparable(existing, record),
+          comparable(record),
+        )
+        if (fields.length === 0) {
+          report.unchanged.push(key)
+        } else if (existing.status !== 'DRAFT') {
+          report.conflicts.push({ key, revision, status: existing.status })
+          continue
+        } else if (!updateDrafts) {
+          report.changedDrafts.push({ key, revision, fields })
+        } else {
+          await transaction.foodItem.update({
+            where: { foodKey_revision: { foodKey: key, revision } },
+            data: toFoodItemColumns(record),
+          })
+          await transaction.foodUnitWeight.deleteMany({
+            where: { foodKey: key, foodRevision: revision },
           })
           await transaction.foodUnitWeight.createMany({
             data: toUnitWeights(record),
           })
-          report.created.push(key)
-        } else {
-          const fields = differingFields(
-            await storedComparable(transaction, record),
-            comparable(record),
-          )
-          if (fields.length === 0) {
-            report.unchanged.push(key)
-          } else if (existing.status !== 'DRAFT') {
-            report.conflicts.push({ key, revision, status: existing.status })
-            continue
-          } else if (!updateDrafts) {
-            report.changedDrafts.push({ key, revision, fields })
-          } else {
-            await transaction.foodItem.update({
-              where: { foodKey_revision: { foodKey: key, revision } },
-              data: columns,
-            })
-            await transaction.foodUnitWeight.deleteMany({
-              where: { foodKey: key, foodRevision: revision },
-            })
-            await transaction.foodUnitWeight.createMany({
-              data: toUnitWeights(record),
-            })
-            report.updated.push(key)
-          }
+          report.updated.push(key)
         }
-        await transaction.foodAlias.upsert({
-          where: {
-            language_normalizedKey_foodKey: {
-              language: 'en',
-              normalizedKey: normalizeName(record.name.en),
-              foodKey: key,
-            },
-          },
-          create: {
-            foodKey: key,
-            language: 'en',
-            term: record.name.en,
-            normalizedKey: normalizeName(record.name.en),
-          },
-          update: {},
-        })
+        aliased.push(record)
       }
+      await transaction.foodItem.createMany({
+        data: created.map((record) => ({
+          foodKey: record.key,
+          revision: record.revision,
+          status: 'DRAFT' as const,
+          ...toFoodItemColumns(record),
+        })),
+      })
+      await transaction.foodUnitWeight.createMany({
+        data: created.flatMap(toUnitWeights),
+      })
+      report.created.push(...created.map(({ key }) => key))
+      await transaction.foodAlias.createMany({
+        data: aliased.map(({ key, name }) => ({
+          foodKey: key,
+          language: 'en',
+          term: name.en,
+          normalizedKey: normalizeName(name.en),
+        })),
+        skipDuplicates: true,
+      })
       return report
     },
     { timeout: IMPORT_TIMEOUT_MILLISECONDS },
   )
 }
 
-async function storedComparable(
-  transaction: Prisma.TransactionClient,
-  record: FoodRecord,
-): Promise<Comparable> {
-  const { key, revision } = record
-  const row = await transaction.foodItem.findUniqueOrThrow({
-    where: { foodKey_revision: { foodKey: key, revision } },
-    include: { unitWeights: true },
-  })
+function storedComparable(row: StoredFoodItem, record: FoodRecord): Comparable {
   const { unitWeights, ...stored } = row
   const wanted = Object.keys(toFoodItemColumns(record))
   const picked = Object.fromEntries(

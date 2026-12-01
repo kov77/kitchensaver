@@ -3,7 +3,7 @@ import type { FoodRecord } from './food-record.schema.js'
 import type { RecipeRecord } from './recipe-record.schema.js'
 import { validateRecipe, type RecipeValidation } from './recipe-validation.js'
 
-const IMPORT_TIMEOUT_MILLISECONDS = 120_000
+const IMPORT_TIMEOUT_MILLISECONDS = 600_000
 
 export interface RecipeImportReport {
   created: string[]
