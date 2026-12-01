@@ -1,0 +1,265 @@
+{
+  "slug": "spinach-ricotta-lasagna",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Spinach Ricotta Lasagna"
+  },
+  "summary": {
+    "en": "Layers of lasagna noodles, spinach ricotta filling, tomato sauce and mozzarella."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 3,
+  "servings": {
+    "base": 6,
+    "min": 2,
+    "max": 10
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "CASSEROLE",
+    "flavorBase": "italian-tomato-cheese",
+    "culinaryFamily": "spinach-lasagna"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "EGG_CASSEROLE",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "lasagna",
+      "food": {
+        "key": "food:lasagna",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "ricotta",
+      "food": {
+        "key": "food:ricotta",
+        "revision": 1
+      },
+      "grams": 450,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mozzarella",
+      "food": {
+        "key": "food:mozzarella",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 800,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "baking-dish"],
+      "ingredients": [
+        "spinach",
+        "garlic",
+        "mozzarella",
+        "parmesan",
+        "tomatoes-canned",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Heat the oven to 375°F (190°C). Chop the spinach, mince the garlic and grate the mozzarella and the parmesan. Stir the garlic and the oil into the tomatoes for the sauce."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["bowl", "spoon"],
+      "ingredients": ["ricotta", "egg", "spinach"],
+      "text": {
+        "en": "Mix the ricotta with the egg and the spinach. Wash your hands and the bowl afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["lasagna"],
+      "text": {
+        "en": "Boil the lasagna sheets in a large pot of salted water for about half of the time on the package, then drain and lay them flat."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2", "s3"],
+      "uses": ["baking-dish"],
+      "ingredients": [
+        "lasagna",
+        "ricotta",
+        "mozzarella",
+        "tomatoes-canned",
+        "parmesan"
+      ],
+      "text": {
+        "en": "Spread a little sauce in a baking dish, then layer noodles, ricotta mixture, sauce and mozzarella, ending with sauce, mozzarella and parmesan on top. Cover with foil."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 35,
+      "after": ["s4"],
+      "uses": ["oven", "baking-dish"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake covered for 25 minutes, then uncovered for 10 minutes until bubbling and golden."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["egg"],
+      "text": {
+        "en": "Check that a food thermometer reads 160°F (71°C) in the center, then let it stand 10 minutes before cutting. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

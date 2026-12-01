@@ -1,0 +1,281 @@
+{
+  "slug": "classic-beef-stew",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Classic Beef Stew"
+  },
+  "summary": {
+    "en": "Slow-simmered beef chuck with potatoes, carrots, celery and thyme in a rich broth."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 6,
+    "min": 2,
+    "max": 10
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BRAISE",
+    "structure": "STEW",
+    "flavorBase": "american-comfort",
+    "culinaryFamily": "beef-stew"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-chuck",
+      "food": {
+        "key": "food:beef-chuck",
+        "revision": 1
+      },
+      "grams": 700,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato-paste",
+      "food": {
+        "key": "food:tomato-paste",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "broth-beef",
+      "food": {
+        "key": "food:broth-beef",
+        "revision": 1
+      },
+      "grams": 1000,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "thyme",
+      "food": {
+        "key": "food:thyme",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "flour",
+      "food": {
+        "key": "food:flour",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["potato", "carrot", "celery", "onion"],
+      "text": {
+        "en": "Cut the potatoes and the carrots into large chunks and dice the celery and the onion. Do this before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": ["beef-chuck", "flour"],
+      "text": {
+        "en": "Cut the beef into bite-size cubes and toss them with the flour. Wash your hands, the knife and the board with hot soapy water afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["olive-oil", "beef-chuck"],
+      "text": {
+        "en": "Heat the oil in a Dutch oven over medium-high heat and brown the beef in batches."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s3"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["onion", "celery", "tomato-paste"],
+      "text": {
+        "en": "Add the onion, the celery and the tomato paste and cook for four minutes."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["broth-beef", "thyme"],
+      "text": {
+        "en": "Pour in the broth, scrape up the browned bits and bring to a boil."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 60,
+      "after": ["s5"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the heat down, cover and simmer until the beef is nearly tender."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s6"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["potato", "carrot"],
+      "text": {
+        "en": "Add the potatoes and the carrots and simmer until they are tender."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s7"],
+      "uses": ["dutch-oven", "food-thermometer"],
+      "ingredients": ["beef-chuck"],
+      "text": {
+        "en": "Check that a food thermometer reads 145°F (63°C) in a piece of beef and let the stew stand for 3 minutes before serving. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-chuck",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

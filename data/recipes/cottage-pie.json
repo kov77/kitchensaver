@@ -1,0 +1,279 @@
+{
+  "slug": "cottage-pie",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cottage Pie"
+  },
+  "summary": {
+    "en": "Ground beef with carrot, peas and onion in gravy under a mashed potato crust."
+  },
+  "mealType": "DINNER",
+  "cuisine": "European",
+  "difficulty": 3,
+  "servings": {
+    "base": 6,
+    "min": 2,
+    "max": 10
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "CASSEROLE",
+    "flavorBase": "american-comfort",
+    "culinaryFamily": "cottage-pie"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-ground",
+      "food": {
+        "key": "food:beef-ground",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 900,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "peas",
+      "food": {
+        "key": "food:peas",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "milk",
+      "food": {
+        "key": "food:milk",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "tomato-paste",
+      "food": {
+        "key": "food:tomato-paste",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "broth-beef",
+      "food": {
+        "key": "food:broth-beef",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "flour",
+      "food": {
+        "key": "food:flour",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["potato", "carrot", "onion"],
+      "text": {
+        "en": "Heat the oven to 400°F (200°C). Peel and cut the potatoes into chunks and dice the carrot and the onion. Do this before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["potato"],
+      "text": {
+        "en": "Cover the potatoes with water in a pot, bring to a boil and cook until tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["olive-oil", "beef-ground", "onion", "carrot"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium-high heat. Cook the beef with the onion and the carrot, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and anything that touched the raw beef afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["flour", "tomato-paste", "broth-beef", "peas"],
+      "text": {
+        "en": "Stir in the flour and the tomato paste, then the broth and the peas, and simmer until the gravy thickens."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["pot", "masher", "baking-dish"],
+      "ingredients": ["potato", "butter", "milk"],
+      "text": {
+        "en": "Drain the potatoes and mash them with the butter and the milk. Spread the beef mixture in a baking dish and top it with the potatoes."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s4", "s5"],
+      "uses": ["oven", "baking-dish"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake until the top is golden and the filling is bubbling."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s6"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["beef-ground"],
+      "text": {
+        "en": "Check that a food thermometer reads 160°F (71°C) in the filling. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

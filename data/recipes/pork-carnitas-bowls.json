@@ -1,0 +1,340 @@
+{
+  "slug": "pork-carnitas-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Pork Carnitas Bowls"
+  },
+  "summary": {
+    "en": "Slow-braised orange and cumin pork shoulder served over rice with black beans, cilantro and lime."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 6,
+    "min": 2,
+    "max": 10
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BRAISE",
+    "structure": "BOWL",
+    "flavorBase": "mexican-citrus-cumin",
+    "culinaryFamily": "carnitas"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "pork"
+    },
+    {
+      "key": "rice"
+    },
+    {
+      "key": "toppings"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "pork-shoulder",
+      "food": {
+        "key": "food:pork-shoulder",
+        "revision": 1
+      },
+      "grams": 900,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "pork"
+    },
+    {
+      "id": "orange",
+      "food": {
+        "key": "food:orange",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "pork"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "pork"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "pork",
+      "display": {
+        "amount": 4,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "pork"
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "pork"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 360,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "tortilla-corn",
+      "food": {
+        "key": "food:tortilla-corn",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "toppings"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "onion",
+        "garlic",
+        "orange",
+        "lime",
+        "cilantro",
+        "black-beans"
+      ],
+      "text": {
+        "en": "Chop the onion, mince the garlic, juice the orange and the lime, chop the cilantro and drain and rinse the beans. Do this before the raw pork."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["dutch-oven"],
+      "ingredients": [
+        "pork-shoulder",
+        "orange",
+        "onion",
+        "garlic",
+        "cumin",
+        "oregano"
+      ],
+      "text": {
+        "en": "Cut the pork into large chunks and put it in a Dutch oven with the orange juice, the onion, the garlic, the cumin and the oregano. Wash your hands, the knife and the board afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 90,
+      "after": ["s2"],
+      "uses": ["dutch-oven", "oven"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover and cook in a 325°F (165°C) oven, or on the stove over low heat, until the pork is very tender."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["dutch-oven", "food-thermometer", "fork"],
+      "ingredients": ["pork-shoulder"],
+      "text": {
+        "en": "Check that a food thermometer reads 145°F (63°C) in the pork, shred it with two forks and let it rest for 3 minutes in its juices."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s6"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["black-beans"],
+      "text": {
+        "en": "Warm the beans in a small pot."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5", "s7"],
+      "uses": ["bowl"],
+      "ingredients": [
+        "rice-white-raw",
+        "pork-shoulder",
+        "black-beans",
+        "tortilla-corn",
+        "lime",
+        "cilantro"
+      ],
+      "text": {
+        "en": "Divide the rice among bowls and top with the pork, the beans, the warm tortillas, the lime juice and the cilantro. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-shoulder",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "slug": "herb-roasted-pork-tenderloin",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Herb-Roasted Pork Tenderloin"
+  },
+  "summary": {
+    "en": "Pork tenderloin with mustard, garlic and rosemary, roasted with potatoes and green beans."
+  },
+  "mealType": "DINNER",
+  "cuisine": "European",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "PLATE",
+    "flavorBase": "herb-mustard",
+    "culinaryFamily": "roast-pork"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "pork-tenderloin",
+      "food": {
+        "key": "food:pork-tenderloin",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-beans",
+      "food": {
+        "key": "food:green-beans",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "rosemary",
+      "food": {
+        "key": "food:rosemary",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": [
+        "potato",
+        "green-beans",
+        "garlic",
+        "rosemary",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into small pieces, trim the green beans, mince the garlic and chop the rosemary. Toss the potatoes with half of the oil on a sheet pan. Do this before the raw pork."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast the potatoes until they start to soften."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["small-bowl"],
+      "ingredients": [
+        "pork-tenderloin",
+        "mustard-dijon",
+        "garlic",
+        "rosemary",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Mix the mustard, the garlic, the rosemary and half of the remaining oil and rub it over the pork. Wash your hands and the bowl afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s3"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["pork-tenderloin", "green-beans", "olive-oil"],
+      "text": {
+        "en": "Toss the green beans with the last of the oil, add them and the pork to the pan and return it to the oven."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s4"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast until the pork is browned."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["pork-tenderloin"],
+      "text": {
+        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the pork."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s6"],
+      "uses": ["cutting-board"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the pork rest for 3 minutes before slicing it, then serve with the vegetables."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-tenderloin",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

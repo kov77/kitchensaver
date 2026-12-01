@@ -1,0 +1,252 @@
+{
+  "slug": "steak-fajitas",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Steak Fajitas"
+  },
+  "summary": {
+    "en": "Seared flank steak with peppers and onion, lime, chili and cumin in flour tortillas."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "TACO",
+    "flavorBase": "mexican-chili-lime",
+    "culinaryFamily": "fajitas"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-flank",
+      "food": {
+        "key": "food:beef-flank",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "chili-powder",
+      "food": {
+        "key": "food:chili-powder",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    },
+    {
+      "id": "salsa",
+      "food": {
+        "key": "food:salsa",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["bell-pepper", "onion", "lime", "avocado"],
+      "text": {
+        "en": "Slice the peppers and the onion into strips, juice the lime and slice the avocado if you are using it. Do this before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": ["beef-flank", "chili-powder", "cumin", "lime"],
+      "text": {
+        "en": "Rub the steak with the chili powder, the cumin and half of the lime juice. Wash your hands and the bowl afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["veg-oil", "bell-pepper", "onion"],
+      "text": {
+        "en": "Heat half of the oil in a large skillet over high heat and cook the peppers and the onion until they are charred in spots. Move them to a plate."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2", "s3"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["veg-oil", "beef-flank"],
+      "text": {
+        "en": "Heat the rest of the oil in the skillet and sear the steak for about four minutes per side until a food thermometer reads 145°F (63°C) in the thickest part."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["cutting-board"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the steak rest for 3 minutes, then slice it thinly against the grain."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s5"],
+      "uses": ["plate"],
+      "ingredients": [
+        "tortilla-flour",
+        "beef-flank",
+        "bell-pepper",
+        "onion",
+        "lime",
+        "avocado",
+        "salsa"
+      ],
+      "text": {
+        "en": "Warm the tortillas and serve them with the steak, the vegetables, the remaining lime juice, the avocado and the salsa."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-flank",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

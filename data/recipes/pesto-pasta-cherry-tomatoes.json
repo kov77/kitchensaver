@@ -1,0 +1,155 @@
+{
+  "slug": "pesto-pasta-cherry-tomatoes",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Pesto Pasta with Cherry Tomatoes"
+  },
+  "summary": {
+    "en": "Rotini tossed with basil pesto, cherry tomatoes and fresh mozzarella."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 1,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "PASTA",
+    "flavorBase": "basil-pesto",
+    "culinaryFamily": "pesto-pasta"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_SALAD",
+    "fridgeDays": 3,
+    "freezerMonths": null,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rotini",
+      "food": {
+        "key": "food:rotini",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pesto",
+      "food": {
+        "key": "food:pesto",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "mozzarella",
+      "food": {
+        "key": "food:mozzarella",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 11,
+      "after": [],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["rotini"],
+      "text": {
+        "en": "Cook the rotini in a large pot of salted boiling water as the package directs. Save a half cup of the cooking water, then drain."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["cherry-tomato", "mozzarella"],
+      "text": {
+        "en": "Halve the cherry tomatoes and cut the mozzarella into small cubes."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1", "s2"],
+      "uses": ["pasta-pot"],
+      "ingredients": [
+        "rotini",
+        "pesto",
+        "cherry-tomato",
+        "mozzarella",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Toss the hot pasta with the pesto and a splash of the cooking water, then fold in the tomatoes and the mozzarella and add the oil if you are using it. Keep leftovers refrigerated."
+      }
+    }
+  ],
+  "safety": []
+}

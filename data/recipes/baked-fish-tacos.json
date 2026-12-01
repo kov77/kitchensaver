@@ -1,0 +1,226 @@
+{
+  "slug": "baked-fish-tacos",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Baked Fish Tacos"
+  },
+  "summary": {
+    "en": "Baked cod with chili powder in corn tortillas with cabbage slaw, lime and Greek yogurt crema."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "TACO",
+    "flavorBase": "mexican-chili-lime",
+    "culinaryFamily": "fish-tacos"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cod",
+      "food": {
+        "key": "food:cod",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tortilla-corn",
+      "food": {
+        "key": "food:tortilla-corn",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cabbage",
+      "food": {
+        "key": "food:cabbage",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "chili-powder",
+      "food": {
+        "key": "food:chili-powder",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 70,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    },
+    {
+      "id": "breadcrumbs",
+      "food": {
+        "key": "food:breadcrumbs",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SIDE",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "baking-sheet"],
+      "ingredients": ["cabbage", "cilantro", "lime", "yogurt-greek", "avocado"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Shred the cabbage and toss it with the cilantro and half of the lime juice. Stir the rest of the lime juice into the yogurt. Slice the avocado if you are using it. Do this before the raw fish."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["baking-sheet"],
+      "ingredients": ["cod", "chili-powder", "breadcrumbs"],
+      "text": {
+        "en": "Pat the cod dry, rub it with the chili powder and, if you are using them, press the breadcrumbs onto the top. Put it on a baking sheet. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s2"],
+      "uses": ["oven", "baking-sheet"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake until the fish flakes easily."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["cod"],
+      "text": {
+        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1", "s4"],
+      "uses": ["plate"],
+      "ingredients": [
+        "tortilla-corn",
+        "cod",
+        "cabbage",
+        "yogurt-greek",
+        "avocado"
+      ],
+      "text": {
+        "en": "Warm the tortillas, break the fish into pieces and fill the tortillas with the fish, the slaw, the crema and the avocado."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "cod",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

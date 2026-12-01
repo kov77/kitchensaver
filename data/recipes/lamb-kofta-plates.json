@@ -1,0 +1,241 @@
+{
+  "slug": "lamb-kofta-plates",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lamb Kofta Plates"
+  },
+  "summary": {
+    "en": "Spiced ground lamb patties with onion, garlic and parsley, served with pita, cucumber, tomato and yogurt."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mediterranean",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "PLATE",
+    "flavorBase": "mediterranean-warm-spice",
+    "culinaryFamily": "lamb-kofta"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "lamb-ground",
+      "food": {
+        "key": "food:lamb-ground",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "pita",
+      "food": {
+        "key": "food:pita",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "onion",
+        "garlic",
+        "parsley",
+        "cucumber",
+        "tomato",
+        "lemon",
+        "yogurt-greek"
+      ],
+      "text": {
+        "en": "Grate the onion, mince the garlic, chop the parsley, dice the cucumber and the tomato and stir the lemon juice into the yogurt. Do this before the raw lamb."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": ["lamb-ground", "onion", "garlic", "cumin", "parsley"],
+      "text": {
+        "en": "Mix the lamb with the onion, the garlic, the cumin and the parsley and shape into oval patties. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["olive-oil", "lamb-ground"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium-high heat and cook the patties for about five minutes per side until browned and a food thermometer reads 160°F (71°C) in the center."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1", "s3"],
+      "uses": ["plate"],
+      "ingredients": ["pita", "cucumber", "tomato", "yogurt-greek"],
+      "text": {
+        "en": "Serve the kofta with the warm pita, the cucumber, the tomato and the yogurt sauce."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "lamb-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

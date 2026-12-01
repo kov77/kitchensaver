@@ -1,0 +1,213 @@
+{
+  "slug": "black-bean-breakfast-burritos",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Black Bean Breakfast Burritos"
+  },
+  "summary": {
+    "en": "Flour tortillas filled with scrambled egg, black beans, cheddar, pepper and salsa."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "WRAP",
+    "flavorBase": "mexican-chili",
+    "culinaryFamily": "breakfast-burrito"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 4,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "salsa",
+      "food": {
+        "key": "food:salsa",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["bell-pepper", "onion", "black-beans", "cheddar"],
+      "text": {
+        "en": "Dice the pepper and the onion, drain and rinse the beans and grate the cheddar. Do this before handling the raw eggs."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["veg-oil", "bell-pepper", "onion"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium heat and cook the pepper and the onion until soft."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["black-beans"],
+      "text": {
+        "en": "Add the beans and stir until they are hot."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["egg"],
+      "text": {
+        "en": "Beat the eggs, pour them over the vegetables and stir until they are set and a food thermometer reads 160°F (71°C). Wash your hands and the bowl afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s4"],
+      "uses": ["plate"],
+      "ingredients": ["tortilla-flour", "cheddar", "salsa"],
+      "text": {
+        "en": "Warm the tortillas, fill them with the egg mixture, the cheddar and the salsa, fold them into burritos and serve."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

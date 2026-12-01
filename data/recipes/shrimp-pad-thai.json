@@ -1,0 +1,288 @@
+{
+  "slug": "shrimp-pad-thai",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Shrimp Pad Thai"
+  },
+  "summary": {
+    "en": "Rice noodles stir-fried with shrimp, egg, bean sprouts and peanuts in a tamarind-style sauce."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Thai",
+  "difficulty": 3,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "NOODLE_DISH",
+    "flavorBase": "thai-tamarind-fish-sauce",
+    "culinaryFamily": "pad-thai"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-noodles",
+      "food": {
+        "key": "food:rice-noodles",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "shrimp",
+      "food": {
+        "key": "food:shrimp",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "bean-sprouts",
+      "food": {
+        "key": "food:bean-sprouts",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "peanuts",
+      "food": {
+        "key": "food:peanuts",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "fish-sauce",
+      "food": {
+        "key": "food:fish-sauce",
+        "revision": 1
+      },
+      "grams": 25,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "brown-sugar",
+      "food": {
+        "key": "food:brown-sugar",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-noodles"],
+      "text": {
+        "en": "Soak or boil the rice noodles as the package directs until just tender, then drain."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "small-bowl"],
+      "ingredients": [
+        "bean-sprouts",
+        "peanuts",
+        "green-onion",
+        "garlic",
+        "lime",
+        "fish-sauce",
+        "brown-sugar"
+      ],
+      "text": {
+        "en": "Chop the peanuts, slice the green onion, mince the garlic and stir the fish sauce, the sugar and the juice of half of the lime together. Cut the rest of the lime into wedges. Do this before the raw shrimp and the raw eggs."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": ["wok", "burner", "food-thermometer"],
+      "ingredients": ["veg-oil", "shrimp", "garlic"],
+      "text": {
+        "en": "Heat half of the oil in a wok over high heat and cook the shrimp with the garlic until they are pink and opaque and a food thermometer reads 145°F (63°C). Move them to a plate. Wash your hands and anything that touched the raw shrimp afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["wok", "burner", "food-thermometer"],
+      "ingredients": ["veg-oil", "egg"],
+      "text": {
+        "en": "Heat the rest of the oil, add the beaten eggs and scramble until firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1", "s4"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["rice-noodles", "fish-sauce"],
+      "text": {
+        "en": "Add the noodles and the sauce and toss until the noodles are coated and hot."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["plate"],
+      "ingredients": [
+        "shrimp",
+        "bean-sprouts",
+        "peanuts",
+        "green-onion",
+        "lime"
+      ],
+      "text": {
+        "en": "Return the shrimp, add the bean sprouts, toss for a minute and serve topped with the peanuts, the green onion and the lime wedges."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "shrimp",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    },
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

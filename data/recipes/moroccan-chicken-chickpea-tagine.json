@@ -1,0 +1,311 @@
+{
+  "slug": "moroccan-chicken-chickpea-tagine",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Moroccan Chicken and Chickpea Tagine"
+  },
+  "summary": {
+    "en": "Chicken thighs braised with chickpeas, tomatoes, carrot, dried apricots and warm spices, served with couscous."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mediterranean",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BRAISE",
+    "structure": "STEW",
+    "flavorBase": "warm-spice-apricot",
+    "culinaryFamily": "chicken-tagine"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "tagine"
+    },
+    {
+      "key": "couscous"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "apricots-dried",
+      "food": {
+        "key": "food:apricots-dried",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "DRIED",
+      "role": "SIDE",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "tagine"
+    },
+    {
+      "id": "couscous",
+      "food": {
+        "key": "food:couscous",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "couscous"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["onion", "carrot", "apricots-dried", "chickpeas"],
+      "text": {
+        "en": "Chop the onion, slice the carrot, halve the apricots and drain and rinse the chickpeas. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["olive-oil", "chicken-thigh"],
+      "text": {
+        "en": "Heat the oil in a Dutch oven over medium-high heat and brown the chicken thighs on both sides. Wash your hands and anything that touched the raw chicken afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["onion", "carrot", "cumin", "cinnamon"],
+      "text": {
+        "en": "Add the onion, the carrot, the cumin and the cinnamon and cook for five minutes."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": ["tomatoes-canned", "chickpeas", "apricots-dried"],
+      "text": {
+        "en": "Add the tomatoes with their liquid, the chickpeas and the apricots and bring to a simmer."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s4"],
+      "uses": ["dutch-oven", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover and simmer until the chicken is tender and cooked through."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["dutch-oven", "food-thermometer"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring about two and a half cups of water to a boil in a pot."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s7"],
+      "uses": ["pot"],
+      "ingredients": ["couscous"],
+      "text": {
+        "en": "Stir in the couscous, cover and take the pot off the heat until the water is absorbed, then fluff with a fork."
+      }
+    },
+    {
+      "id": "s9",
+      "n": 9,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s6", "s8"],
+      "uses": ["plate"],
+      "ingredients": [],
+      "text": {
+        "en": "Serve the tagine over the couscous. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

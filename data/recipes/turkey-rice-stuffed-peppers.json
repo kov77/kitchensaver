@@ -1,0 +1,239 @@
+{
+  "slug": "turkey-rice-stuffed-peppers",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Turkey and Rice Stuffed Peppers"
+  },
+  "summary": {
+    "en": "Bell peppers filled with ground turkey, rice, tomatoes and mozzarella and baked."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "CASSEROLE",
+    "flavorBase": "italian-tomato-herb",
+    "culinaryFamily": "stuffed-peppers"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "turkey-ground",
+      "food": {
+        "key": "food:turkey-ground",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "mozzarella",
+      "food": {
+        "key": "food:mozzarella",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "baking-dish"],
+      "ingredients": ["bell-pepper", "onion", "garlic", "mozzarella"],
+      "text": {
+        "en": "Heat the oven to 375°F (190°C). Cut the tops off the peppers and remove the seeds. Dice the onion, mince the garlic and grate the mozzarella. Do this before the raw turkey."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["olive-oil", "onion", "garlic", "turkey-ground"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium heat. Cook the onion and the garlic until soft, add the turkey and cook, breaking it up, until no pink is left and a food thermometer reads 165°F (74°C). Wash your hands and anything that touched the raw turkey afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": ["bowl"],
+      "ingredients": ["rice-white-raw", "tomatoes-canned", "turkey-ground"],
+      "text": {
+        "en": "Stir the uncooked rice and the tomatoes with their liquid into the turkey mixture."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["baking-dish"],
+      "ingredients": ["bell-pepper"],
+      "text": {
+        "en": "Fill the peppers with the mixture and stand them in a baking dish with a splash of water. Cover with foil."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 45,
+      "after": ["s4"],
+      "uses": ["oven", "baking-dish"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake covered until the rice is tender."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["oven", "baking-dish", "food-thermometer"],
+      "ingredients": ["mozzarella"],
+      "text": {
+        "en": "Scatter the mozzarella on top, bake uncovered for a few minutes until it melts and check that a food thermometer reads 165°F (74°C) in the filling. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "turkey-ground",
+      "productClass": "GROUND_POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

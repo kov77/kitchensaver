@@ -1,0 +1,155 @@
+{
+  "slug": "tuna-salad-sandwich",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tuna Salad Sandwich"
+  },
+  "summary": {
+    "en": "Canned tuna mixed with mayonnaise, celery, mustard and lemon on bread."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SANDWICH",
+    "flavorBase": "creamy-mayo",
+    "culinaryFamily": "tuna-sandwich"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tuna-canned",
+      "food": {
+        "key": "food:tuna-canned",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mayonnaise",
+      "food": {
+        "key": "food:mayonnaise",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["celery", "tuna-canned"],
+      "text": {
+        "en": "Drain the tuna and finely chop the celery."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["bowl", "fork"],
+      "ingredients": [
+        "tuna-canned",
+        "mayonnaise",
+        "celery",
+        "lemon",
+        "mustard-dijon"
+      ],
+      "text": {
+        "en": "Mix the tuna with the mayonnaise, the celery, the mustard and a squeeze of lemon."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["plate"],
+      "ingredients": ["bread", "tuna-canned"],
+      "text": {
+        "en": "Spread the tuna salad on half of the bread, close the sandwiches and cut them in half. Keep leftover tuna salad refrigerated."
+      }
+    }
+  ],
+  "safety": []
+}

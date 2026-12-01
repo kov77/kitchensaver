@@ -1,0 +1,213 @@
+{
+  "slug": "sweet-potato-sausage-hash",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sweet Potato and Sausage Hash"
+  },
+  "summary": {
+    "en": "Diced sweet potato browned with pork sausage, onion and pepper, topped with fried eggs."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "smoky-paprika",
+    "culinaryFamily": "breakfast-hash"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 450,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pork-sausage",
+      "food": {
+        "key": "food:pork-sausage",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 4,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["sweet-potato", "onion", "bell-pepper"],
+      "text": {
+        "en": "Cut the sweet potato into small cubes and dice the onion and the pepper. Do this before the raw sausage."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["olive-oil", "sweet-potato", "paprika"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium heat. Cook the sweet potato, covered, stirring now and then, until it is nearly tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["pork-sausage", "onion", "bell-pepper"],
+      "text": {
+        "en": "Push the sweet potato aside, crumble in the sausage and add the onion and the pepper. Cook, stirring, until no pink is left in the sausage and a food thermometer reads 160°F (71°C). Wash your hands and anything that touched the raw sausage."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["egg"],
+      "text": {
+        "en": "Make four wells in the hash, crack an egg into each, cover and cook until the whites and the yolks are firm and the eggs read 160°F (71°C)."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s4"],
+      "uses": ["skillet"],
+      "ingredients": [],
+      "text": {
+        "en": "Serve straight from the skillet."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-sausage",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    },
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

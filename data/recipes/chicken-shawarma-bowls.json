@@ -1,0 +1,359 @@
+{
+  "slug": "chicken-shawarma-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken Shawarma Bowls"
+  },
+  "summary": {
+    "en": "Yogurt-marinated chicken thighs with cumin, paprika, garlic and lemon over rice with cucumber, tomato and pita."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mediterranean",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "BOWL",
+    "flavorBase": "mediterranean-warm-spice",
+    "culinaryFamily": "shawarma-bowl"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "chicken"
+    },
+    {
+      "key": "rice"
+    },
+    {
+      "key": "toppings"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 58,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "pita",
+      "food": {
+        "key": "food:pita",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "toppings"
+    },
+    {
+      "id": "tahini",
+      "food": {
+        "key": "food:tahini",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": false,
+      "component": "toppings"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["cucumber", "tomato", "garlic", "lemon"],
+      "text": {
+        "en": "Dice the cucumber and the tomato, mince the garlic and juice the lemon. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": [
+        "chicken-thigh",
+        "yogurt-greek",
+        "cumin",
+        "paprika",
+        "garlic",
+        "lemon",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Mix the yogurt, the spices, the garlic, the lemon juice and the oil and coat the chicken thighs with it. Marinate for at least 30 minutes in the refrigerator. Wash your hands and anything that touched the raw chicken afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Marinate the chicken in the refrigerator."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C) and put the chicken on a sheet pan."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s6"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast until browned and cooked through."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s7"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh."
+      }
+    },
+    {
+      "id": "s9",
+      "n": 9,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s5", "s8"],
+      "uses": ["bowl"],
+      "ingredients": [
+        "rice-white-raw",
+        "chicken-thigh",
+        "cucumber",
+        "tomato",
+        "pita",
+        "tahini"
+      ],
+      "text": {
+        "en": "Slice the chicken and serve it over the rice with the cucumber, the tomato, warm pita and the tahini if you are using it. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

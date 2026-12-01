@@ -1,0 +1,206 @@
+{
+  "slug": "shrimp-scampi-linguine",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Shrimp Scampi Linguine"
+  },
+  "summary": {
+    "en": "Linguine with garlicky butter shrimp, lemon and parsley."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PASTA",
+    "flavorBase": "lemon-garlic-butter",
+    "culinaryFamily": "scampi"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "linguine",
+      "food": {
+        "key": "food:linguine",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "shrimp",
+      "food": {
+        "key": "food:shrimp",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "chili-flakes",
+      "food": {
+        "key": "food:chili-flakes",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 11,
+      "after": [],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["linguine"],
+      "text": {
+        "en": "Cook the linguine in a large pot of salted boiling water as the package directs. Save a cup of the cooking water, then drain."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["garlic", "parsley", "lemon"],
+      "text": {
+        "en": "Mince the garlic, chop the parsley and juice the lemon. Do this before the raw shrimp."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": [
+        "olive-oil",
+        "butter",
+        "shrimp",
+        "garlic",
+        "chili-flakes"
+      ],
+      "text": {
+        "en": "Melt the butter with the oil in a large skillet over medium heat. Cook the garlic for a minute, add the shrimp and cook until they are pink and opaque and a food thermometer reads 145°F (63°C). Wash your hands and anything that touched the raw shrimp afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1", "s3"],
+      "uses": ["skillet"],
+      "ingredients": ["linguine", "lemon", "parsley"],
+      "text": {
+        "en": "Toss the linguine in the skillet with the lemon juice, the parsley and a splash of the cooking water and serve."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "shrimp",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

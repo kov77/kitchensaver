@@ -1,0 +1,165 @@
+{
+  "slug": "egg-salad-lettuce-wraps",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Egg Salad Lettuce Wraps"
+  },
+  "summary": {
+    "en": "Hard-boiled eggs with mayonnaise, celery and mustard in romaine leaves."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "WRAP",
+    "flavorBase": "creamy-mayo",
+    "culinaryFamily": "egg-salad"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 6,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "mayonnaise",
+      "food": {
+        "key": "food:mayonnaise",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "romaine",
+      "food": {
+        "key": "food:romaine",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": [],
+      "uses": ["pot", "burner", "food-thermometer"],
+      "ingredients": ["egg"],
+      "text": {
+        "en": "Put the eggs in a pot, cover them with cold water, bring to a boil, then cover, turn off the heat and leave them for 12 minutes so they are cooked hard; the yolks must be firm and fully set at 160°F (71°C) or more. Cool them under cold running water."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["bowl", "fork", "cutting-board", "knife"],
+      "ingredients": ["egg", "mayonnaise", "celery", "mustard-dijon"],
+      "text": {
+        "en": "Peel the eggs, chop them and mix with the mayonnaise, the chopped celery and the mustard. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": ["plate"],
+      "ingredients": ["romaine", "paprika"],
+      "text": {
+        "en": "Spoon the egg salad into the romaine leaves and dust with the paprika if you are using it. Keep leftover egg salad refrigerated."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

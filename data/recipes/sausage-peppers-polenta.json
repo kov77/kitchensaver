@@ -1,0 +1,239 @@
+{
+  "slug": "sausage-peppers-polenta",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sausage and Peppers over Polenta"
+  },
+  "summary": {
+    "en": "Pork sausage browned with peppers, onion and tomatoes, served over creamy polenta."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PLATE",
+    "flavorBase": "italian-tomato-herb",
+    "culinaryFamily": "sausage-peppers"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "pork-sausage",
+      "food": {
+        "key": "food:pork-sausage",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cornmeal",
+      "food": {
+        "key": "food:cornmeal",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "FAT",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["bell-pepper", "onion", "garlic"],
+      "text": {
+        "en": "Slice the peppers and the onion and mince the garlic. Do this before the raw sausage."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["large-skillet", "burner", "food-thermometer"],
+      "ingredients": ["olive-oil", "pork-sausage"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium-high heat and brown the sausages, turning, until a food thermometer reads 160°F (71°C). Move them to a plate and wash your hands and anything that touched them raw."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["large-skillet", "burner"],
+      "ingredients": ["bell-pepper", "onion", "garlic"],
+      "text": {
+        "en": "Cook the peppers, the onion and the garlic in the same skillet until soft."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s3"],
+      "uses": ["large-skillet", "burner"],
+      "ingredients": ["tomatoes-canned", "pork-sausage"],
+      "text": {
+        "en": "Add the tomatoes and the sausages and simmer until the sauce thickens."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["polenta-pot", "burner"],
+      "ingredients": ["cornmeal"],
+      "text": {
+        "en": "Bring about four cups of water to a boil in a pot and whisk in the cornmeal in a slow stream."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 20,
+      "after": ["s5"],
+      "uses": ["polenta-pot", "burner"],
+      "ingredients": ["butter"],
+      "text": {
+        "en": "Turn the heat down and cook, stirring often, until the polenta is thick and creamy. Stir in the butter if you are using it."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4", "s6"],
+      "uses": ["plate"],
+      "ingredients": [],
+      "text": {
+        "en": "Spoon the polenta onto plates and top with the sausage and peppers."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-sausage",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

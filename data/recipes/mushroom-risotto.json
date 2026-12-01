@@ -1,0 +1,227 @@
+{
+  "slug": "mushroom-risotto",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mushroom Risotto"
+  },
+  "summary": {
+    "en": "Creamy arborio rice stirred with mushrooms, onion, vegetable broth and parmesan."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "RICE_DISH",
+    "flavorBase": "creamy-parmesan",
+    "culinaryFamily": "risotto"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-arborio",
+      "food": {
+        "key": "food:rice-arborio",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mushroom",
+      "food": {
+        "key": "food:mushroom",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broth-veg",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 1200,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["mushroom", "onion", "garlic", "parmesan"],
+      "text": {
+        "en": "Slice the mushrooms, dice the onion, mince the garlic and grate the parmesan."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["olive-oil", "mushroom"],
+      "text": {
+        "en": "Heat the oil in a wide pot over medium-high heat and cook the mushrooms until browned. Move them to a plate."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["butter", "onion", "garlic"],
+      "text": {
+        "en": "Melt half of the butter in the pot and cook the onion and the garlic until soft."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-arborio"],
+      "text": {
+        "en": "Add the rice and stir for two minutes until the grains are glossy."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["broth-pot", "burner"],
+      "ingredients": ["broth-veg"],
+      "text": {
+        "en": "Bring the broth to a simmer in a second pot and keep it hot."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 22,
+      "after": ["s4", "s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["broth-veg"],
+      "text": {
+        "en": "Add the hot broth one ladle at a time, stirring and waiting until it is absorbed before adding the next, until the rice is creamy and just tender."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s6"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["mushroom", "parmesan", "butter"],
+      "text": {
+        "en": "Stir in the mushrooms, the rest of the butter and the parmesan and serve right away."
+      }
+    }
+  ],
+  "safety": []
+}

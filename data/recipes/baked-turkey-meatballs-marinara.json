@@ -1,0 +1,326 @@
+{
+  "slug": "baked-turkey-meatballs-marinara",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Baked Turkey Meatballs with Marinara"
+  },
+  "summary": {
+    "en": "Oven-baked turkey meatballs in a quick tomato sauce over spaghetti."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "PASTA",
+    "flavorBase": "italian-tomato-herb",
+    "culinaryFamily": "turkey-meatballs"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "meatballs"
+    },
+    {
+      "key": "sauce"
+    },
+    {
+      "key": "pasta"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "turkey-ground",
+      "food": {
+        "key": "food:turkey-ground",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "meatballs"
+    },
+    {
+      "id": "breadcrumbs",
+      "food": {
+        "key": "food:breadcrumbs",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "meatballs"
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "meatballs",
+      "display": {
+        "amount": 1,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "meatballs"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "meatballs",
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "basil",
+      "food": {
+        "key": "food:basil",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false,
+      "component": "sauce"
+    },
+    {
+      "id": "spaghetti",
+      "food": {
+        "key": "food:spaghetti",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "pasta"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "garlic", "parmesan", "basil"],
+      "text": {
+        "en": "Heat the oven to 400°F (200°C). Finely chop the onion, mince the garlic, grate the parmesan and chop the basil if you are using it. Do this before the raw turkey."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["bowl", "baking-sheet"],
+      "ingredients": [
+        "turkey-ground",
+        "breadcrumbs",
+        "egg",
+        "parmesan",
+        "garlic"
+      ],
+      "text": {
+        "en": "Mix the turkey with the breadcrumbs, the egg, the parmesan and the garlic and shape into meatballs on a baking sheet. Wash your hands and the bowl with hot soapy water afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s2"],
+      "uses": ["oven", "baking-sheet"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake the meatballs until browned and cooked through."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["turkey-ground"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the center of a meatball."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["olive-oil", "onion"],
+      "text": {
+        "en": "Heat the oil in a pot over medium heat and cook the onion until soft."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["tomatoes-canned", "basil"],
+      "text": {
+        "en": "Add the tomatoes with their liquid and simmer until thickened, then stir in the basil."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["spaghetti"],
+      "text": {
+        "en": "Cook the spaghetti in a large pot of salted boiling water as the package directs, then drain."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4", "s6", "s7"],
+      "uses": ["pasta-pot"],
+      "ingredients": [],
+      "text": {
+        "en": "Toss the spaghetti with some of the sauce, top with the meatballs and the rest of the sauce. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "turkey-ground",
+      "productClass": "GROUND_POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    },
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

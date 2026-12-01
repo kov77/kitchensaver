@@ -1,0 +1,231 @@
+{
+  "slug": "roasted-veggie-quinoa-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Roasted Veggie Quinoa Bowls"
+  },
+  "summary": {
+    "en": "Roasted sweet potato, broccoli and chickpeas over quinoa with a lemon tahini dressing."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "BOWL",
+    "flavorBase": "tahini-lemon",
+    "culinaryFamily": "quinoa-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "veg"
+    },
+    {
+      "key": "quinoa"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 450,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "tahini",
+      "food": {
+        "key": "food:tahini",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "veg"
+    },
+    {
+      "id": "quinoa",
+      "food": {
+        "key": "food:quinoa",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "quinoa"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan", "colander"],
+      "ingredients": [
+        "sweet-potato",
+        "broccoli",
+        "chickpeas",
+        "olive-oil",
+        "paprika"
+      ],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the sweet potato into cubes and the broccoli into florets and drain and rinse the chickpeas. Toss everything with the oil and the paprika on one or two sheet pans."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast, turning once halfway, until the sweet potato is tender and the chickpeas are crisp."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["quinoa"],
+      "text": {
+        "en": "Rinse the quinoa and put it in a pot with twice its volume of water. Bring to a boil."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover, turn the heat down and simmer until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["small-bowl", "whisk"],
+      "ingredients": ["tahini", "lemon"],
+      "text": {
+        "en": "Whisk the tahini with the lemon juice and a few spoonfuls of water into a pourable dressing."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s4", "s5"],
+      "uses": ["bowl"],
+      "ingredients": [],
+      "text": {
+        "en": "Divide the quinoa among bowls, top with the roasted vegetables and the chickpeas and drizzle with the dressing."
+      }
+    }
+  ],
+  "safety": []
+}
