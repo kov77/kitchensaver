@@ -1,0 +1,306 @@
+{
+  "slug": "chicken-broccoli-stir-fry",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken and Broccoli Stir-Fry with Rice"
+  },
+  "summary": {
+    "en": "Tender chicken and bright broccoli in a glossy soy-ginger sauce, served over rice. One pan, about half an hour."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Chinese",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "RICE_DISH",
+    "flavorBase": "soy-ginger",
+    "culinaryFamily": "stir-fry"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "stir-fry"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "food": {
+        "key": "food:chicken-breast",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "stir-fry",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "soy",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "cornstarch",
+      "food": {
+        "key": "food:cornstarch",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "READY",
+      "role": "FAT",
+      "required": false,
+      "component": "stir-fry"
+    },
+    {
+      "id": "canola-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "stir-fry"
+    },
+    {
+      "id": "rice",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["pot"],
+      "ingredients": [],
+      "text": {
+        "en": "Take the pot off the heat and leave it covered while you finish the stir-fry."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["broccoli", "pepper", "garlic", "ginger"],
+      "text": {
+        "en": "Cut the broccoli into small florets and slice the pepper into thin strips. Mince the garlic and the ginger. Do the vegetables first, before the raw chicken."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s4"],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["chicken", "cornstarch"],
+      "text": {
+        "en": "Slice the chicken into thin, bite-size strips and toss it with the cornstarch until lightly coated. Wash your hands, the knife and the board with hot soapy water afterwards."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s5"],
+      "uses": ["small-bowl"],
+      "ingredients": ["soy"],
+      "text": {
+        "en": "Stir the soy sauce with a splash of water in a small bowl."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s5"],
+      "uses": ["wok", "burner", "food-thermometer"],
+      "ingredients": ["chicken", "canola-oil"],
+      "text": {
+        "en": "Heat the canola oil in a wok or large skillet over medium-high heat. Cook the chicken in a single layer, stirring now and then, until it is browned and a food thermometer reads 165°F (74°C) in the thickest piece."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s7", "s4"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["broccoli", "pepper", "garlic", "ginger"],
+      "text": {
+        "en": "Add the broccoli, pepper, garlic and ginger with a splash of water. Cover for two minutes, then stir uncovered until the broccoli is bright green and just tender."
+      }
+    },
+    {
+      "id": "s9",
+      "n": 9,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s8", "s6", "s3"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["soy", "sesame-oil"],
+      "text": {
+        "en": "Pour in the soy sauce mixture and the sesame oil and toss until everything is glossy. Serve over the rice."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

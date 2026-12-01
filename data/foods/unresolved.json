@@ -1,0 +1,80 @@
+[
+  {
+    "c0Key": "curry_paste_green",
+    "name": "Thai green curry paste",
+    "reason": "No Thai green curry paste record; a component recipe is planned.",
+    "uses": 1
+  },
+  {
+    "c0Key": "curry_roux",
+    "name": "Japanese curry roux block",
+    "reason": "No Japanese curry roux record; a component recipe is planned.",
+    "uses": 1
+  },
+  {
+    "c0Key": "doubanjiang",
+    "name": "Doubanjiang (chili bean paste)",
+    "reason": "No doubanjiang record; label data would be needed.",
+    "uses": 1
+  },
+  {
+    "c0Key": "garam_masala",
+    "name": "Garam masala",
+    "reason": "No garam masala record.",
+    "uses": 2
+  },
+  {
+    "c0Key": "gnocchi",
+    "name": "Potato gnocchi, packaged",
+    "reason": "No gnocchi record; packaged gnocchi composition varies.",
+    "uses": 1
+  },
+  {
+    "c0Key": "gochujang",
+    "name": "Gochujang",
+    "reason": "No gochujang record; label data would be needed.",
+    "uses": 2
+  },
+  {
+    "c0Key": "jerk_seasoning",
+    "name": "Jerk seasoning",
+    "reason": "No jerk seasoning record; a component recipe is planned.",
+    "uses": 1
+  },
+  {
+    "c0Key": "nori",
+    "name": "Nori sheets",
+    "reason": "Only raw laver exists; dried nori sheets differ strongly per 100 g, so no proxy is used.",
+    "uses": 2
+  },
+  {
+    "c0Key": "paneer",
+    "name": "Paneer",
+    "reason": "No paneer record in SR Legacy or Foundation Foods; no similar product is nutritionally equivalent.",
+    "uses": 1
+  },
+  {
+    "c0Key": "ramen",
+    "name": "Ramen noodles, dry (no seasoning)",
+    "reason": "No instant noodle block record without seasoning; fried noodle blocks have no close official record.",
+    "uses": 1
+  },
+  {
+    "c0Key": "sage",
+    "name": "Fresh sage",
+    "reason": "Only ground sage exists; fresh sage is a different product.",
+    "uses": 1
+  },
+  {
+    "c0Key": "taco_seasoning",
+    "name": "Taco seasoning",
+    "reason": "No taco seasoning record; a component recipe is planned.",
+    "uses": 1
+  },
+  {
+    "c0Key": "turkey_deli",
+    "name": "Turkey breast, deli sliced",
+    "reason": "No sliced deli turkey record; a component recipe is planned.",
+    "uses": 1
+  }
+]

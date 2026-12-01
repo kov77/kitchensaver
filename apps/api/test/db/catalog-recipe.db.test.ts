@@ -11,6 +11,7 @@ import {
   isStillWaiting,
   openTransaction,
   reviewRecipeVersion,
+  VALID_CLASSIFICATION,
 } from '../support/catalog.js'
 
 type CatalogClient = ReturnType<typeof createCatalogClient>
@@ -114,6 +115,7 @@ describe('recipe version values', () => {
           status: 'REVIEWED',
           reviewedBy: 'tester',
           reviewedAt: new Date(),
+          classification: VALID_CLASSIFICATION,
         },
       }),
     ).rejects.toThrow(/recipe_version_review/)
@@ -133,6 +135,7 @@ describe('recipe version entry into the lifecycle', () => {
           reviewedAt: new Date(),
           computed: {},
           inputHash: 'hash',
+          classification: VALID_CLASSIFICATION,
           retiredAt: status === 'RETIRED' ? new Date() : null,
           retiredReason: status === 'RETIRED' ? 'QUALITY' : null,
         }),
@@ -203,6 +206,7 @@ describe('recipe version entry into the lifecycle', () => {
           reviewedAt: new Date(),
           computed: {},
           inputHash: 'hash',
+          classification: VALID_CLASSIFICATION,
         },
       }),
     )

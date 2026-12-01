@@ -1,0 +1,138 @@
+{
+  "slug": "overnight-oats-berries",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Overnight Oats with Blueberries"
+  },
+  "summary": {
+    "en": "Rolled oats soaked overnight in milk with chia and honey, topped with fresh blueberries. Five minutes tonight, ready in the morning."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 1,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "sweet-fruit",
+    "culinaryFamily": "overnight-oats"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "swaps": [],
+  "safety": [],
+  "ingredients": [
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "milk",
+      "food": {
+        "key": "food:milk",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "blueberries",
+      "food": {
+        "key": "food:blueberries",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["jar"],
+      "ingredients": ["oats", "milk", "chia", "honey"],
+      "text": {
+        "en": "Stir the oats, milk, chia seeds and honey together in a jar or bowl. Cover it."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 480,
+      "after": ["s1"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Leave the jar in the refrigerator overnight, at least eight hours."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": ["blueberries"],
+      "text": {
+        "en": "Stir the oats, add a splash of milk if they are too thick and top with the blueberries."
+      }
+    }
+  ]
+}

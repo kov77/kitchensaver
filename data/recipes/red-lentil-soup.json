@@ -1,0 +1,188 @@
+{
+  "slug": "red-lentil-soup",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Red Lentil Soup"
+  },
+  "summary": {
+    "en": "A thick, gently spiced soup of red lentils, carrot and onion. Good for a week of lunches."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Middle Eastern",
+  "difficulty": 1,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "cumin-vegetable",
+    "culinaryFamily": "lentil-soup"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "swaps": [],
+  "safety": [],
+  "ingredients": [
+    {
+      "id": "lentils",
+      "food": {
+        "key": "food:lentils-red",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "broth",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 800,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["onion", "carrot", "garlic", "lentils"],
+      "text": {
+        "en": "Chop the onion and carrot and mince the garlic. Rinse the lentils."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["oil", "cumin", "onion", "carrot", "garlic"],
+      "text": {
+        "en": "Heat the oil in a large pot over medium heat. Cook the onion and carrot until soft, add the garlic and cumin and stir for one minute."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["lentils", "broth"],
+      "text": {
+        "en": "Add the lentils and the broth, bring to a boil, then lower the heat and simmer until the lentils fall apart."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Stir well and serve hot. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ]
+}
