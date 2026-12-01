@@ -139,7 +139,7 @@
       "durationMinutes": 5,
       "after": [],
       "uses": ["cutting-board", "knife"],
-      "ingredients": ["onion", "pepper", "garlic"],
+      "ingredients": ["onion", "pepper", "garlic", "tofu"],
       "text": {
         "en": "Dice the onion and the pepper and mince the garlic. Drain the tofu and pat it dry."
       }

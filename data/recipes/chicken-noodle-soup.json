@@ -184,10 +184,10 @@
       "attended": true,
       "durationMinutes": 4,
       "after": ["s3"],
-      "uses": ["pot", "cutting-board", "food-thermometer"],
+      "uses": ["pot", "cutting-board", "food-thermometer", "fork"],
       "ingredients": ["chicken"],
       "text": {
-        "en": "Lift the chicken out and check that a food thermometer reads 165°F (74°C) in the thickest part. Shred it with two forks."
+        "en": "Lift the chicken out and check that a food thermometer reads 165°F (74°C) in the thickest part. If it reads lower, put it back in the pot and simmer a few more minutes. Shred it with two forks."
       }
     },
     {

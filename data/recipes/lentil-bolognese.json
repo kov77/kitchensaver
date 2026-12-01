@@ -226,12 +226,12 @@
       "n": 5,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 30,
+      "durationMinutes": 12,
       "after": ["s4"],
       "uses": ["pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Turn the heat down and simmer, partly covered, adding water if it gets dry, until the lentils are tender and the sauce is thick."
+        "en": "Turn the heat down and simmer the sauce, partly covered."
       }
     },
     {
@@ -239,12 +239,12 @@
       "n": 6,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 8,
-      "after": ["s4"],
-      "uses": ["pasta-pot", "burner"],
+      "durationMinutes": 18,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Bring a large pot of salted water to a boil."
+        "en": "Keep simmering, partly covered and adding water if it gets dry, until the lentils are tender and the sauce is thick."
       }
     },
     {
@@ -252,8 +252,21 @@
       "n": 7,
       "phase": "COOK",
       "attended": false,
+      "durationMinutes": 8,
+      "after": ["s5"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring a large pot of salted water to a boil."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": false,
       "durationMinutes": 10,
-      "after": ["s6"],
+      "after": ["s7"],
       "uses": ["pasta-pot", "burner"],
       "ingredients": ["spaghetti"],
       "text": {
@@ -261,12 +274,12 @@
       }
     },
     {
-      "id": "s8",
-      "n": 8,
+      "id": "s9",
+      "n": 9,
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 3,
-      "after": ["s5", "s7"],
+      "after": ["s6", "s8"],
       "uses": ["pasta-pot", "colander"],
       "ingredients": ["spaghetti"],
       "text": {

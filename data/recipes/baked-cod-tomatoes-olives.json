@@ -160,7 +160,7 @@
       "uses": ["cutting-board", "knife", "oven", "baking-dish"],
       "ingredients": ["tomatoes", "olives", "capers", "garlic", "oil"],
       "text": {
-        "en": "Heat the oven to 425°F (220°C). Halve the tomatoes and the olives and mince the garlic. Toss them with the capers and the oil in a baking dish."
+        "en": "Heat the oven to 425°F (220°C). Halve the tomatoes and the pitted olives and mince the garlic. Toss them with the capers and the oil in a baking dish."
       }
     },
     {
@@ -183,7 +183,7 @@
       "attended": true,
       "durationMinutes": 3,
       "after": ["s2"],
-      "uses": ["baking-dish"],
+      "uses": ["baking-dish", "knife", "cutting-board"],
       "ingredients": ["cod", "lemon"],
       "text": {
         "en": "Pat the cod dry, nestle it into the hot tomatoes and squeeze the lemon over it. Wash your hands afterwards."
@@ -236,7 +236,7 @@
       "durationMinutes": 2,
       "after": ["s4", "s6"],
       "uses": ["food-thermometer", "fork"],
-      "ingredients": ["cod", "couscous"],
+      "ingredients": ["cod", "couscous", "tomatoes"],
       "text": {
         "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish. Fluff the couscous with a fork and serve it with the fish and the tomatoes."
       }

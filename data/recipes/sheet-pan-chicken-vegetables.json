@@ -167,7 +167,7 @@
       "uses": ["small-bowl"],
       "ingredients": ["chicken", "garlic", "paprika", "oil"],
       "text": {
-        "en": "Mix the rest of the oil with the garlic and the paprika and coat the chicken thighs with it. Wash your hands, the bowl and anything that touched the raw chicken afterwards."
+        "en": "Mix half of the remaining oil with the garlic and the paprika and coat the chicken thighs with it."
       }
     },
     {
@@ -177,10 +177,10 @@
       "attended": true,
       "durationMinutes": 3,
       "after": ["s2", "s3"],
-      "uses": ["oven", "sheet-pan"],
-      "ingredients": ["chicken", "broccoli"],
+      "uses": ["oven", "sheet-pan", "small-bowl"],
+      "ingredients": ["chicken", "broccoli", "oil"],
       "text": {
-        "en": "Add the chicken and the broccoli to the pans and return them to the oven."
+        "en": "Put the chicken on the pans. Wash your hands, the bowl and anything that touched the raw chicken. Toss the broccoli with the oil that is left, add it to the pans and return them to the oven."
       }
     },
     {

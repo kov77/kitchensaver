@@ -221,9 +221,9 @@
       "durationMinutes": 5,
       "after": [],
       "uses": ["cutting-board", "knife", "colander"],
-      "ingredients": ["beans", "avocado", "lime", "cilantro"],
+      "ingredients": ["beans", "lime", "cilantro"],
       "text": {
-        "en": "Drain and rinse the beans, cut the avocado into cubes, cut the lime into wedges and chop the cilantro. Do this before the raw chicken."
+        "en": "Drain and rinse the beans, cut the lime into wedges and chop the cilantro, if you are using it. Do this before the raw chicken."
       }
     },
     {
@@ -236,7 +236,7 @@
       "uses": ["cutting-board", "knife", "bowl"],
       "ingredients": ["chicken", "cumin", "chili"],
       "text": {
-        "en": "Cut the chicken into bite-size pieces and toss it with the cumin and the chili powder. Wash your hands, the knife and the board with hot soapy water afterwards."
+        "en": "Cut the chicken into bite-size pieces and toss it with the cumin and the chili powder."
       }
     },
     {
@@ -249,7 +249,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["oil", "chicken"],
       "text": {
-        "en": "Heat the oil in a large skillet over medium-high heat. Cook the chicken, stirring now and then, until it is browned and a food thermometer reads 165°F (74°C) in the thickest piece."
+        "en": "Heat the oil in a large skillet over medium-high heat. Cook the chicken, stirring now and then, until it is browned and a food thermometer reads 165°F (74°C) in the thickest piece. Wash your hands, the bowl, the knife and the board with hot soapy water as soon as the chicken is in the skillet."
       }
     },
     {
@@ -272,10 +272,19 @@
       "attended": true,
       "durationMinutes": 3,
       "after": ["s6", "s2"],
-      "uses": ["bowl"],
-      "ingredients": ["salsa", "avocado", "lime", "cilantro"],
+      "uses": ["bowl", "knife"],
+      "ingredients": [
+        "rice",
+        "chicken",
+        "beans",
+        "corn",
+        "salsa",
+        "avocado",
+        "lime",
+        "cilantro"
+      ],
       "text": {
-        "en": "Divide the rice into bowls and top with the chicken mixture, the salsa, the avocado, a squeeze of lime and the cilantro."
+        "en": "Cut the avocado into cubes. Divide the rice into bowls and top with the chicken mixture, the salsa, the avocado, a squeeze of lime and the cilantro."
       }
     }
   ],
