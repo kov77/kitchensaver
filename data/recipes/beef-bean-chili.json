@@ -1,0 +1,246 @@
+{
+  "slug": "beef-bean-chili",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Beef and Bean Chili"
+  },
+  "summary": {
+    "en": "A thick, mildly spiced chili with ground beef, kidney beans and tomatoes. Keeps well for the week."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "STEW",
+    "flavorBase": "mexican-chili",
+    "culinaryFamily": "chili"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 4,
+    "freezerMonths": 3,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef",
+      "food": {
+        "key": "food:beef-ground",
+        "revision": 1
+      },
+      "grams": 450,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "beans",
+      "food": {
+        "key": "food:kidney-beans",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomatoes",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "chili",
+      "food": {
+        "key": "food:chili-powder",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "pepper", "garlic"],
+      "text": {
+        "en": "Chop the onion and the pepper and mince the garlic. Do the vegetables before the raw beef. Drain and rinse the beans."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["pot", "burner", "food-thermometer"],
+      "ingredients": ["oil", "beef", "onion", "pepper"],
+      "text": {
+        "en": "Heat the oil in a large pot over medium-high heat. Cook the beef with the onion and the pepper, breaking up the beef, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and the board afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["garlic", "chili", "cumin"],
+      "text": {
+        "en": "Stir in the garlic, the chili powder and the cumin and cook for one minute."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["tomatoes", "beans"],
+      "text": {
+        "en": "Add the tomatoes with their liquid, the beans and a cup of water. Bring to a simmer, cover partly and cook until thick."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4"],
+      "uses": ["pot"],
+      "ingredients": ["cheddar"],
+      "text": {
+        "en": "Taste and adjust the seasoning. Serve topped with the grated cheddar."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

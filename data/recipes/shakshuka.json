@@ -1,0 +1,252 @@
+{
+  "slug": "shakshuka",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Shakshuka"
+  },
+  "summary": {
+    "en": "Eggs set in a spiced tomato and pepper sauce, all in one skillet. Serve with bread or rice."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Mediterranean",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "ONE_PAN",
+    "flavorBase": "spiced-tomato",
+    "culinaryFamily": "shakshuka"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 4,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "tomatoes",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "feta",
+      "food": {
+        "key": "food:feta",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": false
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 5,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "pepper", "garlic"],
+      "text": {
+        "en": "Chop the onion and the pepper and mince the garlic."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["oil", "onion", "pepper"],
+      "text": {
+        "en": "Heat the olive oil in a large skillet over medium heat. Cook the onion and the pepper, stirring, until soft."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["garlic", "cumin", "paprika"],
+      "text": {
+        "en": "Stir in the garlic, the cumin and the paprika and cook for one minute."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s3"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["tomatoes"],
+      "text": {
+        "en": "Add the tomatoes with their liquid and simmer, uncovered, until the sauce thickens."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s4"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["egg"],
+      "text": {
+        "en": "Make four small wells in the sauce and crack an egg into each. Cover and cook until the whites and the yolks are firm and a food thermometer reads 160°F (71°C) in the egg."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["skillet"],
+      "ingredients": ["feta", "parsley"],
+      "text": {
+        "en": "Crumble the feta over the top, scatter the parsley and serve from the skillet."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

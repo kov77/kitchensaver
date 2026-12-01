@@ -15,7 +15,7 @@ const recipes = loadRecipeRecords(
 
 describe('the committed draft recipes', () => {
   test('are not empty', () => {
-    expect(recipes.length).toBeGreaterThanOrEqual(6)
+    expect(recipes.length).toBeGreaterThanOrEqual(12)
   })
 
   test('have unique slugs', () => {

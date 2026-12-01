@@ -1,0 +1,208 @@
+{
+  "slug": "lemon-baked-salmon-asparagus",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lemon Baked Salmon with Asparagus and Potatoes"
+  },
+  "summary": {
+    "en": "Salmon, asparagus and small roasted potatoes on one sheet pan with lemon and garlic."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "SHEET_PAN",
+    "flavorBase": "lemon-garlic",
+    "culinaryFamily": "sheet-pan-fish"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "salmon",
+      "food": {
+        "key": "food:salmon",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "asparagus",
+      "food": {
+        "key": "food:asparagus",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 58,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "display": {
+        "amount": 1,
+        "unit": "fruit"
+      }
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": ["potato", "asparagus", "garlic", "oil"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into small pieces, trim the asparagus and mince the garlic. Toss the potatoes with half of the oil on a sheet pan."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["potato"],
+      "text": {
+        "en": "Roast the potatoes until they start to soften and brown at the edges."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["small-bowl"],
+      "ingredients": ["salmon", "lemon", "garlic", "oil"],
+      "text": {
+        "en": "Mix the rest of the oil with the garlic and the juice and zest of the lemon. Pat the salmon dry and brush it with the mixture. Wash your hands and the board afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s3"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["salmon", "asparagus"],
+      "text": {
+        "en": "Push the potatoes aside. Put the salmon and the asparagus on the pan and return it to the oven."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s4"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["salmon", "asparagus"],
+      "text": {
+        "en": "Roast until the salmon flakes easily."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["salmon"],
+      "text": {
+        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish, then serve with the lemon wedges."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "salmon",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}
