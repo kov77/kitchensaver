@@ -144,6 +144,32 @@ describe('parseReviewArguments', () => {
     ).toBe('publish')
   })
 
+  it('reports without extra options', () => {
+    expect(parseReviewArguments(['report', ...confirmations]).command).toBe(
+      'report',
+    )
+  })
+
+  it('approves a batch with a reviewer and the batch hash', () => {
+    expect(
+      parseReviewArguments([
+        'approve-batch',
+        '--reviewer',
+        'Founder',
+        '--batch-hash',
+        'abcdef1234567890',
+        '--slug-prefix',
+        'wave',
+        ...confirmations,
+      ]),
+    ).toMatchObject({
+      command: 'approve-batch',
+      reviewer: 'Founder',
+      batchHashPrefix: 'abcdef1234567890',
+      slugPrefix: 'wave',
+    })
+  })
+
   it.each([
     [[]],
     [['remove', ...confirmations]],
@@ -155,6 +181,8 @@ describe('parseReviewArguments', () => {
     [['approve', ...target, '--reviewer', ' ', ...hash, ...confirmations]],
     [['approve', ...target, '--reviewer', 'Founder', ...confirmations]],
     [['publish', ...target, ...confirmations]],
+    [['approve-batch', '--batch-hash', 'abcdef1234567890', ...confirmations]],
+    [['approve-batch', '--reviewer', 'Founder', ...confirmations]],
   ])('rejects %j', (argv) => {
     expect(() => parseReviewArguments(argv)).toThrow('Usage')
   })

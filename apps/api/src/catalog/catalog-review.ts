@@ -14,6 +14,9 @@ const computedSchema = zod.object({
         carbsG: zod.number().nullable(),
       }),
       missing: zod.array(zod.unknown()),
+      energyCheck: zod
+        .object({ differenceRatio: zod.number().nullable() })
+        .nullable(),
     })
     .nullable(),
 })
