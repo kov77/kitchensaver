@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto'
 
-import * as zod from 'zod'
-
 import type { PrismaClient } from '../generated/prisma/client.js'
-import { approveRecipe, publishRecipe } from './catalog-review.js'
+import {
+  approveRecipe,
+  computedSchema,
+  publishRecipe,
+} from './catalog-review.js'
+import { ESTIMATE_SOURCE_PREFIX } from './constants.js'
 
-const ESTIMATE_PREFIX = 'Estimate from a similar product'
 const BATCH_HASH_LENGTH = 16
 const MIN_BATCH_HASH_PREFIX = 12
 const MAX_ENERGY_DIFFERENCE_RATIO = 0.05
@@ -22,18 +24,6 @@ export const ATTENTION_FLAGS = [
 
 export type AttentionFlag = (typeof ATTENTION_FLAGS)[number]
 
-const computedSchema = zod.object({
-  nutrition: zod
-    .object({
-      perServing: zod.object({ kcal: zod.number().nullable() }),
-      missing: zod.array(zod.unknown()),
-      energyCheck: zod
-        .object({ differenceRatio: zod.number().nullable() })
-        .nullable(),
-    })
-    .nullable(),
-})
-
 export interface BatchRow {
   slug: string
   version: number
@@ -42,12 +32,14 @@ export interface BatchRow {
   totalMinutes: number
   contains: string[]
   flags: AttentionFlag[]
+  draftFoods: string[]
 }
 
 export interface BatchReport {
   batchHash: string
   clean: BatchRow[]
   needsLook: BatchRow[]
+  foodsToReview: string[]
 }
 
 export interface BatchScope {
@@ -60,27 +52,39 @@ export interface BatchApprovalRequest extends BatchScope {
 }
 
 export interface BatchApprovalResult {
-  published: string[]
+  published: { name: string; foodsReviewed: string[]; retired: number[] }[]
+  failed: { name: string; message: string }[]
 }
 
-function flagsOf(
-  computedValue: unknown,
-  compositionUnverified: boolean,
-  estimatedFood: boolean,
-) {
+interface FlagInput {
+  computed: unknown
+  compositionUnverified: boolean
+  foods: readonly { sourceDescription: string; allergenKnowledge: string }[]
+}
+
+export function flagsOf({ computed, compositionUnverified, foods }: FlagInput) {
   const flags: AttentionFlag[] = []
-  const computed = computedSchema.safeParse(computedValue)
-  const nutrition = computed.success ? computed.data.nutrition : null
-  if (estimatedFood) flags.push('ESTIMATED_FOOD')
-  if (compositionUnverified) flags.push('UNVERIFIED_COMPOSITION')
+  if (
+    foods.some(({ sourceDescription }) =>
+      sourceDescription.startsWith(ESTIMATE_SOURCE_PREFIX),
+    )
+  ) {
+    flags.push('ESTIMATED_FOOD')
+  }
+  if (
+    compositionUnverified ||
+    foods.some(({ allergenKnowledge }) => allergenKnowledge === 'UNKNOWN')
+  ) {
+    flags.push('UNVERIFIED_COMPOSITION')
+  }
+  const parsed = computedSchema.safeParse(computed)
+  const nutrition = parsed.success ? parsed.data.nutrition : null
   if (!nutrition || nutrition.missing.length > 0) {
     flags.push('NUTRITION_INCOMPLETE')
     return flags
   }
-  const difference = nutrition.energyCheck?.differenceRatio
-  if (difference === null || difference === undefined) {
-    flags.push('ENERGY_MISMATCH')
-  } else if (difference > MAX_ENERGY_DIFFERENCE_RATIO) {
+  const difference = nutrition.energyCheck?.differenceRatio ?? null
+  if (difference === null || difference > MAX_ENERGY_DIFFERENCE_RATIO) {
     flags.push('ENERGY_MISMATCH')
   }
   const { kcal } = nutrition.perServing
@@ -136,25 +140,26 @@ export async function buildBatchReport(
       swaps,
     }): BatchRow[] => {
       if (inputHash === null) return []
-      const estimatedFood = [
+      const foods = [
         ...ingredients.map(({ foodItem }) => foodItem),
         ...swaps.map(({ toFoodItem }) => toFoodItem),
-      ].some(({ sourceDescription }) =>
-        sourceDescription.startsWith(ESTIMATE_PREFIX),
-      )
+      ]
       const parsed = computedSchema.safeParse(computed)
       const kcal = parsed.success
-        ? parsed.data.nutrition?.perServing.kcal
+        ? (parsed.data.nutrition?.perServing.kcal ?? null)
         : null
       return [
         {
           slug: recipe.slug,
           version,
           inputHash,
-          kcalPerServing: kcal === null || kcal === undefined ? null : kcal,
+          kcalPerServing: kcal,
           totalMinutes,
           contains: containsAllergens,
-          flags: flagsOf(computed, compositionUnverified, estimatedFood),
+          flags: flagsOf({ computed, compositionUnverified, foods }),
+          draftFoods: foods
+            .filter(({ status }) => status === 'DRAFT')
+            .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
         },
       ]
     },
@@ -164,6 +169,7 @@ export async function buildBatchReport(
     batchHash: batchHashOf(clean),
     clean,
     needsLook: rows.filter(({ flags }) => flags.length > 0),
+    foodsToReview: [...new Set(clean.flatMap(({ draftFoods }) => draftFoods))],
   }
 }
 
@@ -180,12 +186,29 @@ export async function approveBatch(
       'The batch hash does not match the report that was shown; run the report again',
     )
   }
-  const published: string[] = []
+  const result: BatchApprovalResult = { published: [], failed: [] }
   for (const { slug, version, inputHash } of report.clean) {
+    const name = `${slug} version ${version}`
     const inputHashPrefix = inputHash.slice(0, MIN_BATCH_HASH_PREFIX)
-    await approveRecipe(prisma, { slug, version, reviewer, inputHashPrefix })
-    await publishRecipe(prisma, { slug, version, inputHashPrefix })
-    published.push(`${slug} version ${version}`)
+    try {
+      const { foodsReviewed } = await approveRecipe(prisma, {
+        slug,
+        version,
+        reviewer,
+        inputHashPrefix,
+      })
+      const { retiredVersions } = await publishRecipe(prisma, {
+        slug,
+        version,
+        inputHashPrefix,
+      })
+      result.published.push({ name, foodsReviewed, retired: retiredVersions })
+    } catch (error) {
+      result.failed.push({
+        name,
+        message: error instanceof Error ? error.message : 'Unknown error',
+      })
+    }
   }
-  return { published }
+  return result
 }

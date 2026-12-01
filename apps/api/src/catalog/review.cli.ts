@@ -67,15 +67,16 @@ async function main() {
       return
     }
     if (command === 'report') {
-      const { batchHash, clean, needsLook } = await buildBatchReport(prisma, {
-        slugPrefix,
-      })
+      const { batchHash, clean, needsLook, foodsToReview } =
+        await buildBatchReport(prisma, { slugPrefix })
       write(`clean recipes: ${clean.length}`)
       for (const row of clean) write(`  ${describeRow(row)}`)
       write(`needs a look one by one: ${needsLook.length}`)
       for (const row of needsLook) {
         write(`  ${describeRow(row)} flags: ${row.flags.join(', ')}`)
       }
+      write(`foods that will be marked REVIEWED: ${foodsToReview.length}`)
+      for (const food of foodsToReview) write(`  ${food}`)
       write(`batch hash: ${batchHash}`)
       return
     }
@@ -83,13 +84,20 @@ async function main() {
       if (reviewer === undefined || batchHashPrefix === undefined) {
         throw new Error('A reviewer and a batch hash are required')
       }
-      const { published } = await approveBatch(prisma, {
+      const { published, failed } = await approveBatch(prisma, {
         reviewer,
         batchHashPrefix,
         slugPrefix,
       })
       write(`published in ${databaseName}: ${published.length}`)
-      for (const name of published) write(`  ${name}`)
+      for (const { name, foodsReviewed, retired } of published) {
+        write(
+          `  ${name}; foods reviewed: ${foodsReviewed.length}${retired.length === 0 ? '' : `; retired versions: ${retired.join(', ')}`}`,
+        )
+      }
+      write(`failed: ${failed.length}`)
+      for (const { name, message } of failed) write(`  ${name}: ${message}`)
+      if (failed.length > 0) process.exitCode = 1
       return
     }
     if (slug === undefined || version === undefined) {

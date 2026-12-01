@@ -113,6 +113,7 @@ describe('approving a batch', () => {
       include: { recipe: true },
     })
     expect(result.published).toHaveLength(2)
+    expect(result.failed).toEqual([])
     expect(
       Object.fromEntries(
         stored.map(({ recipe, status }) => [recipe.slug, status]),
@@ -174,5 +175,73 @@ describe('approving a batch', () => {
         slugPrefix: tag,
       }),
     ).rejects.toThrow('batch hash')
+  })
+})
+
+describe('a batch that partly fails', () => {
+  test('reports what was published and what failed', async () => {
+    const { prisma, tag, recipes } = await batchWorld([
+      'overnight-oats-berries',
+      'spinach-cheddar-omelet',
+    ])
+    const report = await buildBatchReport(prisma, { slugPrefix: tag })
+    const spinach = recipes
+      .find(({ slug }) => slug.endsWith('spinach-cheddar-omelet'))
+      ?.ingredients.find(({ id }) => id === 'spinach')
+    if (!spinach) throw new Error('The spinach is missing')
+    const { key, revision } = spinach.food
+    const moment = new Date()
+    await prisma.foodItem.update({
+      where: { foodKey_revision: { foodKey: key, revision } },
+      data: { status: 'REVIEWED', reviewedBy: 'Founder', reviewedAt: moment },
+    })
+    await prisma.foodItem.update({
+      where: { foodKey_revision: { foodKey: key, revision } },
+      data: { status: 'RETIRED', retiredAt: moment, retiredReason: 'QUALITY' },
+    })
+
+    const result = await approveBatch(prisma, {
+      reviewer: 'Founder',
+      batchHashPrefix: report.batchHash,
+      slugPrefix: tag,
+    })
+
+    expect(result.published.map(({ name }) => name)).toEqual([
+      `${tag}-overnight-oats-berries version 1`,
+    ])
+    expect(result.failed).toEqual([
+      {
+        name: `${tag}-spinach-cheddar-omelet version 1`,
+        message: `Food ${key}#${revision} is RETIRED`,
+      },
+    ])
+  })
+})
+
+describe('the report lists the foods the batch will review', () => {
+  test('names the draft foods of the clean recipes', async () => {
+    const { prisma, tag, recipes } = await batchWorld([
+      'overnight-oats-berries',
+    ])
+
+    const report = await buildBatchReport(prisma, { slugPrefix: tag })
+
+    const [oats] = recipes
+    expect(report.foodsToReview).toHaveLength(oats?.ingredients.length ?? -1)
+    expect(report.foodsToReview.every((food) => food.includes(tag))).toBe(true)
+  })
+
+  test('has nothing to approve when no draft is clean', async () => {
+    const { prisma, tag } = await batchWorld(['yellow-dal-rice'])
+    const report = await buildBatchReport(prisma, { slugPrefix: tag })
+
+    const result = await approveBatch(prisma, {
+      reviewer: 'Founder',
+      batchHashPrefix: report.batchHash,
+      slugPrefix: tag,
+    })
+
+    expect(result).toEqual({ published: [], failed: [] })
+    expect(report.foodsToReview).toEqual([])
   })
 })
