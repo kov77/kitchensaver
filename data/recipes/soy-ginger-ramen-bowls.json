@@ -152,7 +152,7 @@
       "uses": ["egg-pot", "burner", "food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Put the eggs in a pot of boiling water and cook for 11 minutes so they are cooked hard, then cool them under cold water. Wash your hands after handling the raw eggs."
+        "en": "Put the eggs in a pot of boiling water and cook for 11 minutes so the yolks are completely firm (egg dishes must reach 160°F (71°C)), then cool them under cold water. Wash your hands after handling the raw eggs."
       }
     },
     {
@@ -202,7 +202,7 @@
       "durationMinutes": 3,
       "after": ["s1", "s4"],
       "uses": ["bowl"],
-      "ingredients": ["ramen", "egg", "green-onion", "sesame-oil"],
+      "ingredients": ["ramen", "broth-veg", "egg", "green-onion", "sesame-oil"],
       "text": {
         "en": "Peel and halve the eggs, ladle the noodles and the broth into bowls and top with the eggs, the green onion and the sesame oil."
       }

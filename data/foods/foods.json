@@ -4506,30 +4506,30 @@
     "foodGroup": "sauce",
     "nutrients": {
       "energyKcal": {
-        "amount": 133.33,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
-        "samples": 9
+        "amount": 194.88,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: australia, belgium, france, germany)",
+        "samples": 6
       },
       "proteinG": {
-        "amount": 2.2,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
-        "samples": 9
+        "amount": 2.25,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: australia, belgium, france, germany)",
+        "samples": 6
       },
       "fatG": {
-        "amount": 6.67,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
-        "samples": 9
+        "amount": 15.3,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: australia, belgium, france, germany)",
+        "samples": 6
       },
       "carbsG": {
-        "amount": 10.4,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
-        "samples": 9
+        "amount": 12.5,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: australia, belgium, france, germany)",
+        "samples": 6
       }
     },
     "source": {
       "kind": "DERIVED",
       "method": "LABEL_MEDIAN",
-      "description": "Median of 9 product labels from Open Food Facts (ODbL), countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom.",
+      "description": "Median of 6 product labels from Open Food Facts (ODbL), countries: australia, belgium, france, germany.",
       "retrievedAt": "2026-12-02",
       "retrievedFrom": "https://world.openfoodfacts.org/",
       "dataset": "Open Food Facts product labels",
@@ -4550,16 +4550,6 @@
           "countries": ["france"]
         },
         {
-          "reference": "4056489367130",
-          "brand": "Vitasia",
-          "countries": ["austria", "finland", "germany", "spain"]
-        },
-        {
-          "reference": "8855237000895",
-          "brand": "Nittaya",
-          "countries": ["spain"]
-        },
-        {
           "reference": "0084909005465",
           "brand": "Cock Brand",
           "countries": ["france", "germany"]
@@ -4573,15 +4563,10 @@
           "reference": "5400113013075",
           "brand": "Delhaize",
           "countries": ["belgium"]
-        },
-        {
-          "reference": "20015886",
-          "brand": "Lidl",
-          "countries": ["ireland", "united-kingdom"]
         }
       ]
     },
-    "selectionNote": "Thai green curry paste; shrimp paste is typical, so it is treated as animal-derived",
+    "selectionNote": "Thai green curry paste; shrimp paste is typical, so it is treated as animal-derived. MEDIUM CONFIDENCE: coconut-based pastes range from 108 to 318 kcal per 100 g",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4689,8 +4674,8 @@
     "c0Key": "curry_roux",
     "composition": "U",
     "safetyClass": null,
-    "excludesVegetarian": false,
-    "excludesVegan": false,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
     "name": {
       "en": "Japanese curry roux block"
     },
@@ -4753,7 +4738,7 @@
         }
       ]
     },
-    "selectionNote": "Japanese curry roux blocks",
+    "selectionNote": "Japanese curry roux blocks; some contain beef fat or milk solids, so the food is treated as animal-derived for diets",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -4907,7 +4892,7 @@
         "samples": 4
       },
       "fatG": {
-        "amount": 0.65,
+        "amount": 1.9,
         "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: austria, france, germany, japan, spain, taiwan, united-kingdom, united-states)",
         "samples": 4
       },
@@ -4954,7 +4939,7 @@
         }
       ]
     },
-    "selectionNote": "Chili broad bean paste; the oil-based pastes are excluded",
+    "selectionNote": "Chili broad bean paste; the oil-based pastes are excluded. MEDIUM CONFIDENCE: only four products and some labels round fat to zero",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5657,7 +5642,7 @@
         }
       ]
     },
-    "selectionNote": "Garam masala spice blend",
+    "selectionNote": "Garam masala spice blend. MEDIUM CONFIDENCE: only three products",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5906,7 +5891,7 @@
         }
       ]
     },
-    "selectionNote": "Packaged potato gnocchi as sold, before cooking",
+    "selectionNote": "Packaged potato gnocchi as sold, before cooking. MEDIUM CONFIDENCE: the products fall into two groups of about 130 to 165 and 230 kcal per 100 g",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -5956,7 +5941,7 @@
         "samples": 4
       },
       "fatG": {
-        "amount": 2.1,
+        "amount": 2.8,
         "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: canada, croatia, france, germany, poland, sweden, united-kingdom, united-states)",
         "samples": 4
       },
@@ -6611,7 +6596,7 @@
         "samples": 4
       },
       "proteinG": {
-        "amount": 1.45,
+        "amount": 1.5,
         "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: jamaica, norway, united-kingdom, united-states)",
         "samples": 4
       },
@@ -6656,7 +6641,7 @@
         }
       ]
     },
-    "selectionNote": "Jamaican jerk seasoning as a wet paste",
+    "selectionNote": "Jamaican jerk seasoning as a wet paste. LOW CONFIDENCE: the products range from 60 to 209 kcal per 100 g because marinades, sauces and oil-based pastes are mixed",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -8168,7 +8153,7 @@
         }
       ]
     },
-    "selectionNote": "Dried or roasted nori sheets",
+    "selectionNote": "Dried or roasted nori sheets. MEDIUM CONFIDENCE: carbohydrates range from 14 to 46 g per 100 g",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -10032,36 +10017,36 @@
     "excludesVegetarian": false,
     "excludesVegan": false,
     "name": {
-      "en": "Ramen noodles, dry (no seasoning)"
+      "en": "Ramen noodles, dry (instant noodle block)"
     },
     "form": "DRIED",
     "foodGroup": "pasta",
     "nutrients": {
       "energyKcal": {
-        "amount": 445.35,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
-        "samples": 9
+        "amount": 449.24,
+        "derivation": "Median of 8 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 8
       },
       "proteinG": {
-        "amount": 10,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
-        "samples": 9
+        "amount": 9.71,
+        "derivation": "Median of 8 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 8
       },
       "fatG": {
-        "amount": 16.28,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
-        "samples": 9
+        "amount": 16.73,
+        "derivation": "Median of 8 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 8
       },
       "carbsG": {
-        "amount": 62.86,
-        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
-        "samples": 9
+        "amount": 62.82,
+        "derivation": "Median of 8 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 8
       }
     },
     "source": {
       "kind": "DERIVED",
       "method": "LABEL_MEDIAN",
-      "description": "Median of 9 product labels from Open Food Facts (ODbL), countries: canada, chile, india, united-states.",
+      "description": "Median of 8 product labels from Open Food Facts (ODbL), countries: canada, chile, india, united-states.",
       "retrievedAt": "2026-12-02",
       "retrievedFrom": "https://world.openfoodfacts.org/",
       "dataset": "Open Food Facts product labels",
@@ -10087,11 +10072,6 @@
           "countries": ["canada"]
         },
         {
-          "reference": "6971239740026",
-          "brand": "Lucky Pearl",
-          "countries": ["canada"]
-        },
-        {
           "reference": "0627735021249",
           "brand": "Great Value",
           "countries": ["canada"]
@@ -10113,7 +10093,7 @@
         }
       ]
     },
-    "selectionNote": "Dry instant ramen noodle blocks; the labels include the seasoning sachet where the package has one",
+    "selectionNote": "Fried instant ramen noodle blocks; the labels include the seasoning sachet where the package has one, so salt is higher than for plain noodles",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {
@@ -12273,7 +12253,7 @@
         "samples": 3
       },
       "fatG": {
-        "amount": 4.29,
+        "amount": 6.31,
         "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: australia, united-states)",
         "samples": 3
       },
@@ -12308,7 +12288,7 @@
         }
       ]
     },
-    "selectionNote": "Dry taco seasoning mix",
+    "selectionNote": "Dry taco seasoning mix. LOW CONFIDENCE: only three products, their labels are rounded per serving of a few grams",
     "estimate": null,
     "energyNote": null,
     "allergenMetadata": {

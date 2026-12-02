@@ -67,7 +67,7 @@
           "barcode": "0856904000352",
           "brand": null,
           "countries": ["united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "low-fat paneer, a different product"
         }
       ],
       "used": 9
@@ -145,7 +145,7 @@
           "barcode": "0810049183028",
           "brand": "Soeos",
           "countries": ["united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "bean paste in chili oil, an oil-based product"
         },
         {
           "barcode": "0723725352086",
@@ -175,13 +175,13 @@
           "barcode": "6921804700849",
           "brand": null,
           "countries": ["france"],
-          "excluded": "not a match for the food definition"
+          "excluded": "bean paste in chili oil, an oil-based product"
         },
         {
           "barcode": "6921804700108",
           "brand": "Lao Gan Ma",
           "countries": ["france", "germany", "united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "chili crisp with beans, an oil-based product"
         },
         {
           "barcode": "0078895731033",
@@ -206,7 +206,7 @@
           "barcode": "6909003888018",
           "brand": "Juan cheng pai",
           "countries": ["france"],
-          "excluded": "not a match for the food definition"
+          "excluded": "Pixian paste with chili oil, an oil-based product"
         }
       ],
       "used": 4
@@ -242,7 +242,7 @@
           "barcode": "8801045290324",
           "brand": "Ottogi",
           "countries": ["france"],
-          "excluded": "not a match for the food definition"
+          "excluded": "ready curry sauce, not a roux block"
         },
         {
           "barcode": "0077377113152",
@@ -308,13 +308,13 @@
           "barcode": "4056489367130",
           "brand": "Vitasia",
           "countries": ["austria", "finland", "germany", "spain"],
-          "excluded": null
+          "excluded": "under 80 kcal, probably a diluted or sauce-type product"
         },
         {
           "barcode": "8855237000895",
           "brand": "Nittaya",
           "countries": ["spain"],
-          "excluded": null
+          "excluded": "under 80 kcal, probably a diluted or sauce-type product"
         },
         {
           "barcode": "0084909005465",
@@ -344,10 +344,10 @@
           "barcode": "20015886",
           "brand": "Lidl",
           "countries": ["ireland", "united-kingdom"],
-          "excluded": null
+          "excluded": "under 80 kcal, probably a diluted or sauce-type product"
         }
       ],
-      "used": 9
+      "used": 6
     },
     {
       "food": "garam_masala",
@@ -368,7 +368,7 @@
           "barcode": "8906046141085",
           "brand": null,
           "countries": ["united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "values repeat the 1 to 6 ratio of a per-serving label, not per 100 g"
         },
         {
           "barcode": "5010251884880",
@@ -392,13 +392,13 @@
           "barcode": "03106424",
           "brand": "Kohinoor",
           "countries": ["united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "values look like a per-serving label, not per 100 g"
         },
         {
           "barcode": "8901774002387",
           "brand": "Badshah",
           "countries": ["india"],
-          "excluded": "not a match for the food definition"
+          "excluded": "values look like a per-serving label, not per 100 g"
         },
         {
           "barcode": "3166296650057",
@@ -440,13 +440,13 @@
           "barcode": "6934731200122",
           "brand": "Mai Wa",
           "countries": ["france", "germany"],
-          "excluded": "not a match for the food definition"
+          "excluded": "cooked or ready noodle soup, not a dry block"
         },
         {
           "barcode": "6971239740026",
           "brand": "Lucky Pearl",
           "countries": ["canada"],
-          "excluded": null
+          "excluded": "plain dried noodles, not a fried instant block"
         },
         {
           "barcode": "0627735021249",
@@ -473,7 +473,7 @@
           "excluded": null
         }
       ],
-      "used": 9
+      "used": 8
     },
     {
       "food": "gnocchi",
@@ -758,7 +758,7 @@
           "barcode": "0052100302690",
           "brand": "McCormick, Mccormick & Co.  Inc.",
           "countries": ["united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "same values as another product already used"
         },
         {
           "barcode": "0070552901131",
@@ -782,7 +782,7 @@
           "barcode": "0671635704146",
           "brand": "Thrive Market",
           "countries": ["united-states"],
-          "excluded": "not a match for the food definition"
+          "excluded": "same values as another product already used"
         },
         {
           "barcode": "0719283147677",

@@ -150,7 +150,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["beef-ground", "taco-seasoning"],
       "text": {
-        "en": "Cook the beef in a skillet over medium-high heat, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C), then stir in the seasoning and a splash of water. Wash your hands and anything that touched the raw beef as soon as it is in the skillet."
+        "en": "Cook the beef in a skillet over medium-high heat, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C), or keep cooking and check again if it reads lower, then stir in the seasoning and a splash of water. Wash your hands and anything that touched the raw beef as soon as it is in the skillet."
       }
     },
     {

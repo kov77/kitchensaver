@@ -250,7 +250,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["beef-ground", "soy-sauce", "garlic", "sesame-oil"],
       "text": {
-        "en": "Cook the beef with the garlic in the skillet, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C), then stir in the soy sauce and the sesame oil. Wash your hands and anything that touched the raw beef as soon as it is in the skillet."
+        "en": "Cook the beef with the garlic in the skillet, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C), or keep cooking and check again if it reads lower, then stir in the soy sauce and the sesame oil. Wash your hands and anything that touched the raw beef as soon as it is in the skillet."
       }
     },
     {
@@ -263,7 +263,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["egg", "veg-oil"],
       "text": {
-        "en": "Fry the eggs in the rest of the oil until the whites and the yolks are firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
+        "en": "Fry the eggs in the rest of the oil until the whites and the yolks are firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
       }
     },
     {

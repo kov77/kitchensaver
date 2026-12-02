@@ -22,12 +22,12 @@
     "license": "ODbL 1.0 (database), Database Contents License for the contents",
     "page": "https://world.openfoodfacts.org/data",
     "retrievedOn": "2026-12-02",
-    "note": "Crowdsourced label data; values per 100 g are used only after the rules in data/foods/label-audit.json"
+    "note": "Crowdsourced label data; values per 100 g are used only after the rules in tools/labels/build_label_foods.py, the used and rejected products are listed in data/foods/label-audit.json. Attribution to show in the product: Contains information from Open Food Facts, made available under the Open Database License (ODbL 1.0)."
   },
   {
     "name": "UK food composition table (McCance and Widdowson CoFID), sage, fresh, as republished by public nutrition sites",
     "page": "https://patient.info/nutrition/foods/sage-fresh",
     "retrievedOn": "2026-12-02",
-    "note": "One underlying table seen on three sites, so one source, not three"
+    "note": "One underlying table seen on three public nutrition sites (patient.info, Fitatu, CalorieKing UK), so one source, not three. The primary publication was not opened."
   }
 ]

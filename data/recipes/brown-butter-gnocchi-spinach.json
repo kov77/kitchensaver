@@ -126,26 +126,26 @@
       "id": "s2",
       "n": 2,
       "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 3,
-      "after": [],
-      "uses": ["pasta-pot", "burner"],
-      "ingredients": ["gnocchi"],
-      "text": {
-        "en": "Cook the gnocchi in a pot of salted boiling water until they float, about three minutes, then drain."
-      }
-    },
-    {
-      "id": "s3",
-      "n": 3,
-      "phase": "COOK",
       "attended": true,
       "durationMinutes": 4,
       "after": ["s1"],
       "uses": ["skillet", "burner"],
       "ingredients": ["butter", "sage", "garlic"],
       "text": {
-        "en": "Melt the butter in a large skillet over medium heat and cook it, swirling, until it smells nutty and turns light brown, then add the sage and the garlic for a minute."
+        "en": "Melt the butter in a large skillet over medium heat and cook it, swirling, until it smells nutty and turns light brown, then add the sage and the garlic for a minute. Take the skillet off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["gnocchi"],
+      "text": {
+        "en": "Cook the gnocchi in a pot of salted boiling water, which you bring to a boil while the butter browns, until they float, about three minutes, then drain."
       }
     },
     {
@@ -156,9 +156,9 @@
       "durationMinutes": 3,
       "after": ["s2", "s3"],
       "uses": ["skillet", "burner"],
-      "ingredients": ["gnocchi", "spinach"],
+      "ingredients": ["gnocchi", "spinach", "butter"],
       "text": {
-        "en": "Add the gnocchi and the spinach and toss until the spinach wilts and the gnocchi are lightly golden."
+        "en": "Return the skillet to the heat, add the gnocchi and the spinach and toss until the spinach wilts and the gnocchi are lightly golden."
       }
     },
     {

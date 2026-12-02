@@ -148,32 +148,6 @@
       "n": 1,
       "phase": "PREP",
       "attended": true,
-      "durationMinutes": 3,
-      "after": [],
-      "uses": ["pot", "burner"],
-      "ingredients": ["rice-white-raw"],
-      "text": {
-        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
-      }
-    },
-    {
-      "id": "s2",
-      "n": 2,
-      "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 15,
-      "after": ["s1"],
-      "uses": ["pot", "burner"],
-      "ingredients": [],
-      "text": {
-        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
-      }
-    },
-    {
-      "id": "s3",
-      "n": 3,
-      "phase": "PREP",
-      "attended": true,
       "durationMinutes": 10,
       "after": [],
       "uses": ["cutting-board", "knife"],
@@ -183,12 +157,12 @@
       }
     },
     {
-      "id": "s4",
-      "n": 4,
+      "id": "s2",
+      "n": 2,
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 8,
-      "after": ["s3"],
+      "after": ["s1"],
       "uses": ["curry-pot", "burner"],
       "ingredients": ["veg-oil", "chicken-thigh", "onion"],
       "text": {
@@ -196,16 +170,42 @@
       }
     },
     {
-      "id": "s5",
-      "n": 5,
+      "id": "s3",
+      "n": 3,
       "phase": "COOK",
       "attended": false,
       "durationMinutes": 20,
-      "after": ["s4"],
+      "after": ["s2"],
       "uses": ["curry-pot", "burner"],
       "ingredients": ["potato", "carrot"],
       "text": {
         "en": "Add the potatoes, the carrots and enough water to cover them, bring to a boil, then simmer, covered, until the vegetables are tender."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
       }
     },
     {
@@ -214,7 +214,7 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 6,
-      "after": ["s5"],
+      "after": ["s3"],
       "uses": ["curry-pot", "burner", "food-thermometer"],
       "ingredients": ["curry-roux", "chicken-thigh"],
       "text": {
@@ -227,7 +227,7 @@
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 2,
-      "after": ["s2", "s6"],
+      "after": ["s5", "s6"],
       "uses": ["bowl"],
       "ingredients": ["rice-white-raw"],
       "text": {

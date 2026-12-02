@@ -176,11 +176,11 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 5,
-      "after": [],
+      "after": ["s3"],
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["egg", "veg-oil"],
       "text": {
-        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
+        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
       }
     },
     {

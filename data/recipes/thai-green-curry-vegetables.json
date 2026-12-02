@@ -18,7 +18,7 @@
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
-  "mealPrep": false,
+  "mealPrep": true,
   "familyFriendly": false,
   "isVegetarian": false,
   "isVegan": false,
@@ -29,7 +29,18 @@
     "flavorBase": "thai-coconut-lime",
     "culinaryFamily": "green-curry"
   },
-  "leftovers": null,
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
   "resources": {
     "burner": 2
@@ -244,7 +255,7 @@
       "uses": ["bowl"],
       "ingredients": ["rice-white-raw", "basil", "lime"],
       "text": {
-        "en": "Serve the curry over the rice with the basil and a squeeze of lime."
+        "en": "Serve the curry over the rice with the basil and a squeeze of lime. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

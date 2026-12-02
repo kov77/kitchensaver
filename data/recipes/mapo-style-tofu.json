@@ -7,7 +7,7 @@
     "en": "Mapo-Style Tofu"
   },
   "summary": {
-    "en": "Soft tofu and ground pork in a spicy doubanjiang sauce with garlic, ginger and green onion, served over rice."
+    "en": "Firm tofu and ground pork in a spicy doubanjiang sauce with garlic, ginger and green onion, served over rice."
   },
   "mealType": "DINNER",
   "cuisine": "Chinese",
@@ -18,7 +18,7 @@
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
-  "mealPrep": false,
+  "mealPrep": true,
   "familyFriendly": false,
   "isVegetarian": false,
   "isVegan": false,
@@ -29,7 +29,18 @@
     "flavorBase": "sichuan-chili",
     "culinaryFamily": "mapo-tofu"
   },
-  "leftovers": null,
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
   "resources": {
     "burner": 2
@@ -221,7 +232,7 @@
       "uses": ["wok", "burner", "food-thermometer"],
       "ingredients": ["veg-oil", "pork-ground", "garlic", "ginger"],
       "text": {
-        "en": "Heat the oil in a wok over high heat and cook the pork with the garlic and the ginger, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and anything that touched the raw pork as soon as it is in the wok."
+        "en": "Heat the oil in a wok over high heat and cook the pork with the garlic and the ginger, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands and anything that touched the raw pork as soon as it is in the wok."
       }
     },
     {
@@ -273,7 +284,7 @@
       "uses": ["bowl"],
       "ingredients": ["rice-white-raw", "green-onion"],
       "text": {
-        "en": "Serve over the rice and top with the green onion."
+        "en": "Serve over the rice and top with the green onion. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

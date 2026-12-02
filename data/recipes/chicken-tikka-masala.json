@@ -245,32 +245,6 @@
     {
       "id": "s4",
       "n": 4,
-      "phase": "PREP",
-      "attended": true,
-      "durationMinutes": 3,
-      "after": [],
-      "uses": ["pot", "burner"],
-      "ingredients": ["rice-white-raw"],
-      "text": {
-        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
-      }
-    },
-    {
-      "id": "s5",
-      "n": 5,
-      "phase": "COOK",
-      "attended": false,
-      "durationMinutes": 15,
-      "after": ["s4"],
-      "uses": ["pot", "burner"],
-      "ingredients": [],
-      "text": {
-        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
-      }
-    },
-    {
-      "id": "s6",
-      "n": 6,
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 8,
@@ -282,12 +256,12 @@
       }
     },
     {
-      "id": "s7",
-      "n": 7,
+      "id": "s5",
+      "n": 5,
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 6,
-      "after": ["s6"],
+      "after": ["s4"],
       "uses": ["curry-pot", "burner"],
       "ingredients": ["butter", "onion", "garlic", "ginger", "garam-masala"],
       "text": {
@@ -295,16 +269,42 @@
       }
     },
     {
-      "id": "s8",
-      "n": 8,
+      "id": "s6",
+      "n": 6,
       "phase": "COOK",
       "attended": false,
       "durationMinutes": 18,
-      "after": ["s7"],
+      "after": ["s5"],
       "uses": ["curry-pot", "burner"],
       "ingredients": ["tomatoes-canned"],
       "text": {
         "en": "Add the tomatoes with their liquid and simmer, covered, until the sauce thickens."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s7"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
       }
     },
     {
@@ -313,7 +313,7 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 5,
-      "after": ["s8"],
+      "after": ["s6"],
       "uses": ["curry-pot", "burner", "food-thermometer"],
       "ingredients": ["cream", "chicken-thigh"],
       "text": {
@@ -326,7 +326,7 @@
       "phase": "SERVE",
       "attended": true,
       "durationMinutes": 2,
-      "after": ["s5", "s9"],
+      "after": ["s8", "s9"],
       "uses": ["plate"],
       "ingredients": ["rice-white-raw"],
       "text": {

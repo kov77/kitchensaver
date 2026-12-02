@@ -241,10 +241,10 @@
       "attended": false,
       "durationMinutes": 3,
       "after": [],
-      "uses": ["curry-pot", "burner"],
+      "uses": ["curry-pot", "burner", "blender"],
       "ingredients": ["spinach"],
       "text": {
-        "en": "Wilt the spinach in a pot with a splash of water, then let it cool slightly and blend it into a coarse purée."
+        "en": "Wilt the spinach in a pot with a splash of water, then let it cool slightly and blend it into a coarse purée. Move it to a bowl."
       }
     },
     {
@@ -253,7 +253,7 @@
       "phase": "COOK",
       "attended": true,
       "durationMinutes": 7,
-      "after": ["s3"],
+      "after": ["s3", "s4"],
       "uses": ["curry-pot", "burner"],
       "ingredients": [
         "veg-oil",

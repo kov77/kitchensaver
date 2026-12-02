@@ -129,10 +129,10 @@
       "attended": true,
       "durationMinutes": 3,
       "after": [],
-      "uses": ["bowl", "skillet"],
+      "uses": ["bowl", "microwave"],
       "ingredients": ["rice-white-cooked"],
       "text": {
-        "en": "Heat the cooked rice until it is steaming hot, using rice that was refrigerated within two hours of cooking, and divide it into two portions."
+        "en": "Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking."
       }
     },
     {
@@ -145,7 +145,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["veg-oil", "egg"],
       "text": {
-        "en": "Heat the oil in a nonstick skillet over medium heat and cook the egg mixture in thin layers, rolling each layer to the side as it sets, until the omelet is firm and a food thermometer reads 160°F (71°C). Wash the bowl as soon as the eggs are in the pan."
+        "en": "Heat the oil in a nonstick skillet over medium heat and cook the egg mixture in thin layers, rolling each layer to the side as it sets, until the omelet is set and no longer wet and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash the bowl as soon as the eggs are in the pan."
       }
     },
     {
@@ -158,7 +158,7 @@
       "uses": ["plate"],
       "ingredients": ["rice-white-cooked", "nori"],
       "text": {
-        "en": "Slide the omelet onto a mat, put the rice in a line on one end, roll it up, cut it in two and wrap each piece with a strip of nori."
+        "en": "Slide the omelet onto a mat, put the rice in a line on one end, roll it up, cut it into pieces and wrap each piece with a strip of nori."
       }
     }
   ],

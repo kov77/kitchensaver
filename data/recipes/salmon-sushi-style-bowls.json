@@ -190,9 +190,9 @@
       "durationMinutes": 8,
       "after": [],
       "uses": ["cutting-board", "knife"],
-      "ingredients": ["cucumber", "avocado", "edamame", "vinegar-rice"],
+      "ingredients": ["cucumber", "avocado", "edamame"],
       "text": {
-        "en": "Slice the cucumber and the avocado and thaw the edamame in hot water. Do this before the raw salmon. Stir the vinegar into the rice when it is done."
+        "en": "Slice the cucumber and the avocado and thaw the edamame in hot water. Do this before the raw salmon."
       }
     },
     {
@@ -205,7 +205,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["salmon"],
       "text": {
-        "en": "Pat the salmon dry and sear it in a hot skillet for about four minutes per side until a food thermometer reads 145°F (63°C). Wash your hands and anything that touched the raw fish as soon as it is in the skillet."
+        "en": "Pat the salmon dry and sear it in a hot skillet for about four minutes per side until a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Wash your hands and anything that touched the raw fish as soon as it is in the skillet."
       }
     },
     {
@@ -218,6 +218,7 @@
       "uses": ["bowl"],
       "ingredients": [
         "rice-white-raw",
+        "vinegar-rice",
         "salmon",
         "edamame",
         "cucumber",
@@ -227,7 +228,7 @@
         "nori"
       ],
       "text": {
-        "en": "Divide the rice among bowls and top with the salmon, the edamame, the cucumber, the avocado, the soy sauce, the sesame seeds and the nori if you are using it."
+        "en": "Stir the vinegar into the rice, divide it among bowls and top with the salmon, the edamame, the cucumber, the avocado, the soy sauce, the sesame seeds and the nori if you are using it."
       }
     }
   ],
