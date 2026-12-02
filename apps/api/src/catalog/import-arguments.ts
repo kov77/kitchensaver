@@ -1,3 +1,5 @@
+import { ACCEPTABLE_FLAGS, type AcceptableFlag } from './catalog-batch.js'
+
 export interface ImportArguments {
   file: string
   confirmDatabase: string
@@ -113,6 +115,7 @@ export interface ReviewArguments {
   inputHashPrefix: string | undefined
   batchHashPrefix: string | undefined
   slugPrefix: string | undefined
+  accept: AcceptableFlag[]
   confirmDatabase: string
   confirmHost: string
 }
@@ -121,8 +124,17 @@ function isReviewCommand(value: string | undefined): value is ReviewCommand {
   return REVIEW_COMMANDS.some((command) => command === value)
 }
 
+function acceptedFlagsOf(raw: string | undefined, usage: string) {
+  if (raw === undefined) return []
+  return raw.split(',').map((name) => {
+    const flag = ACCEPTABLE_FLAGS.find((candidate) => candidate === name)
+    if (flag === undefined) throw new Error(usage)
+    return flag
+  })
+}
+
 export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
-  const usage = `Usage: <list|show|approve|publish|report|approve-batch> ${CONFIRMATION_USAGE} [--slug <slug> --version <number>] [--reviewer <name>] [--input-hash <first 12 characters>] [--batch-hash <first 12 characters>] [--slug-prefix <text>]`
+  const usage = `Usage: <list|show|approve|publish|report|approve-batch> ${CONFIRMATION_USAGE} [--slug <slug> --version <number>] [--reviewer <name>] [--input-hash <first 12 characters>] [--batch-hash <first 12 characters>] [--slug-prefix <text>] [--accept <ESTIMATED_FOOD,UNVERIFIED_COMPOSITION>]`
   const [command, ...rest] = argv
   if (!isReviewCommand(command)) throw new Error(usage)
   const { values } = parseOptions(rest, {
@@ -133,6 +145,7 @@ export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
       '--input-hash',
       '--batch-hash',
       '--slug-prefix',
+      '--accept',
       ...CONFIRMATION_OPTIONS,
     ],
     flagOptions: [],
@@ -153,6 +166,7 @@ export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
     inputHashPrefix: values.get('--input-hash'),
     batchHashPrefix: values.get('--batch-hash'),
     slugPrefix: values.get('--slug-prefix'),
+    accept: acceptedFlagsOf(values.get('--accept'), usage),
     confirmDatabase,
     confirmHost,
   }

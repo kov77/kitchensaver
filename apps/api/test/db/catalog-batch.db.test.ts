@@ -245,3 +245,68 @@ describe('the report lists the foods the batch will review', () => {
     expect(report.foodsToReview).toEqual([])
   })
 })
+
+describe('accepting flags for a batch', () => {
+  const slugs = [
+    'spinach-cheddar-omelet',
+    'yellow-dal-rice',
+    'black-bean-quesadillas',
+  ]
+
+  test('moves accepted recipes into the clean set and changes the hash', async () => {
+    const { prisma, tag } = await batchWorld(slugs)
+
+    const strict = await buildBatchReport(prisma, { slugPrefix: tag })
+    const estimates = await buildBatchReport(prisma, {
+      slugPrefix: tag,
+      accept: ['ESTIMATED_FOOD'],
+    })
+    const both = await buildBatchReport(prisma, {
+      slugPrefix: tag,
+      accept: ['ESTIMATED_FOOD', 'UNVERIFIED_COMPOSITION'],
+    })
+
+    expect(
+      [strict.clean, estimates.clean, both.clean].map((rows) => rows.length),
+    ).toEqual([1, 2, 3])
+    expect(
+      new Set([strict.batchHash, estimates.batchHash, both.batchHash]).size,
+    ).toBe(3)
+    expect(estimates.estimatedFoods).toHaveLength(1)
+    expect(both.unknownAllergenFoods.length).toBeGreaterThan(0)
+    expect(both.acceptedFlags).toEqual([
+      'ESTIMATED_FOOD',
+      'UNVERIFIED_COMPOSITION',
+    ])
+  })
+
+  test('refuses a hash taken without the accepted flags', async () => {
+    const { prisma, tag } = await batchWorld(slugs)
+    const strict = await buildBatchReport(prisma, { slugPrefix: tag })
+
+    await expect(
+      approveBatch(prisma, {
+        reviewer: 'Founder',
+        batchHashPrefix: strict.batchHash,
+        slugPrefix: tag,
+        accept: ['ESTIMATED_FOOD', 'UNVERIFIED_COMPOSITION'],
+      }),
+    ).rejects.toThrow('batch hash')
+  })
+
+  test('publishes the accepted recipes', async () => {
+    const { prisma, tag } = await batchWorld(slugs)
+    const accept = ['ESTIMATED_FOOD', 'UNVERIFIED_COMPOSITION'] as const
+    const report = await buildBatchReport(prisma, { slugPrefix: tag, accept })
+
+    const result = await approveBatch(prisma, {
+      reviewer: 'Founder',
+      batchHashPrefix: report.batchHash,
+      slugPrefix: tag,
+      accept,
+    })
+
+    expect(result.published).toHaveLength(3)
+    expect(result.failed).toEqual([])
+  })
+})

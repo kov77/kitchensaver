@@ -42,6 +42,7 @@ async function main() {
     inputHashPrefix,
     batchHashPrefix,
     slugPrefix,
+    accept,
     confirmDatabase,
     confirmHost,
   } = parseReviewArguments(process.argv.slice(2))
@@ -67,14 +68,30 @@ async function main() {
       return
     }
     if (command === 'report') {
-      const { batchHash, clean, needsLook, foodsToReview } =
-        await buildBatchReport(prisma, { slugPrefix })
+      const {
+        batchHash,
+        clean,
+        needsLook,
+        foodsToReview,
+        acceptedFlags,
+        estimatedFoods,
+        unknownAllergenFoods,
+      } = await buildBatchReport(prisma, { slugPrefix, accept })
       write(`clean recipes: ${clean.length}`)
       for (const row of clean) write(`  ${describeRow(row)}`)
       write(`needs a look one by one: ${needsLook.length}`)
       for (const row of needsLook) {
         write(`  ${describeRow(row)} flags: ${row.flags.join(', ')}`)
       }
+      write(
+        `accepted flags: ${acceptedFlags.length === 0 ? 'none' : acceptedFlags.join(', ')}`,
+      )
+      write(`estimated foods in the clean set: ${estimatedFoods.length}`)
+      for (const food of estimatedFoods) write(`  ${food}`)
+      write(
+        `foods with unknown allergens in the clean set: ${unknownAllergenFoods.length}`,
+      )
+      for (const food of unknownAllergenFoods) write(`  ${food}`)
       write(`foods that will be marked REVIEWED: ${foodsToReview.length}`)
       for (const food of foodsToReview) write(`  ${food}`)
       write(`batch hash: ${batchHash}`)
@@ -88,6 +105,7 @@ async function main() {
         reviewer,
         batchHashPrefix,
         slugPrefix,
+        accept,
       })
       write(`published in ${databaseName}: ${published.length}`)
       for (const { name, foodsReviewed, retired } of published) {
