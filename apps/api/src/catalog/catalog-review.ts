@@ -1,10 +1,9 @@
 import * as zod from 'zod'
 
 import type { PrismaClient } from '../generated/prisma/client.js'
+import { ESTIMATE_SOURCE_PREFIX } from './constants.js'
 
-const ESTIMATE_PREFIX = 'Estimate from a similar product'
-
-const computedSchema = zod.object({
+export const computedSchema = zod.object({
   nutrition: zod
     .object({
       perServing: zod.object({
@@ -14,6 +13,9 @@ const computedSchema = zod.object({
         carbsG: zod.number().nullable(),
       }),
       missing: zod.array(zod.unknown()),
+      energyCheck: zod
+        .object({ differenceRatio: zod.number().nullable() })
+        .nullable(),
     })
     .nullable(),
 })
@@ -105,7 +107,7 @@ function foodLine({
   sourceDescription,
   allergenKnowledge,
 }: FoodLineSource) {
-  const estimated = sourceDescription.startsWith(ESTIMATE_PREFIX)
+  const estimated = sourceDescription.startsWith(ESTIMATE_SOURCE_PREFIX)
   return `${foodKey} r${revision} [${status}]${estimated ? ' ESTIMATE FROM A SIMILAR PRODUCT' : ''}${allergenKnowledge === 'UNKNOWN' ? ' ALLERGENS UNKNOWN' : ''}`
 }
 

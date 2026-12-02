@@ -2,6 +2,11 @@ import { PrismaPg } from '@prisma/adapter-pg'
 
 import { PrismaClient } from '../generated/prisma/client.js'
 import {
+  approveBatch,
+  type BatchRow,
+  buildBatchReport,
+} from './catalog-batch.js'
+import {
   approveRecipe,
   describeRecipe,
   listRecipes,
@@ -17,6 +22,17 @@ function write(line: string) {
   process.stdout.write(`${line}\n`)
 }
 
+function describeRow({
+  slug,
+  version,
+  inputHash,
+  kcalPerServing,
+  totalMinutes,
+  contains,
+}: BatchRow) {
+  return `${slug} v${version} ${inputHash.slice(0, 12)} ${kcalPerServing === null ? 'kcal unknown' : `${Math.round(kcalPerServing)} kcal`}, ${totalMinutes} min, contains: ${contains.length === 0 ? 'none' : contains.join(', ')}`
+}
+
 async function main() {
   const {
     command,
@@ -24,6 +40,8 @@ async function main() {
     version,
     reviewer,
     inputHashPrefix,
+    batchHashPrefix,
+    slugPrefix,
     confirmDatabase,
     confirmHost,
   } = parseReviewArguments(process.argv.slice(2))
@@ -46,6 +64,40 @@ async function main() {
           `${row.slug} version ${row.version}: ${row.status}, blockers ${row.blockers}`,
         )
       }
+      return
+    }
+    if (command === 'report') {
+      const { batchHash, clean, needsLook, foodsToReview } =
+        await buildBatchReport(prisma, { slugPrefix })
+      write(`clean recipes: ${clean.length}`)
+      for (const row of clean) write(`  ${describeRow(row)}`)
+      write(`needs a look one by one: ${needsLook.length}`)
+      for (const row of needsLook) {
+        write(`  ${describeRow(row)} flags: ${row.flags.join(', ')}`)
+      }
+      write(`foods that will be marked REVIEWED: ${foodsToReview.length}`)
+      for (const food of foodsToReview) write(`  ${food}`)
+      write(`batch hash: ${batchHash}`)
+      return
+    }
+    if (command === 'approve-batch') {
+      if (reviewer === undefined || batchHashPrefix === undefined) {
+        throw new Error('A reviewer and a batch hash are required')
+      }
+      const { published, failed } = await approveBatch(prisma, {
+        reviewer,
+        batchHashPrefix,
+        slugPrefix,
+      })
+      write(`published in ${databaseName}: ${published.length}`)
+      for (const { name, foodsReviewed, retired } of published) {
+        write(
+          `  ${name}; foods reviewed: ${foodsReviewed.length}${retired.length === 0 ? '' : `; retired versions: ${retired.join(', ')}`}`,
+        )
+      }
+      write(`failed: ${failed.length}`)
+      for (const { name, message } of failed) write(`  ${name}: ${message}`)
+      if (failed.length > 0) process.exitCode = 1
       return
     }
     if (slug === undefined || version === undefined) {

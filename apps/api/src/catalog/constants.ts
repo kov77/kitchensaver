@@ -166,3 +166,5 @@ export const SAFETY_SOURCE = {
   url: 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart',
   retrievedOn: '2026-11-28',
 } as const
+
+export const ESTIMATE_SOURCE_PREFIX = 'Estimate from a similar product'

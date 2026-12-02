@@ -94,7 +94,14 @@ export function hostOf(connectionUrl: string) {
   return new URL(connectionUrl).host
 }
 
-export const REVIEW_COMMANDS = ['list', 'show', 'approve', 'publish'] as const
+export const REVIEW_COMMANDS = [
+  'list',
+  'show',
+  'approve',
+  'publish',
+  'report',
+  'approve-batch',
+] as const
 
 export type ReviewCommand = (typeof REVIEW_COMMANDS)[number]
 
@@ -104,6 +111,8 @@ export interface ReviewArguments {
   version: number | undefined
   reviewer: string | undefined
   inputHashPrefix: string | undefined
+  batchHashPrefix: string | undefined
+  slugPrefix: string | undefined
   confirmDatabase: string
   confirmHost: string
 }
@@ -113,7 +122,7 @@ function isReviewCommand(value: string | undefined): value is ReviewCommand {
 }
 
 export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
-  const usage = `Usage: <list|show|approve|publish> ${CONFIRMATION_USAGE} [--slug <slug> --version <number>] [--reviewer <name>] [--input-hash <first 12 characters>]`
+  const usage = `Usage: <list|show|approve|publish|report|approve-batch> ${CONFIRMATION_USAGE} [--slug <slug> --version <number>] [--reviewer <name>] [--input-hash <first 12 characters>] [--batch-hash <first 12 characters>] [--slug-prefix <text>]`
   const [command, ...rest] = argv
   if (!isReviewCommand(command)) throw new Error(usage)
   const { values } = parseOptions(rest, {
@@ -122,6 +131,8 @@ export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
       '--version',
       '--reviewer',
       '--input-hash',
+      '--batch-hash',
+      '--slug-prefix',
       ...CONFIRMATION_OPTIONS,
     ],
     flagOptions: [],
@@ -140,10 +151,18 @@ export function parseReviewArguments(argv: readonly string[]): ReviewArguments {
     version,
     reviewer: values.get('--reviewer')?.trim(),
     inputHashPrefix: values.get('--input-hash'),
+    batchHashPrefix: values.get('--batch-hash'),
+    slugPrefix: values.get('--slug-prefix'),
     confirmDatabase,
     confirmHost,
   }
-  if (command === 'list') return parsed
+  if (command === 'list' || command === 'report') return parsed
+  if (command === 'approve-batch') {
+    if (!parsed.reviewer || parsed.batchHashPrefix === undefined) {
+      throw new Error(usage)
+    }
+    return parsed
+  }
   if (parsed.slug === undefined || parsed.version === undefined) {
     throw new Error(usage)
   }

@@ -1,6 +1,7 @@
 import { normalizeName } from '@kitchensaver/nutrition'
 
 import { Prisma, type PrismaClient } from '../generated/prisma/client.js'
+import { ESTIMATE_SOURCE_PREFIX } from './constants.js'
 import type { FoodRecord } from './food-record.schema.js'
 
 const IMPORT_TIMEOUT_MILLISECONDS = 120_000
@@ -19,7 +20,7 @@ export interface FoodImportReport {
 
 function sourceDescriptionOf({ source, estimate, selectionNote }: FoodRecord) {
   if (estimate) {
-    return `Estimate from a similar product (${estimate.method}). ${estimate.reason} Basis record: ${estimate.basisDescription}`
+    return `${ESTIMATE_SOURCE_PREFIX} (${estimate.method}). ${estimate.reason} Basis record: ${estimate.basisDescription}`
   }
   return selectionNote
     ? `${source.description}. Selection note: ${selectionNote}`
