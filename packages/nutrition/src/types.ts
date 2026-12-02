@@ -6,6 +6,7 @@ import type {
   CHECK_REASON_CODES,
   CHECK_VERDICTS,
   FOOD_STATES,
+  MEAL_TYPES,
   NUTRIENT_KEYS,
   NUTRITION_INPUT_ERROR_CODES,
   POSSIBLE_ALLERGEN_BASES,
@@ -120,3 +121,7 @@ export interface SharedMealParticipantResult {
   personId: string
   result: PersonCheckResult
 }
+
+export type MealType = (typeof MEAL_TYPES)[number]
+
+export type MealShares = Record<MealType, number>

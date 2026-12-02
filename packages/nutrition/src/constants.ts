@@ -51,7 +51,26 @@ export const NUTRITION_INPUT_ERROR_CODES = [
   'RECIPE_EMPTY',
   'PARTICIPANTS_EMPTY',
   'PARTICIPANTS_DUPLICATE',
+  'MEAL_SHARES_INVALID',
+  'PORTION_INPUT_INVALID',
 ] as const
+
+export const MEAL_TYPES = ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'] as const
+
+export const DEFAULT_MEAL_SHARES = {
+  BREAKFAST: 0.25,
+  LUNCH: 0.35,
+  DINNER: 0.3,
+  SNACK: 0.1,
+} as const
+
+export const MEAL_SHARE_SUM_TOLERANCE = 0.001
+
+export const PORTION_LIMITS = {
+  minFactor: 0.5,
+  maxFactor: 2,
+  step: 0.25,
+} as const
 
 export const ALLERGEN_CODES = [
   'MILK',

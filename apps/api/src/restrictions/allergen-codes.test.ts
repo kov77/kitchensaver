@@ -3,6 +3,7 @@ import {
   ALLERGEN_EVIDENCES,
   ALLERGY_STATUSES,
   FOOD_STATES,
+  MEAL_TYPES,
   UNKNOWN_ALLERGEN_REASONS,
 } from '@kitchensaver/nutrition'
 import { describe, expect, it } from 'vitest'
@@ -12,6 +13,7 @@ import {
   AllergenEvidence,
   AllergyStatus,
   FoodForm,
+  MealType,
   UnknownAllergenReason,
 } from '../generated/prisma/client.js'
 
@@ -42,5 +44,9 @@ describe('codes shared with the nutrition package', () => {
     expect(Object.values(UnknownAllergenReason).sort()).toEqual(
       [...UNKNOWN_ALLERGEN_REASONS].sort(),
     )
+  })
+
+  it('has the same meal types as the database enum', () => {
+    expect(Object.values(MealType).sort()).toEqual([...MEAL_TYPES].sort())
   })
 })
