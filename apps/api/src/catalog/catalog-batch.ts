@@ -24,6 +24,13 @@ export const ATTENTION_FLAGS = [
 
 export type AttentionFlag = (typeof ATTENTION_FLAGS)[number]
 
+export const ACCEPTABLE_FLAGS = [
+  'ESTIMATED_FOOD',
+  'UNVERIFIED_COMPOSITION',
+] as const satisfies readonly AttentionFlag[]
+
+export type AcceptableFlag = (typeof ACCEPTABLE_FLAGS)[number]
+
 export interface BatchRow {
   slug: string
   version: number
@@ -32,6 +39,8 @@ export interface BatchRow {
   totalMinutes: number
   contains: string[]
   flags: AttentionFlag[]
+  estimatedFoods: string[]
+  unknownAllergenFoods: string[]
   draftFoods: string[]
 }
 
@@ -40,10 +49,14 @@ export interface BatchReport {
   clean: BatchRow[]
   needsLook: BatchRow[]
   foodsToReview: string[]
+  acceptedFlags: AcceptableFlag[]
+  estimatedFoods: string[]
+  unknownAllergenFoods: string[]
 }
 
 export interface BatchScope {
   slugPrefix?: string
+  accept?: readonly AcceptableFlag[]
 }
 
 export interface BatchApprovalRequest extends BatchScope {
@@ -98,10 +111,16 @@ export function flagsOf({ computed, compositionUnverified, foods }: FlagInput) {
   return flags
 }
 
-function batchHashOf(rows: readonly BatchRow[]) {
-  const lines = rows
-    .map(({ slug, version, inputHash }) => `${slug}#${version}:${inputHash}`)
-    .sort()
+function batchHashOf(
+  rows: readonly BatchRow[],
+  accepted: readonly AcceptableFlag[],
+) {
+  const lines = [
+    ...rows.map(
+      ({ slug, version, inputHash }) => `${slug}#${version}:${inputHash}`,
+    ),
+    ...accepted.map((flag) => `accept:${flag}`),
+  ].sort()
   return createHash('sha256')
     .update(lines.join('\n'))
     .digest('hex')
@@ -110,8 +129,9 @@ function batchHashOf(rows: readonly BatchRow[]) {
 
 export async function buildBatchReport(
   prisma: Pick<PrismaClient, 'recipeVersion'>,
-  { slugPrefix }: BatchScope = {},
+  { slugPrefix, accept = [] }: BatchScope = {},
 ): Promise<BatchReport> {
+  const acceptedFlags = [...new Set(accept)].sort()
   const versions = await prisma.recipeVersion.findMany({
     where: {
       status: 'DRAFT',
@@ -157,6 +177,14 @@ export async function buildBatchReport(
           totalMinutes,
           contains: containsAllergens,
           flags: flagsOf({ computed, compositionUnverified, foods }),
+          estimatedFoods: foods
+            .filter(({ sourceDescription }) =>
+              sourceDescription.startsWith(ESTIMATE_SOURCE_PREFIX),
+            )
+            .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
+          unknownAllergenFoods: foods
+            .filter(({ allergenKnowledge }) => allergenKnowledge === 'UNKNOWN')
+            .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
           draftFoods: foods
             .filter(({ status }) => status === 'DRAFT')
             .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
@@ -164,20 +192,31 @@ export async function buildBatchReport(
       ]
     },
   )
-  const clean = rows.filter(({ flags }) => flags.length === 0)
+  const isClean = ({ flags }: BatchRow) =>
+    flags.every((flag) => acceptedFlags.some((accepted) => accepted === flag))
+  const clean = rows.filter(isClean)
   return {
-    batchHash: batchHashOf(clean),
+    batchHash: batchHashOf(clean, acceptedFlags),
     clean,
-    needsLook: rows.filter(({ flags }) => flags.length > 0),
+    needsLook: rows.filter((row) => !isClean(row)),
     foodsToReview: [...new Set(clean.flatMap(({ draftFoods }) => draftFoods))],
+    acceptedFlags,
+    estimatedFoods: [
+      ...new Set(clean.flatMap(({ estimatedFoods }) => estimatedFoods)),
+    ],
+    unknownAllergenFoods: [
+      ...new Set(
+        clean.flatMap(({ unknownAllergenFoods }) => unknownAllergenFoods),
+      ),
+    ],
   }
 }
 
 export async function approveBatch(
   prisma: PrismaClient,
-  { reviewer, batchHashPrefix, slugPrefix }: BatchApprovalRequest,
+  { reviewer, batchHashPrefix, slugPrefix, accept }: BatchApprovalRequest,
 ): Promise<BatchApprovalResult> {
-  const report = await buildBatchReport(prisma, { slugPrefix })
+  const report = await buildBatchReport(prisma, { slugPrefix, accept })
   if (
     batchHashPrefix.length < MIN_BATCH_HASH_PREFIX ||
     !report.batchHash.startsWith(batchHashPrefix)

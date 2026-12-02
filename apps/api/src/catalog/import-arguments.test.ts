@@ -170,6 +170,23 @@ describe('parseReviewArguments', () => {
     })
   })
 
+  it('reads the flags the founder accepts for a batch', () => {
+    expect(
+      parseReviewArguments([
+        'report',
+        '--accept',
+        'ESTIMATED_FOOD,UNVERIFIED_COMPOSITION',
+        ...confirmations,
+      ]).accept,
+    ).toEqual(['ESTIMATED_FOOD', 'UNVERIFIED_COMPOSITION'])
+  })
+
+  it('accepts no flag by default', () => {
+    expect(parseReviewArguments(['report', ...confirmations]).accept).toEqual(
+      [],
+    )
+  })
+
   it.each([
     [[]],
     [['remove', ...confirmations]],
@@ -181,6 +198,8 @@ describe('parseReviewArguments', () => {
     [['approve', ...target, '--reviewer', ' ', ...hash, ...confirmations]],
     [['approve', ...target, '--reviewer', 'Founder', ...confirmations]],
     [['publish', ...target, ...confirmations]],
+    [['report', '--accept', 'ENERGY_MISMATCH', ...confirmations]],
+    [['report', '--accept', 'ESTIMATED_FOOD,', ...confirmations]],
     [['approve-batch', '--batch-hash', 'abcdef1234567890', ...confirmations]],
     [['approve-batch', '--reviewer', 'Founder', ...confirmations]],
   ])('rejects %j', (argv) => {
