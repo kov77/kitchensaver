@@ -7,7 +7,13 @@
         "mealType": "DINNER",
         "recipeKcalPerServing": 600
       },
-      "expected": { "factor": 1, "kcal": 600, "targetKcal": 600, "bound": null }
+      "expected": {
+        "factor": 1,
+        "kcal": 600,
+        "targetKcal": 600,
+        "bound": null,
+        "deviationRatio": 0.0
+      }
     },
     {
       "name": "lunch for 2000 kcal against a 500 kcal serving rounds to a quarter",
@@ -20,7 +26,8 @@
         "factor": 1.5,
         "kcal": 750,
         "targetKcal": 700,
-        "bound": null
+        "bound": null,
+        "deviationRatio": 0.071428571
       }
     },
     {
@@ -34,7 +41,8 @@
         "factor": 0.75,
         "kcal": 375,
         "targetKcal": 375,
-        "bound": null
+        "bound": null,
+        "deviationRatio": 0.0
       }
     },
     {
@@ -48,7 +56,8 @@
         "factor": 0.5,
         "kcal": 400,
         "targetKcal": 200,
-        "bound": "MIN"
+        "bound": "MIN",
+        "deviationRatio": 1.0
       }
     },
     {
@@ -62,7 +71,8 @@
         "factor": 2,
         "kcal": 600,
         "targetKcal": 900,
-        "bound": "MAX"
+        "bound": "MAX",
+        "deviationRatio": -0.333333333
       }
     },
     {
@@ -78,7 +88,43 @@
           "SNACK": 0.1
         }
       },
-      "expected": { "factor": 2, "kcal": 800, "targetKcal": 800, "bound": null }
+      "expected": {
+        "factor": 2,
+        "kcal": 800,
+        "targetKcal": 800,
+        "bound": null,
+        "deviationRatio": 0.0
+      }
+    },
+    {
+      "name": "a wish exactly on a half step rounds up to 1.25",
+      "request": {
+        "dailyKcal": 1800,
+        "mealType": "DINNER",
+        "recipeKcalPerServing": 480
+      },
+      "expected": {
+        "factor": 1.25,
+        "kcal": 600,
+        "targetKcal": 540,
+        "bound": null,
+        "deviationRatio": 0.111111111
+      }
+    },
+    {
+      "name": "a wish of 1.625 rounds up to 1.75",
+      "request": {
+        "dailyKcal": 2600,
+        "mealType": "DINNER",
+        "recipeKcalPerServing": 480
+      },
+      "expected": {
+        "factor": 1.75,
+        "kcal": 840,
+        "targetKcal": 780,
+        "bound": null,
+        "deviationRatio": 0.076923077
+      }
     }
   ]
 }

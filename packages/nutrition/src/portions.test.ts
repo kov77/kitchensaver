@@ -2,7 +2,6 @@ import * as fastCheck from 'fast-check'
 import { describe, expect, test } from 'vitest'
 
 import { DEFAULT_MEAL_SHARES, MEAL_TYPES, PORTION_LIMITS } from './constants.js'
-import { NutritionInputError } from './errors.js'
 import golden from './golden/portions.json' with { type: 'json' }
 import { planPersonPortion, validateMealShares } from './portions.js'
 import { codeOf } from './test-support/arbitraries.js'
@@ -21,6 +20,7 @@ interface GoldenCase {
     kcal: number
     targetKcal: number
     bound: string | null
+    deviationRatio: number
   }
 }
 
@@ -67,6 +67,7 @@ describe('planPersonPortion', () => {
     if (result.status !== 'ESTIMATED') throw new Error('Expected an estimate')
     expect(result.kcal).toBeCloseTo(expected.kcal, 6)
     expect(result.targetKcal).toBeCloseTo(expected.targetKcal, 6)
+    expect(result.deviationRatio).toBeCloseTo(expected.deviationRatio, 6)
   })
 
   test('has no estimate without a daily goal', () => {
@@ -123,22 +124,68 @@ describe('planPersonPortion', () => {
   )
 
   test('rejects shares that do not add up to one', () => {
-    expect(() =>
-      planPersonPortion({
-        dailyKcal: 2000,
-        mealType: 'DINNER',
-        recipeKcalPerServing: 500,
-        mealShares: { BREAKFAST: 0.3, LUNCH: 0.3, DINNER: 0.3, SNACK: 0.3 },
-      }),
-    ).toThrow(NutritionInputError)
+    expect(
+      codeOf(() =>
+        planPersonPortion({
+          dailyKcal: 2000,
+          mealType: 'DINNER',
+          recipeKcalPerServing: 500,
+          mealShares: { BREAKFAST: 0.3, LUNCH: 0.3, DINNER: 0.3, SNACK: 0.3 },
+        }),
+      ),
+    ).toBe('MEAL_SHARES_INVALID')
   })
 
-  test.each([
-    { BREAKFAST: 0, LUNCH: 0.45, DINNER: 0.45, SNACK: 0.1 },
-    { BREAKFAST: -0.1, LUNCH: 0.5, DINNER: 0.5, SNACK: 0.1 },
-    { BREAKFAST: Number.NaN, LUNCH: 0.4, DINNER: 0.4, SNACK: 0.2 },
-  ])('rejects the shares %j', (shares) => {
-    expect(codeOf(() => validateMealShares(shares))).toBe('MEAL_SHARES_INVALID')
+  test('rejects invalid shares even without a goal', () => {
+    expect(
+      codeOf(() =>
+        planPersonPortion({
+          dailyKcal: null,
+          mealType: 'DINNER',
+          recipeKcalPerServing: 500,
+          mealShares: { BREAKFAST: 0.5, LUNCH: 0.5, DINNER: 0.5, SNACK: 0.5 },
+        }),
+      ),
+    ).toBe('MEAL_SHARES_INVALID')
+  })
+
+  test.each([Number.NaN, -5])(
+    'rejects a recipe energy of %s even without a goal',
+    (recipeKcalPerServing) => {
+      expect(
+        codeOf(() =>
+          planPersonPortion({
+            dailyKcal: null,
+            mealType: 'DINNER',
+            recipeKcalPerServing,
+          }),
+        ),
+      ).toBe('PORTION_INPUT_INVALID')
+    },
+  )
+
+  test('rejects an unknown meal type', () => {
+    expect(
+      codeOf(() =>
+        planPersonPortion(
+          JSON.parse(
+            '{"dailyKcal":2000,"mealType":"BRUNCH","recipeKcalPerServing":500}',
+          ),
+        ),
+      ),
+    ).toBe('PORTION_INPUT_INVALID')
+  })
+
+  test('rejects a goal so small that the deviation is not a number', () => {
+    expect(
+      codeOf(() =>
+        planPersonPortion({
+          dailyKcal: 1e-320,
+          mealType: 'DINNER',
+          recipeKcalPerServing: 500,
+        }),
+      ),
+    ).toBe('PORTION_INPUT_INVALID')
   })
 
   test('a larger daily goal never gives a smaller portion', () => {
@@ -149,7 +196,9 @@ describe('planPersonPortion', () => {
         kcalArbitrary,
         kcalArbitrary,
         (mealType, first, second, recipeKcalPerServing) => {
-          const [low, high] = [first, second].sort((a, b) => a - b)
+          const [low, high] = [first, second].sort(
+            (left, right) => left - right,
+          )
           const small = planPersonPortion({
             dailyKcal: low ?? 0,
             mealType,
@@ -211,7 +260,8 @@ describe('planPersonPortion', () => {
             recipeKcalPerServing,
           })
           if (result.status !== 'ESTIMATED') return false
-          const wanted = result.targetKcal / recipeKcalPerServing
+          const wanted =
+            (dailyKcal * DEFAULT_MEAL_SHARES[mealType]) / recipeKcalPerServing
           const expected =
             wanted < PORTION_LIMITS.minFactor
               ? 'MIN'

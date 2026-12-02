@@ -125,3 +125,25 @@ export interface SharedMealParticipantResult {
 export type MealType = (typeof MEAL_TYPES)[number]
 
 export type MealShares = Record<MealType, number>
+
+export interface PortionRequest {
+  dailyKcal: number | null
+  mealType: MealType
+  recipeKcalPerServing: number | null
+  mealShares?: MealShares
+}
+
+export type PortionBound = 'MIN' | 'MAX'
+
+export type PortionUnavailableReason = 'GOAL_MISSING' | 'RECIPE_KCAL_UNKNOWN'
+
+export type PortionResult =
+  | {
+      status: 'ESTIMATED'
+      factor: number
+      kcal: number
+      targetKcal: number
+      deviationRatio: number
+      bound: PortionBound | null
+    }
+  | { status: 'UNAVAILABLE'; reason: PortionUnavailableReason }
