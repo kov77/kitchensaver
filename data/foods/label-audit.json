@@ -1,0 +1,827 @@
+{
+  "retrievedOn": "2026-12-02",
+  "rules": {
+    "perBasis": "100g",
+    "maxEnergyDifference": 0.25,
+    "minProducts": 3
+  },
+  "foods": [
+    {
+      "food": "paneer",
+      "products": [
+        {
+          "barcode": "0797677706303",
+          "brand": "",
+          "countries": ["france"],
+          "excluded": null
+        },
+        {
+          "barcode": "0208767001920",
+          "brand": "",
+          "countries": ["belgium"],
+          "excluded": null
+        },
+        {
+          "barcode": "0856904000017",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "8906023642048",
+          "brand": "Thirumala",
+          "countries": ["india"],
+          "excluded": null
+        },
+        {
+          "barcode": "0797677718306",
+          "brand": "NANAK",
+          "countries": ["canada"],
+          "excluded": null
+        },
+        {
+          "barcode": "5035251004823",
+          "brand": "Lancashire Farm",
+          "countries": ["united-kingdom"],
+          "excluded": null
+        },
+        {
+          "barcode": "8716944000007",
+          "brand": "NVF",
+          "countries": ["france", "germany"],
+          "excluded": null
+        },
+        {
+          "barcode": "8906060691177",
+          "brand": "Pragati",
+          "countries": ["india"],
+          "excluded": null
+        },
+        {
+          "barcode": "5038961001359",
+          "brand": "Param",
+          "countries": ["ireland"],
+          "excluded": null
+        },
+        {
+          "barcode": "0856904000352",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": "low-fat paneer, a different product"
+        }
+      ],
+      "used": 9
+    },
+    {
+      "food": "gochujang",
+      "products": [
+        {
+          "barcode": "0661799970525",
+          "brand": "O'Food",
+          "countries": ["france", "united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0846034006393",
+          "brand": "Haio",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "00732468",
+          "brand": "Trader Joe's",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "8809410721459",
+          "brand": "Ajumma Republic",
+          "countries": ["united-kingdom"],
+          "excluded": null
+        },
+        {
+          "barcode": "8801052435015",
+          "brand": "O'Food",
+          "countries": [
+            "canada",
+            "croatia",
+            "france",
+            "sweden",
+            "united-kingdom"
+          ],
+          "excluded": null
+        },
+        {
+          "barcode": "0807176710784",
+          "brand": "Cj",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "8801161502660",
+          "brand": "no brand",
+          "countries": ["south-korea"],
+          "excluded": "a value is missing"
+        },
+        {
+          "barcode": "8801005171472",
+          "brand": "Sempio, Sempio Korea, Sempui",
+          "countries": ["france", "germany", "poland"],
+          "excluded": null
+        }
+      ],
+      "used": 4
+    },
+    {
+      "food": "doubanjiang",
+      "products": [
+        {
+          "barcode": "6932585578589",
+          "brand": "Qinglin",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0810049183028",
+          "brand": "Soeos",
+          "countries": ["united-states"],
+          "excluded": "bean paste in chili oil, an oil-based product"
+        },
+        {
+          "barcode": "0723725352086",
+          "brand": "Union Foods",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "6909003888612",
+          "brand": "Sichuan Pixiandoubanjiang",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "6923807807075",
+          "brand": "Si Chuan Fan Sao Guang Food co. ltd",
+          "countries": ["united-kingdom"],
+          "excluded": null
+        },
+        {
+          "barcode": "07887314",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": "a value is missing"
+        },
+        {
+          "barcode": "6921804700849",
+          "brand": null,
+          "countries": ["france"],
+          "excluded": "bean paste in chili oil, an oil-based product"
+        },
+        {
+          "barcode": "6921804700108",
+          "brand": "Lao Gan Ma",
+          "countries": ["france", "germany", "united-states"],
+          "excluded": "chili crisp with beans, an oil-based product"
+        },
+        {
+          "barcode": "0078895731033",
+          "brand": "Lee Kum Kee",
+          "countries": [
+            "austria",
+            "france",
+            "germany",
+            "japan",
+            "taiwan",
+            "united-kingdom"
+          ],
+          "excluded": null
+        },
+        {
+          "barcode": "0783054221231",
+          "brand": null,
+          "countries": ["spain"],
+          "excluded": null
+        },
+        {
+          "barcode": "6909003888018",
+          "brand": "Juan cheng pai",
+          "countries": ["france"],
+          "excluded": "Pixian paste with chili oil, an oil-based product"
+        }
+      ],
+      "used": 4
+    },
+    {
+      "food": "curry_roux",
+      "products": [
+        {
+          "barcode": "4901002075415",
+          "brand": "S&B, S&B GOLDEN CURRY",
+          "countries": ["france", "germany", "united-kingdom"],
+          "excluded": null
+        },
+        {
+          "barcode": "0000429432490",
+          "brand": null,
+          "countries": ["spain"],
+          "excluded": "values are not per 100 g"
+        },
+        {
+          "barcode": "4901002075354",
+          "brand": "S&B",
+          "countries": ["france", "germany", "switzerland", "united-kingdom"],
+          "excluded": "a value is out of range"
+        },
+        {
+          "barcode": "0074880030716",
+          "brand": "S&B",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "8801045290324",
+          "brand": "Ottogi",
+          "countries": ["france"],
+          "excluded": "ready curry sauce, not a roux block"
+        },
+        {
+          "barcode": "0077377113152",
+          "brand": "House Foods",
+          "countries": ["germany", "united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0077377677968",
+          "brand": "House Foods",
+          "countries": ["new-zealand"],
+          "excluded": null
+        },
+        {
+          "barcode": "0077377860339",
+          "brand": "House Foods, House Foods Corporation",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0077377860322",
+          "brand": "House Foods, House Foods Corporation",
+          "countries": ["united-states"],
+          "excluded": "not a match for the food definition"
+        },
+        {
+          "barcode": "0077377862067",
+          "brand": "House Vermont",
+          "countries": ["canada"],
+          "excluded": "not a match for the food definition"
+        },
+        {
+          "barcode": "0077377048300",
+          "brand": "Vermont Curry",
+          "countries": ["united-states"],
+          "excluded": "not a match for the food definition"
+        }
+      ],
+      "used": 5
+    },
+    {
+      "food": "curry_paste_green",
+      "products": [
+        {
+          "barcode": "0084909002365",
+          "brand": "Cock Brand",
+          "countries": ["france", "germany"],
+          "excluded": null
+        },
+        {
+          "barcode": "8853662057675",
+          "brand": "Flying Goose",
+          "countries": ["germany"],
+          "excluded": null
+        },
+        {
+          "barcode": "8853662041414",
+          "brand": "Exotic Food",
+          "countries": ["france"],
+          "excluded": null
+        },
+        {
+          "barcode": "4056489367130",
+          "brand": "Vitasia",
+          "countries": ["austria", "finland", "germany", "spain"],
+          "excluded": "under 80 kcal, probably a diluted or sauce-type product"
+        },
+        {
+          "barcode": "8855237000895",
+          "brand": "Nittaya",
+          "countries": ["spain"],
+          "excluded": "under 80 kcal, probably a diluted or sauce-type product"
+        },
+        {
+          "barcode": "0084909005465",
+          "brand": "Cock Brand",
+          "countries": ["france", "germany"],
+          "excluded": null
+        },
+        {
+          "barcode": "8850030190613",
+          "brand": "Lobo",
+          "countries": ["germany"],
+          "excluded": "energy differs from the macros by more than 25 percent"
+        },
+        {
+          "barcode": "9310432180692",
+          "brand": "Valcom",
+          "countries": ["australia"],
+          "excluded": null
+        },
+        {
+          "barcode": "5400113013075",
+          "brand": "Delhaize",
+          "countries": ["belgium"],
+          "excluded": null
+        },
+        {
+          "barcode": "20015886",
+          "brand": "Lidl",
+          "countries": ["ireland", "united-kingdom"],
+          "excluded": "under 80 kcal, probably a diluted or sauce-type product"
+        }
+      ],
+      "used": 6
+    },
+    {
+      "food": "garam_masala",
+      "products": [
+        {
+          "barcode": "21143342",
+          "brand": "Asda",
+          "countries": ["united-kingdom"],
+          "excluded": "a value is missing"
+        },
+        {
+          "barcode": "7340191156425",
+          "brand": "Coop",
+          "countries": ["finland"],
+          "excluded": null
+        },
+        {
+          "barcode": "8906046141085",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": "values repeat the 1 to 6 ratio of a per-serving label, not per 100 g"
+        },
+        {
+          "barcode": "5010251884880",
+          "brand": null,
+          "countries": ["united-kingdom"],
+          "excluded": "a value is missing"
+        },
+        {
+          "barcode": "4088600415857",
+          "brand": "Aldi",
+          "countries": ["united-kingdom"],
+          "excluded": "energy differs from the macros by more than 25 percent"
+        },
+        {
+          "barcode": "8902167000126",
+          "brand": null,
+          "countries": ["france", "united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "03106424",
+          "brand": "Kohinoor",
+          "countries": ["united-states"],
+          "excluded": "values look like a per-serving label, not per 100 g"
+        },
+        {
+          "barcode": "8901774002387",
+          "brand": "Badshah",
+          "countries": ["india"],
+          "excluded": "values look like a per-serving label, not per 100 g"
+        },
+        {
+          "barcode": "3166296650057",
+          "brand": "Ducros",
+          "countries": ["spain"],
+          "excluded": null
+        }
+      ],
+      "used": 3
+    },
+    {
+      "food": "ramen",
+      "products": [
+        {
+          "barcode": "0667888101917",
+          "brand": null,
+          "countries": ["canada"],
+          "excluded": null
+        },
+        {
+          "barcode": "0059491000204",
+          "brand": "MR. NOODLES",
+          "countries": ["canada"],
+          "excluded": null
+        },
+        {
+          "barcode": "8934566002517",
+          "brand": "Mi ha chan",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0667888102167",
+          "brand": "Bowlfull",
+          "countries": ["canada"],
+          "excluded": null
+        },
+        {
+          "barcode": "6934731200122",
+          "brand": "Mai Wa",
+          "countries": ["france", "germany"],
+          "excluded": "cooked or ready noodle soup, not a dry block"
+        },
+        {
+          "barcode": "6971239740026",
+          "brand": "Lucky Pearl",
+          "countries": ["canada"],
+          "excluded": "plain dried noodles, not a fried instant block"
+        },
+        {
+          "barcode": "0627735021249",
+          "brand": "Great Value",
+          "countries": ["canada"],
+          "excluded": null
+        },
+        {
+          "barcode": "0645175571636",
+          "brand": "noodles",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0628915787740",
+          "brand": "Great Value",
+          "countries": ["canada", "chile"],
+          "excluded": null
+        },
+        {
+          "barcode": "8901014003181",
+          "brand": "Nissin, Top Ramen",
+          "countries": ["india"],
+          "excluded": null
+        }
+      ],
+      "used": 8
+    },
+    {
+      "food": "gnocchi",
+      "products": [
+        {
+          "barcode": "0078411102019",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "4061461304201",
+          "brand": "Priano",
+          "countries": ["united-states"],
+          "excluded": "energy differs from the macros by more than 25 percent"
+        },
+        {
+          "barcode": "0779921228915",
+          "brand": null,
+          "countries": ["canada"],
+          "excluded": null
+        },
+        {
+          "barcode": "9342205000166",
+          "brand": null,
+          "countries": ["australia"],
+          "excluded": "a value is missing"
+        },
+        {
+          "barcode": "0029737513188",
+          "brand": "Severino Pasta Mfg., Whole Foods Market",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "20830991",
+          "brand": "BARESA",
+          "countries": ["france", "germany"],
+          "excluded": null
+        },
+        {
+          "barcode": "26344102",
+          "brand": "World Kitchen",
+          "countries": [],
+          "excluded": null
+        },
+        {
+          "barcode": "0062639348649",
+          "brand": "Western Family Signature",
+          "countries": ["canada"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        }
+      ],
+      "used": 5
+    },
+    {
+      "food": "nori",
+      "products": [
+        {
+          "barcode": "0776703258405",
+          "brand": "T&T",
+          "countries": ["canada"],
+          "excluded": "macros above 100 g"
+        },
+        {
+          "barcode": "0851899005108",
+          "brand": "ocean's halo",
+          "countries": ["united-states"],
+          "excluded": "energy differs from the macros by more than 25 percent"
+        },
+        {
+          "barcode": "0669556020032",
+          "brand": "Hissho Sushi",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "5060194790052",
+          "brand": "Saitaku",
+          "countries": ["france", "netherlands"],
+          "excluded": null
+        },
+        {
+          "barcode": "6927028302074",
+          "brand": "JHFOODS",
+          "countries": ["germany", "ireland"],
+          "excluded": null
+        },
+        {
+          "barcode": "9310432400103",
+          "brand": "OBENTO",
+          "countries": ["australia", "france", "germany", "ireland"],
+          "excluded": null
+        },
+        {
+          "barcode": "8435081103067",
+          "brand": "sushi king",
+          "countries": ["spain"],
+          "excluded": null
+        }
+      ],
+      "used": 5
+    },
+    {
+      "food": "turkey_deli",
+      "products": [
+        {
+          "barcode": "10042222220344",
+          "brand": "Jennie-O Turkey Store",
+          "countries": ["united-states"],
+          "excluded": "values are not per 100 g"
+        },
+        {
+          "barcode": "4099100042382",
+          "brand": "Aldi",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "4056489590460",
+          "brand": "Lidl",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0011110602558",
+          "brand": "Private Selection",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "4061462988080",
+          "brand": "Aldi",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "14933868",
+          "brand": "Target",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0078742014449",
+          "brand": "Great Value",
+          "countries": ["united-states"],
+          "excluded": null
+        }
+      ],
+      "used": 6
+    },
+    {
+      "food": "jerk_seasoning",
+      "products": [
+        {
+          "barcode": "0799965438927",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "50020720",
+          "brand": "Schwartz",
+          "countries": ["european-union", "united-kingdom"],
+          "excluded": "not a match for the food definition"
+        },
+        {
+          "barcode": "5012389672490",
+          "brand": "Dunn’s River",
+          "countries": ["jamaica", "united-kingdom"],
+          "excluded": null
+        },
+        {
+          "barcode": "0009349100105",
+          "brand": "Blue Mountain",
+          "countries": ["united-states"],
+          "excluded": "a value is out of range"
+        },
+        {
+          "barcode": "0055270851449",
+          "brand": "Grace",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0015414341205",
+          "brand": "Associated Manufacturers Ltd.",
+          "countries": ["france", "united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0076114800966",
+          "brand": "Gel",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "5012389670083",
+          "brand": "Dunn’s River",
+          "countries": ["united-kingdom"],
+          "excluded": null
+        },
+        {
+          "barcode": "0072736032013",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "7032069100370",
+          "brand": "REMA 1000",
+          "countries": ["norway"],
+          "excluded": null
+        },
+        {
+          "barcode": "02129594",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": "a value is missing"
+        }
+      ],
+      "used": 4
+    },
+    {
+      "food": "taco_seasoning",
+      "products": [
+        {
+          "barcode": "0021000039340",
+          "brand": "Taco Bell",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0015400020398",
+          "brand": "Western Family",
+          "countries": ["united-states"],
+          "excluded": "a value is out of range"
+        },
+        {
+          "barcode": "00930895",
+          "brand": "Trader Joe's",
+          "countries": ["united-states"],
+          "excluded": "a value is missing"
+        },
+        {
+          "barcode": "0046000288772",
+          "brand": "Old El Paso",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0041220796090",
+          "brand": "H-E-B",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0046000815664",
+          "brand": "Old El Paso",
+          "countries": ["united-states"],
+          "excluded": "macros above 100 g"
+        },
+        {
+          "barcode": "0070038641513",
+          "brand": "Best Choice",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0076114604205",
+          "brand": "Clover Valley",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0076114300039",
+          "brand": "Sauce Supreme",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0052100302690",
+          "brand": "McCormick, Mccormick & Co.  Inc.",
+          "countries": ["united-states"],
+          "excluded": "same values as another product already used"
+        },
+        {
+          "barcode": "0070552901131",
+          "brand": "Winco Foods",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0046000480480",
+          "brand": "Old El Paso",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "5060230051857",
+          "brand": "Capsicana",
+          "countries": ["australia"],
+          "excluded": null
+        },
+        {
+          "barcode": "0671635704146",
+          "brand": "Thrive Market",
+          "countries": ["united-states"],
+          "excluded": "same values as another product already used"
+        },
+        {
+          "barcode": "0719283147677",
+          "brand": "Meijer",
+          "countries": ["united-states"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        }
+      ],
+      "used": 3
+    },
+    {
+      "food": "sage",
+      "products": [
+        {
+          "barcode": "00799812",
+          "brand": "Trader Joe's",
+          "countries": ["united-states"],
+          "excluded": null
+        },
+        {
+          "barcode": "0660628123559",
+          "brand": "North Shore Living Herbs",
+          "countries": ["world"],
+          "excluded": "values are not per 100 g"
+        },
+        {
+          "barcode": "3352394000799",
+          "brand": null,
+          "countries": ["france"],
+          "excluded": "protein and fat are both zero (rounded label)"
+        },
+        {
+          "barcode": "0033383310633",
+          "brand": null,
+          "countries": ["united-states"],
+          "excluded": "values are not per 100 g"
+        }
+      ],
+      "used": 1
+    }
+  ]
+}

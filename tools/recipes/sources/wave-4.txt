@@ -1,0 +1,220 @@
+@rolled-omelet-rice|Rolled Omelet with Rice and Nori|A thin soy and sugar omelet rolled around warm rice and wrapped with a strip of nori.|2|-|1|rolled-omelet|-
+i egg 200 M d:4:large
+i soy-sauce 15 C
+i sugar 5 C
+i rice-white-cooked 300 M
+i nori 3 G
+i veg-oil 10 F
+s PREP|a|3|-|bowl,whisk|egg,soy-sauce,sugar|Beat the eggs with the soy sauce and the sugar. Wash your hands afterwards.
+s COOK|a|3|-|bowl,microwave|rice-white-cooked|Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking.
+s COOK|a|8|1|skillet,burner,food-thermometer|veg-oil,egg|Heat the oil in a nonstick skillet over medium heat and cook the egg mixture in thin layers, rolling each layer to the side as it sets, until the omelet is set and no longer wet and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash the bowl as soon as the eggs are in the pan.
+s SERVE|a|4|2,3|plate|rice-white-cooked,nori|Slide the omelet onto a mat, put the rice in a line on one end, roll it up, cut it into pieces and wrap each piece with a strip of nori.
+@turkey-avocado-sandwich|Turkey and Avocado Sandwich|Sliced turkey breast, avocado, romaine, tomato and mustard on bread. Nothing to cook.|2|-|0|turkey-sandwich|-
+i bread 120 M
+i turkey-deli 120 M
+i avocado 100 S
+i romaine 40 S
+i tomato 100 S
+i mustard-dijon 15 C
+s PREP|a|4|-|cutting-board,knife,fork|avocado,romaine,tomato|Slice the tomato, tear the romaine and mash the avocado with a fork.
+s SERVE|a|3|1|plate|bread,turkey-deli,avocado,romaine,tomato,mustard-dijon|Spread the mustard on the bread, layer the turkey, the avocado, the tomato and the romaine and close the sandwiches. Keep sliced turkey refrigerated and eat opened packs within the date on the label.
+@salmon-sushi-style-bowls|Salmon Sushi-Style Bowls|Pan-seared salmon over seasoned rice with edamame, cucumber, avocado, soy sauce and sesame.|2|-|2|sushi-bowl|salmon,rice
+i salmon 300 M c:salmon
+i soy-sauce 30 C c:salmon
+i sesame-seeds 6 G c:salmon
+i ?nori 2 G c:salmon
+i rice-white-raw 150 M c:rice
+i vinegar-rice 15 C c:rice
+i edamame 100 S c:rice
+i cucumber 100 S c:rice
+i avocado 100 S c:rice
+s PREP|a|3|-|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|1|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife|cucumber,avocado,edamame|Slice the cucumber and the avocado and thaw the edamame in hot water. Do this before the raw salmon.
+s COOK|a|8|3|skillet,burner,food-thermometer|salmon|Pat the salmon dry and sear it in a hot skillet for about four minutes per side until a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Wash your hands and anything that touched the raw fish as soon as it is in the skillet.
+s SERVE|a|3|2,4|bowl|rice-white-raw,vinegar-rice,salmon,edamame,cucumber,avocado,soy-sauce,sesame-seeds,nori|Stir the vinegar into the rice, divide it among bowls and top with the salmon, the edamame, the cucumber, the avocado, the soy sauce, the sesame seeds and the nori if you are using it.
+@weeknight-beef-tacos|Weeknight Beef Tacos|Seasoned ground beef in warm corn tortillas with cheddar, lettuce, tomato, salsa and lime.|4|-|1|beef-tacos|-
+i beef-ground 450 M
+i taco-seasoning 30 E
+i tortilla-corn 240 M
+i cheddar 60 S
+i romaine 60 S
+i tomato 150 S
+i salsa 120 C
+i lime 40 C
+s PREP|a|8|-|cutting-board,knife,grater|cheddar,romaine,tomato,lime|Grate the cheddar, shred the romaine, dice the tomato and cut the lime into wedges. Do this before the raw beef.
+s COOK|a|10|1|skillet,burner,food-thermometer|beef-ground,taco-seasoning|Cook the beef in a skillet over medium-high heat, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C), or keep cooking and check again if it reads lower, then stir in the seasoning and a splash of water. Wash your hands and anything that touched the raw beef as soon as it is in the skillet.
+s COOK|a|3|2|skillet,burner|tortilla-corn|Warm the tortillas in a dry skillet.
+s SERVE|a|4|3|plate|tortilla-corn,beef-ground,cheddar,romaine,tomato,salsa,lime|Fill the tortillas with the beef and the toppings and serve with the lime.
+@soy-ginger-ramen-bowls|Soy-Ginger Ramen Bowls|Ramen noodles in a soy and ginger vegetable broth with spinach, mushrooms and a hard-boiled egg.|2|-|2|ramen-bowl|-
+i ramen 180 M
+i broth-veg 800 C
+i soy-sauce 30 C
+i ginger 10 E
+i egg 100 S d:2:large
+i spinach 60 S
+i mushroom 100 S
+i green-onion 20 G
+i sesame-oil 8 F
+s COOK|u|11|-|egg-pot,burner,food-thermometer|egg|Put the eggs in a pot of boiling water and cook for 11 minutes so the yolks are completely firm (egg dishes must reach 160°F (71°C)), then cool them under cold water. Wash your hands after handling the raw eggs.
+s PREP|a|6|-|cutting-board,knife|ginger,mushroom,green-onion|Peel and slice the ginger, slice the mushrooms and the green onion.
+s COOK|u|8|2|soup-pot,burner|broth-veg,soy-sauce,ginger,mushroom|Bring the broth, the soy sauce, the ginger and the mushrooms to a simmer.
+s COOK|u|4|3|soup-pot,burner|ramen,spinach|Add the noodles and the spinach and cook until the noodles are tender.
+s SERVE|a|3|1,4|bowl|ramen,broth-veg,egg,green-onion,sesame-oil|Peel and halve the eggs, ladle the noodles and the broth into bowls and top with the eggs, the green onion and the sesame oil.
+@beef-bibimbap-bowls|Beef Bibimbap Bowls|Rice topped with seasoned ground beef, sautéed vegetables, a fried egg and gochujang.|2|-|2|bibimbap|beef,rice
+i beef-ground 250 M c:beef
+i soy-sauce 25 C c:beef
+i garlic 6 E c:beef d:2:clove
+i sesame-oil 10 F c:beef
+i gochujang 30 C c:beef
+i egg 100 M c:beef d:2:large
+i veg-oil 28 F c:beef
+i rice-white-raw 150 M c:rice
+i spinach 100 S c:rice
+i carrot 100 S c:rice
+i zucchini 100 S c:rice
+s PREP|a|3|-|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|1|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife|carrot,zucchini,garlic|Cut the carrot and the zucchini into thin strips and mince the garlic. Do this before the raw beef.
+s COOK|a|8|3|skillet,burner|veg-oil,carrot,zucchini,spinach|Cook the carrot, the zucchini and the spinach in a skillet in a little of the oil, each for a few minutes, until just tender. Move them to a plate.
+s COOK|a|8|4|skillet,burner,food-thermometer|beef-ground,soy-sauce,garlic,sesame-oil|Cook the beef with the garlic in the skillet, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C), or keep cooking and check again if it reads lower, then stir in the soy sauce and the sesame oil. Wash your hands and anything that touched the raw beef as soon as it is in the skillet.
+s COOK|a|5|5|skillet,burner,food-thermometer|egg,veg-oil|Fry the eggs in the rest of the oil until the whites and the yolks are firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|3|2,6|bowl|rice-white-raw,spinach,carrot,zucchini,beef-ground,egg,gochujang|Divide the rice among bowls and top with the vegetables, the beef, the egg and the gochujang.
+@japanese-chicken-curry-rice|Japanese Chicken Curry with Rice|Chicken thighs, potato, carrot and onion simmered in a mild Japanese curry roux, served with rice.|4|SOUP_STEW:3:2|2|japanese-curry|curry,rice
+i chicken-thigh 500 M c:curry
+i potato 400 S c:curry
+i carrot 200 S c:curry
+i onion 200 S c:curry
+i curry-roux 110 C c:curry
+i veg-oil 14 F c:curry
+i rice-white-raw 300 M c:rice
+s PREP|a|10|-|cutting-board,knife|potato,carrot,onion|Cut the potatoes and the carrots into chunks and slice the onion. Do this before the raw chicken.
+s COOK|a|8|1|curry-pot,burner|veg-oil,chicken-thigh,onion|Heat the oil in a pot over medium-high heat and brown the chicken thighs, cut into bite-size pieces, with the onion. Wash your hands, the knife and the board as soon as the chicken is in the pot.
+s COOK|u|20|2|curry-pot,burner|potato,carrot|Add the potatoes, the carrots and enough water to cover them, bring to a boil, then simmer, covered, until the vegetables are tender.
+s PREP|a|3|2|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|4|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s COOK|a|6|3|curry-pot,burner,food-thermometer|curry-roux,chicken-thigh|Turn off the heat, break the roux into the pot and stir until it is dissolved, then simmer for a few minutes until thick. Check that a food thermometer reads 165°F (74°C) in a piece of chicken; if it reads lower, simmer a few more minutes and check again.
+s SERVE|a|2|5,6|bowl|rice-white-raw|Serve the curry over the rice. Cool leftovers within two hours and store them covered in the refrigerator.
+@chicken-tikka-masala|Chicken Tikka Masala|Yogurt-marinated chicken thighs simmered in a creamy tomato sauce with garam masala, served with rice.|4|SOUP_STEW:3:2|2|tikka-masala|chicken,sauce,rice
+i chicken-thigh 600 M c:chicken
+i yogurt-greek 150 C c:chicken
+i garam-masala 12 E c:chicken
+i turmeric 3 E c:chicken
+i garlic 9 E c:sauce d:3:clove
+i ginger 15 E c:sauce
+i onion 150 S c:sauce
+i tomatoes-canned 400 C c:sauce
+i cream 150 C c:sauce
+i butter 30 F c:sauce
+i rice-white-raw 300 M c:rice
+s PREP|a|6|-|cutting-board,knife|onion,garlic,ginger|Chop the onion and mince the garlic and the ginger. Do this before the raw chicken.
+s PREP|a|6|1|bowl|chicken-thigh,yogurt-greek,garam-masala,turmeric|Cut the chicken into bite-size pieces and mix it with the yogurt, half of the garam masala and the turmeric. Marinate in the refrigerator for at least 30 minutes.
+s REST|u|30|2|refrigerator|-|Marinate the chicken in the refrigerator.
+s COOK|a|8|3|curry-pot,burner|butter,chicken-thigh|Melt half of the butter in a large pot over medium-high heat and cook the marinated chicken in batches until browned. Wash your hands, the knife, the board and the bowl as soon as the chicken is in the pot.
+s COOK|a|6|4|curry-pot,burner|butter,onion,garlic,ginger,garam-masala|Add the rest of the butter, the onion, the garlic, the ginger and the rest of the garam masala and cook until the onion is soft.
+s COOK|u|18|5|curry-pot,burner|tomatoes-canned|Add the tomatoes with their liquid and simmer, covered, until the sauce thickens.
+s PREP|a|3|5|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|7|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s COOK|a|5|6|curry-pot,burner,food-thermometer|cream,chicken-thigh|Stir in the cream and heat gently. Check that a food thermometer reads 165°F (74°C) in a piece of chicken; if it reads lower, simmer a few more minutes and check again.
+s SERVE|a|2|8,9|plate|rice-white-raw|Serve the curry over the rice. Cool leftovers within two hours and store them covered in the refrigerator.
+@thai-green-curry-vegetables|Thai Green Curry with Vegetables and Tofu|Green curry paste simmered in coconut milk with zucchini, pepper and tofu, served over rice with basil and lime.|4|SOUP_STEW:3:2|2|green-curry|curry,rice
+i curry-paste-green 60 C c:curry
+i coconut-milk 400 C c:curry
+i zucchini 300 S c:curry
+i bell-pepper 200 S c:curry
+i tofu 400 M c:curry
+i basil 20 G c:curry
+i lime 40 C c:curry
+i veg-oil 14 F c:curry
+i rice-white-raw 300 M c:rice
+s PREP|a|3|-|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|1|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife|zucchini,bell-pepper,tofu,basil,lime|Slice the zucchini and the pepper, cut the tofu into cubes, tear the basil and cut the lime into wedges.
+s COOK|a|3|3|curry-pot,burner|veg-oil,curry-paste-green|Heat the oil in a pot over medium heat and fry the curry paste for a minute until fragrant.
+s COOK|a|4|4|curry-pot,burner|coconut-milk|Stir in the coconut milk and bring to a gentle simmer.
+s COOK|u|10|5|curry-pot,burner|zucchini,bell-pepper,tofu|Add the zucchini, the pepper and the tofu and simmer until the vegetables are just tender.
+s SERVE|a|3|2,6|bowl|rice-white-raw,basil,lime|Serve the curry over the rice with the basil and a squeeze of lime. Cool leftovers within two hours and store them covered in the refrigerator.
+@brown-butter-gnocchi-spinach|Brown Butter Gnocchi with Spinach and Sage|Potato gnocchi tossed in browned butter with garlic, sage, spinach and parmesan.|2|-|2|brown-butter-gnocchi|-
+i gnocchi 500 M
+i butter 50 F
+i spinach 100 S
+i parmesan 30 G
+i sage 8 E
+i garlic 6 E d:2:clove
+s PREP|a|4|-|cutting-board,knife,grater|sage,garlic,parmesan|Chop the sage, mince the garlic and grate the parmesan.
+s COOK|a|4|1|skillet,burner|butter,sage,garlic|Melt the butter in a large skillet over medium heat and cook it, swirling, until it smells nutty and turns light brown, then add the sage and the garlic for a minute. Take the skillet off the heat.
+s COOK|u|3|2|pasta-pot,burner|gnocchi|Cook the gnocchi in a pot of salted boiling water, which you bring to a boil while the butter browns, until they float, about three minutes, then drain.
+s COOK|a|3|2,3|skillet,burner|gnocchi,spinach,butter|Return the skillet to the heat, add the gnocchi and the spinach and toss until the spinach wilts and the gnocchi are lightly golden.
+s SERVE|a|1|4|plate|parmesan|Serve topped with the parmesan.
+@mapo-style-tofu|Mapo-Style Tofu|Firm tofu and ground pork in a spicy doubanjiang sauce with garlic, ginger and green onion, served over rice.|4|SOUP_STEW:3:2|2|mapo-tofu|tofu,rice
+i tofu 600 M c:tofu
+i pork-ground 250 M c:tofu
+i doubanjiang 50 C c:tofu
+i garlic 12 E c:tofu d:4:clove
+i ginger 15 E c:tofu
+i green-onion 40 G c:tofu
+i soy-sauce 30 C c:tofu
+i cornstarch 10 S c:tofu
+i veg-oil 28 F c:tofu
+i rice-white-raw 300 M c:rice
+s PREP|a|3|-|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|1|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife,small-bowl|tofu,garlic,ginger,green-onion,cornstarch|Cut the tofu into cubes, mince the garlic and the ginger, slice the green onion and stir the cornstarch with two spoonfuls of water. Do this before the raw pork.
+s COOK|a|6|3|wok,burner,food-thermometer|veg-oil,pork-ground,garlic,ginger|Heat the oil in a wok over high heat and cook the pork with the garlic and the ginger, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands and anything that touched the raw pork as soon as it is in the wok.
+s COOK|a|3|4|wok,burner|doubanjiang|Stir in the doubanjiang and cook for a minute.
+s COOK|u|6|5|wok,burner|tofu,soy-sauce|Add the tofu, the soy sauce and half a cup of water and simmer gently until the tofu is hot.
+s COOK|a|2|6|wok,burner|cornstarch|Stir in the cornstarch mixture until the sauce thickens.
+s SERVE|a|3|2,7|bowl|rice-white-raw,green-onion|Serve over the rice and top with the green onion. Cool leftovers within two hours and store them covered in the refrigerator.
+@jerk-chicken-rice-and-peas|Jerk Chicken with Rice and Peas|Roasted jerk-marinated chicken thighs with coconut rice and kidney beans.|4|COOKED_MEAT_POULTRY:3:4|1|jerk-chicken|chicken,rice
+i chicken-thigh 800 M c:chicken
+i jerk-seasoning 80 C c:chicken
+i garlic 9 E c:chicken d:3:clove
+i thyme 3 E c:rice
+i green-onion 40 G c:rice
+i rice-white-raw 300 M c:rice
+i kidney-beans 240 M c:rice
+i coconut-milk 300 C c:rice
+s PREP|a|6|-|cutting-board,knife,colander|garlic,green-onion,thyme,kidney-beans|Mince the garlic, slice the green onion and drain and rinse the beans. Do this before the raw chicken.
+s PREP|a|5|1|bowl|chicken-thigh,jerk-seasoning,garlic|Rub the chicken thighs with the jerk seasoning and the garlic. Marinate in the refrigerator for at least 30 minutes. Do not reuse the marinade.
+s REST|u|30|2|refrigerator|-|Marinate the chicken in the refrigerator.
+s COOK|u|12|2|oven|-|Heat the oven to 425°F (220°C) while the chicken marinates.
+s COOK|a|3|3,4|oven,sheet-pan|chicken-thigh|Put the chicken on a sheet pan in the hot oven. Wash your hands, the bowl and anything that touched the raw chicken, and throw away the leftover marinade.
+s COOK|u|35|5|oven,sheet-pan|-|Roast until the chicken is browned and cooked through.
+s COOK|a|5|5|pot,burner|rice-white-raw,coconut-milk,thyme,kidney-beans|Rinse the rice and put it in a pot with the coconut milk, the beans, the thyme and enough water to make up the total liquid the package directs for the rice, counting the coconut milk. Bring to a boil, then cover and turn the heat down.
+s COOK|u|18|7|pot,burner|-|Simmer, covered, until the rice has absorbed the liquid, then leave it covered off the heat.
+s COOK|a|1|6|food-thermometer|chicken-thigh|Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh; if it reads lower, roast a few more minutes and check again.
+s SERVE|a|3|8,9|plate|rice-white-raw,chicken-thigh,green-onion|Serve the chicken with the rice and peas and the green onion. Cool leftovers within two hours and store them covered in the refrigerator.
+@palak-paneer|Palak Paneer|Spinach simmered with onion, tomato and spices, with cubes of paneer and a little cream, served over rice.|4|SOUP_STEW:3:2|2|palak-paneer|curry,rice
+i paneer 400 M c:curry
+i spinach 500 M c:curry
+i onion 150 S c:curry
+i tomato 200 S c:curry
+i garlic 9 E c:curry d:3:clove
+i ginger 15 E c:curry
+i garam-masala 8 E c:curry
+i turmeric 3 E c:curry
+i cream 100 C c:curry
+i veg-oil 28 F c:curry
+i rice-white-raw 300 M c:rice
+s PREP|a|3|-|pot,burner|rice-white-raw|Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down.
+s COOK|u|15|1|pot,burner|-|Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat.
+s PREP|a|10|-|cutting-board,knife|paneer,onion,tomato,garlic,ginger|Cut the paneer into cubes, chop the onion and the tomato and mince the garlic and the ginger.
+s COOK|u|3|-|curry-pot,burner,blender|spinach|Wilt the spinach in a pot with a splash of water, then let it cool slightly and blend it into a coarse purée. Move it to a bowl.
+s COOK|a|7|3,4|curry-pot,burner|veg-oil,onion,garlic,ginger,garam-masala,turmeric|Heat the oil in a large pot over medium heat and cook the onion, the garlic, the ginger and the spices until the onion is soft.
+s COOK|a|5|5,4|curry-pot,burner|tomato,spinach|Add the tomato and cook until it breaks down, then stir in the spinach purée.
+s COOK|u|8|6|curry-pot,burner|paneer,cream|Add the paneer and the cream and simmer gently until the paneer is hot.
+s SERVE|a|2|2,7|bowl|rice-white-raw|Serve the curry over the rice. Cool leftovers within two hours and store them covered in the refrigerator.
+@kimchi-fried-rice|Kimchi Fried Rice|Cooked rice stir-fried with kimchi and gochujang, topped with a fried egg and green onion.|2|-|2|kimchi-fried-rice|-
+i kimchi 200 M
+i rice-white-cooked 300 M
+i egg 100 M d:2:large
+i green-onion 30 G
+i sesame-oil 8 F
+i gochujang 20 C
+i veg-oil 14 F
+i ?sesame-seeds 5 G
+s PREP|a|5|-|cutting-board,knife|kimchi,green-onion|Chop the kimchi and slice the green onion. Break up any clumps of cold rice; use rice that was refrigerated within two hours of cooking and is no more than three to four days old.
+s COOK|a|6|1|wok,burner|veg-oil,kimchi,gochujang|Heat half of the oil in a wok over medium-high heat and stir-fry the kimchi with the gochujang for three minutes.
+s COOK|a|5|2|wok,burner|rice-white-cooked,sesame-oil|Add the rice and the sesame oil and stir-fry until the rice is hot all the way through.
+s COOK|a|5|3|skillet,burner,food-thermometer|egg,veg-oil|Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|2|3,4|plate|egg,green-onion,sesame-seeds|Serve the rice topped with the eggs, the green onion and the sesame seeds if you are using them.

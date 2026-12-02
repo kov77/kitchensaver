@@ -1,0 +1,213 @@
+{
+  "slug": "kimchi-fried-rice",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Kimchi Fried Rice"
+  },
+  "summary": {
+    "en": "Cooked rice stir-fried with kimchi and gochujang, topped with a fried egg and green onion."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Korean",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "RICE_DISH",
+    "flavorBase": "korean-chili-sesame",
+    "culinaryFamily": "kimchi-fried-rice"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "kimchi",
+      "food": {
+        "key": "food:kimchi",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "gochujang",
+      "food": {
+        "key": "food:gochujang",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "sesame-seeds",
+      "food": {
+        "key": "food:sesame-seeds",
+        "revision": 1
+      },
+      "grams": 5,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["kimchi", "green-onion"],
+      "text": {
+        "en": "Chop the kimchi and slice the green onion. Break up any clumps of cold rice; use rice that was refrigerated within two hours of cooking and is no more than three to four days old."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["veg-oil", "kimchi", "gochujang"],
+      "text": {
+        "en": "Heat half of the oil in a wok over medium-high heat and stir-fry the kimchi with the gochujang for three minutes."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["rice-white-cooked", "sesame-oil"],
+      "text": {
+        "en": "Add the rice and the sesame oil and stir-fry until the rice is hot all the way through."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["egg", "veg-oil"],
+      "text": {
+        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3", "s4"],
+      "uses": ["plate"],
+      "ingredients": ["egg", "green-onion", "sesame-seeds"],
+      "text": {
+        "en": "Serve the rice topped with the eggs, the green onion and the sesame seeds if you are using them."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

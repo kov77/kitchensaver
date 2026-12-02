@@ -1,0 +1,224 @@
+{
+  "slug": "soy-ginger-ramen-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Soy-Ginger Ramen Bowls"
+  },
+  "summary": {
+    "en": "Ramen noodles in a soy and ginger vegetable broth with spinach, mushrooms and a hard-boiled egg."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Japanese",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "soy-ginger",
+    "culinaryFamily": "ramen-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "ramen",
+      "food": {
+        "key": "food:ramen",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "broth-veg",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 800,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "mushroom",
+      "food": {
+        "key": "food:mushroom",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 11,
+      "after": [],
+      "uses": ["egg-pot", "burner", "food-thermometer"],
+      "ingredients": ["egg"],
+      "text": {
+        "en": "Put the eggs in a pot of boiling water and cook for 11 minutes so the yolks are completely firm (egg dishes must reach 160°F (71°C)), then cool them under cold water. Wash your hands after handling the raw eggs."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["ginger", "mushroom", "green-onion"],
+      "text": {
+        "en": "Peel and slice the ginger, slice the mushrooms and the green onion."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["soup-pot", "burner"],
+      "ingredients": ["broth-veg", "soy-sauce", "ginger", "mushroom"],
+      "text": {
+        "en": "Bring the broth, the soy sauce, the ginger and the mushrooms to a simmer."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 4,
+      "after": ["s3"],
+      "uses": ["soup-pot", "burner"],
+      "ingredients": ["ramen", "spinach"],
+      "text": {
+        "en": "Add the noodles and the spinach and cook until the noodles are tender."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1", "s4"],
+      "uses": ["bowl"],
+      "ingredients": ["ramen", "broth-veg", "egg", "green-onion", "sesame-oil"],
+      "text": {
+        "en": "Peel and halve the eggs, ladle the noodles and the broth into bowls and top with the eggs, the green onion and the sesame oil."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

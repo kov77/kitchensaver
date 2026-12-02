@@ -1,0 +1,350 @@
+{
+  "slug": "chicken-tikka-masala",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken Tikka Masala"
+  },
+  "summary": {
+    "en": "Yogurt-marinated chicken thighs simmered in a creamy tomato sauce with garam masala, served with rice."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Indian",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "CURRY",
+    "flavorBase": "indian-spice-cream",
+    "culinaryFamily": "tikka-masala"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "chicken"
+    },
+    {
+      "key": "sauce"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "garam-masala",
+      "food": {
+        "key": "food:garam-masala",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "turmeric",
+      "food": {
+        "key": "food:turmeric",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "sauce",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "cream",
+      "food": {
+        "key": "food:cream",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "garlic", "ginger"],
+      "text": {
+        "en": "Chop the onion and mince the garlic and the ginger. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": [
+        "chicken-thigh",
+        "yogurt-greek",
+        "garam-masala",
+        "turmeric"
+      ],
+      "text": {
+        "en": "Cut the chicken into bite-size pieces and mix it with the yogurt, half of the garam masala and the turmeric. Marinate in the refrigerator for at least 30 minutes."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Marinate the chicken in the refrigerator."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["butter", "chicken-thigh"],
+      "text": {
+        "en": "Melt half of the butter in a large pot over medium-high heat and cook the marinated chicken in batches until browned. Wash your hands, the knife, the board and the bowl as soon as the chicken is in the pot."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s4"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["butter", "onion", "garlic", "ginger", "garam-masala"],
+      "text": {
+        "en": "Add the rest of the butter, the onion, the garlic, the ginger and the rest of the garam masala and cook until the onion is soft."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 18,
+      "after": ["s5"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["tomatoes-canned"],
+      "text": {
+        "en": "Add the tomatoes with their liquid and simmer, covered, until the sauce thickens."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s7"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s9",
+      "n": 9,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s6"],
+      "uses": ["curry-pot", "burner", "food-thermometer"],
+      "ingredients": ["cream", "chicken-thigh"],
+      "text": {
+        "en": "Stir in the cream and heat gently. Check that a food thermometer reads 165°F (74°C) in a piece of chicken; if it reads lower, simmer a few more minutes and check again."
+      }
+    },
+    {
+      "id": "s10",
+      "n": 10,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s8", "s9"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Serve the curry over the rice. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

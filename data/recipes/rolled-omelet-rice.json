@@ -1,0 +1,178 @@
+{
+  "slug": "rolled-omelet-rice",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Rolled Omelet with Rice and Nori"
+  },
+  "summary": {
+    "en": "A thin soy and sugar omelet rolled around warm rice and wrapped with a strip of nori."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Japanese",
+  "difficulty": 3,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "EGG_DISH",
+    "flavorBase": "soy-sweet",
+    "culinaryFamily": "rolled-omelet"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 4,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "sugar",
+      "food": {
+        "key": "food:sugar",
+        "revision": 1
+      },
+      "grams": 5,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "nori",
+      "food": {
+        "key": "food:nori",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["bowl", "whisk"],
+      "ingredients": ["egg", "soy-sauce", "sugar"],
+      "text": {
+        "en": "Beat the eggs with the soy sauce and the sugar. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["bowl", "microwave"],
+      "ingredients": ["rice-white-cooked"],
+      "text": {
+        "en": "Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["veg-oil", "egg"],
+      "text": {
+        "en": "Heat the oil in a nonstick skillet over medium heat and cook the egg mixture in thin layers, rolling each layer to the side as it sets, until the omelet is set and no longer wet and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash the bowl as soon as the eggs are in the pan."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2", "s3"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-cooked", "nori"],
+      "text": {
+        "en": "Slide the omelet onto a mat, put the rice in a line on one end, roll it up, cut it into pieces and wrap each piece with a strip of nori."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

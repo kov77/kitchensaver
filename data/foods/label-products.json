@@ -1,0 +1,1302 @@
+{
+  "paneer": [
+    {
+      "code": "0797677706303",
+      "brands": "",
+      "countries": ["en:france"],
+      "per": "100g",
+      "kcal": 300,
+      "kj": 1242,
+      "protein": 20,
+      "fat": 23,
+      "carbs": 3
+    },
+    {
+      "code": "0208767001920",
+      "brands": "",
+      "countries": ["en:belgium"],
+      "per": "100g",
+      "kcal": 344,
+      "kj": 1423,
+      "protein": 23.5,
+      "fat": 26.1,
+      "carbs": 3.4
+    },
+    {
+      "code": "0856904000017",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 321.42857142857,
+      "kj": 1344,
+      "protein": 21.428571428571,
+      "fat": 28.571428571429,
+      "carbs": 3.5714285714286
+    },
+    {
+      "code": "8906023642048",
+      "brands": "Thirumala",
+      "countries": ["en:india"],
+      "per": "100g",
+      "kcal": 271.8,
+      "kj": 1126.4,
+      "protein": 14,
+      "fat": 23,
+      "carbs": 2.2
+    },
+    {
+      "code": "0797677718306",
+      "brands": "NANAK",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 300,
+      "kj": 1259.99999999999,
+      "protein": 20,
+      "fat": 23.333333333333,
+      "carbs": 3.3333333333333
+    },
+    {
+      "code": "5035251004823",
+      "brands": "Lancashire Farm",
+      "countries": ["en:united-kingdom"],
+      "per": "100g",
+      "kcal": 347,
+      "kj": 1460.3,
+      "protein": 20.9,
+      "fat": 27.7,
+      "carbs": 4.1
+    },
+    {
+      "code": "8716944000007",
+      "brands": "NVF",
+      "countries": ["en:france", "en:germany"],
+      "per": "100g",
+      "kcal": 265,
+      "kj": 1101.1,
+      "protein": 18.3,
+      "fat": 20.8,
+      "carbs": 1.2
+    },
+    {
+      "code": "8906060691177",
+      "brands": "Pragati",
+      "countries": ["en:india"],
+      "per": "100g",
+      "kcal": 289,
+      "kj": 1197,
+      "protein": 14,
+      "fat": 25,
+      "carbs": 2
+    },
+    {
+      "code": "5038961001359",
+      "brands": "Param",
+      "countries": ["en:ireland"],
+      "per": "100g",
+      "kcal": 240,
+      "kj": 997.5,
+      "protein": 17,
+      "fat": 18,
+      "carbs": 2.5
+    },
+    {
+      "code": "0856904000352",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 267.85714285714,
+      "kj": 1120,
+      "protein": 21.428571428571,
+      "fat": 21.428571428571,
+      "carbs": 3.5714285714286
+    }
+  ],
+  "gochujang": [
+    {
+      "code": "0661799970525",
+      "brands": "O'Food",
+      "countries": ["en:france", "en:united-states"],
+      "per": "100g",
+      "kcal": 250,
+      "kj": 850,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "0846034006393",
+      "brands": "Haio",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 225,
+      "kj": 941,
+      "protein": 5,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "00732468",
+      "brands": "Trader Joe's",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 214.285714285714,
+      "kj": 896,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 57.1428571428571
+    },
+    {
+      "code": "8809410721459",
+      "brands": "Ajumma Republic",
+      "countries": ["en:united-kingdom"],
+      "per": "100g",
+      "kcal": 227,
+      "kj": 963.8,
+      "protein": 6.4,
+      "fat": 2.8,
+      "carbs": 44.2
+    },
+    {
+      "code": "8801052435015",
+      "brands": "O'Food",
+      "countries": [
+        "en:canada",
+        "en:croatia",
+        "en:france",
+        "en:sweden",
+        "en:united-kingdom"
+      ],
+      "per": "100g",
+      "kcal": 216,
+      "kj": 921.6,
+      "protein": 3.9,
+      "fat": 2.9,
+      "carbs": 44
+    },
+    {
+      "code": "0807176710784",
+      "brands": "Cj",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 250,
+      "kj": 1046,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "8801161502660",
+      "brands": "no brand",
+      "countries": ["en:south-korea"],
+      "per": "100g",
+      "kcal": 215,
+      "kj": 899
+    },
+    {
+      "code": "8801005171472",
+      "brands": "Sempio, Sempio Korea, Sempui",
+      "countries": ["en:france", "en:germany", "en:poland"],
+      "per": "100g",
+      "kcal": 200,
+      "kj": 837,
+      "protein": 6.2,
+      "fat": 1.4,
+      "carbs": 42.1
+    }
+  ],
+  "doubanjiang": [
+    {
+      "code": "6932585578589",
+      "brands": "Qinglin",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 83.3333333333333,
+      "kj": 348,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 8.33333333333333
+    },
+    {
+      "code": "0810049183028",
+      "brands": "Soeos",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 115.384615384615,
+      "kj": 482,
+      "protein": 7.69230769230769,
+      "fat": 0,
+      "carbs": 15.3846153846154
+    },
+    {
+      "code": "0723725352086",
+      "brands": "Union Foods",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 83.3333333333333,
+      "kj": 348,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 16.6666666666667
+    },
+    {
+      "code": "6909003888612",
+      "brands": "Sichuan Pixiandoubanjiang",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 106.060606060606,
+      "kj": 443,
+      "protein": 6.06060606060606,
+      "fat": 0,
+      "carbs": 21.2121212121212
+    },
+    {
+      "code": "6923807807075",
+      "brands": "Si Chuan Fan Sao Guang Food co. ltd",
+      "countries": ["en:united-kingdom"],
+      "per": "100g",
+      "kcal": 65.7,
+      "kj": 236.8,
+      "protein": 5,
+      "fat": 1.3,
+      "carbs": 6.1
+    },
+    {
+      "code": "07887314",
+      "countries": ["en:united-states"],
+      "per": "100g"
+    },
+    {
+      "code": "6921804700849",
+      "countries": ["en:france"],
+      "per": "100g",
+      "kcal": 425,
+      "kj": 1719.7,
+      "protein": 10.1,
+      "fat": 38.3,
+      "carbs": 7.7
+    },
+    {
+      "code": "6921804700108",
+      "brands": "Lao Gan Ma",
+      "countries": ["en:france", "en:germany", "en:united-states"],
+      "per": "100g",
+      "kcal": 414,
+      "kj": 1695.7,
+      "protein": 10.9,
+      "fat": 30.3,
+      "carbs": 22.9
+    },
+    {
+      "code": "0078895731033",
+      "brands": "Lee Kum Kee",
+      "countries": [
+        "en:austria",
+        "en:france",
+        "en:germany",
+        "en:japan",
+        "en:taiwan",
+        "en:united-kingdom"
+      ],
+      "per": "100g",
+      "kcal": 92,
+      "kj": 283,
+      "protein": 3.2,
+      "fat": 2.5,
+      "carbs": 11
+    },
+    {
+      "code": "0783054221231",
+      "countries": ["en:spain"],
+      "per": "100g",
+      "kcal": 102,
+      "kj": 433.5,
+      "protein": 10,
+      "fat": 0,
+      "carbs": 15.5
+    },
+    {
+      "code": "6909003888018",
+      "brands": "Juan cheng pai",
+      "countries": ["en:france"],
+      "per": "100g",
+      "kcal": 116,
+      "kj": 460.2,
+      "protein": 4.2,
+      "fat": 7.2,
+      "carbs": 7.2
+    }
+  ],
+  "curry_roux": [
+    {
+      "code": "4901002075415",
+      "brands": "S&B, S&B GOLDEN CURRY",
+      "countries": ["en:france", "en:germany", "en:united-kingdom"],
+      "per": "100g",
+      "kcal": 478,
+      "kj": 1990,
+      "protein": 6.5,
+      "fat": 29,
+      "carbs": 44
+    },
+    {
+      "code": "0000429432490",
+      "countries": ["en:spain"]
+    },
+    {
+      "code": "4901002075354",
+      "brands": "S&B",
+      "countries": [
+        "en:france",
+        "en:germany",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "per": "100g",
+      "kcal": 2510.86956521739,
+      "kj": 1876.6,
+      "protein": 6.8,
+      "fat": 26,
+      "carbs": 47
+    },
+    {
+      "code": "0074880030716",
+      "brands": "S&B",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 418.260038175,
+      "kj": 1751,
+      "protein": 7,
+      "fat": 17,
+      "carbs": 59
+    },
+    {
+      "code": "8801045290324",
+      "brands": "Ottogi",
+      "countries": ["en:france"],
+      "per": "100g",
+      "kcal": 85,
+      "kj": 359,
+      "protein": 2.5,
+      "fat": 3.5,
+      "carbs": 11
+    },
+    {
+      "code": "0077377113152",
+      "brands": "House Foods",
+      "countries": ["en:germany", "en:united-states"],
+      "per": "100g",
+      "kcal": 526.315789473684,
+      "kj": 2210.52631578947,
+      "protein": 5.26315789473684,
+      "fat": 36.8421052631579,
+      "carbs": 42.1052631578947
+    },
+    {
+      "code": "0077377677968",
+      "brands": "House Foods",
+      "countries": ["en:new-zealand"],
+      "per": "100g",
+      "kcal": 544.933078308,
+      "kj": 2279,
+      "protein": 5,
+      "fat": 41.5,
+      "carbs": 39.5
+    },
+    {
+      "code": "0077377860339",
+      "brands": "House Foods, House Foods Corporation",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 500,
+      "kj": 2092,
+      "protein": 5.55555555555556,
+      "fat": 33.3333333333333,
+      "carbs": 38.8888888888889
+    },
+    {
+      "code": "0077377860322",
+      "brands": "House Foods, House Foods Corporation",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 500,
+      "kj": 2092,
+      "protein": 5.5555555555556,
+      "fat": 33.333333333333,
+      "carbs": 38.888888888889
+    },
+    {
+      "code": "0077377862067",
+      "brands": "House Vermont",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 526.315789473684,
+      "kj": 2168.42105263158,
+      "protein": 5.26315789473684,
+      "fat": 36.8421052631579,
+      "carbs": 42.1052631578947
+    },
+    {
+      "code": "0077377048300",
+      "brands": "Vermont Curry",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 526.315789473684,
+      "kj": 2202,
+      "protein": 5.26315789473684,
+      "fat": 36.8421052631579,
+      "carbs": 42.1052631578947
+    }
+  ],
+  "curry_paste_green": [
+    {
+      "code": "0084909002365",
+      "brands": "Cock Brand",
+      "countries": ["en:france", "en:germany"],
+      "per": "100g",
+      "kcal": 133.333333333333,
+      "kj": 674,
+      "protein": 2,
+      "fat": 6.66666666666667,
+      "carbs": 20
+    },
+    {
+      "code": "8853662057675",
+      "brands": "Flying Goose",
+      "countries": ["en:germany"],
+      "per": "100g",
+      "kcal": 280,
+      "kj": 1158,
+      "protein": 3.1,
+      "fat": 25,
+      "carbs": 8.1
+    },
+    {
+      "code": "8853662041414",
+      "brands": "Exotic Food",
+      "countries": ["en:france"],
+      "per": "100g",
+      "kcal": 318,
+      "kj": 1227.2,
+      "protein": 5.6,
+      "fat": 26,
+      "carbs": 10
+    },
+    {
+      "code": "4056489367130",
+      "brands": "Vitasia",
+      "countries": ["en:austria", "en:finland", "en:germany", "en:spain"],
+      "per": "100g",
+      "kcal": 73,
+      "kj": 306,
+      "protein": 2.2,
+      "fat": 1.1,
+      "carbs": 10.4
+    },
+    {
+      "code": "8855237000895",
+      "brands": "Nittaya",
+      "countries": ["en:spain"],
+      "per": "100g",
+      "kcal": 77,
+      "kj": 339.8,
+      "protein": 2.9,
+      "fat": 0.5,
+      "carbs": 16
+    },
+    {
+      "code": "0084909005465",
+      "brands": "Cock Brand",
+      "countries": ["en:france", "en:germany"],
+      "per": "100g",
+      "kcal": 108,
+      "kj": 551.3,
+      "protein": 1.8,
+      "fat": 5.1,
+      "carbs": 16.8
+    },
+    {
+      "code": "8850030190613",
+      "brands": "Lobo",
+      "countries": ["en:germany"],
+      "per": "100g",
+      "kcal": 391,
+      "kj": 332.6,
+      "protein": 3.3,
+      "fat": 1.5,
+      "carbs": 13
+    },
+    {
+      "code": "9310432180692",
+      "brands": "Valcom",
+      "countries": ["en:australia"],
+      "per": "100g",
+      "kcal": 151.76865,
+      "kj": 635,
+      "protein": 1.8,
+      "fat": 12.6,
+      "carbs": 5.3
+    },
+    {
+      "code": "5400113013075",
+      "brands": "Delhaize",
+      "countries": ["en:belgium"],
+      "per": "100g",
+      "kcal": 238,
+      "kj": 963.5,
+      "protein": 2.5,
+      "fat": 18,
+      "carbs": 15
+    },
+    {
+      "code": "20015886",
+      "brands": "Lidl",
+      "countries": ["en:ireland", "en:united-kingdom"],
+      "per": "100g",
+      "kcal": 72,
+      "kj": 289.4,
+      "protein": 0.6,
+      "fat": 4.1,
+      "carbs": 7.5
+    }
+  ],
+  "garam_masala": [
+    {
+      "code": "21143342",
+      "brands": "Asda",
+      "countries": ["en:united-kingdom"],
+      "per": "100g"
+    },
+    {
+      "code": "7340191156425",
+      "brands": "Coop",
+      "countries": ["en:finland"],
+      "per": "100g",
+      "kcal": 317,
+      "kj": 1326,
+      "protein": 11,
+      "fat": 9,
+      "carbs": 41
+    },
+    {
+      "code": "8906046141085",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 417,
+      "kj": 1744,
+      "protein": 16.67,
+      "fat": 16.67,
+      "carbs": 50
+    },
+    {
+      "code": "5010251884880",
+      "countries": ["en:united-kingdom"],
+      "per": "100g"
+    },
+    {
+      "code": "4088600415857",
+      "brands": "Aldi",
+      "countries": ["en:united-kingdom"],
+      "per": "100g",
+      "kcal": 330,
+      "kj": 1095.4,
+      "protein": 12.8,
+      "fat": 15.8,
+      "carbs": 11.6
+    },
+    {
+      "code": "8902167000126",
+      "countries": ["en:france", "en:united-states"],
+      "per": "100g",
+      "kcal": 318,
+      "kj": 1336,
+      "protein": 14.6,
+      "fat": 12.4,
+      "carbs": 37
+    },
+    {
+      "code": "03106424",
+      "brands": "Kohinoor",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 103,
+      "kj": 430,
+      "protein": 5,
+      "fat": 3,
+      "carbs": 14
+    },
+    {
+      "code": "8901774002387",
+      "brands": "Badshah",
+      "countries": ["en:india"],
+      "per": "100g",
+      "kcal": 62,
+      "kj": 260,
+      "protein": 2,
+      "fat": 2,
+      "carbs": 8
+    },
+    {
+      "code": "3166296650057",
+      "brands": "Ducros",
+      "countries": ["en:spain"],
+      "per": "100g",
+      "kcal": 354,
+      "kj": 1470,
+      "protein": 14,
+      "fat": 15,
+      "carbs": 26
+    }
+  ],
+  "ramen": [
+    {
+      "code": "0667888101917",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 320,
+      "kj": 1344,
+      "protein": 6,
+      "fat": 15,
+      "carbs": 39
+    },
+    {
+      "code": "0059491000204",
+      "brands": "MR. NOODLES",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 441,
+      "kj": 1904.7,
+      "protein": 11.63,
+      "fat": 16.28,
+      "carbs": 62.79
+    },
+    {
+      "code": "8934566002517",
+      "brands": "Mi ha chan",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 471.428571428571,
+      "kj": 1972,
+      "protein": 10,
+      "fat": 20,
+      "carbs": 62.8571428571429
+    },
+    {
+      "code": "0667888102167",
+      "brands": "Bowlfull",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 470.588235294118,
+      "kj": 1997.64705882353,
+      "protein": 9.41176470588235,
+      "fat": 20,
+      "carbs": 62.3529411764706
+    },
+    {
+      "code": "6934731200122",
+      "brands": "Mai Wa",
+      "countries": ["en:france", "en:germany"],
+      "per": "100g",
+      "kcal": 143,
+      "kj": 595.9,
+      "protein": 4.4,
+      "fat": 0.3,
+      "carbs": 30
+    },
+    {
+      "code": "6971239740026",
+      "brands": "Lucky Pearl",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 346,
+      "kj": 1478,
+      "protein": 11,
+      "fat": 0,
+      "carbs": 75
+    },
+    {
+      "code": "0627735021249",
+      "brands": "Great Value",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 465.11627906977,
+      "kj": 2018.60465116281,
+      "protein": 11.627906976744,
+      "fat": 20.93023255814,
+      "carbs": 60.46511627907
+    },
+    {
+      "code": "0645175571636",
+      "brands": "noodles",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 436.36363636364,
+      "kj": 1842.72727272728,
+      "protein": 9.0909090909091,
+      "fat": 14.545454545455,
+      "carbs": 66.363636363636
+    },
+    {
+      "code": "0628915787740",
+      "brands": "Great Value",
+      "countries": ["en:canada", "en:chile"],
+      "per": "100g",
+      "kcal": 453.125,
+      "kj": 1923.4375,
+      "protein": 10.9375,
+      "fat": 17.1875,
+      "carbs": 64.0625
+    },
+    {
+      "code": "8901014003181",
+      "brands": "Nissin, Top Ramen",
+      "countries": ["en:india"],
+      "per": "100g",
+      "kcal": 445.35,
+      "kj": 1842.32,
+      "protein": 8.93,
+      "fat": 15.14,
+      "carbs": 66.49
+    }
+  ],
+  "gnocchi": [
+    {
+      "code": "0078411102019",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 232.39436619718,
+      "kj": 972,
+      "protein": 5.6338028169014,
+      "fat": 3.5211267605634,
+      "carbs": 43.661971830986
+    },
+    {
+      "code": "4061461304201",
+      "brands": "Priano",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 136,
+      "kj": 435.6,
+      "protein": 2.4,
+      "fat": 0.4,
+      "carbs": 21.6
+    },
+    {
+      "code": "0779921228915",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 164.70588235294,
+      "kj": 669.411764705886,
+      "protein": 3.5294117647059,
+      "fat": 0,
+      "carbs": 35.294117647059
+    },
+    {
+      "code": "9342205000166",
+      "countries": ["en:australia"],
+      "per": "100g"
+    },
+    {
+      "code": "0029737513188",
+      "brands": "Severino Pasta Mfg., Whole Foods Market",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 233.211764705882,
+      "kj": 975,
+      "protein": 6.91764705882353,
+      "fat": 0.694117647058824,
+      "carbs": 49.8235294117647
+    },
+    {
+      "code": "20830991",
+      "brands": "BARESA",
+      "countries": ["en:france", "en:germany"],
+      "per": "100g",
+      "kcal": 155,
+      "kj": 655,
+      "protein": 3.7,
+      "fat": 0.3,
+      "carbs": 33
+    },
+    {
+      "code": "26344102",
+      "brands": "World Kitchen",
+      "countries": [],
+      "per": "100g",
+      "kcal": 132.8,
+      "kj": 555,
+      "protein": 4.8,
+      "fat": 0.96,
+      "carbs": 24.72
+    },
+    {
+      "code": "0062639348649",
+      "brands": "Western Family Signature",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 141.176470588235,
+      "kj": 598.823529411764,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 34.1176470588235
+    }
+  ],
+  "nori": [
+    {
+      "code": "0776703258405",
+      "brands": "T&T",
+      "countries": ["en:canada"],
+      "per": "100g",
+      "kcal": 357.142857142857,
+      "kj": 13612.2448979592,
+      "protein": 255.102040816326,
+      "fat": 20.4081632653061,
+      "carbs": 357.142857142857
+    },
+    {
+      "code": "0851899005108",
+      "brands": "ocean's halo",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 357.14286,
+      "kj": 892.85725,
+      "protein": 35.71429,
+      "fat": 0,
+      "carbs": 0
+    },
+    {
+      "code": "0669556020032",
+      "brands": "Hissho Sushi",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 400,
+      "kj": 1673,
+      "protein": 40,
+      "fat": 0,
+      "carbs": 40
+    },
+    {
+      "code": "5060194790052",
+      "brands": "Saitaku",
+      "countries": ["en:france", "en:netherlands"],
+      "per": "100g",
+      "kcal": 457.142857142857,
+      "kj": 1539.1,
+      "protein": 49,
+      "fat": 5.3,
+      "carbs": 30
+    },
+    {
+      "code": "6927028302074",
+      "brands": "JHFOODS",
+      "countries": ["en:germany", "en:ireland"],
+      "per": "100g",
+      "kcal": 381,
+      "kj": 1589,
+      "protein": 43,
+      "fat": 2.5,
+      "carbs": 46
+    },
+    {
+      "code": "9310432400103",
+      "brands": "OBENTO",
+      "countries": ["en:australia", "en:france", "en:germany", "en:ireland"],
+      "per": "100g",
+      "kcal": 366.3,
+      "kj": 1570,
+      "protein": 44.4,
+      "fat": 4.7,
+      "carbs": 36.6
+    },
+    {
+      "code": "8435081103067",
+      "brands": "sushi king",
+      "countries": ["en:spain"],
+      "per": "100g",
+      "kcal": 345,
+      "kj": 1335.3,
+      "protein": 50.4,
+      "fat": 6.5,
+      "carbs": 14
+    }
+  ],
+  "turkey_deli": [
+    {
+      "code": "10042222220344",
+      "brands": "Jennie-O Turkey Store",
+      "countries": ["en:united-states"]
+    },
+    {
+      "code": "4099100042382",
+      "brands": "Aldi",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 107.142857142857,
+      "kj": 458.035714285714,
+      "protein": 23.2142857142857,
+      "fat": 0.892857142857143,
+      "carbs": 1.78571428571429
+    },
+    {
+      "code": "4056489590460",
+      "brands": "Lidl",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 89.2857142857143,
+      "kj": 373,
+      "protein": 14.2857142857143,
+      "fat": 1.78571428571429,
+      "carbs": 3.57142857142857
+    },
+    {
+      "code": "0011110602558",
+      "brands": "Private Selection",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 84.7457627118644,
+      "kj": 377.118644067797,
+      "protein": 18.6440677966102,
+      "fat": 0.847457627118644,
+      "carbs": 1.69491525423729
+    },
+    {
+      "code": "4061462988080",
+      "brands": "Aldi",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 89.2857142857143,
+      "kj": 373,
+      "protein": 21.4285714285714,
+      "fat": 0,
+      "carbs": 1.78571428571429
+    },
+    {
+      "code": "14933868",
+      "brands": "Target",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 89.285714285714,
+      "kj": 373,
+      "protein": 16.071428571429,
+      "fat": 1.7857142857143,
+      "carbs": 3.5714285714286
+    },
+    {
+      "code": "0078742014449",
+      "brands": "Great Value",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 98.04,
+      "kj": 410,
+      "protein": 17.65,
+      "fat": 1.96,
+      "carbs": 3.92
+    }
+  ],
+  "jerk_seasoning": [
+    {
+      "code": "0799965438927",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 0,
+      "kj": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "50020720",
+      "brands": "Schwartz",
+      "countries": ["en:european-union", "en:united-kingdom"],
+      "per": "100g",
+      "kcal": 285,
+      "kj": 966.5,
+      "protein": 10.2,
+      "fat": 5.4,
+      "carbs": 34.9
+    },
+    {
+      "code": "5012389672490",
+      "brands": "Dunn’s River",
+      "countries": ["en:jamaica", "en:united-kingdom"],
+      "per": "100g",
+      "kcal": 60,
+      "kj": 252,
+      "protein": 1.5,
+      "fat": 0.5,
+      "carbs": 10
+    },
+    {
+      "code": "0009349100105",
+      "brands": "Blue Mountain",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 6400,
+      "kj": 26777,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 1600
+    },
+    {
+      "code": "0055270851449",
+      "brands": "Grace",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 0,
+      "kj": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    {
+      "code": "0015414341205",
+      "brands": "Associated Manufacturers Ltd.",
+      "countries": ["en:france", "en:united-states"],
+      "per": "100g",
+      "kcal": 58.8235294117647,
+      "kj": 247.058823529412,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 11.7647058823529
+    },
+    {
+      "code": "0076114800966",
+      "brands": "Gel",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 0,
+      "kj": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    {
+      "code": "5012389670083",
+      "brands": "Dunn’s River",
+      "countries": ["en:united-kingdom"],
+      "per": "100g",
+      "kcal": 209,
+      "kj": 977.3,
+      "protein": 4.5,
+      "fat": 5.9,
+      "carbs": 34.5
+    },
+    {
+      "code": "0072736032013",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 200,
+      "kj": 836,
+      "protein": 0,
+      "fat": 16.666666666667,
+      "carbs": 13.333333333333
+    },
+    {
+      "code": "7032069100370",
+      "brands": "REMA 1000",
+      "countries": ["en:norway"],
+      "per": "100g",
+      "kcal": 162,
+      "kj": 677,
+      "protein": 1.4,
+      "fat": 8.4,
+      "carbs": 19
+    },
+    {
+      "code": "02129594",
+      "countries": ["en:united-states"],
+      "per": "100g"
+    }
+  ],
+  "taco_seasoning": [
+    {
+      "code": "0021000039340",
+      "brands": "Taco Bell",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333.333333333333,
+      "kj": 1133.22,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 66.66
+    },
+    {
+      "code": "0015400020398",
+      "brands": "Western Family",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 3333.33333333333,
+      "kj": 13946,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 833.333333333333
+    },
+    {
+      "code": "00930895",
+      "brands": "Trader Joe's",
+      "countries": ["en:united-states"],
+      "per": "100g"
+    },
+    {
+      "code": "0046000288772",
+      "brands": "Old El Paso",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 300,
+      "kj": 1020,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 60
+    },
+    {
+      "code": "0041220796090",
+      "brands": "H-E-B",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333.333333333333,
+      "kj": 1394,
+      "protein": 16.6666666666667,
+      "fat": 8.33333333333333,
+      "carbs": 50
+    },
+    {
+      "code": "0046000815664",
+      "brands": "Old El Paso",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 300,
+      "kj": 20400,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 1200
+    },
+    {
+      "code": "0070038641513",
+      "brands": "Best Choice",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333,
+      "kj": 1393,
+      "protein": 16.67,
+      "fat": 0,
+      "carbs": 66.67
+    },
+    {
+      "code": "0076114604205",
+      "brands": "Clover Valley",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333.333333333333,
+      "kj": 1394,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "0076114300039",
+      "brands": "Sauce Supreme",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 250,
+      "kj": 1046,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 33.3333333333333
+    },
+    {
+      "code": "0052100302690",
+      "brands": "McCormick, Mccormick & Co.  Inc.",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333,
+      "kj": 1416.78,
+      "protein": 16.67,
+      "fat": 0,
+      "carbs": 66.67
+    },
+    {
+      "code": "0070552901131",
+      "brands": "Winco Foods",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333.33333333333,
+      "kj": 1394,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "0046000480480",
+      "brands": "Old El Paso",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 375,
+      "kj": 1569,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 50
+    },
+    {
+      "code": "5060230051857",
+      "brands": "Capsicana",
+      "countries": ["en:australia"],
+      "per": "100g",
+      "kcal": 293.63561868342,
+      "kj": 1032.85714285714,
+      "protein": 8.57142857142857,
+      "fat": 4.28571428571429,
+      "carbs": 42.8571428571429
+    },
+    {
+      "code": "0671635704146",
+      "brands": "Thrive Market",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 333.333333333333,
+      "kj": 1394,
+      "protein": 16.6666666666667,
+      "fat": 0,
+      "carbs": 66.6666666666667
+    },
+    {
+      "code": "0719283147677",
+      "brands": "Meijer",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 300,
+      "kj": 680,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 40
+    }
+  ],
+  "sage": [
+    {
+      "code": "00799812",
+      "brands": "Trader Joe's",
+      "countries": ["en:united-states"],
+      "per": "100g",
+      "kcal": 392.857142857143,
+      "kj": 1643,
+      "protein": 10.7142857142857,
+      "fat": 12.5,
+      "carbs": 60.7142857142857
+    },
+    {
+      "code": "0660628123559",
+      "brands": "North Shore Living Herbs",
+      "countries": ["en:world"]
+    },
+    {
+      "code": "3352394000799",
+      "countries": ["en:france"],
+      "per": "100g",
+      "kcal": 0,
+      "kj": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0
+    },
+    {
+      "code": "0033383310633",
+      "countries": ["en:united-states"]
+    }
+  ]
+}

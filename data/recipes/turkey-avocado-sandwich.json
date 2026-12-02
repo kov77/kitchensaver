@@ -1,0 +1,143 @@
+{
+  "slug": "turkey-avocado-sandwich",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Turkey and Avocado Sandwich"
+  },
+  "summary": {
+    "en": "Sliced turkey breast, avocado, romaine, tomato and mustard on bread. Nothing to cook."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SANDWICH",
+    "flavorBase": "plain-mustard",
+    "culinaryFamily": "turkey-sandwich"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "turkey-deli",
+      "food": {
+        "key": "food:turkey-deli",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "romaine",
+      "food": {
+        "key": "food:romaine",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife", "fork"],
+      "ingredients": ["avocado", "romaine", "tomato"],
+      "text": {
+        "en": "Slice the tomato, tear the romaine and mash the avocado with a fork."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["plate"],
+      "ingredients": [
+        "bread",
+        "turkey-deli",
+        "avocado",
+        "romaine",
+        "tomato",
+        "mustard-dijon"
+      ],
+      "text": {
+        "en": "Spread the mustard on the bread, layer the turkey, the avocado, the tomato and the romaine and close the sandwiches. Keep sliced turkey refrigerated and eat opened packs within the date on the label."
+      }
+    }
+  ],
+  "safety": []
+}
