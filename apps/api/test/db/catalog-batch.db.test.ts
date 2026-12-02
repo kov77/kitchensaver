@@ -310,3 +310,29 @@ describe('accepting flags for a batch', () => {
     expect(result.failed).toEqual([])
   })
 })
+
+describe('flags that can never be accepted', () => {
+  test('keep a recipe out of the batch even when every acceptable flag is accepted', async () => {
+    const { prisma, tag } = await batchWorld([
+      'coconut-chia-pudding',
+      'spinach-cheddar-omelet',
+    ])
+    const accept = ['ESTIMATED_FOOD', 'UNVERIFIED_COMPOSITION'] as const
+
+    const report = await buildBatchReport(prisma, { slugPrefix: tag, accept })
+    const result = await approveBatch(prisma, {
+      reviewer: 'Founder',
+      batchHashPrefix: report.batchHash,
+      slugPrefix: tag,
+      accept,
+    })
+
+    expect(report.needsLook.map(({ slug }) => slug)).toEqual([
+      `${tag}-coconut-chia-pudding`,
+    ])
+    expect(report.needsLook[0]?.flags).toContain('ENERGY_MISMATCH')
+    expect(result.published.map(({ name }) => name)).toEqual([
+      `${tag}-spinach-cheddar-omelet version 1`,
+    ])
+  })
+})
