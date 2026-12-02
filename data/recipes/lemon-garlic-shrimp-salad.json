@@ -1,0 +1,199 @@
+{
+  "slug": "lemon-garlic-shrimp-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lemon Garlic Shrimp Salad"
+  },
+  "summary": {
+    "en": "Garlicky pan-seared shrimp over mixed greens, cherry tomatoes and cucumber with lemon and olive oil."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mediterranean",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "SALAD",
+    "flavorBase": "mediterranean-lemon-herb",
+    "culinaryFamily": "shrimp-salad"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "shrimp",
+      "food": {
+        "key": "food:shrimp",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "salad-greens",
+      "food": {
+        "key": "food:salad-greens",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "salad-greens",
+        "cherry-tomato",
+        "cucumber",
+        "garlic",
+        "parsley"
+      ],
+      "text": {
+        "en": "Halve the tomatoes, slice the cucumber, mince the garlic and chop the parsley if you are using it. Put the greens in a large bowl. Do this before the raw shrimp."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["olive-oil", "shrimp", "garlic"],
+      "text": {
+        "en": "Heat half of the oil in a skillet over medium-high heat. Cook the shrimp with the garlic until they are pink and opaque and a food thermometer reads 145°F (63°C). Wash your hands and anything that touched the raw shrimp afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1", "s2"],
+      "uses": ["large-bowl"],
+      "ingredients": [
+        "shrimp",
+        "salad-greens",
+        "lemon",
+        "olive-oil",
+        "parsley"
+      ],
+      "text": {
+        "en": "Whisk the rest of the oil with the lemon juice, toss it with the salad, top with the warm shrimp and the parsley."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "shrimp",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "slug": "corn-potato-chowder",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Corn and Potato Chowder"
+  },
+  "summary": {
+    "en": "A creamy chowder of potato, corn, celery and onion with milk and thyme."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "creamy-herb",
+    "culinaryFamily": "corn-chowder"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "corn",
+      "food": {
+        "key": "food:corn",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "milk",
+      "food": {
+        "key": "food:milk",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "flour",
+      "food": {
+        "key": "food:flour",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broth-veg",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "thyme",
+      "food": {
+        "key": "food:thyme",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["potato", "onion", "celery"],
+      "text": {
+        "en": "Dice the potatoes, the onion and the celery."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["butter", "onion", "celery"],
+      "text": {
+        "en": "Melt the butter in a large pot over medium heat and cook the onion and the celery until soft."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["flour"],
+      "text": {
+        "en": "Stir in the flour and cook for one minute."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["broth-veg", "potato", "thyme"],
+      "text": {
+        "en": "Whisk in the broth, add the potatoes and the thyme and bring to a boil."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the heat down and simmer until the potatoes are tender."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 7,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["corn", "milk"],
+      "text": {
+        "en": "Add the corn and the milk and heat gently without boiling until hot."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s6"],
+      "uses": ["bowl"],
+      "ingredients": [],
+      "text": {
+        "en": "Mash a few of the potatoes against the side of the pot to thicken the chowder, taste and serve. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": []
+}

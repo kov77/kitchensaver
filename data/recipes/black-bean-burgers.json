@@ -1,0 +1,229 @@
+{
+  "slug": "black-bean-burgers",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Black Bean Burgers"
+  },
+  "summary": {
+    "en": "Pan-seared patties of black beans, oats and onion on buns with lettuce and tomato."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "PATTY",
+    "flavorBase": "smoky-cumin",
+    "culinaryFamily": "bean-burger"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 480,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "display": {
+        "amount": 1,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "buns",
+      "food": {
+        "key": "food:buns",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "romaine",
+      "food": {
+        "key": "food:romaine",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "chili-powder",
+      "food": {
+        "key": "food:chili-powder",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["black-beans", "onion", "tomato", "romaine"],
+      "text": {
+        "en": "Drain and rinse the beans, finely chop the onion and slice the tomato. Tear the lettuce. Do this before handling the raw egg."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["bowl", "fork"],
+      "ingredients": [
+        "black-beans",
+        "oats",
+        "onion",
+        "egg",
+        "chili-powder",
+        "cumin"
+      ],
+      "text": {
+        "en": "Mash the beans in a bowl, leaving some whole, and mix in the oats, the onion, the egg and the spices. Shape into one patty per serving."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["olive-oil"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium heat. Cook the patties for about five minutes per side until crisp and a food thermometer reads 160°F (71°C) in the center. Wash your hands and anything that touched the raw egg mixture as soon as the patties are in the skillet."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["plate"],
+      "ingredients": ["buns", "romaine", "tomato"],
+      "text": {
+        "en": "Serve the patties on the buns with the lettuce and the tomato."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

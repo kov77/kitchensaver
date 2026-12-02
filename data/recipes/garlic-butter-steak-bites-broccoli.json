@@ -1,0 +1,241 @@
+{
+  "slug": "garlic-butter-steak-bites-broccoli",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Garlic Butter Steak Bites with Broccoli"
+  },
+  "summary": {
+    "en": "Seared sirloin bites in garlic butter with roasted potatoes and broccoli."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "PLATE",
+    "flavorBase": "garlic-butter",
+    "culinaryFamily": "steak-bites"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-sirloin",
+      "food": {
+        "key": "food:beef-sirloin",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": ["potato", "broccoli", "garlic", "olive-oil", "parsley"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into small pieces, cut the broccoli into florets, mince the garlic and chop the parsley if you are using it. Toss the potatoes with half of the oil on a sheet pan. Do this before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast the potatoes until they start to soften."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["broccoli", "olive-oil"],
+      "text": {
+        "en": "Toss the broccoli with the rest of the oil, add it to the pan and return it to the oven."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s3"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast until the broccoli and the potatoes are tender."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s3"],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["beef-sirloin"],
+      "text": {
+        "en": "Cut the steak into bite-size cubes and pat them dry."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s5"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["butter", "beef-sirloin", "garlic"],
+      "text": {
+        "en": "Melt the butter in a large skillet over high heat. Sear the steak in a single layer for about two minutes per side, add the garlic for the last minute and check that a food thermometer reads 145°F (63°C) in a larger piece. Wash your hands, the knife and the board as soon as the steak is in the skillet."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s6"],
+      "uses": ["plate"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the steak bites rest for 3 minutes."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4", "s7"],
+      "uses": ["plate"],
+      "ingredients": ["beef-sirloin", "potato", "broccoli", "parsley"],
+      "text": {
+        "en": "Serve the steak bites with the roasted vegetables and the parsley."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-sirloin",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

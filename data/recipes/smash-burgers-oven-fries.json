@@ -1,0 +1,216 @@
+{
+  "slug": "smash-burgers-oven-fries",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Smash Burgers with Oven Fries"
+  },
+  "summary": {
+    "en": "Thin seared beef patties with cheddar, lettuce, tomato and onion on buns, with crisp oven fries."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "PATTY",
+    "flavorBase": "american-comfort",
+    "culinaryFamily": "smash-burgers"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-ground",
+      "food": {
+        "key": "food:beef-ground",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "buns",
+      "food": {
+        "key": "food:buns",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "romaine",
+      "food": {
+        "key": "food:romaine",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": [
+        "potato",
+        "olive-oil",
+        "cheddar",
+        "tomato",
+        "onion",
+        "romaine"
+      ],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into fries and toss them with the oil on a sheet pan. Slice the cheddar, the tomato and the onion and tear the lettuce. Do this before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast the fries, turning once, until golden and crisp."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["plate"],
+      "ingredients": ["beef-ground"],
+      "text": {
+        "en": "Divide the beef into one ball per serving."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2", "s3"],
+      "uses": ["skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["beef-ground", "cheddar"],
+      "text": {
+        "en": "Heat a skillet over high heat, put the balls in and smash each one flat with a spatula. Cook for about three minutes per side until a food thermometer reads 160°F (71°C) in the center, adding the cheddar for the last minute. Wash your hands, the spatula and the plate that held the raw beef afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s4"],
+      "uses": ["plate"],
+      "ingredients": ["buns", "romaine", "tomato", "onion"],
+      "text": {
+        "en": "Build the burgers on the buns with the lettuce, the tomato and the onion and serve with the fries."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

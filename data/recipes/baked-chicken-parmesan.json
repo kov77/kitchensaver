@@ -1,0 +1,300 @@
+{
+  "slug": "baked-chicken-parmesan",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Baked Chicken Parmesan"
+  },
+  "summary": {
+    "en": "Breaded chicken breast baked with tomato sauce and mozzarella, served over spaghetti."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "PLATE",
+    "flavorBase": "italian-tomato-cheese",
+    "culinaryFamily": "chicken-parmesan"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "chicken"
+    },
+    {
+      "key": "pasta"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken-breast",
+      "food": {
+        "key": "food:chicken-breast",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "breadcrumbs",
+      "food": {
+        "key": "food:breadcrumbs",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "chicken",
+      "display": {
+        "amount": 1,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "mozzarella",
+      "food": {
+        "key": "food:mozzarella",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken",
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "spaghetti",
+      "food": {
+        "key": "food:spaghetti",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "pasta"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "baking-sheet"],
+      "ingredients": ["garlic", "mozzarella", "parmesan", "tomatoes-canned"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Mince the garlic, grate the mozzarella and the parmesan and stir the garlic into the tomatoes for the sauce. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["cutting-board", "knife", "shallow-dishes"],
+      "ingredients": [
+        "chicken-breast",
+        "egg",
+        "breadcrumbs",
+        "parmesan",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Cut the chicken breasts in half horizontally into cutlets. Beat the egg in a shallow dish, dip the cutlets in it, then in the breadcrumbs mixed with half of the parmesan, and put them on a baking sheet. Brush the tops with the olive oil. Wash your hands, the knife, the board and the dishes with hot soapy water afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s2"],
+      "uses": ["oven", "baking-sheet"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake the cutlets until golden."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["oven", "baking-sheet"],
+      "ingredients": ["tomatoes-canned", "mozzarella", "parmesan"],
+      "text": {
+        "en": "Spoon sauce over the cutlets, top with the mozzarella and the rest of the parmesan and return them to the oven."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s4"],
+      "uses": ["oven", "baking-sheet"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake until the cheese is melted and bubbling."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s5"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["chicken-breast"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a cutlet."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s4"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["spaghetti"],
+      "text": {
+        "en": "Cook the spaghetti in a large pot of salted boiling water as the package directs, then drain."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s6", "s7"],
+      "uses": ["plate"],
+      "ingredients": ["spaghetti", "chicken-breast"],
+      "text": {
+        "en": "Serve the chicken over the spaghetti with the extra sauce."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-breast",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    },
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

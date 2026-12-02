@@ -1,0 +1,199 @@
+{
+  "slug": "tomato-soup-grilled-cheese",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tomato Soup with Grilled Cheese"
+  },
+  "summary": {
+    "en": "Smooth tomato soup with onion and garlic, served with a cheddar grilled cheese sandwich."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "tomato-cheese",
+    "culinaryFamily": "tomato-soup-grilled-cheese"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broth-veg",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "garlic", "cheddar"],
+      "text": {
+        "en": "Chop the onion, mince the garlic if you are using it and slice the cheddar."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["butter", "onion", "garlic"],
+      "text": {
+        "en": "Melt half of the butter in a pot over medium heat and cook the onion and the garlic until soft."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["tomatoes-canned", "broth-veg"],
+      "text": {
+        "en": "Add the tomatoes with their liquid and the broth, bring to a boil and simmer until the flavors blend."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["bread", "cheddar", "butter"],
+      "text": {
+        "en": "Make the sandwiches with the cheddar, butter the outsides with the rest of the butter and cook them in a skillet over medium heat until golden and the cheese melts."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["pot", "blender"],
+      "ingredients": [],
+      "text": {
+        "en": "Blend the soup until smooth with an immersion blender, or let it cool a little and blend it in a blender in small batches."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s4", "s5"],
+      "uses": ["bowl"],
+      "ingredients": [],
+      "text": {
+        "en": "Serve the soup with the sandwiches cut in half."
+      }
+    }
+  ],
+  "safety": []
+}

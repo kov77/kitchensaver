@@ -1,0 +1,211 @@
+{
+  "slug": "chicken-ginger-congee",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken and Ginger Congee"
+  },
+  "summary": {
+    "en": "A soft rice porridge simmered with chicken thighs, ginger and chicken broth."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Chinese",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PORRIDGE",
+    "flavorBase": "soy-ginger",
+    "culinaryFamily": "congee"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "broth-chicken",
+      "food": {
+        "key": "food:broth-chicken",
+        "revision": 1
+      },
+      "grams": 1200,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["ginger", "green-onion"],
+      "text": {
+        "en": "Peel and thinly slice the ginger and slice the green onion. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw", "broth-chicken", "ginger"],
+      "text": {
+        "en": "Rinse the rice. Put it in a large pot with the broth and the ginger and bring to a boil."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 40,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Add the whole chicken thighs, turn the heat down and simmer, partly covered, stirring now and then, until the rice breaks down into a thick porridge. Wash your hands and anything that touched the raw chicken."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["pot", "cutting-board", "food-thermometer", "fork"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Lift out the chicken and check that a food thermometer reads 165°F (74°C) in the thickest part. If it reads lower, put it back and simmer a few more minutes. Shred it with two forks and stir it back into the porridge."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4"],
+      "uses": ["bowl"],
+      "ingredients": ["soy-sauce", "sesame-oil", "green-onion"],
+      "text": {
+        "en": "Ladle the congee into bowls and top with the soy sauce, the sesame oil and the green onion. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

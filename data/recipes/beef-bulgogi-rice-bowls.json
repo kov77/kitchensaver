@@ -1,0 +1,306 @@
+{
+  "slug": "beef-bulgogi-rice-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Beef Bulgogi Rice Bowls"
+  },
+  "summary": {
+    "en": "Thinly sliced marinated sirloin seared and served over rice with carrot and cucumber."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Korean",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "BOWL",
+    "flavorBase": "korean-soy-sesame",
+    "culinaryFamily": "bulgogi"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "beef"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "beef-sirloin",
+      "food": {
+        "key": "food:beef-sirloin",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "beef"
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "beef"
+    },
+    {
+      "id": "brown-sugar",
+      "food": {
+        "key": "food:brown-sugar",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "beef"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "beef",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "beef"
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "beef"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "rice"
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "rice"
+    },
+    {
+      "id": "sesame-seeds",
+      "food": {
+        "key": "food:sesame-seeds",
+        "revision": 1
+      },
+      "grams": 5,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": false,
+      "component": "rice"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["carrot", "cucumber", "green-onion", "garlic"],
+      "text": {
+        "en": "Cut the carrot and the cucumber into thin strips, slice the green onion and mince the garlic. Do this before the raw beef."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": [
+        "beef-sirloin",
+        "soy-sauce",
+        "brown-sugar",
+        "garlic",
+        "sesame-oil"
+      ],
+      "text": {
+        "en": "Slice the beef very thinly and toss it with the soy sauce, the sugar, the garlic and the sesame oil."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Marinate the beef in the refrigerator."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["beef-sirloin"],
+      "text": {
+        "en": "Cook the beef in a hot skillet in a single layer until browned and a food thermometer reads 145°F (63°C), working in batches if needed. Wash your hands, the bowl, the knife, the board and the tongs as soon as the beef is in the skillet, and throw away the leftover marinade; do not reuse it."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s6"],
+      "uses": ["plate"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the beef rest for 3 minutes."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5", "s7"],
+      "uses": ["bowl"],
+      "ingredients": [
+        "rice-white-raw",
+        "beef-sirloin",
+        "carrot",
+        "cucumber",
+        "green-onion",
+        "sesame-seeds"
+      ],
+      "text": {
+        "en": "Divide the rice among bowls and top with the beef, the carrot, the cucumber, the green onion and the sesame seeds if you are using them."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-sirloin",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

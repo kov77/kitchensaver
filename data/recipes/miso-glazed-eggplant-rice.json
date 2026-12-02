@@ -1,0 +1,240 @@
+{
+  "slug": "miso-glazed-eggplant-rice",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Miso-Glazed Eggplant with Rice"
+  },
+  "summary": {
+    "en": "Roasted eggplant brushed with a miso, maple and rice vinegar glaze, served over rice with green onion."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Japanese",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "RICE_DISH",
+    "flavorBase": "miso",
+    "culinaryFamily": "miso-eggplant"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "eggplant"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "eggplant",
+      "food": {
+        "key": "food:eggplant",
+        "revision": 1
+      },
+      "grams": 450,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "eggplant"
+    },
+    {
+      "id": "miso",
+      "food": {
+        "key": "food:miso",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "eggplant"
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "eggplant"
+    },
+    {
+      "id": "vinegar-rice",
+      "food": {
+        "key": "food:vinegar-rice",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "eggplant"
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "eggplant"
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "eggplant"
+    },
+    {
+      "id": "sesame-seeds",
+      "food": {
+        "key": "food:sesame-seeds",
+        "revision": 1
+      },
+      "grams": 5,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": false,
+      "component": "eggplant"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": ["eggplant", "green-onion", "veg-oil"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Halve the eggplants lengthwise, score the cut sides and brush them with the oil. Slice the green onion."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s3"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast the eggplant cut side down until it is soft."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["small-bowl", "whisk"],
+      "ingredients": ["miso", "maple-syrup", "vinegar-rice"],
+      "text": {
+        "en": "Whisk the miso, the maple syrup, the vinegar and a spoonful of water into a glaze."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s4", "s5"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the eggplant over, brush it with the glaze and roast for a few more minutes until the glaze is bubbling."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s6"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-raw", "green-onion", "sesame-seeds"],
+      "text": {
+        "en": "Serve the eggplant over the rice with the green onion and the sesame seeds if you are using them."
+      }
+    }
+  ],
+  "safety": []
+}

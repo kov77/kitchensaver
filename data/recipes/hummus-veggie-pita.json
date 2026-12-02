@@ -1,0 +1,143 @@
+{
+  "slug": "hummus-veggie-pita",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Hummus Veggie Pita"
+  },
+  "summary": {
+    "en": "A pita stuffed with hummus, cucumber, tomato, red onion and romaine."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mediterranean",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SANDWICH",
+    "flavorBase": "mediterranean-lemon-herb",
+    "culinaryFamily": "hummus-pita"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "pita",
+      "food": {
+        "key": "food:pita",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "hummus",
+      "food": {
+        "key": "food:hummus",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "red-onion",
+      "food": {
+        "key": "food:red-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "romaine",
+      "food": {
+        "key": "food:romaine",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["cucumber", "tomato", "red-onion", "romaine"],
+      "text": {
+        "en": "Slice the cucumber, the tomato and the onion and shred the romaine."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["plate", "toaster"],
+      "ingredients": [
+        "pita",
+        "hummus",
+        "cucumber",
+        "tomato",
+        "red-onion",
+        "romaine"
+      ],
+      "text": {
+        "en": "Warm the pitas, open them, spread the hummus inside and fill with the vegetables."
+      }
+    }
+  ],
+  "safety": []
+}

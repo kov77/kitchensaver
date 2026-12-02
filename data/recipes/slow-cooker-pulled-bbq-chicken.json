@@ -1,0 +1,174 @@
+{
+  "slug": "slow-cooker-pulled-bbq-chicken",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Slow Cooker Pulled BBQ Chicken"
+  },
+  "summary": {
+    "en": "Chicken breast slow-cooked in barbecue sauce, shredded and served on buns with coleslaw."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 6,
+    "min": 2,
+    "max": 10
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SLOW_COOK",
+    "structure": "SANDWICH",
+    "flavorBase": "smoky-bbq",
+    "culinaryFamily": "pulled-chicken"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 4,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-breast",
+      "food": {
+        "key": "food:chicken-breast",
+        "revision": 1
+      },
+      "grams": 900,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "bbq-sauce",
+      "food": {
+        "key": "food:bbq-sauce",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "buns",
+      "food": {
+        "key": "food:buns",
+        "revision": 1
+      },
+      "grams": 360,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "coleslaw",
+      "food": {
+        "key": "food:coleslaw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "vinegar-red-wine",
+      "food": {
+        "key": "food:vinegar-red-wine",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["slow-cooker"],
+      "ingredients": ["chicken-breast", "bbq-sauce", "vinegar-red-wine"],
+      "text": {
+        "en": "Use thawed chicken only. Put the chicken breasts in the slow cooker, pour the barbecue sauce and the vinegar if you are using it over them and turn them to coat. Wash your hands and any utensil that touched the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 240,
+      "after": ["s1"],
+      "uses": ["slow-cooker"],
+      "ingredients": [],
+      "text": {
+        "en": "Cook on low for about four hours until the chicken is very tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["slow-cooker", "food-thermometer", "fork"],
+      "ingredients": ["chicken-breast"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a breast, then shred the chicken with two forks and stir it into the sauce. If it reads lower, keep cooking and check again."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["plate"],
+      "ingredients": ["buns", "coleslaw"],
+      "text": {
+        "en": "Pile the chicken onto the buns and top with the coleslaw. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-breast",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "slug": "veggie-pad-see-ew",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Veggie Pad See Ew"
+  },
+  "summary": {
+    "en": "Wide rice noodles stir-fried with tofu, broccoli, garlic and a sweet soy sauce."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Thai",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "NOODLE_DISH",
+    "flavorBase": "soy-garlic",
+    "culinaryFamily": "pad-see-ew"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-noodles",
+      "food": {
+        "key": "food:rice-noodles",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "brown-sugar",
+      "food": {
+        "key": "food:brown-sugar",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "vinegar-rice",
+      "food": {
+        "key": "food:vinegar-rice",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-noodles"],
+      "text": {
+        "en": "Soak or boil the noodles as the package directs until just tender, then drain."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "tofu",
+        "broccoli",
+        "garlic",
+        "soy-sauce",
+        "brown-sugar",
+        "vinegar-rice"
+      ],
+      "text": {
+        "en": "Press the tofu dry and cut it into cubes, cut the broccoli into florets, mince the garlic and stir the soy sauce, the sugar and the vinegar together."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["veg-oil", "tofu"],
+      "text": {
+        "en": "Heat half of the oil in a wok over high heat and fry the tofu until golden. Move it to a plate."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s3"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["veg-oil", "broccoli", "garlic"],
+      "text": {
+        "en": "Heat the rest of the oil and stir-fry the broccoli and the garlic until the broccoli is just tender."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1", "s4"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["rice-noodles", "soy-sauce", "tofu"],
+      "text": {
+        "en": "Add the noodles, the tofu and the sauce and toss until the noodles are coated and hot."
+      }
+    }
+  ],
+  "safety": []
+}

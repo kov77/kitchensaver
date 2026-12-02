@@ -1,0 +1,291 @@
+{
+  "slug": "lentil-bolognese",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lentil Bolognese with Spaghetti"
+  },
+  "summary": {
+    "en": "A vegan bolognese-style sauce of green lentils, tomatoes, carrot and celery over spaghetti."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PASTA",
+    "flavorBase": "italian-tomato-herb",
+    "culinaryFamily": "lentil-bolognese"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "sauce"
+    },
+    {
+      "key": "pasta"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "lentils",
+      "food": {
+        "key": "food:lentils-green",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "tomatoes",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "paste",
+      "food": {
+        "key": "food:tomato-paste",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "sauce",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "spaghetti",
+      "food": {
+        "key": "food:spaghetti",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true,
+      "component": "pasta"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["carrot", "celery", "onion", "garlic", "lentils"],
+      "text": {
+        "en": "Finely chop the carrot, the celery and the onion, mince the garlic and rinse the lentils."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["oil", "carrot", "celery", "onion"],
+      "text": {
+        "en": "Heat the oil in a large pot over medium heat. Cook the carrot, the celery and the onion until soft."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["garlic", "paste"],
+      "text": {
+        "en": "Stir in the garlic and the tomato paste and cook for two minutes."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["lentils", "tomatoes"],
+      "text": {
+        "en": "Add the lentils, the tomatoes with their liquid and enough water to cover the lentils by two fingers. Bring to a boil."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the heat down and simmer the sauce, partly covered."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 18,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Keep simmering, partly covered and adding water if it gets dry, until the lentils are tender and the sauce is thick."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s5"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring a large pot of salted water to a boil."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s7"],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["spaghetti"],
+      "text": {
+        "en": "Add the spaghetti and cook it until tender, following the package directions."
+      }
+    },
+    {
+      "id": "s9",
+      "n": 9,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s6", "s8"],
+      "uses": ["pasta-pot", "colander"],
+      "ingredients": ["spaghetti"],
+      "text": {
+        "en": "Drain the spaghetti, toss it with the sauce and serve. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": []
+}

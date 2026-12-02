@@ -1,0 +1,256 @@
+{
+  "slug": "honey-garlic-chicken-green-beans",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Honey Garlic Chicken with Green Beans"
+  },
+  "summary": {
+    "en": "Pan-seared chicken thighs glazed with honey, garlic and soy, served with green beans and rice."
+  },
+  "mealType": "DINNER",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "RICE_DISH",
+    "flavorBase": "soy-honey-garlic",
+    "culinaryFamily": "honey-garlic-chicken"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "chicken"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "cornstarch",
+      "food": {
+        "key": "food:cornstarch",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "green-beans",
+      "food": {
+        "key": "food:green-beans",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "rice"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["green-beans", "garlic"],
+      "text": {
+        "en": "Trim the green beans and mince the garlic. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["small-bowl", "whisk"],
+      "ingredients": ["honey", "soy-sauce", "garlic", "cornstarch"],
+      "text": {
+        "en": "Whisk the honey, the soy sauce, the garlic, the cornstarch and a splash of water."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["veg-oil", "chicken-thigh"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium-high heat and cook the chicken thighs for about seven minutes per side until browned and a food thermometer reads 165°F (74°C) in the thickest part. Wash your hands and anything that touched the raw chicken afterwards."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s5", "s4"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["green-beans", "honey"],
+      "text": {
+        "en": "Add the green beans and the sauce, cover for three minutes, then uncover and toss until the sauce thickens and glazes the chicken."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s6", "s2"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Serve the chicken and the beans over the rice."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

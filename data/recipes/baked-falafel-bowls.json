@@ -1,0 +1,313 @@
+{
+  "slug": "baked-falafel-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Baked Falafel Bowls"
+  },
+  "summary": {
+    "en": "Baked chickpea falafel over quinoa with cucumber, tomato and a lemon tahini sauce."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mediterranean",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "BOWL",
+    "flavorBase": "tahini-lemon",
+    "culinaryFamily": "falafel-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "falafel"
+    },
+    {
+      "key": "quinoa"
+    },
+    {
+      "key": "sauce"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 480,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "falafel",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "flour",
+      "food": {
+        "key": "food:flour",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "baking-powder",
+      "food": {
+        "key": "food:baking-powder",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "falafel"
+    },
+    {
+      "id": "quinoa",
+      "food": {
+        "key": "food:quinoa",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "quinoa"
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "quinoa"
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "quinoa"
+    },
+    {
+      "id": "tahini",
+      "food": {
+        "key": "food:tahini",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "sauce"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["food-processor", "oven", "baking-sheet", "colander"],
+      "ingredients": [
+        "chickpeas",
+        "parsley",
+        "onion",
+        "garlic",
+        "flour",
+        "cumin",
+        "baking-powder"
+      ],
+      "text": {
+        "en": "Heat the oven to 400°F (200°C). Drain and rinse the chickpeas, then pulse them in a food processor with the parsley, the onion, the garlic, the flour, the cumin and the baking powder until the mixture sticks together."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["baking-sheet"],
+      "ingredients": ["olive-oil"],
+      "text": {
+        "en": "Shape the mixture into small patties on a baking sheet and brush them with the oil."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s2"],
+      "uses": ["oven", "baking-sheet"],
+      "ingredients": [],
+      "text": {
+        "en": "Bake, turning once halfway, until the patties are golden and crisp."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["quinoa"],
+      "text": {
+        "en": "Rinse the quinoa and put it in a pot with twice its volume of water. Bring to a boil."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s4"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover, turn the heat down and simmer until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "small-bowl"],
+      "ingredients": ["cucumber", "tomato", "tahini", "lemon"],
+      "text": {
+        "en": "Dice the cucumber and the tomato. Whisk the tahini with the lemon juice and a few spoonfuls of water into a pourable sauce."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3", "s5", "s6"],
+      "uses": ["bowl"],
+      "ingredients": [],
+      "text": {
+        "en": "Divide the quinoa among bowls and top with the falafel, the vegetables and the sauce."
+      }
+    }
+  ],
+  "safety": []
+}

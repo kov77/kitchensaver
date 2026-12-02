@@ -1,0 +1,176 @@
+{
+  "slug": "cinnamon-french-toast",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cinnamon French Toast"
+  },
+  "summary": {
+    "en": "Bread soaked in a cinnamon custard and fried in butter, served with maple syrup."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "European",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "BATTER",
+    "flavorBase": "sweet-cinnamon",
+    "culinaryFamily": "french-toast"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "milk",
+      "food": {
+        "key": "food:milk",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "vanilla",
+      "food": {
+        "key": "food:vanilla",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["shallow-dish", "whisk"],
+      "ingredients": ["egg", "milk", "cinnamon", "vanilla"],
+      "text": {
+        "en": "Whisk the eggs, the milk, the cinnamon and the vanilla in a shallow dish."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "food-thermometer"],
+      "ingredients": ["bread", "butter"],
+      "text": {
+        "en": "Melt a little butter in a skillet over medium heat. Dip each slice of bread in the custard until soaked and cook until golden on both sides and a food thermometer reads 160°F (71°C) in the center. Repeat with the rest of the butter and bread. Wash your hands afterwards and discard any leftover custard."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": ["plate"],
+      "ingredients": ["maple-syrup"],
+      "text": {
+        "en": "Serve the French toast warm with the maple syrup."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

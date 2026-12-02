@@ -1,0 +1,125 @@
+{
+  "slug": "peanut-butter-banana-smoothie",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Peanut Butter Banana Smoothie"
+  },
+  "summary": {
+    "en": "A thick smoothie of banana, milk, peanut butter and oats."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 1,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BLEND",
+    "structure": "DRINK",
+    "flavorBase": "peanut-sweet",
+    "culinaryFamily": "banana-smoothie"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "milk",
+      "food": {
+        "key": "food:milk",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "peanut-butter",
+      "food": {
+        "key": "food:peanut-butter",
+        "revision": 1
+      },
+      "grams": 32,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": [],
+      "uses": ["blender"],
+      "ingredients": ["banana", "milk", "peanut-butter", "oats", "honey"],
+      "text": {
+        "en": "Peel the banana and put everything in a blender."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s1"],
+      "uses": ["blender"],
+      "ingredients": [],
+      "text": {
+        "en": "Blend until smooth and pour into a glass."
+      }
+    }
+  ],
+  "safety": []
+}

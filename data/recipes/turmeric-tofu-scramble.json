@@ -1,0 +1,201 @@
+{
+  "slug": "turmeric-tofu-scramble",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Turmeric Tofu Scramble"
+  },
+  "summary": {
+    "en": "A plant-based scramble with firm tofu, onion, pepper and spinach, colored and spiced with turmeric and cumin."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "turmeric-cumin",
+    "culinaryFamily": "tofu-scramble"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "turmeric",
+      "food": {
+        "key": "food:turmeric",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["onion", "pepper", "garlic", "tofu"],
+      "text": {
+        "en": "Dice the onion and the pepper and mince the garlic. Drain the tofu and pat it dry."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["oil", "onion", "pepper"],
+      "text": {
+        "en": "Heat the olive oil in a large skillet over medium heat. Cook the onion and the pepper until soft."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["garlic", "turmeric", "cumin"],
+      "text": {
+        "en": "Stir in the garlic, the turmeric and the cumin and cook for one minute."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s3"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["tofu"],
+      "text": {
+        "en": "Crumble the tofu into the skillet and cook, stirring, until it is hot and lightly golden."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["spinach"],
+      "text": {
+        "en": "Add the spinach and stir until it wilts, then serve."
+      }
+    }
+  ],
+  "safety": []
+}

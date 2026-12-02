@@ -1,0 +1,213 @@
+{
+  "slug": "black-bean-sweet-potato-enchiladas",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Black Bean Sweet Potato Enchiladas"
+  },
+  "summary": {
+    "en": "Corn tortillas filled with black beans and roasted sweet potato, rolled in enchilada sauce and baked with cheese."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mexican",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "CASSEROLE",
+    "flavorBase": "mexican-chili",
+    "culinaryFamily": "enchiladas"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tortilla-corn",
+      "food": {
+        "key": "food:tortilla-corn",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 360,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "enchilada-sauce",
+      "food": {
+        "key": "food:enchilada-sauce",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "jack-cheese",
+      "food": {
+        "key": "food:jack-cheese",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan", "colander"],
+      "ingredients": ["sweet-potato", "onion", "black-beans", "jack-cheese"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the sweet potato into small cubes, dice the onion, drain and rinse the beans and grate the cheese."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["sweet-potato", "onion", "cumin", "olive-oil"],
+      "text": {
+        "en": "Toss the sweet potato and the onion with the oil and the cumin and roast them on a sheet pan until the sweet potato is tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["baking-dish", "bowl"],
+      "ingredients": [
+        "black-beans",
+        "sweet-potato",
+        "tortilla-corn",
+        "enchilada-sauce"
+      ],
+      "text": {
+        "en": "Lower the oven to 375°F (190°C). Mix the roasted vegetables with the beans. Warm the tortillas, fill them, roll them up and put them seam side down in a baking dish with a little sauce. Pour the rest of the sauce over them."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s3"],
+      "uses": ["oven", "baking-dish"],
+      "ingredients": ["jack-cheese"],
+      "text": {
+        "en": "Scatter the cheese on top and bake until it is bubbling and the enchiladas are hot in the center."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4"],
+      "uses": ["plate"],
+      "ingredients": ["cilantro"],
+      "text": {
+        "en": "Serve topped with the cilantro if you are using it."
+      }
+    }
+  ],
+  "safety": []
+}

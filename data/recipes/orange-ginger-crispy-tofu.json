@@ -1,0 +1,294 @@
+{
+  "slug": "orange-ginger-crispy-tofu",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Orange Ginger Crispy Tofu with Broccoli"
+  },
+  "summary": {
+    "en": "Cornstarch-crisped tofu and broccoli in an orange, ginger and soy glaze over rice."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Chinese",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "RICE_DISH",
+    "flavorBase": "orange-ginger",
+    "culinaryFamily": "orange-tofu"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "tofu"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "orange",
+      "food": {
+        "key": "food:orange",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "tofu",
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "cornstarch",
+      "food": {
+        "key": "food:cornstarch",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "brown-sugar",
+      "food": {
+        "key": "food:brown-sugar",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "vinegar-rice",
+      "food": {
+        "key": "food:vinegar-rice",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "tofu",
+        "broccoli",
+        "orange",
+        "garlic",
+        "ginger",
+        "cornstarch"
+      ],
+      "text": {
+        "en": "Press the tofu dry and cut it into cubes, toss them with the cornstarch, cut the broccoli into florets, mince the garlic and the ginger and squeeze the juice from the orange."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["small-bowl", "whisk"],
+      "ingredients": ["orange", "soy-sauce", "brown-sugar", "vinegar-rice"],
+      "text": {
+        "en": "Whisk the orange juice, the soy sauce, the sugar and the vinegar."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s4"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["veg-oil", "tofu"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium-high heat and cook the tofu, turning, until crisp on all sides. Move it to a plate."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s5"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["broccoli", "garlic", "ginger"],
+      "text": {
+        "en": "Cook the broccoli with the garlic and the ginger and a splash of water, covered, until it is just tender."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s6"],
+      "uses": ["skillet", "burner"],
+      "ingredients": [
+        "tofu",
+        "orange",
+        "soy-sauce",
+        "brown-sugar",
+        "vinegar-rice",
+        "rice-white-raw"
+      ],
+      "text": {
+        "en": "Return the tofu, pour in the sauce and toss until it thickens and coats everything. Serve over the rice."
+      }
+    }
+  ],
+  "safety": []
+}

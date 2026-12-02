@@ -1,0 +1,143 @@
+{
+  "slug": "smoked-salmon-bagel",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Smoked Salmon Bagel"
+  },
+  "summary": {
+    "en": "A bagel with cream cheese, smoked salmon, cucumber, red onion and capers."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SANDWICH",
+    "flavorBase": "cream-cheese",
+    "culinaryFamily": "bagel-lox"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bagel",
+      "food": {
+        "key": "food:bagel",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cream-cheese",
+      "food": {
+        "key": "food:cream-cheese",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "salmon-smoked",
+      "food": {
+        "key": "food:salmon-smoked",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "red-onion",
+      "food": {
+        "key": "food:red-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "capers",
+      "food": {
+        "key": "food:capers",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["red-onion", "cucumber"],
+      "text": {
+        "en": "Slice the red onion and the cucumber thinly."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["plate", "knife"],
+      "ingredients": [
+        "bagel",
+        "cream-cheese",
+        "salmon-smoked",
+        "red-onion",
+        "capers",
+        "cucumber"
+      ],
+      "text": {
+        "en": "Toast the bagels, spread them with the cream cheese and top with the salmon, the cucumber, the onion and the capers. Keep smoked salmon refrigerated until you use it."
+      }
+    }
+  ],
+  "safety": []
+}

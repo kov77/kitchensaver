@@ -1,0 +1,178 @@
+{
+  "slug": "greek-yogurt-chicken-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Greek Yogurt Chicken Salad"
+  },
+  "summary": {
+    "en": "Cooked chicken with Greek yogurt, celery, grapes, almonds, lemon and mustard."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SALAD",
+    "flavorBase": "creamy-mustard",
+    "culinaryFamily": "chicken-salad"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_SALAD",
+    "fridgeDays": 3,
+    "freezerMonths": null,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "grapes",
+      "food": {
+        "key": "food:grapes",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["celery", "grapes", "almonds", "chicken-cooked"],
+      "text": {
+        "en": "Dice the chicken, slice the celery, halve the grapes and chop the almonds. Use chicken that was cooked to 165°F (74°C) and refrigerated within two hours."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["bowl", "spoon"],
+      "ingredients": [
+        "chicken-cooked",
+        "yogurt-greek",
+        "celery",
+        "grapes",
+        "lemon",
+        "mustard-dijon"
+      ],
+      "text": {
+        "en": "Mix the chicken with the yogurt, the celery, the grapes, a squeeze of lemon and the mustard."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": ["plate"],
+      "ingredients": ["almonds"],
+      "text": {
+        "en": "Top with the almonds and serve. Refrigerate leftovers within two hours and eat them within three days."
+      }
+    }
+  ],
+  "safety": []
+}

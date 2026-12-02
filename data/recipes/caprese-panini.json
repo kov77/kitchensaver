@@ -1,0 +1,168 @@
+{
+  "slug": "caprese-panini",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Caprese Panini"
+  },
+  "summary": {
+    "en": "Bread pressed with mozzarella, tomato, basil and balsamic vinegar."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Italian",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "SANDWICH",
+    "flavorBase": "italian-tomato-herb",
+    "culinaryFamily": "caprese-panini"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mozzarella",
+      "food": {
+        "key": "food:mozzarella",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "basil",
+      "food": {
+        "key": "food:basil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "vinegar-balsamic",
+      "food": {
+        "key": "food:vinegar-balsamic",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["mozzarella", "tomato"],
+      "text": {
+        "en": "Slice the mozzarella and the tomato."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["plate"],
+      "ingredients": [
+        "bread",
+        "mozzarella",
+        "tomato",
+        "basil",
+        "vinegar-balsamic"
+      ],
+      "text": {
+        "en": "Fill the bread with the mozzarella, the tomato, the basil and a drizzle of balsamic vinegar."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["olive-oil"],
+      "text": {
+        "en": "Brush the outsides of the sandwiches with the oil and cook them in a skillet over medium heat, pressing them down, until golden on both sides and the cheese melts."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": ["plate"],
+      "ingredients": [],
+      "text": {
+        "en": "Cut the panini in half and serve warm."
+      }
+    }
+  ],
+  "safety": []
+}

@@ -1,0 +1,258 @@
+{
+  "slug": "cuban-style-black-bean-soup",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cuban-Style Black Bean Soup"
+  },
+  "summary": {
+    "en": "Black beans simmered with onion, pepper, cumin and oregano, served with rice and lime."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Latin",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "cumin-lime",
+    "culinaryFamily": "black-bean-soup"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "rice"
+    },
+    {
+      "key": "soup"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 480,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "soup",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "broth-veg",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 800,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "soup"
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["onion", "bell-pepper", "garlic", "black-beans"],
+      "text": {
+        "en": "Dice the onion and the pepper, mince the garlic and drain and rinse the beans."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [
+        "olive-oil",
+        "onion",
+        "bell-pepper",
+        "garlic",
+        "cumin",
+        "oregano"
+      ],
+      "text": {
+        "en": "Heat the oil in a large pot over medium heat. Cook the onion and the pepper until soft, then add the garlic, the cumin and the oregano and cook for one minute."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["pot", "burner"],
+      "ingredients": ["black-beans", "broth-veg"],
+      "text": {
+        "en": "Add the beans and the broth and bring to a boil."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s3"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Turn the heat down and simmer, partly covered. Mash some of the beans against the side of the pot to thicken the soup."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["bowl", "skillet"],
+      "ingredients": ["rice-white-cooked", "lime"],
+      "text": {
+        "en": "Heat the cooked rice in a pan or a microwave until it is steaming hot (use rice that was refrigerated within two hours of cooking), put it in bowls, ladle the soup over it and finish with a squeeze of lime. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": []
+}

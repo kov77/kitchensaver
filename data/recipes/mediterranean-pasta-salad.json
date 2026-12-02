@@ -1,0 +1,222 @@
+{
+  "slug": "mediterranean-pasta-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mediterranean Pasta Salad"
+  },
+  "summary": {
+    "en": "Rotini with cherry tomatoes, cucumber, olives, feta and a red wine vinegar dressing."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Italian",
+  "difficulty": 1,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "SALAD",
+    "flavorBase": "mediterranean-lemon-herb",
+    "culinaryFamily": "pasta-salad"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_SALAD",
+    "fridgeDays": 3,
+    "freezerMonths": null,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rotini",
+      "food": {
+        "key": "food:rotini",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olives",
+      "food": {
+        "key": "food:olives",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "feta",
+      "food": {
+        "key": "food:feta",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "red-onion",
+      "food": {
+        "key": "food:red-onion",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "vinegar-red-wine",
+      "food": {
+        "key": "food:vinegar-red-wine",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rotini"],
+      "text": {
+        "en": "Cook the rotini in a large pot of salted boiling water as the package directs, then drain and rinse under cold water."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "cherry-tomato",
+        "cucumber",
+        "olives",
+        "red-onion",
+        "feta"
+      ],
+      "text": {
+        "en": "Halve the tomatoes, dice the cucumber, halve the pitted olives, slice the onion and crumble the feta."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["small-bowl", "whisk"],
+      "ingredients": ["olive-oil", "vinegar-red-wine", "oregano"],
+      "text": {
+        "en": "Whisk the oil, the vinegar and the oregano into a dressing."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1", "s2", "s3"],
+      "uses": ["large-bowl"],
+      "ingredients": [
+        "rotini",
+        "cherry-tomato",
+        "cucumber",
+        "olives",
+        "feta",
+        "red-onion",
+        "olive-oil",
+        "vinegar-red-wine",
+        "oregano"
+      ],
+      "text": {
+        "en": "Toss the pasta with the vegetables and the dressing. Serve cold or at room temperature. Refrigerate leftovers within two hours and eat them within three days."
+      }
+    }
+  ],
+  "safety": []
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "yogurt-granola-parfait",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Yogurt Granola Parfait"
+  },
+  "summary": {
+    "en": "Greek yogurt layered with granola, strawberries and honey. Nothing to cook."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 1,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "sweet-fruit",
+    "culinaryFamily": "yogurt-parfait"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "granola",
+      "food": {
+        "key": "food:granola",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "strawberries",
+      "food": {
+        "key": "food:strawberries",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "blueberries",
+      "food": {
+        "key": "food:blueberries",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["strawberries"],
+      "text": {
+        "en": "Wash and slice the strawberries."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": ["glass", "spoon"],
+      "ingredients": [
+        "yogurt-greek",
+        "granola",
+        "strawberries",
+        "honey",
+        "blueberries"
+      ],
+      "text": {
+        "en": "Layer the yogurt, the granola and the fruit in a glass, drizzle with the honey and eat right away."
+      }
+    }
+  ],
+  "safety": []
+}

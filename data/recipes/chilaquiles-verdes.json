@@ -1,0 +1,219 @@
+{
+  "slug": "chilaquiles-verdes",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chilaquiles Verdes"
+  },
+  "summary": {
+    "en": "Crisp corn tortillas simmered in green salsa, topped with fried eggs, onion, cilantro and queso fresco."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Mexican",
+  "difficulty": 3,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "salsa-verde",
+    "culinaryFamily": "chilaquiles"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tortilla-corn",
+      "food": {
+        "key": "food:tortilla-corn",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "salsa-verde",
+      "food": {
+        "key": "food:salsa-verde",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "queso-fresco",
+      "food": {
+        "key": "food:queso-fresco",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 70,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": false
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": [
+        "tortilla-corn",
+        "onion",
+        "cilantro",
+        "queso-fresco",
+        "avocado"
+      ],
+      "text": {
+        "en": "Cut the tortillas into wedges, dice the onion, chop the cilantro, crumble the cheese and slice the avocado if you are using it."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["veg-oil", "tortilla-corn"],
+      "text": {
+        "en": "Heat half of the oil in a large skillet over medium-high heat and fry the tortilla wedges until crisp. Move them to a plate."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["salsa-verde", "tortilla-corn"],
+      "text": {
+        "en": "Pour the salsa into the skillet, bring it to a simmer, add the tortilla wedges and stir for a minute so they soften slightly."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["second-skillet", "burner", "food-thermometer"],
+      "ingredients": ["egg", "veg-oil"],
+      "text": {
+        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3", "s4"],
+      "uses": ["plate"],
+      "ingredients": ["egg", "onion", "cilantro", "queso-fresco", "avocado"],
+      "text": {
+        "en": "Top the chilaquiles with the eggs, the onion, the cilantro, the cheese and the avocado and serve right away."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

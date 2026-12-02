@@ -1,0 +1,202 @@
+{
+  "slug": "roasted-cauliflower-tacos",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Roasted Cauliflower Tacos"
+  },
+  "summary": {
+    "en": "Chili and cumin roasted cauliflower in corn tortillas with red cabbage, avocado, lime and cilantro."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "TACO",
+    "flavorBase": "mexican-chili-lime",
+    "culinaryFamily": "cauliflower-tacos"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cauliflower",
+      "food": {
+        "key": "food:cauliflower",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tortilla-corn",
+      "food": {
+        "key": "food:tortilla-corn",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "chili-powder",
+      "food": {
+        "key": "food:chili-powder",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "red-cabbage",
+      "food": {
+        "key": "food:red-cabbage",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
+      "ingredients": ["cauliflower", "olive-oil", "chili-powder", "cumin"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the cauliflower into small florets and toss them with the oil, the chili powder and the cumin on a sheet pan."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 25,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast, turning once, until the cauliflower is tender and browned at the edges."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["red-cabbage", "avocado", "cilantro", "lime"],
+      "text": {
+        "en": "Shred the cabbage, slice the avocado, chop the cilantro and cut the lime into wedges."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2", "s3"],
+      "uses": ["plate"],
+      "ingredients": [
+        "tortilla-corn",
+        "cauliflower",
+        "red-cabbage",
+        "avocado",
+        "cilantro",
+        "lime"
+      ],
+      "text": {
+        "en": "Warm the tortillas and fill them with the cauliflower, the cabbage, the avocado and the cilantro with a squeeze of lime."
+      }
+    }
+  ],
+  "safety": []
+}
