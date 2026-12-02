@@ -65,6 +65,7 @@ describe('the committed USDA food dataset', () => {
       estimates.every(
         ({ estimate, source }) =>
           estimate?.method === 'SIMILAR_PRODUCT' &&
+          source.kind === 'USDA_FDC' &&
           estimate.basisFdcId === source.fdcId,
       ),
     ).toBe(true)
@@ -357,6 +358,88 @@ describe('the food record schema', () => {
         },
       }),
     )
+
+    expect(result.success).toBe(false)
+  })
+})
+
+describe('foods from product labels and food tables', () => {
+  const derived = records.filter(({ source }) => source.kind === 'DERIVED')
+
+  test('cover the thirteen foods that USDA does not have', () => {
+    expect(derived.map(({ c0Key }) => c0Key).sort()).toEqual([
+      'curry_paste_green',
+      'curry_roux',
+      'doubanjiang',
+      'garam_masala',
+      'gnocchi',
+      'gochujang',
+      'jerk_seasoning',
+      'nori',
+      'paneer',
+      'ramen',
+      'sage',
+      'taco_seasoning',
+      'turkey_deli',
+    ])
+  })
+
+  test('every label food rests on at least three products and says so in each nutrient', () => {
+    const labelFoods = derived.filter(
+      ({ source }) =>
+        source.kind === 'DERIVED' && source.method === 'LABEL_MEDIAN',
+    )
+
+    expect(labelFoods.length).toBe(12)
+    for (const { source, nutrients } of labelFoods) {
+      if (source.kind !== 'DERIVED' || source.method !== 'LABEL_MEDIAN')
+        continue
+      expect(source.products.length).toBeGreaterThanOrEqual(3)
+      expect(nutrients.energyKcal.samples).toBe(source.products.length)
+      expect(nutrients.proteinG.derivation).toContain('Median of')
+    }
+  })
+
+  test('sage is one table and is not presented as several measurements', () => {
+    const sage = derived.find(({ c0Key }) => c0Key === 'sage')
+
+    expect(sage?.source.kind === 'DERIVED' && sage.source.method).toBe(
+      'FOOD_TABLE',
+    )
+    expect(sage?.nutrients.energyKcal.samples).toBeNull()
+  })
+
+  test('none of them is an estimate or claims a USDA record', () => {
+    expect(derived.every(({ estimate }) => estimate === null)).toBe(true)
+  })
+
+  test('the schema refuses a label food with fewer than three products', () => {
+    const [labelFood] = derived
+    const source = labelFood?.source
+    if (source?.kind !== 'DERIVED' || source.method !== 'LABEL_MEDIAN') {
+      throw new Error('Expected a label food')
+    }
+
+    const result = foodRecordSchema.safeParse({
+      ...labelFood,
+      source: { ...source, products: source.products.slice(0, 2) },
+    })
+
+    expect(result.success).toBe(false)
+  })
+
+  test('the schema refuses an estimate on a label food', () => {
+    const [labelFood] = derived
+
+    const result = foodRecordSchema.safeParse({
+      ...labelFood,
+      estimate: {
+        method: 'SIMILAR_PRODUCT',
+        reason: 'A reason that is long enough to pass the length check',
+        basisFdcId: 1,
+        basisDescription: 'Basis',
+      },
+    })
 
     expect(result.success).toBe(false)
   })

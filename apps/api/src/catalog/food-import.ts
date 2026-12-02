@@ -3,6 +3,7 @@ import { normalizeName } from '@kitchensaver/nutrition'
 import { Prisma, type PrismaClient } from '../generated/prisma/client.js'
 import { ESTIMATE_SOURCE_PREFIX } from './constants.js'
 import type { FoodRecord } from './food-record.schema.js'
+import { sourceColumnsOf, sourceDetailsOf } from './food-source.js'
 
 const IMPORT_TIMEOUT_MILLISECONDS = 120_000
 
@@ -18,20 +19,22 @@ export interface FoodImportReport {
   conflicts: { key: string; revision: number; status: string }[]
 }
 
-function sourceDescriptionOf({ source, estimate, selectionNote }: FoodRecord) {
+function sourceDescriptionOf(record: FoodRecord) {
+  const { estimate, selectionNote } = record
   if (estimate) {
     return `${ESTIMATE_SOURCE_PREFIX} (${estimate.method}). ${estimate.reason} Basis record: ${estimate.basisDescription}`
   }
+  const details = sourceDetailsOf(record)
   return selectionNote
-    ? `${source.description}. Selection note: ${selectionNote}`
-    : source.description
+    ? `${details}. Selection note: ${selectionNote}`
+    : details
 }
 
 function derivationOf(
   { estimate, source }: FoodRecord,
   derivation: string | null,
 ) {
-  if (!estimate) return derivation
+  if (!estimate || source.kind !== 'USDA_FDC') return derivation
   const prefix = `Estimate from the similar product FDC ${source.fdcId}`
   return derivation ? `${prefix}; ${derivation}` : prefix
 }
@@ -56,10 +59,7 @@ export function toFoodItemColumns(record: FoodRecord) {
     carbsGPer100g: nutrients.carbsG.amount,
     carbsDerivation: derivationOf(record, nutrients.carbsG.derivation),
     carbsSamples: nutrients.carbsG.samples,
-    sourceKind: 'USDA_FDC',
-    sourceExternalId: String(source.fdcId),
-    sourceDataType: source.dataType,
-    sourceRelease: source.release,
+    ...sourceColumnsOf(record),
     sourceDescription: sourceDescriptionOf(record),
     sourceRetrievedAt: new Date(source.retrievedAt),
     sourceUrl: source.retrievedFrom,

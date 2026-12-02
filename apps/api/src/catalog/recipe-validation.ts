@@ -11,6 +11,7 @@ import {
 
 import { LEFTOVER_CATEGORIES, SAFETY_CLASSES } from './constants.js'
 import type { FoodRecord } from './food-record.schema.js'
+import { sourceReferenceOf } from './food-source.js'
 import type { RecipeRecord } from './recipe-record.schema.js'
 import { scheduleSteps } from './recipe-schedule.js'
 
@@ -293,10 +294,7 @@ function toPortion(
         fatG: fatG.amount,
         carbsG: carbsG.amount,
       },
-      source: {
-        name: 'USDA FoodData Central',
-        version: String(food.source.fdcId),
-      },
+      source: sourceReferenceOf(food),
     },
     grams,
     gramsState: form,

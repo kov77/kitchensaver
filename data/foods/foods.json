@@ -4491,6 +4491,121 @@
     ]
   },
   {
+    "key": "food:curry-paste-green",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "curry_paste_green",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Thai green curry paste"
+    },
+    "form": "READY",
+    "foodGroup": "sauce",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 133.33,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
+        "samples": 9
+      },
+      "proteinG": {
+        "amount": 2.2,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
+        "samples": 9
+      },
+      "fatG": {
+        "amount": 6.67,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
+        "samples": 9
+      },
+      "carbsG": {
+        "amount": 10.4,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom)",
+        "samples": 9
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 9 product labels from Open Food Facts (ODbL), countries: australia, austria, belgium, finland, france, germany, ireland, spain, united-kingdom.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0084909002365",
+          "brand": "Cock Brand",
+          "countries": ["france", "germany"]
+        },
+        {
+          "reference": "8853662057675",
+          "brand": "Flying Goose",
+          "countries": ["germany"]
+        },
+        {
+          "reference": "8853662041414",
+          "brand": "Exotic Food",
+          "countries": ["france"]
+        },
+        {
+          "reference": "4056489367130",
+          "brand": "Vitasia",
+          "countries": ["austria", "finland", "germany", "spain"]
+        },
+        {
+          "reference": "8855237000895",
+          "brand": "Nittaya",
+          "countries": ["spain"]
+        },
+        {
+          "reference": "0084909005465",
+          "brand": "Cock Brand",
+          "countries": ["france", "germany"]
+        },
+        {
+          "reference": "9310432180692",
+          "brand": "Valcom",
+          "countries": ["australia"]
+        },
+        {
+          "reference": "5400113013075",
+          "brand": "Delhaize",
+          "countries": ["belgium"]
+        },
+        {
+          "reference": "20015886",
+          "brand": "Lidl",
+          "countries": ["ireland", "united-kingdom"]
+        }
+      ]
+    },
+    "selectionNote": "Thai green curry paste; shrimp paste is typical, so it is treated as animal-derived",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "CRUSTACEAN_SHELLFISH",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "FISH",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:curry-powder",
     "revision": 1,
     "status": "DRAFT",
@@ -4566,6 +4681,101 @@
         "source": "USDA FoodData Central food_portion, fdc_id 170924"
       }
     ]
+  },
+  {
+    "key": "food:curry-roux",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "curry_roux",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Japanese curry roux block"
+    },
+    "form": "READY",
+    "foodGroup": "sauce",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 500.0,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: france, germany, new-zealand, united-kingdom, united-states)",
+        "samples": 5
+      },
+      "proteinG": {
+        "amount": 5.56,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: france, germany, new-zealand, united-kingdom, united-states)",
+        "samples": 5
+      },
+      "fatG": {
+        "amount": 33.33,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: france, germany, new-zealand, united-kingdom, united-states)",
+        "samples": 5
+      },
+      "carbsG": {
+        "amount": 42.11,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: france, germany, new-zealand, united-kingdom, united-states)",
+        "samples": 5
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 5 product labels from Open Food Facts (ODbL), countries: france, germany, new-zealand, united-kingdom, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "4901002075415",
+          "brand": "S&B, S&B GOLDEN CURRY",
+          "countries": ["france", "germany", "united-kingdom"]
+        },
+        {
+          "reference": "0074880030716",
+          "brand": "S&B",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0077377113152",
+          "brand": "House Foods",
+          "countries": ["germany", "united-states"]
+        },
+        {
+          "reference": "0077377677968",
+          "brand": "House Foods",
+          "countries": ["new-zealand"]
+        },
+        {
+          "reference": "0077377860339",
+          "brand": "House Foods, House Foods Corporation",
+          "countries": ["united-states"]
+        }
+      ]
+    },
+    "selectionNote": "Japanese curry roux blocks",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "MILK",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:ditalini",
@@ -4670,6 +4880,103 @@
         "source": "USDA FoodData Central food_portion, fdc_id 169736"
       }
     ]
+  },
+  {
+    "key": "food:doubanjiang",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "doubanjiang",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Doubanjiang (chili bean paste)"
+    },
+    "form": "READY",
+    "foodGroup": "sauce",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 97.0,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: austria, france, germany, japan, spain, taiwan, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "proteinG": {
+        "amount": 5.53,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: austria, france, germany, japan, spain, taiwan, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "fatG": {
+        "amount": 0.65,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: austria, france, germany, japan, spain, taiwan, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "carbsG": {
+        "amount": 13.25,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: austria, france, germany, japan, spain, taiwan, united-kingdom, united-states)",
+        "samples": 4
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 4 product labels from Open Food Facts (ODbL), countries: austria, france, germany, japan, spain, taiwan, united-kingdom, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "6909003888612",
+          "brand": "Sichuan Pixiandoubanjiang",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "6923807807075",
+          "brand": "Si Chuan Fan Sao Guang Food co. ltd",
+          "countries": ["united-kingdom"]
+        },
+        {
+          "reference": "0078895731033",
+          "brand": "Lee Kum Kee",
+          "countries": [
+            "austria",
+            "france",
+            "germany",
+            "japan",
+            "taiwan",
+            "united-kingdom"
+          ]
+        },
+        {
+          "reference": "0783054221231",
+          "brand": null,
+          "countries": ["spain"]
+        }
+      ]
+    },
+    "selectionNote": "Chili broad bean paste; the oil-based pastes are excluded",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "SOY",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:edamame",
@@ -5290,6 +5597,82 @@
     ]
   },
   {
+    "key": "food:garam-masala",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "garam_masala",
+    "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Garam masala"
+    },
+    "form": "DRIED",
+    "foodGroup": "spice",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 318.0,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: finland, france, spain, united-states)",
+        "samples": 3
+      },
+      "proteinG": {
+        "amount": 14,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: finland, france, spain, united-states)",
+        "samples": 3
+      },
+      "fatG": {
+        "amount": 12.4,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: finland, france, spain, united-states)",
+        "samples": 3
+      },
+      "carbsG": {
+        "amount": 37,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: finland, france, spain, united-states)",
+        "samples": 3
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 3 product labels from Open Food Facts (ODbL), countries: finland, france, spain, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "7340191156425",
+          "brand": "Coop",
+          "countries": ["finland"]
+        },
+        {
+          "reference": "8902167000126",
+          "brand": null,
+          "countries": ["france", "united-states"]
+        },
+        {
+          "reference": "3166296650057",
+          "brand": "Ducros",
+          "countries": ["spain"]
+        }
+      ]
+    },
+    "selectionNote": "Garam masala spice blend",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:garlic",
     "revision": 1,
     "status": "DRAFT",
@@ -5451,6 +5834,197 @@
         "source": "USDA FoodData Central food_portion, fdc_id 169231"
       }
     ]
+  },
+  {
+    "key": "food:gnocchi",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "gnocchi",
+    "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Potato gnocchi, packaged"
+    },
+    "form": "RAW",
+    "foodGroup": "pasta",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 164.71,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: canada, france, germany, united-states)",
+        "samples": 5
+      },
+      "proteinG": {
+        "amount": 4.8,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: canada, france, germany, united-states)",
+        "samples": 5
+      },
+      "fatG": {
+        "amount": 0.69,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: canada, france, germany, united-states)",
+        "samples": 5
+      },
+      "carbsG": {
+        "amount": 35.29,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: canada, france, germany, united-states)",
+        "samples": 5
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 5 product labels from Open Food Facts (ODbL), countries: canada, france, germany, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0078411102019",
+          "brand": null,
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0779921228915",
+          "brand": null,
+          "countries": ["canada"]
+        },
+        {
+          "reference": "0029737513188",
+          "brand": "Severino Pasta Mfg., Whole Foods Market",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "20830991",
+          "brand": "BARESA",
+          "countries": ["france", "germany"]
+        },
+        {
+          "reference": "26344102",
+          "brand": "World Kitchen",
+          "countries": ["unknown"]
+        }
+      ]
+    },
+    "selectionNote": "Packaged potato gnocchi as sold, before cooking",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "EGG",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:gochujang",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "gochujang",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Gochujang"
+    },
+    "form": "READY",
+    "foodGroup": "sauce",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 220.5,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: canada, croatia, france, germany, poland, sweden, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "proteinG": {
+        "amount": 5.6,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: canada, croatia, france, germany, poland, sweden, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "fatG": {
+        "amount": 2.1,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: canada, croatia, france, germany, poland, sweden, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "carbsG": {
+        "amount": 44.1,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: canada, croatia, france, germany, poland, sweden, united-kingdom, united-states)",
+        "samples": 4
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 4 product labels from Open Food Facts (ODbL), countries: canada, croatia, france, germany, poland, sweden, united-kingdom, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0846034006393",
+          "brand": "Haio",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "8809410721459",
+          "brand": "Ajumma Republic",
+          "countries": ["united-kingdom"]
+        },
+        {
+          "reference": "8801052435015",
+          "brand": "O'Food",
+          "countries": [
+            "canada",
+            "croatia",
+            "france",
+            "sweden",
+            "united-kingdom"
+          ]
+        },
+        {
+          "reference": "8801005171472",
+          "brand": "Sempio, Sempio Korea, Sempui",
+          "countries": ["france", "germany", "poland"]
+        }
+      ]
+    },
+    "selectionNote": "Korean fermented red pepper paste",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "SOY",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:granola",
@@ -6015,6 +6589,87 @@
         "source": "USDA FoodData Central food_portion, fdc_id 170844"
       }
     ]
+  },
+  {
+    "key": "food:jerk-seasoning",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "jerk_seasoning",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Jerk seasoning"
+    },
+    "form": "READY",
+    "foodGroup": "spice",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 181.0,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: jamaica, norway, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "proteinG": {
+        "amount": 1.45,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: jamaica, norway, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "fatG": {
+        "amount": 7.15,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: jamaica, norway, united-kingdom, united-states)",
+        "samples": 4
+      },
+      "carbsG": {
+        "amount": 16.17,
+        "derivation": "Median of 4 product labels per 100 g (Open Food Facts, countries: jamaica, norway, united-kingdom, united-states)",
+        "samples": 4
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 4 product labels from Open Food Facts (ODbL), countries: jamaica, norway, united-kingdom, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "5012389672490",
+          "brand": "Dunn’s River",
+          "countries": ["jamaica", "united-kingdom"]
+        },
+        {
+          "reference": "5012389670083",
+          "brand": "Dunn’s River",
+          "countries": ["united-kingdom"]
+        },
+        {
+          "reference": "0072736032013",
+          "brand": null,
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "7032069100370",
+          "brand": "REMA 1000",
+          "countries": ["norway"]
+        }
+      ]
+    },
+    "selectionNote": "Jamaican jerk seasoning as a wet paste",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:kidney-beans",
@@ -7443,6 +8098,94 @@
     ]
   },
   {
+    "key": "food:nori",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "nori",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Nori sheets"
+    },
+    "form": "DRIED",
+    "foodGroup": "veg",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 381.0,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: australia, france, germany, ireland, netherlands, spain, united-states)",
+        "samples": 5
+      },
+      "proteinG": {
+        "amount": 44.4,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: australia, france, germany, ireland, netherlands, spain, united-states)",
+        "samples": 5
+      },
+      "fatG": {
+        "amount": 4.7,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: australia, france, germany, ireland, netherlands, spain, united-states)",
+        "samples": 5
+      },
+      "carbsG": {
+        "amount": 36.6,
+        "derivation": "Median of 5 product labels per 100 g (Open Food Facts, countries: australia, france, germany, ireland, netherlands, spain, united-states)",
+        "samples": 5
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 5 product labels from Open Food Facts (ODbL), countries: australia, france, germany, ireland, netherlands, spain, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0669556020032",
+          "brand": "Hissho Sushi",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "5060194790052",
+          "brand": "Saitaku",
+          "countries": ["france", "netherlands"]
+        },
+        {
+          "reference": "6927028302074",
+          "brand": "JHFOODS",
+          "countries": ["germany", "ireland"]
+        },
+        {
+          "reference": "9310432400103",
+          "brand": "OBENTO",
+          "countries": ["australia", "france", "germany", "ireland"]
+        },
+        {
+          "reference": "8435081103067",
+          "brand": "sushi king",
+          "countries": ["spain"]
+        }
+      ]
+    },
+    "selectionNote": "Dried or roasted nori sheets",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:oats",
     "revision": 1,
     "status": "DRAFT",
@@ -8044,6 +8787,114 @@
         "source": "USDA FoodData Central food_portion, fdc_id 169736"
       }
     ]
+  },
+  {
+    "key": "food:paneer",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "paneer",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Paneer"
+    },
+    "form": "READY",
+    "foodGroup": "dairy",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 300.0,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: belgium, canada, france, germany, india, ireland, united-kingdom, united-states)",
+        "samples": 9
+      },
+      "proteinG": {
+        "amount": 20,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: belgium, canada, france, germany, india, ireland, united-kingdom, united-states)",
+        "samples": 9
+      },
+      "fatG": {
+        "amount": 23.33,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: belgium, canada, france, germany, india, ireland, united-kingdom, united-states)",
+        "samples": 9
+      },
+      "carbsG": {
+        "amount": 3,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: belgium, canada, france, germany, india, ireland, united-kingdom, united-states)",
+        "samples": 9
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 9 product labels from Open Food Facts (ODbL), countries: belgium, canada, france, germany, india, ireland, united-kingdom, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0797677706303",
+          "brand": null,
+          "countries": ["france"]
+        },
+        {
+          "reference": "0208767001920",
+          "brand": null,
+          "countries": ["belgium"]
+        },
+        {
+          "reference": "0856904000017",
+          "brand": null,
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "8906023642048",
+          "brand": "Thirumala",
+          "countries": ["india"]
+        },
+        {
+          "reference": "0797677718306",
+          "brand": "NANAK",
+          "countries": ["canada"]
+        },
+        {
+          "reference": "5035251004823",
+          "brand": "Lancashire Farm",
+          "countries": ["united-kingdom"]
+        },
+        {
+          "reference": "8716944000007",
+          "brand": "NVF",
+          "countries": ["france", "germany"]
+        },
+        {
+          "reference": "8906060691177",
+          "brand": "Pragati",
+          "countries": ["india"]
+        },
+        {
+          "reference": "5038961001359",
+          "brand": "Param",
+          "countries": ["ireland"]
+        }
+      ]
+    },
+    "selectionNote": "Fresh paneer cheese, label values per 100 g",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "FORMULATION",
+      "allergens": ["MILK"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:paprika",
@@ -9172,6 +10023,117 @@
     ]
   },
   {
+    "key": "food:ramen",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "ramen",
+    "composition": "T",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Ramen noodles, dry (no seasoning)"
+    },
+    "form": "DRIED",
+    "foodGroup": "pasta",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 445.35,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 9
+      },
+      "proteinG": {
+        "amount": 10,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 9
+      },
+      "fatG": {
+        "amount": 16.28,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 9
+      },
+      "carbsG": {
+        "amount": 62.86,
+        "derivation": "Median of 9 product labels per 100 g (Open Food Facts, countries: canada, chile, india, united-states)",
+        "samples": 9
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 9 product labels from Open Food Facts (ODbL), countries: canada, chile, india, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0667888101917",
+          "brand": null,
+          "countries": ["canada"]
+        },
+        {
+          "reference": "0059491000204",
+          "brand": "MR. NOODLES",
+          "countries": ["canada"]
+        },
+        {
+          "reference": "8934566002517",
+          "brand": "Mi ha chan",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0667888102167",
+          "brand": "Bowlfull",
+          "countries": ["canada"]
+        },
+        {
+          "reference": "6971239740026",
+          "brand": "Lucky Pearl",
+          "countries": ["canada"]
+        },
+        {
+          "reference": "0627735021249",
+          "brand": "Great Value",
+          "countries": ["canada"]
+        },
+        {
+          "reference": "0645175571636",
+          "brand": "noodles",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0628915787740",
+          "brand": "Great Value",
+          "countries": ["canada", "chile"]
+        },
+        {
+          "reference": "8901014003181",
+          "brand": "Nissin, Top Ramen",
+          "countries": ["india"]
+        }
+      ]
+    },
+    "selectionNote": "Dry instant ramen noodle blocks; the labels include the seasoning sachet where the package has one",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:red-cabbage",
     "revision": 1,
     "status": "DRAFT",
@@ -10000,6 +10962,72 @@
         "source": "USDA FoodData Central food_portion, fdc_id 169736"
       }
     ]
+  },
+  {
+    "key": "food:sage",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "sage",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Fresh sage"
+    },
+    "form": "RAW",
+    "foodGroup": "herb",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 119,
+        "derivation": "UK food composition table value for fresh sage, also listed by three public nutrition sites that republish it",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 3.9,
+        "derivation": "UK food composition table value for fresh sage, also listed by three public nutrition sites that republish it",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 4.6,
+        "derivation": "UK food composition table value for fresh sage, also listed by three public nutrition sites that republish it",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 15.6,
+        "derivation": "UK food composition table value for fresh sage, also listed by three public nutrition sites that republish it",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "UK food composition table (McCance and Widdowson, CoFID), sage, fresh. One underlying table, not independent measurements.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://patient.info/nutrition/foods/sage-fresh",
+      "dataset": "McCance and Widdowson composition of foods (CoFID), as republished",
+      "references": [
+        "https://patient.info/nutrition/foods/sage-fresh",
+        "https://www.fitatu.com/catalog/en/sage-fresh--195884",
+        "https://www.calorieking.com/gb/en/foods/f/calories-in-herbs-spices-sage-fresh/2DWiKhBZS2OdIc5QUfzp7Q"
+      ]
+    },
+    "selectionNote": "Fresh sage leaves",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:salad-greens",
@@ -11220,6 +12248,82 @@
     ]
   },
   {
+    "key": "food:taco-seasoning",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "taco_seasoning",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Taco seasoning"
+    },
+    "form": "DRIED",
+    "foodGroup": "spice",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 333.0,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: australia, united-states)",
+        "samples": 3
+      },
+      "proteinG": {
+        "amount": 16.67,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: australia, united-states)",
+        "samples": 3
+      },
+      "fatG": {
+        "amount": 4.29,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: australia, united-states)",
+        "samples": 3
+      },
+      "carbsG": {
+        "amount": 50,
+        "derivation": "Median of 3 product labels per 100 g (Open Food Facts, countries: australia, united-states)",
+        "samples": 3
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 3 product labels from Open Food Facts (ODbL), countries: australia, united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "0041220796090",
+          "brand": "H-E-B",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0070038641513",
+          "brand": "Best Choice",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "5060230051857",
+          "brand": "Capsicana",
+          "countries": ["australia"]
+        }
+      ]
+    },
+    "selectionNote": "Dry taco seasoning mix",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:tahini",
     "revision": 1,
     "status": "DRAFT",
@@ -11975,6 +13079,97 @@
         "source": "USDA FoodData Central food_portion, fdc_id 173709"
       }
     ]
+  },
+  {
+    "key": "food:turkey-deli",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "turkey_deli",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Turkey breast, deli sliced"
+    },
+    "form": "READY",
+    "foodGroup": "processed",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 89.29,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: united-states)",
+        "samples": 6
+      },
+      "proteinG": {
+        "amount": 18.15,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: united-states)",
+        "samples": 6
+      },
+      "fatG": {
+        "amount": 1.34,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: united-states)",
+        "samples": 6
+      },
+      "carbsG": {
+        "amount": 2.68,
+        "derivation": "Median of 6 product labels per 100 g (Open Food Facts, countries: united-states)",
+        "samples": 6
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "LABEL_MEDIAN",
+      "description": "Median of 6 product labels from Open Food Facts (ODbL), countries: united-states.",
+      "retrievedAt": "2026-12-02",
+      "retrievedFrom": "https://world.openfoodfacts.org/",
+      "dataset": "Open Food Facts product labels",
+      "products": [
+        {
+          "reference": "4099100042382",
+          "brand": "Aldi",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "4056489590460",
+          "brand": "Lidl",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0011110602558",
+          "brand": "Private Selection",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "4061462988080",
+          "brand": "Aldi",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "14933868",
+          "brand": "Target",
+          "countries": ["united-states"]
+        },
+        {
+          "reference": "0078742014449",
+          "brand": "Great Value",
+          "countries": ["united-states"]
+        }
+      ]
+    },
+    "selectionNote": "Sliced cooked turkey breast, label values per 100 g",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:turkey-ground",

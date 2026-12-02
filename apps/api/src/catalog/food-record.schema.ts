@@ -61,6 +61,53 @@ const estimateSchema = zod
   })
   .strict()
 
+const usdaSourceSchema = zod
+  .object({
+    kind: zod.literal('USDA_FDC'),
+    fdcId: zod.number().int().positive(),
+    dataType: zod.string().trim().min(1),
+    release: zod.string().trim().min(1),
+    description: zod.string().trim().min(1),
+    retrievedAt: zod.iso.date(),
+    retrievedFrom: zod.url(),
+    dataset: zod.string().trim().min(1),
+  })
+  .strict()
+
+const labelMedianSourceSchema = zod
+  .object({
+    kind: zod.literal('DERIVED'),
+    method: zod.literal('LABEL_MEDIAN'),
+    description: zod.string().trim().min(1),
+    retrievedAt: zod.iso.date(),
+    retrievedFrom: zod.url(),
+    dataset: zod.string().trim().min(1),
+    products: zod
+      .array(
+        zod
+          .object({
+            reference: zod.string().trim().min(1),
+            brand: zod.string().trim().min(1).nullable(),
+            countries: zod.array(zod.string().trim().min(1)).min(1),
+          })
+          .strict(),
+      )
+      .min(3),
+  })
+  .strict()
+
+const foodTableSourceSchema = zod
+  .object({
+    kind: zod.literal('DERIVED'),
+    method: zod.literal('FOOD_TABLE'),
+    description: zod.string().trim().min(1),
+    retrievedAt: zod.iso.date(),
+    retrievedFrom: zod.url(),
+    dataset: zod.string().trim().min(1),
+    references: zod.array(zod.url()).min(1),
+  })
+  .strict()
+
 export const foodRecordSchema = zod
   .object({
     key: zod.string().regex(/^food:[a-z0-9]+(-[a-z0-9]+)*$/),
@@ -82,18 +129,11 @@ export const foodRecordSchema = zod
         carbsG: nutrientSchema,
       })
       .strict(),
-    source: zod
-      .object({
-        kind: zod.literal('USDA_FDC'),
-        fdcId: zod.number().int().positive(),
-        dataType: zod.string().trim().min(1),
-        release: zod.string().trim().min(1),
-        description: zod.string().trim().min(1),
-        retrievedAt: zod.iso.date(),
-        retrievedFrom: zod.url(),
-        dataset: zod.string().trim().min(1),
-      })
-      .strict(),
+    source: zod.union([
+      usdaSourceSchema,
+      labelMedianSourceSchema,
+      foodTableSourceSchema,
+    ]),
     selectionNote: zod.string().trim().min(1).nullable(),
     estimate: estimateSchema.nullable(),
     energyNote: zod.string().nullable(),
@@ -128,9 +168,17 @@ export const foodRecordSchema = zod
         excludesVegan,
         form,
         safetyClass,
+        source,
+        estimate,
       },
       context,
     ) => {
+      if (estimate !== null && source.kind !== 'USDA_FDC') {
+        context.addIssue({
+          code: 'custom',
+          message: 'an estimate needs a USDA basis record',
+        })
+      }
       if (form === 'RAW' && excludesVegetarian && safetyClass === null) {
         context.addIssue({
           code: 'custom',

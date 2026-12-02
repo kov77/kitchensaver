@@ -16,5 +16,18 @@
     "license": "CC0 1.0",
     "page": "https://fdc.nal.usda.gov/download-datasets",
     "retrievedOn": "2026-11-29"
+  },
+  {
+    "name": "Open Food Facts product labels (barcode API v2, https://world.openfoodfacts.org/api/v2/product/<barcode>)",
+    "license": "ODbL 1.0 (database), Database Contents License for the contents",
+    "page": "https://world.openfoodfacts.org/data",
+    "retrievedOn": "2026-12-02",
+    "note": "Crowdsourced label data; values per 100 g are used only after the rules in data/foods/label-audit.json"
+  },
+  {
+    "name": "UK food composition table (McCance and Widdowson CoFID), sage, fresh, as republished by public nutrition sites",
+    "page": "https://patient.info/nutrition/foods/sage-fresh",
+    "retrievedOn": "2026-12-02",
+    "note": "One underlying table seen on three sites, so one source, not three"
   }
 ]
