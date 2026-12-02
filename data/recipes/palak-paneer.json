@@ -1,0 +1,311 @@
+{
+  "slug": "palak-paneer",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Palak Paneer"
+  },
+  "summary": {
+    "en": "Spinach simmered with onion, tomato and spices, with cubes of paneer and a little cream, served over rice."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Indian",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "CURRY",
+    "flavorBase": "indian-spice-cream",
+    "culinaryFamily": "palak-paneer"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "SOUP_STEW",
+    "fridgeDays": 3,
+    "freezerMonths": 2,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "curry"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "paneer",
+      "food": {
+        "key": "food:paneer",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "curry",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "garam-masala",
+      "food": {
+        "key": "food:garam-masala",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "turmeric",
+      "food": {
+        "key": "food:turmeric",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "cream",
+      "food": {
+        "key": "food:cream",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["paneer", "onion", "tomato", "garlic", "ginger"],
+      "text": {
+        "en": "Cut the paneer into cubes, chop the onion and the tomato and mince the garlic and the ginger."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["spinach"],
+      "text": {
+        "en": "Wilt the spinach in a pot with a splash of water, then let it cool slightly and blend it into a coarse purée."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s3"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": [
+        "veg-oil",
+        "onion",
+        "garlic",
+        "ginger",
+        "garam-masala",
+        "turmeric"
+      ],
+      "text": {
+        "en": "Heat the oil in a large pot over medium heat and cook the onion, the garlic, the ginger and the spices until the onion is soft."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s5", "s4"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["tomato", "spinach"],
+      "text": {
+        "en": "Add the tomato and cook until it breaks down, then stir in the spinach purée."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": ["s6"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["paneer", "cream"],
+      "text": {
+        "en": "Add the paneer and the cream and simmer gently until the paneer is hot."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s7"],
+      "uses": ["bowl"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Serve the curry over the rice. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": []
+}

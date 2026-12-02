@@ -1,0 +1,293 @@
+{
+  "slug": "mapo-style-tofu",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mapo-Style Tofu"
+  },
+  "summary": {
+    "en": "Soft tofu and ground pork in a spicy doubanjiang sauce with garlic, ginger and green onion, served over rice."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Chinese",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "RICE_DISH",
+    "flavorBase": "sichuan-chili",
+    "culinaryFamily": "mapo-tofu"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "tofu"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "pork-ground",
+      "food": {
+        "key": "food:pork-ground",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "doubanjiang",
+      "food": {
+        "key": "food:doubanjiang",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "tofu",
+      "display": {
+        "amount": 4,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "cornstarch",
+      "food": {
+        "key": "food:cornstarch",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "tofu"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "small-bowl"],
+      "ingredients": ["tofu", "garlic", "ginger", "green-onion", "cornstarch"],
+      "text": {
+        "en": "Cut the tofu into cubes, mince the garlic and the ginger, slice the green onion and stir the cornstarch with two spoonfuls of water. Do this before the raw pork."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s3"],
+      "uses": ["wok", "burner", "food-thermometer"],
+      "ingredients": ["veg-oil", "pork-ground", "garlic", "ginger"],
+      "text": {
+        "en": "Heat the oil in a wok over high heat and cook the pork with the garlic and the ginger, breaking it up, until no pink is left and a food thermometer reads 160°F (71°C). Wash your hands and anything that touched the raw pork as soon as it is in the wok."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["doubanjiang"],
+      "text": {
+        "en": "Stir in the doubanjiang and cook for a minute."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 6,
+      "after": ["s5"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["tofu", "soy-sauce"],
+      "text": {
+        "en": "Add the tofu, the soy sauce and half a cup of water and simmer gently until the tofu is hot."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s6"],
+      "uses": ["wok", "burner"],
+      "ingredients": ["cornstarch"],
+      "text": {
+        "en": "Stir in the cornstarch mixture until the sauce thickens."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s7"],
+      "uses": ["bowl"],
+      "ingredients": ["rice-white-raw", "green-onion"],
+      "text": {
+        "en": "Serve over the rice and top with the green onion."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

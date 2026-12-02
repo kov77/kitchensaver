@@ -1,0 +1,252 @@
+{
+  "slug": "thai-green-curry-vegetables",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Thai Green Curry with Vegetables and Tofu"
+  },
+  "summary": {
+    "en": "Green curry paste simmered in coconut milk with zucchini, pepper and tofu, served over rice with basil and lime."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Thai",
+  "difficulty": 2,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "CURRY",
+    "flavorBase": "thai-coconut-lime",
+    "culinaryFamily": "green-curry"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [
+    {
+      "key": "curry"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "curry-paste-green",
+      "food": {
+        "key": "food:curry-paste-green",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "coconut-milk",
+      "food": {
+        "key": "food:coconut-milk",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "zucchini",
+      "food": {
+        "key": "food:zucchini",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "basil",
+      "food": {
+        "key": "food:basil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "curry"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice. Put it in a pot with the amount of water the package directs, bring it to a boil, then cover the pot and turn the heat down."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Let the rice simmer, covered, until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["zucchini", "bell-pepper", "tofu", "basil", "lime"],
+      "text": {
+        "en": "Slice the zucchini and the pepper, cut the tofu into cubes, tear the basil and cut the lime into wedges."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["veg-oil", "curry-paste-green"],
+      "text": {
+        "en": "Heat the oil in a pot over medium heat and fry the curry paste for a minute until fragrant."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s4"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["coconut-milk"],
+      "text": {
+        "en": "Stir in the coconut milk and bring to a gentle simmer."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s5"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["zucchini", "bell-pepper", "tofu"],
+      "text": {
+        "en": "Add the zucchini, the pepper and the tofu and simmer until the vegetables are just tender."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s6"],
+      "uses": ["bowl"],
+      "ingredients": ["rice-white-raw", "basil", "lime"],
+      "text": {
+        "en": "Serve the curry over the rice with the basil and a squeeze of lime."
+      }
+    }
+  ],
+  "safety": []
+}

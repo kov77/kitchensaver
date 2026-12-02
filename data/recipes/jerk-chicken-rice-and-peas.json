@@ -1,0 +1,311 @@
+{
+  "slug": "jerk-chicken-rice-and-peas",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Jerk Chicken with Rice and Peas"
+  },
+  "summary": {
+    "en": "Roasted jerk-marinated chicken thighs with coconut rice and kidney beans."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Latin",
+  "difficulty": 3,
+  "servings": {
+    "base": 4,
+    "min": 2,
+    "max": 8
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": true,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "RICE_DISH",
+    "flavorBase": "jerk-spice",
+    "culinaryFamily": "jerk-chicken"
+  },
+  "leftovers": {
+    "schemaVersion": 1,
+    "category": "COOKED_MEAT_POULTRY",
+    "fridgeDays": 3,
+    "freezerMonths": 4,
+    "reheatMinInternalTempF": 165,
+    "source": {
+      "name": "FoodSafety.gov, Cold Food Storage Chart (date last reviewed 2023-09-19)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-11-29"
+    }
+  },
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "chicken"
+    },
+    {
+      "key": "rice"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 800,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "jerk-seasoning",
+      "food": {
+        "key": "food:jerk-seasoning",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "chicken"
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "chicken",
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "thyme",
+      "food": {
+        "key": "food:thyme",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "component": "rice"
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true,
+      "component": "rice"
+    },
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice",
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "kidney-beans",
+      "food": {
+        "key": "food:kidney-beans",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "rice"
+    },
+    {
+      "id": "coconut-milk",
+      "food": {
+        "key": "food:coconut-milk",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true,
+      "component": "rice"
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": ["garlic", "green-onion", "thyme", "kidney-beans"],
+      "text": {
+        "en": "Mince the garlic, slice the green onion and drain and rinse the beans. Do this before the raw chicken."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": ["chicken-thigh", "jerk-seasoning", "garlic"],
+      "text": {
+        "en": "Rub the chicken thighs with the jerk seasoning and the garlic. Marinate in the refrigerator for at least 30 minutes. Do not reuse the marinade."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 30,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Marinate the chicken in the refrigerator."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": [],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C) while the chicken marinates."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3", "s4"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Put the chicken on a sheet pan in the hot oven. Wash your hands, the bowl and anything that touched the raw chicken, and throw away the leftover marinade."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 35,
+      "after": ["s5"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast until the chicken is browned and cooked through."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s5"],
+      "uses": ["pot", "burner"],
+      "ingredients": [
+        "rice-white-raw",
+        "coconut-milk",
+        "thyme",
+        "kidney-beans"
+      ],
+      "text": {
+        "en": "Rinse the rice and put it in a pot with the coconut milk, the beans, the thyme and enough water as the package directs for the rice. Bring to a boil, then cover and turn the heat down."
+      }
+    },
+    {
+      "id": "s8",
+      "n": 8,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 18,
+      "after": ["s7"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Simmer, covered, until the rice has absorbed the liquid, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s9",
+      "n": 9,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s6"],
+      "uses": ["food-thermometer"],
+      "ingredients": ["chicken-thigh"],
+      "text": {
+        "en": "Check that a food thermometer reads 165°F (74°C) in the thickest part of a thigh; if it reads lower, roast a few more minutes and check again."
+      }
+    },
+    {
+      "id": "s10",
+      "n": 10,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s8", "s9"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-raw", "chicken-thigh", "green-onion"],
+      "text": {
+        "en": "Serve the chicken with the rice and peas and the green onion. Cool leftovers within two hours and store them covered in the refrigerator."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

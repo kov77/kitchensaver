@@ -1,0 +1,179 @@
+{
+  "slug": "brown-butter-gnocchi-spinach",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Brown Butter Gnocchi with Spinach and Sage"
+  },
+  "summary": {
+    "en": "Potato gnocchi tossed in browned butter with garlic, sage, spinach and parmesan."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Italian",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PASTA",
+    "flavorBase": "brown-butter-sage",
+    "culinaryFamily": "brown-butter-gnocchi"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "gnocchi",
+      "food": {
+        "key": "food:gnocchi",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "sage",
+      "food": {
+        "key": "food:sage",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife", "grater"],
+      "ingredients": ["sage", "garlic", "parmesan"],
+      "text": {
+        "en": "Chop the sage, mince the garlic and grate the parmesan."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": ["gnocchi"],
+      "text": {
+        "en": "Cook the gnocchi in a pot of salted boiling water until they float, about three minutes, then drain."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["butter", "sage", "garlic"],
+      "text": {
+        "en": "Melt the butter in a large skillet over medium heat and cook it, swirling, until it smells nutty and turns light brown, then add the sage and the garlic for a minute."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s3"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["gnocchi", "spinach"],
+      "text": {
+        "en": "Add the gnocchi and the spinach and toss until the spinach wilts and the gnocchi are lightly golden."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s4"],
+      "uses": ["plate"],
+      "ingredients": ["parmesan"],
+      "text": {
+        "en": "Serve topped with the parmesan."
+      }
+    }
+  ],
+  "safety": []
+}
