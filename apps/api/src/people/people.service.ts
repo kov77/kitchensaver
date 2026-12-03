@@ -20,6 +20,7 @@ import type {
   UpdatePersonRequest,
 } from './people.dto.js'
 import { personNotFound } from './people.errors.js'
+import type { PersonForPlanning } from './types.js'
 import { planReadiness } from './plan-readiness.js'
 
 const TRANSACTION_TIMEOUT_MS = 10_000
@@ -226,6 +227,73 @@ export class PeopleService {
       }
       await personProfile.deleteMany({ where: { id, accountId } })
     })
+  }
+
+  async loadForPlanning(
+    {
+      personProfile,
+      nutritionGoal,
+      personBodyParameters,
+      personAllergy,
+      personExclusion,
+      personFoodPreference,
+    }: Prisma.TransactionClient,
+    accountId: string,
+    personIds: string[],
+  ): Promise<PersonForPlanning[]> {
+    const people = await personProfile.findMany({
+      where: { id: { in: personIds }, accountId },
+    })
+    const ids = people.map(({ id }) => id)
+    const ofPeople = { personProfileId: { in: ids } }
+    const goals = await nutritionGoal.findMany({ where: ofPeople })
+    const bodyParameters = await personBodyParameters.findMany({
+      where: ofPeople,
+    })
+    const allergies = await personAllergy.findMany({
+      where: ofPeople,
+      orderBy: [{ allergenCode: 'asc' }, { normalizedLabel: 'asc' }],
+    })
+    const exclusions = await personExclusion.findMany({
+      where: ofPeople,
+      orderBy: { normalizedName: 'asc' },
+    })
+    const preferences = await personFoodPreference.findMany({
+      where: ofPeople,
+      orderBy: { normalizedName: 'asc' },
+    })
+    const goalByPerson = new Map(
+      goals.map((goal) => [goal.personProfileId, goal]),
+    )
+    const bodyByPerson = new Map(
+      bodyParameters.map((body) => [body.personProfileId, body]),
+    )
+    const now = new Date()
+    return people.map(
+      ({ id, name, dateOfBirth, archivedAt, allergyStatus }) => {
+        const age = calculateAge(dateOfBirth, now)
+        const goal = goalByPerson.get(id) ?? null
+        return {
+          id,
+          name,
+          age,
+          isArchived: archivedAt !== null,
+          readiness: planReadiness(age, goal, allergyStatus),
+          goal,
+          bodyParameters: bodyByPerson.get(id) ?? null,
+          allergyStatus,
+          allergies: allergies.filter(
+            ({ personProfileId }) => personProfileId === id,
+          ),
+          exclusions: exclusions.filter(
+            ({ personProfileId }) => personProfileId === id,
+          ),
+          preferences: preferences.filter(
+            ({ personProfileId }) => personProfileId === id,
+          ),
+        }
+      },
+    )
   }
 
   withAccountLock<T>(
