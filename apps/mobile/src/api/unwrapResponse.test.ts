@@ -134,3 +134,30 @@ describe('hasErrorCode', () => {
     },
   )
 })
+
+describe('unwrapResponse errors with a person', () => {
+  const body = (details: unknown) => ({
+    error: { code: 'GOAL_KCAL_OUT_OF_RANGE', details },
+    response: new Response(null, { status: 422 }),
+  })
+
+  it('keeps the person id of the error details', () => {
+    const error = getThrown(() => unwrapResponse(body({ personId: 'p-1' })))
+
+    expect(error).toMatchObject({
+      status: 422,
+      code: 'GOAL_KCAL_OUT_OF_RANGE',
+      personId: 'p-1',
+    })
+  })
+
+  it.each([undefined, null, 'text', { personId: 5 }, {}])(
+    'has no person id for the details %j',
+    (details) => {
+      const error = getThrown(() => unwrapResponse(body(details)))
+
+      expect(error).toMatchObject({ code: 'GOAL_KCAL_OUT_OF_RANGE' })
+      expect(error).toHaveProperty('personId', undefined)
+    },
+  )
+})

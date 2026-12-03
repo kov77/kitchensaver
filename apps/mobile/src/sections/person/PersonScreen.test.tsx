@@ -417,6 +417,23 @@ describe('PersonScreen deleting the person', () => {
     ).toHaveLength(1)
   })
 
+  it('explains that a person in an open plan cannot be deleted', async () => {
+    jest
+      .mocked(apiClient.DELETE)
+      .mockResolvedValue(apiError(409, 'PERSON_IN_ACTIVE_PLANS'))
+    await renderPerson()
+    const user = await askToDelete()
+
+    await user.press(screen.getByRole('button', { name: 'Delete permanently' }))
+
+    expect(
+      await screen.findByText(
+        'This person is in a plan that is not archived, so the profile cannot be deleted.',
+      ),
+    ).toBeTruthy()
+    expect(mockBack).not.toHaveBeenCalled()
+  })
+
   it('opens the people list after deleting when there is no history', async () => {
     mockCanGoBack.mockReturnValue(false)
     jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))

@@ -4,15 +4,27 @@ import { ApiRequestError } from '@/utils/errors'
 
 type ApiResult<Data> = { data?: Data; error?: unknown; response: Response }
 
-const errorBodySchema = zod.object({ code: zod.string() })
+const errorBodySchema = zod.object({
+  code: zod.string(),
+  details: zod.object({ personId: zod.string() }).optional().catch(undefined),
+})
+
+function parseErrorBody(error: unknown) {
+  const body = errorBodySchema.safeParse(error)
+  return body.success ? body.data : undefined
+}
 
 function getErrorCode(error: unknown) {
-  const body = errorBodySchema.safeParse(error)
-  return body.success ? body.data.code : undefined
+  return parseErrorBody(error)?.code
 }
 
 function toRequestError({ error, response }: ApiResult<unknown>) {
-  return new ApiRequestError(response.status, getErrorCode(error))
+  const body = parseErrorBody(error)
+  return new ApiRequestError(
+    response.status,
+    body?.code,
+    body?.details?.personId,
+  )
 }
 
 export function hasErrorCode({ error }: ApiResult<unknown>, code: string) {

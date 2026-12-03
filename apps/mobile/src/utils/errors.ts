@@ -12,6 +12,7 @@ export class ApiRequestError extends Error {
   constructor(
     readonly status: number,
     readonly code?: string,
+    readonly personId?: string,
   ) {
     super(`API request failed with status ${status}`)
   }
@@ -24,7 +25,7 @@ export function isUnauthorizedError(error: unknown) {
   )
 }
 
-export function isKcalWarningError(error: unknown) {
+export function isKcalWarningError(error: unknown): error is ApiRequestError {
   return (
     error instanceof ApiRequestError && error.code === KCAL_WARNING_ERROR_CODE
   )
