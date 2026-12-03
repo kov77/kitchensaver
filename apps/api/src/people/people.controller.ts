@@ -110,6 +110,10 @@ export class PeopleController {
   @HttpCode(204)
   @ApiNoContentResponse()
   @ApiNotFoundResponse({ description: 'PERSON_NOT_FOUND' })
+  @ApiConflictResponse({
+    description:
+      'PERSON_IN_ACTIVE_PLANS, details.planIds lists the plans that are not archived',
+  })
   async remove(@CurrentAccount() accountId: string, @PersonId() id: string) {
     await this.people.remove(accountId, id)
   }

@@ -203,10 +203,29 @@ export class PeopleService {
   }
 
   async remove(accountId: string, id: string) {
-    const { count } = await this.prisma.personProfile.deleteMany({
-      where: { id, accountId },
+    await this.withAccountLock(accountId, async ({ personProfile }) => {
+      const person = await personProfile.findFirst({
+        where: { id, accountId },
+        select: {
+          planParticipations: {
+            where: { plan: { status: { not: 'ARCHIVED' } } },
+            select: { planId: true },
+            orderBy: { planId: 'asc' },
+          },
+        },
+      })
+      if (!person) throw personNotFound()
+      const planIds = person.planParticipations.map(({ planId }) => planId)
+      if (planIds.length > 0) {
+        throw new ApiException(
+          409,
+          'PERSON_IN_ACTIVE_PLANS',
+          'The person is in a plan that is not archived; archive those plans first',
+          { planIds },
+        )
+      }
+      await personProfile.deleteMany({ where: { id, accountId } })
     })
-    if (count === 0) throw personNotFound()
   }
 
   withAccountLock<T>(
