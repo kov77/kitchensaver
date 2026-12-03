@@ -16,6 +16,7 @@ model Account {
   consents            AccountConsent[]
   people              PersonProfile[]
   onboardingRequests  OnboardingRequest[]
+  plans               MealPlan[]
 
   @@map("account")
 }
@@ -39,23 +40,25 @@ model AccountConsent {
 }
 
 model PersonProfile {
-  id                String                 @id @default(uuid(7)) @db.Uuid
-  accountId         String                 @db.Uuid
-  name              String
-  dateOfBirth       DateTime               @db.Date
-  createdAt         DateTime               @default(now()) @db.Timestamptz(3)
-  updatedAt         DateTime               @updatedAt @db.Timestamptz(3)
-  archivedAt        DateTime?              @db.Timestamptz(3)
-  allergyStatus     AllergyStatus?
-  allergyStatusAt   DateTime?              @db.Timestamptz(3)
-  account           Account                @relation(fields: [accountId], references: [id], onDelete: Cascade)
-  goal              NutritionGoal?
-  bodyParameters    PersonBodyParameters?
-  allergies         PersonAllergy[]
-  exclusions        PersonExclusion[]
-  preferences       PersonFoodPreference[]
-  onboardingRequest OnboardingRequest?
+  id                 String                 @id @default(uuid(7)) @db.Uuid
+  accountId          String                 @db.Uuid
+  name               String
+  dateOfBirth        DateTime               @db.Date
+  createdAt          DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime               @updatedAt @db.Timestamptz(3)
+  archivedAt         DateTime?              @db.Timestamptz(3)
+  allergyStatus      AllergyStatus?
+  allergyStatusAt    DateTime?              @db.Timestamptz(3)
+  account            Account                @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  goal               NutritionGoal?
+  bodyParameters     PersonBodyParameters?
+  allergies          PersonAllergy[]
+  exclusions         PersonExclusion[]
+  preferences        PersonFoodPreference[]
+  onboardingRequest  OnboardingRequest?
+  planParticipations PlanParticipant[]
 
+  @@unique([id, accountId])
   @@index([accountId, archivedAt])
   @@map("person_profile")
 }
@@ -587,4 +590,52 @@ model ComponentYield {
   derivedFood     Food          @relation(fields: [derivedFoodKey], references: [key], onDelete: Restrict)
 
   @@map("component_yield")
+}
+
+enum PlanStatus {
+  DRAFT
+  SAVED
+  ACTIVE
+  ARCHIVED
+}
+
+model MealPlan {
+  id              String            @id @default(uuid(7)) @db.Uuid
+  accountId       String            @db.Uuid
+  label           String?
+  periodStartDate DateTime          @db.Date
+  periodDays      Int               @db.SmallInt
+  timezone        String
+  status          PlanStatus        @default(DRAFT)
+  archivedAt      DateTime?         @db.Timestamptz(3)
+  config          Json
+  extraPortions   Int               @default(0) @db.SmallInt
+  currentRevision Int               @default(1)
+  createdAt       DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime          @updatedAt @db.Timestamptz(3)
+  account         Account           @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  participants    PlanParticipant[]
+
+  @@unique([id, accountId])
+  @@index([accountId, status, periodStartDate])
+  @@map("meal_plan")
+}
+
+model PlanParticipant {
+  planId                  String        @db.Uuid
+  personId                String        @db.Uuid
+  accountId               String        @db.Uuid
+  snapshotSchemaVersion   Int           @default(1) @db.SmallInt
+  goalSnapshot            Json
+  restrictionsSnapshot    Json
+  preferencesSnapshot     Json
+  selectedAt              DateTime      @default(now()) @db.Timestamptz(3)
+  dailyKcalOverride       Int?
+  kcalWarningConfirmedFor Int?
+  plan                    MealPlan      @relation(fields: [planId, accountId], references: [id, accountId], onDelete: Cascade, onUpdate: Restrict)
+  person                  PersonProfile @relation(fields: [personId, accountId], references: [id, accountId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([planId, personId])
+  @@index([personId])
+  @@map("plan_participant")
 }
