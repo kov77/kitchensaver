@@ -5,5 +5,6 @@
   "log-out": "Cerrar sesión",
   "empty": "Aún no hay perfiles activos.",
   "card-hint": "Abre el perfil",
-  "add-person": "Añadir persona"
+  "add-person": "Añadir persona",
+  "create-plan": "Crear plan"
 }
