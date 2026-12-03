@@ -1,0 +1,117 @@
+import type { CreatePlanBody } from '@/api/types'
+import { toIsoDate } from '@/utils/dates'
+import { parseDecimal } from '@/utils/numbers'
+
+import {
+  DEFAULT_EXTRA_PORTIONS,
+  DEFAULT_MEAL_TYPES,
+  DEFAULT_MODES,
+  PLAN_STEP,
+  PREVIOUS_STEP,
+} from './constants'
+import type { WhenValues } from './schemas'
+import type {
+  ParticipantDrafts,
+  PlanDraft,
+  PlanFlowAction,
+  PlanFlowState,
+  WhenDraft,
+} from './types'
+
+export function createInitialFlowState(today = new Date()): PlanFlowState {
+  return {
+    step: PLAN_STEP.PEOPLE,
+    draft: {
+      participants: {},
+      when: {
+        startDate: today,
+        days: '1',
+        mealTypes: [...DEFAULT_MEAL_TYPES],
+        hasExtraPortions: false,
+        extraPortions: DEFAULT_EXTRA_PORTIONS,
+      },
+      modes: DEFAULT_MODES,
+    },
+  }
+}
+
+export function planFlowReducer(
+  { step, draft }: PlanFlowState,
+  action: PlanFlowAction,
+): PlanFlowState {
+  switch (action.type) {
+    case 'peopleSubmitted':
+      return {
+        step: PLAN_STEP.WHEN,
+        draft: { ...draft, participants: action.participants },
+      }
+    case 'whenSubmitted':
+      return {
+        step: PLAN_STEP.PRIORITIES,
+        draft: { ...draft, when: action.when },
+      }
+    case 'whenBack':
+      return { step: PLAN_STEP.PEOPLE, draft: { ...draft, when: action.when } }
+    case 'prioritiesBack':
+      return { step: PLAN_STEP.WHEN, draft: { ...draft, modes: action.modes } }
+    case 'back':
+      return { step: PREVIOUS_STEP[step], draft }
+  }
+}
+
+export function getSelectedPersonIds(participants: ParticipantDrafts) {
+  return Object.entries(participants)
+    .filter(([, { isSelected }]) => isSelected)
+    .map(([personId]) => personId)
+}
+
+export function getDeviceTimezone() {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone
+}
+
+export function buildCreatePlanBody({
+  participants,
+  when,
+  modes,
+}: PlanDraft): CreatePlanBody {
+  const participantIds = getSelectedPersonIds(participants)
+  const kcalOverrides = participantIds.flatMap((personId) => {
+    const dailyKcal = parseDecimal(participants[personId]?.kcal ?? '')
+    return dailyKcal === null ? [] : [{ personId, dailyKcal }]
+  })
+  return {
+    participantIds,
+    kcalOverrides,
+    periodStart: toIsoDate(when.startDate),
+    days: Number(when.days),
+    timezone: getDeviceTimezone(),
+    mealTypes: when.mealTypes,
+    modes: { ...modes, macroFit: modes.macroFit && participantIds.length > 0 },
+    extraPortions: when.hasExtraPortions ? when.extraPortions : 0,
+  }
+}
+
+export function confirmKcalWarning(
+  body: CreatePlanBody,
+  personId: string,
+): CreatePlanBody {
+  return {
+    ...body,
+    kcalOverrides: body.kcalOverrides?.map((override) =>
+      override.personId === personId
+        ? { ...override, warningConfirmedFor: override.dailyKcal }
+        : override,
+    ),
+  }
+}
+
+export function toWhenDraft({
+  startDate,
+  days,
+  mealTypes,
+  hasExtraPortions,
+  extraPortions,
+}: WhenValues): WhenDraft | null {
+  if (startDate === null || days === null) return null
+  return { startDate, days, mealTypes, hasExtraPortions, extraPortions }
+}
