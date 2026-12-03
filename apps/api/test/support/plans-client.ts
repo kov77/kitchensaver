@@ -1,0 +1,22 @@
+import type { Server } from 'node:http'
+
+import request from 'supertest'
+
+export function createPlansClient(
+  server: Server,
+  { authorization }: { authorization: string },
+) {
+  const send = (method: 'get' | 'post' | 'patch', path: string) =>
+    request(server)
+      [method](`/api/v1/plans${path}`)
+      .set('Authorization', authorization)
+  return {
+    create: (body: object) => send('post', '').send(body),
+    list: (query = '') => send('get', query),
+    get: (id: string) => send('get', `/${id}`),
+    patch: (id: string, body: object) => send('patch', `/${id}`).send(body),
+    archive: (id: string) => send('post', `/${id}/archive`),
+  }
+}
+
+export type PlansClient = ReturnType<typeof createPlansClient>
