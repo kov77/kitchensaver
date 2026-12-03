@@ -64,10 +64,17 @@ export function PeopleScreen() {
         </View>
       ) : null}
       {people ? (
-        <Button
-          title={t('add-person')}
-          onPress={() => router.push('/add-person')}
-        />
+        <>
+          <Button
+            title={t('create-plan')}
+            onPress={() => router.push('/create-plan')}
+          />
+          <Button
+            title={t('add-person')}
+            variant="secondary"
+            onPress={() => router.push('/add-person')}
+          />
+        </>
       ) : null}
       <Button
         title={t('log-out')}

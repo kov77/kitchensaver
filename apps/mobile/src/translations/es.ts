@@ -8,6 +8,7 @@ import goal from './locales/es/goal.json'
 import onboarding from './locales/es/onboarding.json'
 import people from './locales/es/people.json'
 import person from './locales/es/person.json'
+import plan from './locales/es/plan.json'
 import profile from './locales/es/profile.json'
 
 export const es = {
@@ -22,4 +23,5 @@ export const es = {
   profile,
   people,
   person,
+  plan,
 }

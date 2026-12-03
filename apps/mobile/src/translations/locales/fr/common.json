@@ -59,5 +59,8 @@
   "errors-codes-PROFILE_LIMIT_REACHED": "Vous avez atteint la limite de profils. Supprimez un profil pour en ajouter un autre.",
   "errors-codes-FOOD_ALREADY_EXISTS": "Cet aliment figure déjà dans la liste.",
   "errors-required": "Ce champ est obligatoire.",
-  "errors-codes-GOAL_KCAL_BELOW_MINIMUM": "C’est en dessous des calories quotidiennes minimales acceptées par l’appli. Saisissez une quantité plus élevée."
+  "errors-codes-GOAL_KCAL_BELOW_MINIMUM": "C’est en dessous des calories quotidiennes minimales acceptées par l’appli. Saisissez une quantité plus élevée.",
+  "errors-codes-PERSON_IN_ACTIVE_PLANS": "Cette personne fait partie d’un plan non archivé, le profil ne peut donc pas être supprimé.",
+  "errors-codes-PERSON_NOT_READY": "Cette personne n’est pas encore prête pour un plan. Complétez son profil et réessayez.",
+  "errors-codes-PERSON_ARCHIVED": "Cette personne est archivée et ne peut pas être ajoutée à un plan."
 }

@@ -107,6 +107,17 @@ describe('PeopleScreen', () => {
     })
   })
 
+  it('starts creating a plan from the main button', async () => {
+    respondWith(200, [READY_PERSON])
+    await renderPeople()
+
+    await userEvent
+      .setup()
+      .press(await screen.findByRole('button', { name: 'Create plan' }))
+
+    expect(mockPush).toHaveBeenCalledWith('/create-plan')
+  })
+
   it('reads the readiness hint aloud with the card', async () => {
     respondWith(200, [NEW_PERSON])
 

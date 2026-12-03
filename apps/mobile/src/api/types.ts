@@ -32,3 +32,16 @@ export type Exclusion = Schemas['ExclusionDto']
 export type Preference = Schemas['PreferenceDto']
 
 export type StoredBodyParameters = Schemas['BodyParametersDto']
+
+export type CreatePlanBody =
+  paths['/api/v1/plans']['post']['requestBody']['content']['application/json']
+
+export type MealType = CreatePlanBody['mealTypes'][number]
+
+export type PlanModes = NonNullable<CreatePlanBody['modes']>
+
+export type QuickMinutes = NonNullable<PlanModes['maxCookingMinutes']>
+
+export type BudgetTier = NonNullable<PlanModes['budgetTier']>
+
+export type PantryMode = NonNullable<PlanModes['pantryMode']>

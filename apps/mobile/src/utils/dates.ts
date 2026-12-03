@@ -32,6 +32,10 @@ export function subtractYears(date: Date, years: number) {
   return new Date(year, month, day)
 }
 
+export function addYears(date: Date, years: number) {
+  return subtractYears(date, -years)
+}
+
 export function parseIsoDate(isoDate: string) {
   const [year = 0, month = 0, day = 0] = isoDate.split('-').map(Number)
   return new Date(year, month - MONTH_NUMBER_OFFSET, day)

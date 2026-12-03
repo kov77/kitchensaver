@@ -38,8 +38,25 @@ describe('getErrorMessage', () => {
       'PROFILE_TOTAL_LIMIT_REACHED',
       'You have reached the limit of profiles. Delete a profile to add another.',
     ],
+    [
+      'PERSON_IN_ACTIVE_PLANS',
+      'This person is in a plan that is not archived, so the profile cannot be deleted.',
+    ],
   ])('explains the error code %s', (code, message) => {
     expect(getErrorMessage(new ApiRequestError(409, code))).toBe(message)
+  })
+
+  it.each([
+    [
+      'PERSON_NOT_READY',
+      'This person is not ready to plan yet. Finish their profile and try again.',
+    ],
+    [
+      'PERSON_ARCHIVED',
+      'This person is archived and cannot be added to a plan.',
+    ],
+  ])('explains the error code %s of a refused plan', (code, message) => {
+    expect(getErrorMessage(new ApiRequestError(422, code))).toBe(message)
   })
 
   it.each(['SOMETHING_NEW', 'constructor', ''])(

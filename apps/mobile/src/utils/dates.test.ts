@@ -1,4 +1,5 @@
 import {
+  addYears,
   formatDisplayDate,
   parseIsoDate,
   subtractYears,
@@ -53,5 +54,15 @@ describe('parseIsoDate', () => {
 
   it('round-trips with toIsoDate', () => {
     expect(toIsoDate(parseIsoDate('2000-02-29'))).toBe('2000-02-29')
+  })
+})
+
+describe('addYears', () => {
+  it('moves the date forward by whole years', () => {
+    expect(toIsoDate(addYears(new Date(2026, 11, 3), 1))).toBe('2027-12-03')
+  })
+
+  it('moves a leap day to the last day of February', () => {
+    expect(toIsoDate(addYears(new Date(2028, 1, 29), 1))).toBe('2029-02-28')
   })
 })
