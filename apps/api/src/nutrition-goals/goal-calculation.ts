@@ -67,7 +67,7 @@ export function checkDailyKcal(
   }
 }
 
-function assertKcalAllowed(
+export function assertKcalAllowed(
   dailyKcal: number,
   maintenanceKcal: number | null,
   confirmKcalWarning: boolean | undefined,
