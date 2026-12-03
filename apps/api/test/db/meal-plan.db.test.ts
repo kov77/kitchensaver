@@ -7,9 +7,11 @@ import {
   type PlanStatus,
   type PrismaClient,
 } from '../../src/generated/prisma/client.js'
-import { createCatalogClient } from '../support/catalog.js'
-
-type Client = PrismaClient
+import {
+  createCatalogClient,
+  isStillWaiting,
+  openTransaction,
+} from '../support/catalog.js'
 
 const VALID_CONFIG = {
   schemaVersion: 1,
@@ -33,13 +35,13 @@ const RESTRICTIONS_SNAPSHOT = {
 
 const PREFERENCES_SNAPSHOT = { items: [] } satisfies Prisma.InputJsonObject
 
-async function createAccount(prisma: Client) {
+async function createAccount(prisma: PrismaClient) {
   return prisma.account.create({
     data: { externalAuthSubject: `test-${randomUUID()}` },
   })
 }
 
-async function createPerson(prisma: Client, accountId: string) {
+async function createPerson(prisma: PrismaClient, accountId: string) {
   return prisma.personProfile.create({
     data: {
       accountId,
@@ -50,7 +52,7 @@ async function createPerson(prisma: Client, accountId: string) {
 }
 
 async function createPlan(
-  prisma: Client,
+  prisma: PrismaClient,
   accountId: string,
   overrides: Partial<Prisma.MealPlanUncheckedCreateInput> = {},
 ) {
@@ -67,7 +69,7 @@ async function createPlan(
 }
 
 async function addParticipant(
-  prisma: Client,
+  prisma: PrismaClient,
   planId: string,
   personId: string,
   accountId: string,
@@ -101,7 +103,11 @@ const PATH_TO: Record<PlanStatus, PlanStatus[]> = {
   ARCHIVED: ['ARCHIVED'],
 }
 
-async function moveTo(prisma: Client, planId: string, status: PlanStatus) {
+async function moveTo(
+  prisma: PrismaClient,
+  planId: string,
+  status: PlanStatus,
+) {
   for (const step of PATH_TO[status]) {
     await prisma.mealPlan.update({
       where: { id: planId },
@@ -190,6 +196,22 @@ describe('a meal plan', () => {
       'meal_plan_config_object',
     ],
     [
+      'a configuration with a schema version written as text',
+      { config: { schemaVersion: '1' } },
+      'meal_plan_config_object',
+    ],
+    [
+      'a configuration with a huge schema version',
+      { config: { schemaVersion: 1000000 } },
+      'meal_plan_config_object',
+    ],
+    [
+      'a label of tabs and newlines',
+      { label: '\t\n' },
+      'meal_plan_label_length',
+    ],
+    ['a timezone of tabs', { timezone: '\t' }, 'meal_plan_timezone_not_empty'],
+    [
       'an archive date on a draft',
       { archivedAt: new Date() },
       'meal_plan_archived_at',
@@ -229,21 +251,29 @@ describe('a meal plan', () => {
     ).toBe(account.id)
   })
 
-  test('is found by account, status and start date through an index', async () => {
+  test('has the indexes that the plan queries and the isolation keys need', async () => {
     const { prisma } = await world()
 
-    const rows = await prisma.$queryRaw<{ indexname: string }[]>`
-      SELECT indexname FROM pg_indexes WHERE tablename IN ('meal_plan', 'plan_participant', 'person_profile')
+    const rows = await prisma.$queryRaw<
+      { indexname: string; indexdef: string }[]
+    >`
+      SELECT indexname, indexdef FROM pg_indexes
+      WHERE schemaname = current_schema()
+        AND tablename IN ('meal_plan', 'plan_participant', 'person_profile')
     `
+    const isUnique = (name: string) =>
+      rows
+        .find(({ indexname }) => indexname === name)
+        ?.indexdef.startsWith('CREATE UNIQUE')
 
     expect(rows.map(({ indexname }) => indexname)).toEqual(
       expect.arrayContaining([
         'meal_plan_accountId_status_periodStartDate_idx',
         'plan_participant_personId_idx',
-        'meal_plan_id_accountId_key',
-        'person_profile_id_accountId_key',
       ]),
     )
+    expect(isUnique('meal_plan_id_accountId_key')).toBe(true)
+    expect(isUnique('person_profile_id_accountId_key')).toBe(true)
   })
 })
 
@@ -558,5 +588,145 @@ describe('deleting data that a plan refers to', () => {
         where: { id: plan.id, accountId: account.id },
       }),
     ).toBe(1)
+  })
+})
+
+describe('an archived meal plan', () => {
+  test('cannot change any field, but a save that changes nothing is accepted', async () => {
+    const { prisma, plan } = await world()
+    await moveTo(prisma, plan.id, 'ARCHIVED')
+
+    await expect(
+      prisma.mealPlan.update({
+        where: { id: plan.id },
+        data: { label: 'renamed' },
+      }),
+    ).rejects.toThrow(/archived meal plan cannot change/)
+    await expect(
+      prisma.mealPlan.update({
+        where: { id: plan.id },
+        data: { archivedAt: new Date('2030-01-01') },
+      }),
+    ).rejects.toThrow(/archived meal plan cannot change/)
+    await expect(
+      prisma.mealPlan.update({ where: { id: plan.id }, data: {} }),
+    ).resolves.toMatchObject({ status: 'ARCHIVED' })
+  })
+
+  test('lets a participant row be deleted but not replaced', async () => {
+    const { prisma, account, person, plan } = await world()
+    await addParticipant(prisma, plan.id, person.id, account.id)
+    await moveTo(prisma, plan.id, 'ARCHIVED')
+
+    await prisma.planParticipant.delete({
+      where: { planId_personId: { planId: plan.id, personId: person.id } },
+    })
+    await expect(
+      addParticipant(prisma, plan.id, person.id, account.id),
+    ).rejects.toThrow(/archived meal plan/)
+  })
+})
+
+describe('a participant without a plan', () => {
+  test('is refused by the foreign key', async () => {
+    const { prisma, account, person } = await world()
+
+    await expect(
+      addParticipant(prisma, randomUUID(), person.id, account.id),
+    ).rejects.toMatchObject({ code: 'P2003' })
+  })
+})
+
+describe('two sessions working on one plan', () => {
+  test('a participant cannot be added while another session archives the plan', async () => {
+    const { prisma, account, person, plan } = await world()
+    const otherSession = createCatalogClient()
+    const archiving = openTransaction(otherSession, (transaction) =>
+      transaction.mealPlan.update({
+        where: { id: plan.id },
+        data: { status: 'ARCHIVED', archivedAt: new Date() },
+      }),
+    )
+    await archiving.ready
+    const adding = addParticipant(prisma, plan.id, person.id, account.id)
+
+    expect(await isStillWaiting(adding)).toBe(true)
+    archiving.release()
+    await archiving.finished
+
+    await expect(adding).rejects.toThrow(/archived meal plan/)
+    expect(
+      await prisma.planParticipant.count({ where: { planId: plan.id } }),
+    ).toBe(0)
+  })
+
+  test('a plan cannot be archived while another session adds a participant', async () => {
+    const { prisma, account, person, plan } = await world()
+    const otherSession = createCatalogClient()
+    const adding = openTransaction(otherSession, (transaction) =>
+      transaction.planParticipant.create({
+        data: {
+          planId: plan.id,
+          personId: person.id,
+          accountId: account.id,
+          goalSnapshot: GOAL_SNAPSHOT,
+          restrictionsSnapshot: RESTRICTIONS_SNAPSHOT,
+          preferencesSnapshot: PREFERENCES_SNAPSHOT,
+        },
+      }),
+    )
+    await adding.ready
+    const archiving = prisma.mealPlan.update({
+      where: { id: plan.id },
+      data: { status: 'ARCHIVED', archivedAt: new Date() },
+    })
+
+    expect(await isStillWaiting(archiving)).toBe(true)
+    adding.release()
+    await adding.finished
+
+    await expect(archiving).resolves.toMatchObject({ status: 'ARCHIVED' })
+    expect(
+      await prisma.planParticipant.count({ where: { planId: plan.id } }),
+    ).toBe(1)
+  })
+
+  test('two sessions that edit different participants and raise the revision take turns without a deadlock', async () => {
+    const { prisma, account, person, plan } = await world()
+    const second = await createPerson(prisma, account.id)
+    await addParticipant(prisma, plan.id, person.id, account.id)
+    await addParticipant(prisma, plan.id, second.id, account.id)
+    const otherSession = createCatalogClient()
+    const first = openTransaction(otherSession, async (transaction) => {
+      await transaction.planParticipant.update({
+        where: { planId_personId: { planId: plan.id, personId: person.id } },
+        data: { dailyKcalOverride: 2100 },
+      })
+      await transaction.mealPlan.update({
+        where: { id: plan.id },
+        data: { currentRevision: { increment: 1 } },
+      })
+    })
+    await first.ready
+    const later = prisma.$transaction(async (transaction) => {
+      await transaction.planParticipant.update({
+        where: { planId_personId: { planId: plan.id, personId: second.id } },
+        data: { dailyKcalOverride: 2200 },
+      })
+      await transaction.mealPlan.update({
+        where: { id: plan.id },
+        data: { currentRevision: { increment: 1 } },
+      })
+    })
+
+    expect(await isStillWaiting(later)).toBe(true)
+    first.release()
+    await first.finished
+    await later
+
+    const stored = await prisma.mealPlan.findUniqueOrThrow({
+      where: { id: plan.id },
+    })
+    expect(stored.currentRevision).toBe(3)
   })
 })
