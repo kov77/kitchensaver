@@ -678,3 +678,182 @@ describe('allergen invariants', () => {
     )
   })
 })
+
+describe('values that do not belong to the model fail closed', () => {
+  const rice = {
+    id: 'rice',
+    names: ['rice'],
+    allergenMetadata: {
+      status: 'KNOWN',
+      evidence: 'INHERENT',
+      allergens: [],
+      mayContain: [],
+      otherAllergenLabels: [],
+    },
+  }
+
+  function restrictionsFrom(json: string): PersonRestrictions {
+    return JSON.parse(json)
+  }
+
+  function ingredientFrom(json: string): CheckedIngredient {
+    return JSON.parse(json)
+  }
+
+  test.each([
+    'none',
+    'None',
+    'NONE ',
+    'has_allergies',
+    'HAS_ALLERGY',
+    '',
+    'null',
+    'undefined',
+  ])('never reads the allergy status %j as no known conflict', (status) => {
+    const restrictions = restrictionsFrom(
+      JSON.stringify({ allergyStatus: status, allergies: [], exclusions: [] }),
+    )
+
+    const result = checkIngredientsForPerson(
+      [ingredientFrom(JSON.stringify(rice))],
+      restrictions,
+    )
+
+    expect(result.verdict).toBe('NEEDS_VERIFICATION')
+    expect(result.reasons).toContainEqual({ code: 'ALLERGY_STATUS_UNKNOWN' })
+    expect(isEligibleForAutoPlan(result)).toBe(false)
+  })
+
+  test('never reads a missing allergy status as no known conflict', () => {
+    const restrictions = restrictionsFrom('{"allergies":[],"exclusions":[]}')
+
+    const result = checkIngredientsForPerson(
+      [ingredientFrom(JSON.stringify(rice))],
+      restrictions,
+    )
+
+    expect(isEligibleForAutoPlan(result)).toBe(false)
+  })
+
+  test('never lets a status that is not in the list pass', () => {
+    fastCheck.assert(
+      fastCheck.property(
+        fastCheck
+          .string()
+          .filter((text) => !ALLERGY_STATUSES.some((known) => known === text)),
+        (status) => {
+          const result = checkIngredientsForPerson(
+            [ingredientFrom(JSON.stringify(rice))],
+            restrictionsFrom(
+              JSON.stringify({
+                allergyStatus: status,
+                allergies: [],
+                exclusions: [],
+              }),
+            ),
+          )
+          return !isEligibleForAutoPlan(result)
+        },
+      ),
+    )
+  })
+
+  test('does not ignore an allergy whose code is not recognised', () => {
+    const peanutButter = ingredientFrom(
+      JSON.stringify({
+        ...rice,
+        id: 'peanut-butter',
+        names: ['peanut butter'],
+        allergenMetadata: { ...rice.allergenMetadata, allergens: ['PEANUT'] },
+      }),
+    )
+    const restrictions = restrictionsFrom(
+      JSON.stringify({
+        allergyStatus: 'HAS_ALLERGIES',
+        allergies: [{ allergenCode: 'peanut', label: '' }],
+        exclusions: [],
+      }),
+    )
+
+    const result = checkIngredientsForPerson([peanutButter], restrictions)
+
+    expect(result.verdict).toBe('NEEDS_VERIFICATION')
+    expect(result.reasons).toContainEqual({ code: 'ALLERGY_DATA_INCONSISTENT' })
+    expect(isEligibleForAutoPlan(result)).toBe(false)
+  })
+
+  test.each([
+    [
+      'a status that is not known',
+      {
+        status: 'known',
+        allergens: [],
+        mayContain: [],
+        otherAllergenLabels: [],
+      },
+    ],
+    [
+      'a status that is missing',
+      { allergens: [], mayContain: [], otherAllergenLabels: [] },
+    ],
+    [
+      'an allergen code that is not recognised',
+      {
+        status: 'KNOWN',
+        allergens: ['peanut'],
+        mayContain: [],
+        otherAllergenLabels: [],
+      },
+    ],
+    [
+      'a may contain code that is not recognised',
+      {
+        status: 'KNOWN',
+        allergens: [],
+        mayContain: ['Peanut'],
+        otherAllergenLabels: [],
+      },
+    ],
+    [
+      'a possible allergen code that is not recognised',
+      {
+        status: 'UNKNOWN',
+        reason: 'DATA_GAP',
+        possibleAllergens: [{ code: 'nuts', basis: 'INGREDIENT_NAME' }],
+      },
+    ],
+  ])('treats an ingredient with %s as unverified', (_name, metadata) => {
+    const ingredient = ingredientFrom(
+      JSON.stringify({ ...rice, allergenMetadata: metadata }),
+    )
+    const clean: PersonRestrictions = {
+      allergyStatus: 'NONE',
+      allergies: [],
+      exclusions: [],
+    }
+
+    const result = checkIngredientsForPerson([ingredient], clean)
+
+    expect(result.verdict).toBe('NEEDS_VERIFICATION')
+    expect(result.reasons).toContainEqual({
+      code: 'INGREDIENT_COMPOSITION_UNVERIFIED',
+      ingredientId: 'rice',
+    })
+    expect(result.badge.unverifiedIngredientIds).toEqual(['rice'])
+    expect(isEligibleForAutoPlan(result)).toBe(false)
+  })
+
+  test('still blocks a never include item on an unreadable ingredient', () => {
+    const ingredient = ingredientFrom(
+      JSON.stringify({ ...rice, allergenMetadata: { status: 'known' } }),
+    )
+
+    const result = checkIngredientsForPerson([ingredient], {
+      allergyStatus: 'NONE',
+      allergies: [],
+      exclusions: ['Rice'],
+    })
+
+    expect(result.verdict).toBe('BLOCKED')
+  })
+})

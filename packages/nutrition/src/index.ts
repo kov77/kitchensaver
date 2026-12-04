@@ -1,4 +1,5 @@
 export * from './allergens.js'
+export * from './candidates.js'
 export * from './constants.js'
 export * from './energy.js'
 export * from './errors.js'
