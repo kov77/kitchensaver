@@ -1,0 +1,360 @@
+{
+  "recipes": [
+    {
+      "id": "r-chicken-rice",
+      "mealType": "DINNER",
+      "varietyKey": "chicken-rice",
+      "totalMinutes": 30,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 500,
+      "ingredients": ["chicken", "rice", "broccoli"]
+    },
+    {
+      "id": "r-salmon-quinoa",
+      "mealType": "DINNER",
+      "varietyKey": "salmon",
+      "totalMinutes": 25,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 600,
+      "ingredients": ["salmon", "quinoa", "spinach"]
+    },
+    {
+      "id": "r-tofu-stirfry",
+      "mealType": "DINNER",
+      "varietyKey": "tofu",
+      "totalMinutes": 20,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 450,
+      "ingredients": ["tofu", "rice", "broccoli"]
+    },
+    {
+      "id": "r-beef-chili",
+      "mealType": "DINNER",
+      "varietyKey": "beef-chili",
+      "totalMinutes": 60,
+      "servings": 4,
+      "servingsMin": 2,
+      "servingsMax": 10,
+      "kcalPerServing": 650,
+      "ingredients": ["beef", "beans", "tomato"]
+    },
+    {
+      "id": "r-pasta-pesto",
+      "mealType": "DINNER",
+      "varietyKey": "pasta",
+      "totalMinutes": 20,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 700,
+      "ingredients": ["pasta", "pesto"]
+    },
+    {
+      "id": "r-veg-curry",
+      "mealType": "DINNER",
+      "varietyKey": "curry",
+      "totalMinutes": 40,
+      "servings": 4,
+      "servingsMin": 2,
+      "servingsMax": 8,
+      "kcalPerServing": 480,
+      "ingredients": ["chickpeas", "rice", "coconut"]
+    },
+    {
+      "id": "r-chicken-wraps",
+      "mealType": "DINNER",
+      "varietyKey": "chicken-rice",
+      "totalMinutes": 35,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 520,
+      "ingredients": ["chicken", "tortilla", "lettuce"]
+    },
+    {
+      "id": "r-breakfast-oats",
+      "mealType": "BREAKFAST",
+      "varietyKey": "oats",
+      "totalMinutes": 10,
+      "servings": 1,
+      "servingsMin": 1,
+      "servingsMax": 4,
+      "kcalPerServing": 400,
+      "ingredients": ["rice"]
+    }
+  ],
+  "people": {
+    "anna": {
+      "personId": "anna",
+      "dailyKcal": 1800,
+      "allergyStatus": "NONE",
+      "allergies": [],
+      "exclusions": [],
+      "preferences": []
+    },
+    "bob": {
+      "personId": "bob",
+      "dailyKcal": 2800,
+      "allergyStatus": "NONE",
+      "allergies": [],
+      "exclusions": [],
+      "preferences": []
+    }
+  },
+  "cases": [
+    {
+      "name": "two adults without restrictions get the three best distinct dinners",
+      "people": ["anna", "bob"],
+      "expectedIds": ["r-pasta-pesto", "r-tofu-stirfry", "r-chicken-rice"],
+      "expectedExcluded": [],
+      "expectedFactors": {
+        "r-pasta-pesto": {
+          "anna": 0.75,
+          "bob": 1.25
+        },
+        "r-tofu-stirfry": {
+          "anna": 1.25,
+          "bob": 1.75
+        },
+        "r-chicken-rice": {
+          "anna": 1,
+          "bob": 1.75
+        }
+      }
+    },
+    {
+      "name": "a soy allergy blocks the tofu dish and the next dinner takes its place",
+      "people": ["anna", "bob"],
+      "overrides": {
+        "bob": {
+          "allergyStatus": "HAS_ALLERGIES",
+          "allergies": ["SOY"]
+        }
+      },
+      "expectedIds": ["r-chicken-rice", "r-veg-curry", "r-salmon-quinoa"],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-pasta-pesto",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "bob"
+        },
+        {
+          "recipeId": "r-tofu-stirfry",
+          "reason": "BLOCKED_BY_RESTRICTION",
+          "personId": "bob"
+        }
+      ]
+    },
+    {
+      "name": "a never include item removes every recipe that has it",
+      "people": ["anna", "bob"],
+      "overrides": {
+        "anna": {
+          "exclusions": ["Broccoli"]
+        }
+      },
+      "expectedIds": ["r-chicken-wraps", "r-veg-curry", "r-salmon-quinoa"],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-chicken-rice",
+          "reason": "BLOCKED_BY_RESTRICTION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-pasta-pesto",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-tofu-stirfry",
+          "reason": "BLOCKED_BY_RESTRICTION",
+          "personId": "anna"
+        }
+      ]
+    },
+    {
+      "name": "the quick limit keeps only dinners that fit and may leave fewer than three",
+      "people": ["anna", "bob"],
+      "maxMinutes": 20,
+      "expectedIds": ["r-pasta-pesto", "r-tofu-stirfry"],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-beef-chili",
+          "reason": "TOO_SLOW"
+        },
+        {
+          "recipeId": "r-chicken-rice",
+          "reason": "TOO_SLOW"
+        },
+        {
+          "recipeId": "r-chicken-wraps",
+          "reason": "TOO_SLOW"
+        },
+        {
+          "recipeId": "r-salmon-quinoa",
+          "reason": "TOO_SLOW"
+        },
+        {
+          "recipeId": "r-veg-curry",
+          "reason": "TOO_SLOW"
+        }
+      ]
+    },
+    {
+      "name": "many extra portions push small recipes over their serving range",
+      "people": ["anna", "bob"],
+      "extraPortions": 4,
+      "expectedIds": ["r-pasta-pesto", "r-veg-curry", "r-beef-chili"],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-chicken-rice",
+          "reason": "SERVINGS_OUT_OF_RANGE"
+        },
+        {
+          "recipeId": "r-chicken-wraps",
+          "reason": "SERVINGS_OUT_OF_RANGE"
+        },
+        {
+          "recipeId": "r-salmon-quinoa",
+          "reason": "SERVINGS_OUT_OF_RANGE"
+        },
+        {
+          "recipeId": "r-tofu-stirfry",
+          "reason": "SERVINGS_OUT_OF_RANGE"
+        }
+      ]
+    },
+    {
+      "name": "soft ratings change the order but never the safety",
+      "people": ["anna", "bob"],
+      "overrides": {
+        "anna": {
+          "preferences": [
+            {
+              "name": "chickpeas",
+              "rating": 5
+            },
+            {
+              "name": "Broccoli",
+              "rating": 1
+            }
+          ]
+        }
+      },
+      "expectedIds": ["r-veg-curry", "r-pasta-pesto", "r-chicken-wraps"],
+      "expectedExcluded": []
+    },
+    {
+      "name": "only extra portions: dinners with an unverified composition are left out",
+      "people": [],
+      "extraPortions": 4,
+      "expectedIds": ["r-tofu-stirfry", "r-salmon-quinoa", "r-chicken-rice"],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-pasta-pesto",
+          "reason": "NEEDS_VERIFICATION"
+        }
+      ]
+    },
+    {
+      "name": "a person without a calorie goal makes every dinner unavailable",
+      "people": ["anna"],
+      "overrides": {
+        "anna": {
+          "dailyKcal": null
+        }
+      },
+      "expectedIds": [],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-beef-chili",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-chicken-rice",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-chicken-wraps",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-pasta-pesto",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-salmon-quinoa",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-tofu-stirfry",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-veg-curry",
+          "reason": "PORTION_UNAVAILABLE",
+          "personId": "anna"
+        }
+      ]
+    },
+    {
+      "name": "an unanswered allergy question blocks automatic planning for every dinner",
+      "people": ["anna"],
+      "overrides": {
+        "anna": {
+          "allergyStatus": "UNKNOWN"
+        }
+      },
+      "expectedIds": [],
+      "expectedExcluded": [
+        {
+          "recipeId": "r-beef-chili",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-chicken-rice",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-chicken-wraps",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-pasta-pesto",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-salmon-quinoa",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-tofu-stirfry",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        },
+        {
+          "recipeId": "r-veg-curry",
+          "reason": "NEEDS_VERIFICATION",
+          "personId": "anna"
+        }
+      ]
+    }
+  ]
+}
