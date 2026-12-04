@@ -1,8 +1,10 @@
+import { ALLERGEN_CODES, ALLERGY_STATUSES } from './constants.js'
 import { NutritionInputError } from './errors.js'
 import { normalizeName } from './normalize-name.js'
 import type {
   AllergenBadge,
   AllergenCode,
+  AllergenMetadata,
   CheckedIngredient,
   CheckReason,
   CheckVerdict,
@@ -11,6 +13,35 @@ import type {
 } from './types.js'
 
 const OTHER_ALLERGEN: AllergenCode = 'OTHER'
+
+function isAllergenCode(value: string) {
+  return ALLERGEN_CODES.some((code) => code === value)
+}
+
+function isAllergenCodeList(value: readonly string[]) {
+  return Array.isArray(value) && value.every(isAllergenCode)
+}
+
+function isReadableMetadata(metadata: AllergenMetadata) {
+  if (metadata.status === 'KNOWN') {
+    return (
+      isAllergenCodeList(metadata.allergens) &&
+      isAllergenCodeList(metadata.mayContain) &&
+      Array.isArray(metadata.otherAllergenLabels)
+    )
+  }
+  if (metadata.status === 'UNKNOWN') {
+    return (
+      Array.isArray(metadata.possibleAllergens) &&
+      metadata.possibleAllergens.every(({ code }) => isAllergenCode(code))
+    )
+  }
+  return false
+}
+
+export function isVerifiedComposition(metadata: AllergenMetadata) {
+  return isReadableMetadata(metadata) && metadata.status === 'KNOWN'
+}
 
 function namesOf({ names }: CheckedIngredient) {
   return new Set(names.map(normalizeName))
@@ -26,6 +57,10 @@ function buildBadge(ingredients: readonly CheckedIngredient[]): AllergenBadge {
   const possibleAllergens: AllergenCode[] = []
   const unverifiedIngredientIds: string[] = []
   for (const { id, allergenMetadata } of ingredients) {
+    if (!isReadableMetadata(allergenMetadata)) {
+      unverifiedIngredientIds.push(id)
+      continue
+    }
     if (allergenMetadata.status === 'UNKNOWN') {
       unverifiedIngredientIds.push(id)
       possibleAllergens.push(
@@ -50,8 +85,9 @@ function checkIngredient(
 ): CheckReason[] {
   const { id: ingredientId, allergenMetadata } = ingredient
   const names = namesOf(ingredient)
+  const isReadable = isReadableMetadata(allergenMetadata)
   const otherLabels = new Set(
-    allergenMetadata.status === 'KNOWN'
+    isReadable && allergenMetadata.status === 'KNOWN'
       ? allergenMetadata.otherAllergenLabels.map(normalizeName)
       : [],
   )
@@ -73,6 +109,11 @@ function checkIngredient(
     if (names.has(normalized) || otherLabels.has(normalized)) {
       reasons.push({ code: 'ALLERGEN_PRESENT', ingredientId, allergenCode })
     }
+  }
+
+  if (!isReadable) {
+    reasons.push({ code: 'INGREDIENT_COMPOSITION_UNVERIFIED', ingredientId })
+    return reasons
   }
 
   if (allergenMetadata.status === 'UNKNOWN') {
@@ -130,8 +171,17 @@ function checkAllergyAnswer({
   allergies,
 }: PersonRestrictions): CheckReason[] {
   if (allergyStatus === null) return [{ code: 'ALLERGY_STATUS_MISSING' }]
+  if (!ALLERGY_STATUSES.some((known) => known === allergyStatus)) {
+    return [{ code: 'ALLERGY_STATUS_UNKNOWN' }]
+  }
   if (allergyStatus === 'UNKNOWN') return [{ code: 'ALLERGY_STATUS_UNKNOWN' }]
-  if (allergyStatus === 'HAS_ALLERGIES' && allergies.length === 0) {
+  const hasUnreadableAllergy = allergies.some(
+    ({ allergenCode }) => !isAllergenCode(allergenCode),
+  )
+  if (
+    hasUnreadableAllergy ||
+    (allergyStatus === 'HAS_ALLERGIES' && allergies.length === 0)
+  ) {
     return [{ code: 'ALLERGY_DATA_INCONSISTENT' }]
   }
   return []
