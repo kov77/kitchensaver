@@ -53,6 +53,7 @@ export const NUTRITION_INPUT_ERROR_CODES = [
   'PARTICIPANTS_DUPLICATE',
   'MEAL_SHARES_INVALID',
   'PORTION_INPUT_INVALID',
+  'CANDIDATE_REQUEST_INVALID',
 ] as const
 
 export const MEAL_TYPES = ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'] as const
@@ -117,4 +118,41 @@ export const POSSIBLE_ALLERGEN_BASES = [
   'TYPICAL_FORMULATION',
   'INGREDIENT_NAME',
   'SIMILAR_PRODUCT',
+] as const
+
+export const CANDIDATE_LIMITS = {
+  maxCandidates: 3,
+  maxExtraPortions: 20,
+  maxDailyKcal: 20_000,
+  maxKcalPerServing: 10_000,
+} as const
+
+export const CANDIDATE_RATING_POINTS: ReadonlyMap<number, number> = new Map([
+  [1, -2],
+  [2, -1],
+  [3, 0],
+  [4, 1],
+  [5, 2],
+])
+
+export const CANDIDATE_SCORING = {
+  deviationPointsPerRatio: 10,
+  minutesPerPoint: 60,
+  rankPrecision: 1e9,
+} as const
+
+export const CANDIDATE_EXCLUSION_REASONS = [
+  'RECIPE_INVALID',
+  'TOO_SLOW',
+  'BLOCKED_BY_RESTRICTION',
+  'NEEDS_VERIFICATION',
+  'PORTION_UNAVAILABLE',
+  'SERVINGS_OUT_OF_RANGE',
+  'FINAL_CHECK_FAILED',
+] as const
+
+export const CANDIDATE_WARNING_CODES = [
+  'PORTION_BOUNDED',
+  'NO_RESTRICTIONS_CHECKED',
+  'EXTRA_PORTIONS_NOT_CHECKED',
 ] as const

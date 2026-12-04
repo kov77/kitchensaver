@@ -3,6 +3,8 @@ import type {
   ALLERGEN_EVIDENCES,
   ALLERGY_STATUSES,
   AMOUNT_UNITS,
+  CANDIDATE_EXCLUSION_REASONS,
+  CANDIDATE_WARNING_CODES,
   CHECK_REASON_CODES,
   CHECK_VERDICTS,
   FOOD_STATES,
@@ -147,3 +149,82 @@ export type PortionResult =
       bound: PortionBound | null
     }
   | { status: 'UNAVAILABLE'; reason: PortionUnavailableReason }
+
+export type CandidateExclusionReason =
+  (typeof CANDIDATE_EXCLUSION_REASONS)[number]
+
+export type CandidateWarningCode = (typeof CANDIDATE_WARNING_CODES)[number]
+
+export interface CandidateRecipe {
+  id: string
+  version: number
+  mealType: MealType
+  varietyKey: string
+  totalMinutes: number
+  servings: number
+  servingsMin: number
+  servingsMax: number
+  kcalPerServing: number | null
+  ingredients: readonly CheckedIngredient[]
+}
+
+export interface FoodPreference {
+  name: string
+  rating: number
+}
+
+export interface CandidateParticipant {
+  personId: string
+  dailyKcal: number | null
+  restrictions: PersonRestrictions
+  preferences: readonly FoodPreference[]
+}
+
+export interface CandidateRequest {
+  mealType: MealType
+  participants: readonly CandidateParticipant[]
+  extraPortions: number
+  recipes: readonly CandidateRecipe[]
+  maxMinutes?: number | null
+  mealShares?: MealShares
+  limit?: number
+}
+
+export interface CandidatePortion {
+  personId: string
+  factor: number
+  kcal: number
+  targetKcal: number
+  deviationRatio: number
+  bound: PortionBound | null
+  check: PersonCheckResult
+}
+
+export interface CandidateWarning {
+  code: CandidateWarningCode
+  personId?: string
+}
+
+export interface MenuCandidate {
+  recipeId: string
+  recipeVersion: number
+  servingsNeeded: number
+  extraPortions: number
+  portions: CandidatePortion[]
+  preferenceScore: number
+  maxDeviationRatio: number
+  score: number
+  warnings: CandidateWarning[]
+}
+
+export interface CandidateExclusion {
+  recipeId: string
+  reason: CandidateExclusionReason
+  personId?: string
+}
+
+export interface CandidateResult {
+  candidates: MenuCandidate[]
+  excluded: CandidateExclusion[]
+  consideredCount: number
+}
