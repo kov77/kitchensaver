@@ -2,12 +2,15 @@ import type { ParseKeys } from 'i18next'
 
 import type {
   BudgetTier,
+  CandidateWarningCode,
   MealType,
   PantryMode,
   QuickMinutes,
 } from '@/api/types'
 
-import type { PlanModesDraft, PlanStep } from './types'
+import { ALLERGEN_LABEL_KEYS } from '@/core/constants'
+
+import type { FlowStep, PlanModesDraft } from './types'
 
 type PlanKey = ParseKeys<'plan'>
 
@@ -36,6 +39,7 @@ export const PLAN_STEP = {
   PEOPLE: 'people',
   WHEN: 'when',
   PRIORITIES: 'priorities',
+  OPTIONS: 'options',
 } as const
 
 export const PLAN_STEPS = [
@@ -44,11 +48,29 @@ export const PLAN_STEPS = [
   PLAN_STEP.PRIORITIES,
 ] as const
 
-export const PREVIOUS_STEP: Record<PlanStep, PlanStep> = {
+export const PREVIOUS_STEP: Record<FlowStep, FlowStep> = {
   [PLAN_STEP.PEOPLE]: PLAN_STEP.PEOPLE,
   [PLAN_STEP.WHEN]: PLAN_STEP.PEOPLE,
   [PLAN_STEP.PRIORITIES]: PLAN_STEP.WHEN,
+  [PLAN_STEP.OPTIONS]: PLAN_STEP.PRIORITIES,
 }
+
+export const SLOT_MEAL_PRIORITY: readonly MealType[] = [
+  'DINNER',
+  'LUNCH',
+  'BREAKFAST',
+  'SNACK',
+]
+
+export const CANDIDATE_WARNING_KEYS = {
+  PORTION_BOUNDED: 'warning-PORTION_BOUNDED',
+  NO_RESTRICTIONS_CHECKED: 'warning-NO_RESTRICTIONS_CHECKED',
+  EXTRA_PORTIONS_NOT_CHECKED: 'warning-EXTRA_PORTIONS_NOT_CHECKED',
+} as const satisfies Record<CandidateWarningCode, PlanKey>
+
+export const ALLERGEN_LABEL_KEY_BY_CODE = new Map(
+  Object.entries(ALLERGEN_LABEL_KEYS),
+)
 
 export const DEFAULT_MEAL_TYPES: readonly MealType[] = ['DINNER']
 

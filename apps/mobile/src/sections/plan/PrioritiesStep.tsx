@@ -23,9 +23,9 @@ import type { PlanModesDraft } from './types'
 type PrioritiesStepProps = {
   participantCount: number
   initialModes: PlanModesDraft
-  isSaving: boolean
+  isGenerating: boolean
   errorMessage: string | null
-  onSave: (modes: PlanModesDraft) => void
+  onGenerate: (modes: PlanModesDraft) => void
   onBack: (modes: PlanModesDraft) => void
 }
 
@@ -67,9 +67,9 @@ function SingleChoice<Value extends string | number>({
 export function PrioritiesStep({
   participantCount,
   initialModes,
-  isSaving,
+  isGenerating,
   errorMessage,
-  onSave,
+  onGenerate,
   onBack,
 }: PrioritiesStepProps) {
   const { t } = useTranslation('plan')
@@ -138,9 +138,9 @@ export function PrioritiesStep({
       )}
       {errorMessage ? <FormMessage message={errorMessage} /> : null}
       <Button
-        title={t('save-draft')}
-        isLoading={isSaving}
-        onPress={() => onSave(modes)}
+        title={t('generate-options')}
+        isLoading={isGenerating}
+        onPress={() => onGenerate(modes)}
       />
       <Button
         title={t('back')}

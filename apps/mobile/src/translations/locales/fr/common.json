@@ -62,5 +62,9 @@
   "errors-codes-GOAL_KCAL_BELOW_MINIMUM": "C’est en dessous des calories quotidiennes minimales acceptées par l’appli. Saisissez une quantité plus élevée.",
   "errors-codes-PERSON_IN_ACTIVE_PLANS": "Cette personne fait partie d’un plan non archivé, le profil ne peut donc pas être supprimé.",
   "errors-codes-PERSON_NOT_READY": "Cette personne n’est pas encore prête pour un plan. Complétez son profil et réessayez.",
-  "errors-codes-PERSON_ARCHIVED": "Cette personne est archivée et ne peut pas être ajoutée à un plan."
+  "errors-codes-PERSON_ARCHIVED": "Cette personne est archivée et ne peut pas être ajoutée à un plan.",
+  "errors-codes-PLAN_REVISION_CONFLICT": "Ce plan a été modifié ailleurs. Rechargez les options et réessayez.",
+  "errors-codes-PLAN_ARCHIVED": "Ce plan n’est plus disponible. Revenez en arrière et recommencez.",
+  "errors-codes-PLAN_CANDIDATE_NOT_AVAILABLE": "Ce repas n’est plus disponible. Rechargez les options et choisissez-en un autre.",
+  "errors-codes-PLAN_SLOT_NOT_IN_PLAN": "Ce jour ou ce repas ne fait pas partie de ce plan."
 }

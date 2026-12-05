@@ -94,6 +94,8 @@ export const READINESS_HINT_KEYS: Record<PlanReadinessReason, CommonKey> = {
 
 export const KCAL_WARNING_ERROR_CODE = 'GOAL_KCAL_OUT_OF_RANGE'
 
+export const PLAN_REVISION_CONFLICT_ERROR_CODE = 'PLAN_REVISION_CONFLICT'
+
 export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['ALLERGY_ALREADY_EXISTS', 'common:errors-codes-ALLERGY_ALREADY_EXISTS'],
   ['ALLERGIES_EXIST', 'common:errors-codes-ALLERGIES_EXIST'],
@@ -109,4 +111,11 @@ export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['PERSON_IN_ACTIVE_PLANS', 'common:errors-codes-PERSON_IN_ACTIVE_PLANS'],
   ['PERSON_NOT_READY', 'common:errors-codes-PERSON_NOT_READY'],
   ['PERSON_ARCHIVED', 'common:errors-codes-PERSON_ARCHIVED'],
+  ['PLAN_REVISION_CONFLICT', 'common:errors-codes-PLAN_REVISION_CONFLICT'],
+  ['PLAN_ARCHIVED', 'common:errors-codes-PLAN_ARCHIVED'],
+  [
+    'PLAN_CANDIDATE_NOT_AVAILABLE',
+    'common:errors-codes-PLAN_CANDIDATE_NOT_AVAILABLE',
+  ],
+  ['PLAN_SLOT_NOT_IN_PLAN', 'common:errors-codes-PLAN_SLOT_NOT_IN_PLAN'],
 ])

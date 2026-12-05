@@ -62,5 +62,9 @@
   "errors-codes-GOAL_KCAL_BELOW_MINIMUM": "This is below the lowest daily calories the app accepts. Enter a higher amount.",
   "errors-codes-PERSON_IN_ACTIVE_PLANS": "This person is in a plan that is not archived, so the profile cannot be deleted.",
   "errors-codes-PERSON_NOT_READY": "This person is not ready to plan yet. Finish their profile and try again.",
-  "errors-codes-PERSON_ARCHIVED": "This person is archived and cannot be added to a plan."
+  "errors-codes-PERSON_ARCHIVED": "This person is archived and cannot be added to a plan.",
+  "errors-codes-PLAN_REVISION_CONFLICT": "This plan was changed elsewhere. Reload the options and try again.",
+  "errors-codes-PLAN_ARCHIVED": "This plan is no longer available. Go back and start again.",
+  "errors-codes-PLAN_CANDIDATE_NOT_AVAILABLE": "This meal is no longer available. Reload the options and pick another.",
+  "errors-codes-PLAN_SLOT_NOT_IN_PLAN": "That day or meal is not part of this plan."
 }

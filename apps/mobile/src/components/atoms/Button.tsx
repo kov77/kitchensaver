@@ -12,6 +12,7 @@ type ButtonProps = {
   onPress: () => void
   variant?: ButtonVariant
   isLoading?: boolean
+  isDisabled?: boolean
 }
 
 const VARIANT_STYLES = {
@@ -38,20 +39,22 @@ export function Button({
   onPress,
   variant = 'primary',
   isLoading = false,
+  isDisabled = false,
 }: ButtonProps) {
   const variantStyles = VARIANT_STYLES[variant]
+  const isInactive = isLoading || isDisabled
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: isLoading, busy: isLoading }}
-      disabled={isLoading}
+      accessibilityState={{ disabled: isInactive, busy: isLoading }}
+      disabled={isInactive}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
         variantStyles.button,
-        (pressed || isLoading) && styles.inactive,
+        (pressed || isInactive) && styles.inactive,
       ]}
     >
       {isLoading ? (
