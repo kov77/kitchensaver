@@ -16,6 +16,10 @@ export function createPlansClient(
     get: (id: string) => send('get', `/${id}`),
     patch: (id: string, body: object) => send('patch', `/${id}`).send(body),
     archive: (id: string) => send('post', `/${id}/archive`),
+    candidates: (id: string, query = '') =>
+      send('get', `/${id}/candidates${query}`),
+    selectCandidate: (id: string, body: object) =>
+      send('post', `/${id}/select-candidate`).send(body),
   }
 }
 
