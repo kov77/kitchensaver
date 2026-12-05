@@ -1,6 +1,7 @@
 import {
   ApiRequestError,
   getErrorMessage,
+  isRevisionConflictError,
   isUnauthorizedError,
   shouldRetryRequest,
 } from './errors'
@@ -115,5 +116,21 @@ describe('shouldRetryRequest', () => {
 
   it('stops after the retry limit', () => {
     expect(shouldRetryRequest(2, new ApiRequestError(503))).toBe(false)
+  })
+})
+
+describe('isRevisionConflictError', () => {
+  it('is true only for a plan revision conflict', () => {
+    expect(
+      isRevisionConflictError(
+        new ApiRequestError(409, 'PLAN_REVISION_CONFLICT'),
+      ),
+    ).toBe(true)
+    expect(
+      isRevisionConflictError(new ApiRequestError(409, 'PLAN_ARCHIVED')),
+    ).toBe(false)
+    expect(isRevisionConflictError(new Error('PLAN_REVISION_CONFLICT'))).toBe(
+      false,
+    )
   })
 })

@@ -1,5 +1,9 @@
-import { PEOPLE_LIST_QUERY_KEY, PERSON_QUERY_KEY } from './constants'
-import type { PeopleStatus } from './types'
+import {
+  PEOPLE_LIST_QUERY_KEY,
+  PERSON_QUERY_KEY,
+  PLANS_QUERY_KEY,
+} from './constants'
+import type { PeopleStatus, PlanSlot } from './types'
 
 export function getPeopleListKey(status: PeopleStatus) {
   return [...PEOPLE_LIST_QUERY_KEY, status] as const
@@ -23,4 +27,12 @@ export function getPreferencesKey(personId: string) {
 
 export function getBodyParametersKey(personId: string) {
   return [...getPersonKey(personId), 'body-parameters'] as const
+}
+
+export function getPlanKey(planId: string) {
+  return [...PLANS_QUERY_KEY, planId] as const
+}
+
+export function getPlanCandidatesKey(planId: string, slot: PlanSlot) {
+  return [...getPlanKey(planId), 'candidates', slot] as const
 }

@@ -3,3 +3,4 @@ export const PEOPLE_QUERY_KEY = ['people'] as const
 export const PEOPLE_LIST_QUERY_KEY = [...PEOPLE_QUERY_KEY, 'list'] as const
 export const PERSON_QUERY_KEY = [...PEOPLE_QUERY_KEY, 'detail'] as const
 export const BODY_PARAMETERS_NOT_FOUND_CODE = 'BODY_PARAMETERS_NOT_FOUND'
+export const PLANS_QUERY_KEY = ['plans'] as const

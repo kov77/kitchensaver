@@ -45,3 +45,19 @@ export type QuickMinutes = NonNullable<PlanModes['maxCookingMinutes']>
 export type BudgetTier = NonNullable<PlanModes['budgetTier']>
 
 export type PantryMode = NonNullable<PlanModes['pantryMode']>
+
+export type PlanDetail = Schemas['PlanDetailDto']
+
+export type PlanCandidates = Schemas['PlanCandidatesDto']
+
+export type PlanCandidate = PlanCandidates['candidates'][number]
+
+export type CandidateExclusionReason =
+  PlanCandidates['excluded'][number]['reason']
+
+export type CandidateWarningCode = PlanCandidate['warnings'][number]['code']
+
+export type PlanSlot = Pick<PlanCandidates, 'mealDate' | 'mealType'>
+
+export type SelectCandidateBody =
+  paths['/api/v1/plans/{id}/select-candidate']['post']['requestBody']['content']['application/json']

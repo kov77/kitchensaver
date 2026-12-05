@@ -26,6 +26,20 @@ describe('Button', () => {
     })
   })
 
+  it('ignores presses and reports disabled when not enabled', async () => {
+    const onPress = jest.fn()
+    await render(<Button title="Save" isDisabled onPress={onPress} />)
+    const button = screen.getByRole('button', { name: 'Save' })
+
+    await userEvent.setup().press(button)
+
+    expect(onPress).not.toHaveBeenCalled()
+    expect(button.props.accessibilityState).toMatchObject({
+      busy: false,
+      disabled: true,
+    })
+  })
+
   it('hides the title while loading', async () => {
     await render(<Button title="Save" isLoading onPress={jest.fn()} />)
 

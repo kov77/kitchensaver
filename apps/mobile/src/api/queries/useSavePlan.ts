@@ -1,0 +1,22 @@
+import { useMutation } from '@tanstack/react-query'
+
+import { apiClient } from '../apiClient'
+import { unwrapResponse } from '../unwrapResponse'
+
+type SavePlanVariables = {
+  planId: string
+  revision: number
+}
+
+export function useSavePlan() {
+  return useMutation({
+    meta: { skipGlobalError: true },
+    mutationFn: async ({ planId, revision }: SavePlanVariables) =>
+      unwrapResponse(
+        await apiClient.PATCH('/api/v1/plans/{id}', {
+          params: { path: { id: planId } },
+          body: { revision, status: 'SAVED' },
+        }),
+      ),
+  })
+}

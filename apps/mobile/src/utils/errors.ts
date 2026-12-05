@@ -5,6 +5,7 @@ import {
   KCAL_WARNING_ERROR_CODE,
   MAX_REQUEST_RETRIES,
   NETWORK_ERROR_PATTERN,
+  PLAN_REVISION_CONFLICT_ERROR_CODE,
   RESPONSE_STATUS_CODE,
 } from '@/core/constants'
 
@@ -28,6 +29,13 @@ export function isUnauthorizedError(error: unknown) {
 export function isKcalWarningError(error: unknown): error is ApiRequestError {
   return (
     error instanceof ApiRequestError && error.code === KCAL_WARNING_ERROR_CODE
+  )
+}
+
+export function isRevisionConflictError(error: unknown) {
+  return (
+    error instanceof ApiRequestError &&
+    error.code === PLAN_REVISION_CONFLICT_ERROR_CODE
   )
 }
 
