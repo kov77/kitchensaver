@@ -5,6 +5,10 @@ import type {
   PlanStatus,
   PrismaClient,
 } from '../../src/generated/prisma/client.js'
+import {
+  createDraftVersionWithContent,
+  reviewRecipeVersion,
+} from './catalog.js'
 
 export const VALID_CONFIG = {
   schemaVersion: 1,
@@ -105,3 +109,22 @@ export async function moveTo(
     })
   }
 }
+
+export async function publishedRecipeVersion(
+  prisma: PrismaClient,
+  overrides: Partial<Prisma.RecipeVersionUncheckedCreateInput> = {},
+) {
+  const { version } = await createDraftVersionWithContent(prisma, overrides)
+  await reviewRecipeVersion(prisma, version.id)
+  return prisma.recipeVersion.update({
+    where: { id: version.id },
+    data: { status: 'PUBLISHED' },
+  })
+}
+
+export const MEAL_TOTALS = {
+  kcal: 500,
+  targetKcal: 540,
+  deviationRatio: -0.074,
+  bound: null,
+} satisfies Prisma.InputJsonObject
