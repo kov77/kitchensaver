@@ -1,11 +1,17 @@
 import { toIsoDate } from '@/utils/dates'
 
 import { DEFAULT_MODES } from './constants'
-import type { PlanDraft } from './types'
+import type { PlanCandidate } from '@/api/types'
+
+import type { DraftPlan, PlanDraft } from './types'
 import {
   buildCreatePlanBody,
+  collectAllergens,
   confirmKcalWarning,
+  countExcluded,
   createInitialFlowState,
+  describeAllergens,
+  getFirstSlot,
   getSelectedPersonIds,
   planFlowReducer,
 } from './utils'
@@ -71,6 +77,178 @@ describe('planFlowReducer', () => {
     expect(backFromWhen.draft.when.mealTypes).toEqual(['LUNCH'])
     expect(backFromPriorities.step).toBe('when')
     expect(backFromPriorities.draft.modes.variety).toBe(true)
+  })
+
+  it('opens the options with the created plan and keeps the draft', () => {
+    const plan: DraftPlan = {
+      id: 'plan-1',
+      revision: 1,
+      slot: { mealDate: '2026-12-03', mealType: 'DINNER' },
+    }
+
+    const state = planFlowReducer(
+      { ...initial, step: 'priorities' },
+      { type: 'planCreated', plan },
+    )
+
+    expect(state.step).toBe('options')
+    expect(state.plan).toEqual(plan)
+    expect(state.draft).toBe(initial.draft)
+  })
+
+  it('updates only the revision of the plan', () => {
+    const plan: DraftPlan = {
+      id: 'plan-1',
+      revision: 1,
+      slot: { mealDate: '2026-12-03', mealType: 'DINNER' },
+    }
+
+    const state = planFlowReducer(
+      { ...initial, step: 'options', plan },
+      { type: 'planRevised', revision: 4 },
+    )
+
+    expect(state.plan).toEqual({ ...plan, revision: 4 })
+    expect(state.step).toBe('options')
+  })
+
+  it('ignores a new revision when there is no plan', () => {
+    expect(planFlowReducer(initial, { type: 'planRevised', revision: 2 })).toBe(
+      initial,
+    )
+  })
+
+  it('closes the options back to the last step and forgets the plan', () => {
+    const plan: DraftPlan = {
+      id: 'plan-1',
+      revision: 1,
+      slot: { mealDate: '2026-12-03', mealType: 'DINNER' },
+    }
+
+    const state = planFlowReducer(
+      { ...initial, step: 'options', plan },
+      { type: 'optionsClosed' },
+    )
+
+    expect(state.step).toBe('priorities')
+    expect(state.plan).toBeNull()
+  })
+
+  it('steps back from the options to the priorities', () => {
+    expect(
+      planFlowReducer({ ...initial, step: 'options' }, { type: 'back' }).step,
+    ).toBe('priorities')
+  })
+})
+
+describe('getFirstSlot', () => {
+  it.each([
+    [['DINNER', 'LUNCH'], 'DINNER'],
+    [['SNACK', 'LUNCH'], 'LUNCH'],
+    [['SNACK', 'BREAKFAST'], 'BREAKFAST'],
+    [['SNACK'], 'SNACK'],
+  ] as const)('picks the meal for %j', (mealTypes, expected) => {
+    expect(
+      getFirstSlot({ periodStart: '2026-12-07', mealTypes: [...mealTypes] }),
+    ).toEqual({ mealDate: '2026-12-07', mealType: expected })
+  })
+
+  it('refuses a plan without a meal type', () => {
+    expect(() =>
+      getFirstSlot({ periodStart: '2026-12-07', mealTypes: [] }),
+    ).toThrow()
+  })
+})
+
+function candidateWithBadges(
+  badges: Partial<PlanCandidate['portions'][number]['badge']>[],
+): PlanCandidate {
+  return {
+    candidateId: 'c-1',
+    recipe: {
+      recipeVersionId: 'c-1',
+      slug: 'dish',
+      version: 1,
+      title: 'Dish',
+      cuisine: 'Any',
+      totalMinutes: 20,
+    },
+    servingsNeeded: badges.length,
+    extraPortions: 0,
+    warnings: [],
+    portions: badges.map((badge, index) => ({
+      personId: `p-${index}`,
+      name: `Person ${index}`,
+      factor: 1,
+      kcal: 500,
+      targetKcal: 500,
+      deviationRatio: 0,
+      bound: null,
+      verdict: 'NO_KNOWN_CONFLICT' as const,
+      badge: {
+        allergens: [],
+        mayContainAllergens: [],
+        possibleAllergens: [],
+        unverifiedIngredientIds: [],
+        ...badge,
+      },
+    })),
+  }
+}
+
+describe('collectAllergens', () => {
+  it('joins the badges of all portions without repeating a code', () => {
+    const result = collectAllergens(
+      candidateWithBadges([
+        { allergens: ['MILK', 'EGG'], mayContainAllergens: ['SOY'] },
+        { allergens: ['MILK'], possibleAllergens: ['WHEAT'] },
+      ]),
+    )
+
+    expect(result).toEqual({
+      contains: ['MILK', 'EGG'],
+      mayContain: ['SOY'],
+      possible: ['WHEAT'],
+      hasUnverified: false,
+    })
+  })
+
+  it('reports unverified ingredients of any portion', () => {
+    const result = collectAllergens(
+      candidateWithBadges([{}, { unverifiedIngredientIds: ['ingredient-1'] }]),
+    )
+
+    expect(result.hasUnverified).toBe(true)
+  })
+
+  it('has nothing to report for extra portions only', () => {
+    expect(collectAllergens(candidateWithBadges([]))).toEqual({
+      contains: [],
+      mayContain: [],
+      possible: [],
+      hasUnverified: false,
+    })
+  })
+})
+
+describe('describeAllergens', () => {
+  it('names known allergens and keeps an unknown code visible', () => {
+    expect(describeAllergens(['MILK', 'NEW_CODE'])).toBe('Milk, NEW_CODE')
+  })
+})
+
+describe('countExcluded', () => {
+  const candidates = {
+    mealDate: '2026-12-07',
+    mealType: 'DINNER' as const,
+    candidates: [],
+    consideredCount: 5,
+    excluded: [{ reason: 'TOO_SLOW' as const, count: 3 }],
+  }
+
+  it('counts one reason and gives zero for a missing one', () => {
+    expect(countExcluded(candidates, 'TOO_SLOW')).toBe(3)
+    expect(countExcluded(candidates, 'BLOCKED_BY_RESTRICTION')).toBe(0)
   })
 })
 
