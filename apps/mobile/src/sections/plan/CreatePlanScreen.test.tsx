@@ -770,4 +770,91 @@ describe('CreatePlanScreen options', () => {
     expect(archive).toHaveBeenCalledTimes(1)
     backSpy.mockRestore()
   })
+
+  it('ignores hardware Back while the meal is being saved', async () => {
+    const backSpy = jest.spyOn(BackHandler, 'addEventListener')
+    routePost({ [SELECT_PATH]: jest.fn(() => new Promise(() => undefined)) })
+    const user = await reachOptions()
+    await user.press(
+      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    const handler = backSpy.mock.calls.at(-1)?.[1]
+    let handled = false
+
+    await act(async () => {
+      handled = handler?.({ type: 'hardwareBackPress', timeStamp: 0 }) ?? false
+    })
+
+    expect(handled).toBe(true)
+    expect(getPlan).not.toHaveBeenCalled()
+    expect(postedPaths()).not.toContain(ARCHIVE_PATH)
+    backSpy.mockRestore()
+  })
+
+  it('goes back to the settings without a saved message when the plan was archived elsewhere', async () => {
+    const archive = jest.fn()
+    routePost({ [ARCHIVE_PATH]: archive })
+    getPlan.mockResolvedValue(
+      apiResult(200, { id: 'plan-1', revision: 4, status: 'ARCHIVED' }),
+    )
+    const user = await reachOptions()
+
+    await user.press(screen.getByRole('button', { name: 'Change settings' }))
+
+    expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
+    expect(archive).not.toHaveBeenCalled()
+    expect(showToast).not.toHaveBeenCalled()
+    expect(mockBack).not.toHaveBeenCalled()
+  })
+
+  it('goes back to the settings after a conflict when the reloaded plan is archived', async () => {
+    routePost({
+      [SELECT_PATH]: jest
+        .fn()
+        .mockResolvedValue(apiError(409, 'PLAN_REVISION_CONFLICT')),
+    })
+    getPlan.mockResolvedValue(
+      apiResult(200, { id: 'plan-1', revision: 5, status: 'ARCHIVED' }),
+    )
+    const user = await reachOptions()
+    await user.press(
+      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Reload options' }),
+    )
+
+    expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
+    expect(showToast).not.toHaveBeenCalled()
+  })
+
+  it('clears the leave error when saving starts', async () => {
+    routePost({
+      [ARCHIVE_PATH]: jest.fn().mockResolvedValue(apiError(500, 'INTERNAL')),
+      [SELECT_PATH]: jest
+        .fn()
+        .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 })),
+    })
+    getPlan.mockResolvedValue(
+      apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
+    )
+    jest
+      .mocked(apiClient.PATCH)
+      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 3 }))
+    const user = await reachOptions()
+    await user.press(screen.getByRole('button', { name: 'Change settings' }))
+    await screen.findByText('The server had a problem. Please try again.')
+
+    await user.press(
+      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    expect(
+      screen.queryByText('The server had a problem. Please try again.'),
+    ).toBeNull()
+  })
 })

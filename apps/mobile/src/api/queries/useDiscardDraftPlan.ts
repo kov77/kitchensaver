@@ -12,13 +12,13 @@ export function useDiscardDraftPlan() {
           params: { path: { id: planId } },
         }),
       )
-      if (status !== 'DRAFT') return { isDiscarded: false }
+      if (status !== 'DRAFT') return { status, isDiscarded: false }
       unwrapResponse(
         await apiClient.POST('/api/v1/plans/{id}/archive', {
           params: { path: { id: planId } },
         }),
       )
-      return { isDiscarded: true }
+      return { status, isDiscarded: true }
     },
   })
 }

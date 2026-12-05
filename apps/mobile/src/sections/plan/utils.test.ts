@@ -1,8 +1,7 @@
+import type { PlanCandidate } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
 import { DEFAULT_MODES } from './constants'
-import type { PlanCandidate } from '@/api/types'
-
 import type { DraftPlan, PlanDraft } from './types'
 import {
   buildCreatePlanBody,

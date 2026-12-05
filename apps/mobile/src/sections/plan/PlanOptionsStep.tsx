@@ -28,6 +28,7 @@ type PlanOptionsStepProps = {
   leaveError: unknown
   onRevised: (revision: number) => void
   onSaved: () => void
+  onActionStart: () => void
   onChangeSettings: () => void
 }
 
@@ -37,6 +38,7 @@ export function PlanOptionsStep({
   leaveError,
   onRevised,
   onSaved,
+  onActionStart,
   onChangeSettings,
 }: PlanOptionsStepProps) {
   const { t } = useTranslation('plan')
@@ -59,6 +61,7 @@ export function PlanOptionsStep({
 
   const save = () => {
     if (!selectedId) return
+    onActionStart()
     savePlan.reset()
     if (storedMeal?.candidateId === selectedId) {
       savePlan.mutate(
@@ -85,11 +88,16 @@ export function PlanOptionsStep({
     )
   }
 
-  const reload = () =>
+  const reload = () => {
+    onActionStart()
     reloadPlan.mutate(planId, {
       onSuccess: ({ revision: currentRevision, status }) => {
-        if (status !== 'DRAFT') {
+        if (status === 'SAVED' || status === 'ACTIVE') {
           onSaved()
+          return
+        }
+        if (status === 'ARCHIVED') {
+          onChangeSettings()
           return
         }
         onRevised(currentRevision)
@@ -100,6 +108,7 @@ export function PlanOptionsStep({
         void candidatesQuery.refetch()
       },
     })
+  }
 
   return (
     <>

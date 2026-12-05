@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
+import { PLAN_WRITE_MUTATION_KEY } from '../constants'
 import { unwrapResponse } from '../unwrapResponse'
 
 type SavePlanVariables = {
@@ -10,6 +11,7 @@ type SavePlanVariables = {
 
 export function useSavePlan() {
   return useMutation({
+    mutationKey: PLAN_WRITE_MUTATION_KEY,
     meta: { skipGlobalError: true },
     mutationFn: async ({ planId, revision }: SavePlanVariables) =>
       unwrapResponse(

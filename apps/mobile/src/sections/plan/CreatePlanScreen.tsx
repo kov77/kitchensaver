@@ -1,8 +1,10 @@
+import { useIsMutating } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { useCallback, useEffect, useReducer } from 'react'
 import { BackHandler } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
+import { PLAN_WRITE_MUTATION_KEY } from '@/api/constants'
 import { useCreatePlan } from '@/api/queries/useCreatePlan'
 import { useDiscardDraftPlan } from '@/api/queries/useDiscardDraftPlan'
 import type { CreatePlanBody } from '@/api/types'
@@ -42,6 +44,8 @@ export function CreatePlanScreen() {
   } = useCreatePlan()
   const discardDraft = useDiscardDraftPlan()
   const { mutate: discard, isPending: isArchiving } = discardDraft
+  const isSavingPlan =
+    useIsMutating({ mutationKey: PLAN_WRITE_MUTATION_KEY }) > 0
   const participantCount = getSelectedPersonIds(draft.participants).length
 
   const leave = useCallback(
@@ -49,14 +53,13 @@ export function CreatePlanScreen() {
     [router],
   )
 
-  const send = (body: CreatePlanBody) =>
+  const send = (body: CreatePlanBody) => {
+    const slot = getFirstSlot(body)
     createPlan(body, {
       onSuccess: ({ id, revision }) =>
-        dispatch({
-          type: 'planCreated',
-          plan: { id, revision, slot: getFirstSlot(body) },
-        }),
+        dispatch({ type: 'planCreated', plan: { id, revision, slot } }),
     })
+  }
 
   const finish = useCallback(() => {
     showToast({ message: t('saved') })
@@ -66,13 +69,15 @@ export function CreatePlanScreen() {
   const closeOptions = useCallback(() => {
     if (!plan) return
     discard(plan.id, {
-      onSuccess: ({ isDiscarded }) => {
-        if (!isDiscarded) {
+      onSuccess: ({ status, isDiscarded }) => {
+        if (status === 'SAVED' || status === 'ACTIVE') {
           finish()
           return
         }
-        resetAttempt()
-        dispatch({ type: 'optionsClosed' })
+        if (isDiscarded || status === 'ARCHIVED') {
+          resetAttempt()
+          dispatch({ type: 'optionsClosed' })
+        }
       },
     })
   }, [plan, discard, resetAttempt, finish])
@@ -83,7 +88,7 @@ export function CreatePlanScreen() {
     const subscription = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
-        if (isPending || isArchiving) return true
+        if (isPending || isArchiving || isSavingPlan) return true
         if (step === PLAN_STEP.OPTIONS) {
           closeOptions()
           return true
@@ -95,7 +100,7 @@ export function CreatePlanScreen() {
       },
     )
     return () => subscription.remove()
-  }, [step, isPending, isArchiving, resetAttempt, closeOptions])
+  }, [step, isPending, isArchiving, isSavingPlan, resetAttempt, closeOptions])
 
   return (
     <AppScreen>
@@ -141,6 +146,7 @@ export function CreatePlanScreen() {
           leaveError={discardDraft.error}
           onRevised={(revision) => dispatch({ type: 'planRevised', revision })}
           onSaved={finish}
+          onActionStart={discardDraft.reset}
           onChangeSettings={closeOptions}
         />
       ) : null}
