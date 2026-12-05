@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common'
 
 import type { Prisma } from '../generated/prisma/client.js'
+import { CatalogService } from '../catalog/catalog.service.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { PLAN_DETAIL_INCLUDE, PLAN_SUMMARY_SELECT } from './constants.js'
@@ -17,7 +18,11 @@ import {
   resolveKcalOverride,
 } from './plan-kcal.js'
 import { buildParticipantRows } from './plan-participants.js'
-import { toPlanDetail, toPlanSummary } from './plan-presenter.js'
+import {
+  type PlanDetailRow,
+  toPlanDetail,
+  toPlanSummary,
+} from './plan-presenter.js'
 import { goalSnapshotSchema } from './plan-snapshots.js'
 import type {
   CreatePlanRequest,
@@ -30,6 +35,7 @@ import {
   planNotFound,
   planRevisionConflict,
 } from './plans.errors.js'
+import { lockPlan, raiseRevision } from './plan-locks.js'
 import { encodeCursor, toDbDate } from './utils.js'
 
 const LIST_FILTERS = {
@@ -48,6 +54,7 @@ export class PlansService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly people: PeopleService,
+    private readonly catalog: CatalogService,
   ) {}
 
   async list(accountId: string, { status, limit, cursor }: ListPlansQuery) {
@@ -76,7 +83,7 @@ export class PlansService {
       include: PLAN_DETAIL_INCLUDE,
     })
     if (!plan) throw planNotFound()
-    return toPlanDetail(plan)
+    return this.present(plan)
   }
 
   async create(accountId: string, request: CreatePlanRequest) {
@@ -123,12 +130,12 @@ export class PlansService {
       })
       return this.findDetail(tx, accountId, id)
     })
-    return toPlanDetail(plan)
+    return this.present(plan)
   }
 
   async update(accountId: string, id: string, request: UpdatePlanRequest) {
     const plan = await this.people.withAccountLock(accountId, async (tx) => {
-      const current = await this.lockPlan(tx, accountId, id)
+      const current = await lockPlan(tx, accountId, id)
       if (current.status === 'ARCHIVED') throw planArchived()
       if (current.currentRevision !== request.revision) {
         throw planRevisionConflict(current.currentRevision)
@@ -193,6 +200,19 @@ export class PlansService {
         overrideChanges.length > 0
       if (!hasChange) return this.findDetail(tx, accountId, id)
 
+      const changesWhatMealsDependOn =
+        removeParticipantIds.length > 0 ||
+        newRows.length > 0 ||
+        overrideChanges.length > 0 ||
+        fields.periodStartDate !== undefined ||
+        fields.periodDays !== undefined ||
+        fields.extraPortions !== undefined ||
+        [...upcomingConfig.mealTypes].sort().join() !==
+          [...currentConfig.mealTypes].sort().join()
+      if (changesWhatMealsDependOn) {
+        await tx.planMeal.deleteMany({ where: { planId: id, accountId } })
+      }
+
       if (removeParticipantIds.length > 0) {
         await tx.planParticipant.deleteMany({
           where: {
@@ -213,24 +233,24 @@ export class PlansService {
           data: override,
         })
       }
-      await this.raiseRevision(tx, accountId, id, request.revision, fields)
+      await raiseRevision(tx, accountId, id, request.revision, fields)
       return this.findDetail(tx, accountId, id)
     })
-    return toPlanDetail(plan)
+    return this.present(plan)
   }
 
   async archive(accountId: string, id: string) {
     const plan = await this.people.withAccountLock(accountId, async (tx) => {
-      const current = await this.lockPlan(tx, accountId, id)
+      const current = await lockPlan(tx, accountId, id)
       if (current.status !== 'ARCHIVED') {
-        await this.raiseRevision(tx, accountId, id, current.currentRevision, {
+        await raiseRevision(tx, accountId, id, current.currentRevision, {
           status: 'ARCHIVED',
           archivedAt: new Date(),
         })
       }
       return this.findDetail(tx, accountId, id)
     })
-    return toPlanDetail(plan)
+    return this.present(plan)
   }
 
   private async buildRows(
@@ -274,41 +294,14 @@ export class PlansService {
     )
   }
 
-  private async lockPlan(
-    tx: Prisma.TransactionClient,
-    accountId: string,
-    id: string,
-  ) {
-    const locked = await tx.$queryRaw<{ id: string }[]>`
-      SELECT id FROM meal_plan
-      WHERE id = ${id}::uuid AND "accountId" = ${accountId}::uuid
-      FOR NO KEY UPDATE`
-    if (locked.length === 0) throw planNotFound()
-    return tx.mealPlan.findFirstOrThrow({
-      where: { id, accountId },
-      include: { participants: true },
-    })
+  async present(plan: PlanDetailRow) {
+    const recipes = await this.catalog.describeVersions(
+      plan.meals.map(({ recipeVersionId }) => recipeVersionId),
+    )
+    return toPlanDetail(plan, recipes)
   }
 
-  private async raiseRevision(
-    tx: Prisma.TransactionClient,
-    accountId: string,
-    id: string,
-    expectedRevision: number,
-    fields: Prisma.MealPlanUpdateManyMutationInput,
-  ) {
-    const { count } = await tx.mealPlan.updateMany({
-      where: { id, accountId, currentRevision: expectedRevision },
-      data: { ...fields, currentRevision: { increment: 1 } },
-    })
-    if (count === 0) throw planRevisionConflict(expectedRevision)
-  }
-
-  private findDetail(
-    tx: Prisma.TransactionClient,
-    accountId: string,
-    id: string,
-  ) {
+  findDetail(tx: Prisma.TransactionClient, accountId: string, id: string) {
     return tx.mealPlan.findFirstOrThrow({
       where: { id, accountId },
       include: PLAN_DETAIL_INCLUDE,

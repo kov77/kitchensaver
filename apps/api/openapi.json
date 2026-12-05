@@ -2354,6 +2354,170 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/candidates": {
+      "get": {
+        "operationId": "PlanCandidatesController_list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mealDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          },
+          {
+            "name": "mealType",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BREAKFAST",
+                "LUNCH",
+                "DINNER",
+                "SNACK"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanCandidatesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED or PLAN_SLOT_NOT_IN_PLAN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/plans/{id}/select-candidate": {
+      "post": {
+        "operationId": "PlanCandidatesController_select",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "mealDate": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "mealType": {
+                    "type": "string",
+                    "enum": [
+                      "BREAKFAST",
+                      "LUNCH",
+                      "DINNER",
+                      "SNACK"
+                    ]
+                  },
+                  "candidateId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "revision",
+                  "mealDate",
+                  "mealType",
+                  "candidateId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDetailDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "409": {
+            "description": "PLAN_REVISION_CONFLICT or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED, PLAN_SLOT_NOT_IN_PLAN or PLAN_CANDIDATE_NOT_AVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/people/onboarding": {
       "post": {
         "operationId": "OnboardingController_onboard",
@@ -3736,6 +3900,130 @@
           "effectiveTargets"
         ]
       },
+      "PlanMealRecipeDto": {
+        "type": "object",
+        "properties": {
+          "recipeVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string",
+            "description": "English title; translations come later"
+          },
+          "cuisine": {
+            "type": "string"
+          },
+          "totalMinutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "recipeVersionId",
+          "slug",
+          "version",
+          "title",
+          "cuisine",
+          "totalMinutes"
+        ]
+      },
+      "PlanMealPortionDto": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "factor": {
+            "type": "number",
+            "description": "Servings of the recipe, 0.5 to 2 on a step of 0.25"
+          },
+          "kcal": {
+            "type": "number"
+          },
+          "targetKcal": {
+            "type": "number"
+          },
+          "deviationRatio": {
+            "type": "number",
+            "description": "Signed, measured on the portion that is served"
+          },
+          "bound": {
+            "type": "string",
+            "enum": [
+              "MIN",
+              "MAX"
+            ],
+            "nullable": true
+          }
+        },
+        "required": [
+          "personId",
+          "factor",
+          "kcal",
+          "targetKcal",
+          "deviationRatio",
+          "bound"
+        ]
+      },
+      "PlanMealDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "ADJUSTED",
+              "REPLACED"
+            ]
+          },
+          "recipe": {
+            "$ref": "#/components/schemas/PlanMealRecipeDto"
+          },
+          "servingsNeeded": {
+            "type": "number",
+            "description": "Sum of the portions plus the extra portions"
+          },
+          "portions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanMealPortionDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "mealDate",
+          "mealType",
+          "status",
+          "recipe",
+          "servingsNeeded",
+          "portions"
+        ]
+      },
       "PlanDetailDto": {
         "type": "object",
         "properties": {
@@ -3809,6 +4097,12 @@
             "items": {
               "$ref": "#/components/schemas/PlanParticipantDto"
             }
+          },
+          "meals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanMealDto"
+            }
           }
         },
         "required": [
@@ -3826,7 +4120,8 @@
           "updatedAt",
           "mealTypes",
           "modes",
-          "participants"
+          "participants",
+          "meals"
         ]
       },
       "PlanSummaryDto": {
@@ -3916,6 +4211,223 @@
         "required": [
           "items",
           "nextCursor"
+        ]
+      },
+      "CandidateAllergenBadgeDto": {
+        "type": "object",
+        "properties": {
+          "allergens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mayContainAllergens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "possibleAllergens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unverifiedIngredientIds": {
+            "description": "Ingredients whose allergen data is not verified",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "allergens",
+          "mayContainAllergens",
+          "possibleAllergens",
+          "unverifiedIngredientIds"
+        ]
+      },
+      "CandidatePortionDto": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "factor": {
+            "type": "number",
+            "description": "Servings, 0.5 to 2 on a step of 0.25"
+          },
+          "kcal": {
+            "type": "number"
+          },
+          "targetKcal": {
+            "type": "number"
+          },
+          "deviationRatio": {
+            "type": "number",
+            "description": "Signed, measured on the portion that is served"
+          },
+          "bound": {
+            "type": "string",
+            "enum": [
+              "MIN",
+              "MAX"
+            ],
+            "nullable": true
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "BLOCKED",
+              "NEEDS_VERIFICATION",
+              "NO_KNOWN_CONFLICT"
+            ],
+            "description": "Always NO_KNOWN_CONFLICT for a candidate; it is not a guarantee of safety"
+          },
+          "badge": {
+            "$ref": "#/components/schemas/CandidateAllergenBadgeDto"
+          }
+        },
+        "required": [
+          "personId",
+          "name",
+          "factor",
+          "kcal",
+          "targetKcal",
+          "deviationRatio",
+          "bound",
+          "verdict",
+          "badge"
+        ]
+      },
+      "CandidateWarningDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "PORTION_BOUNDED",
+              "NO_RESTRICTIONS_CHECKED",
+              "EXTRA_PORTIONS_NOT_CHECKED"
+            ]
+          },
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "CandidateDto": {
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the published recipe version"
+          },
+          "recipe": {
+            "$ref": "#/components/schemas/PlanMealRecipeDto"
+          },
+          "servingsNeeded": {
+            "type": "number"
+          },
+          "extraPortions": {
+            "type": "number"
+          },
+          "portions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidatePortionDto"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateWarningDto"
+            }
+          }
+        },
+        "required": [
+          "candidateId",
+          "recipe",
+          "servingsNeeded",
+          "extraPortions",
+          "portions",
+          "warnings"
+        ]
+      },
+      "CandidateExclusionCountDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "RECIPE_INVALID",
+              "TOO_SLOW",
+              "BLOCKED_BY_RESTRICTION",
+              "NEEDS_VERIFICATION",
+              "PORTION_UNAVAILABLE",
+              "SERVINGS_OUT_OF_RANGE",
+              "FINAL_CHECK_FAILED"
+            ]
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reason",
+          "count"
+        ]
+      },
+      "PlanCandidatesDto": {
+        "type": "object",
+        "properties": {
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateDto"
+            }
+          },
+          "consideredCount": {
+            "type": "number",
+            "description": "Recipes of this meal type that were examined"
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateExclusionCountDto"
+            }
+          }
+        },
+        "required": [
+          "mealDate",
+          "mealType",
+          "candidates",
+          "consideredCount",
+          "excluded"
         ]
       },
       "OnboardingDto": {

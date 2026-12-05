@@ -31,10 +31,19 @@ export const ALLOWED_STATUS_MOVES: Record<PlanStatus, readonly PlanStatus[]> = {
   ARCHIVED: [],
 }
 
+export const PARTICIPANT_ORDER = [
+  { selectedAt: 'asc' },
+  { personId: 'asc' },
+] satisfies Prisma.PlanParticipantOrderByWithRelationInput[]
+
 export const PLAN_DETAIL_INCLUDE = {
   participants: {
     include: { person: { select: { name: true } } },
-    orderBy: [{ selectedAt: 'asc' }, { personId: 'asc' }],
+    orderBy: PARTICIPANT_ORDER,
+  },
+  meals: {
+    include: { portions: { orderBy: { personId: 'asc' } } },
+    orderBy: [{ mealDate: 'asc' }, { mealType: 'asc' }],
   },
 } satisfies Prisma.MealPlanInclude
 

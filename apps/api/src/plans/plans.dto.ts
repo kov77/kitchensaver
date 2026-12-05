@@ -8,6 +8,7 @@ import {
   AllergyStatus,
   GoalMode,
   GoalType,
+  PlanMealStatus,
   PlanStatus,
 } from '../generated/prisma/client.js'
 import {
@@ -232,9 +233,48 @@ export class PlanParticipantDto {
   effectiveTargets: PlanEffectiveTargetsDto
 }
 
+export class PlanMealRecipeDto {
+  @ApiProperty({ format: 'uuid' }) recipeVersionId: string
+  @ApiProperty() slug: string
+  @ApiProperty() version: number
+  @ApiProperty({ description: 'English title; translations come later' })
+  title: string
+  @ApiProperty() cuisine: string
+  @ApiProperty() totalMinutes: number
+}
+
+export class PlanMealPortionDto {
+  @ApiProperty({ format: 'uuid' }) personId: string
+  @ApiProperty({
+    description: 'Servings of the recipe, 0.5 to 2 on a step of 0.25',
+  })
+  factor: number
+  @ApiProperty() kcal: number
+  @ApiProperty() targetKcal: number
+  @ApiProperty({
+    description: 'Signed, measured on the portion that is served',
+  })
+  deviationRatio: number
+  @ApiProperty({ enum: ['MIN', 'MAX'], nullable: true, type: String })
+  bound: string | null
+}
+
+export class PlanMealDto {
+  @ApiProperty({ format: 'uuid' }) id: string
+  @ApiProperty({ format: 'date' }) mealDate: string
+  @ApiProperty({ enum: MEAL_TYPES }) mealType: string
+  @ApiProperty({ enum: PlanMealStatus }) status: PlanMealStatus
+  @ApiProperty({ type: PlanMealRecipeDto }) recipe: PlanMealRecipeDto
+  @ApiProperty({ description: 'Sum of the portions plus the extra portions' })
+  servingsNeeded: number
+  @ApiProperty({ type: PlanMealPortionDto, isArray: true })
+  portions: PlanMealPortionDto[]
+}
+
 export class PlanDetailDto extends PlanSummaryDto {
   @ApiProperty({ enum: MEAL_TYPES, isArray: true }) mealTypes: string[]
   @ApiProperty({ type: PlanModesDto }) modes: PlanModesDto
   @ApiProperty({ type: PlanParticipantDto, isArray: true })
   participants: PlanParticipantDto[]
+  @ApiProperty({ type: PlanMealDto, isArray: true }) meals: PlanMealDto[]
 }
