@@ -2,12 +2,15 @@ import type {
   BudgetTier,
   MealType,
   PantryMode,
+  PlanSlot,
   QuickMinutes,
 } from '@/api/types'
 
-import type { PLAN_DAYS, PLAN_STEPS } from './constants'
+import type { PLAN_DAYS, PLAN_STEP, PLAN_STEPS } from './constants'
 
 export type PlanStep = (typeof PLAN_STEPS)[number]
+
+export type FlowStep = PlanStep | typeof PLAN_STEP.OPTIONS
 
 export type PlanDays = (typeof PLAN_DAYS)[number]
 
@@ -38,11 +41,20 @@ export type PlanDraft = {
   modes: PlanModesDraft
 }
 
-export type PlanFlowState = { step: PlanStep; draft: PlanDraft }
+export type DraftPlan = { id: string; revision: number; slot: PlanSlot }
+
+export type PlanFlowState = {
+  step: FlowStep
+  draft: PlanDraft
+  plan: DraftPlan | null
+}
 
 export type PlanFlowAction =
   | { type: 'peopleSubmitted'; participants: ParticipantDrafts }
   | { type: 'whenSubmitted'; when: WhenDraft }
   | { type: 'whenBack'; when: WhenDraft }
   | { type: 'prioritiesBack'; modes: PlanModesDraft }
+  | { type: 'planCreated'; plan: DraftPlan }
+  | { type: 'planRevised'; revision: number }
+  | { type: 'optionsClosed' }
   | { type: 'back' }

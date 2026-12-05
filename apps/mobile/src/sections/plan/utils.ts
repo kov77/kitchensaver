@@ -1,13 +1,22 @@
-import type { CreatePlanBody } from '@/api/types'
+import i18next from 'i18next'
+
+import type {
+  CreatePlanBody,
+  PlanCandidate,
+  PlanCandidates,
+  PlanSlot,
+} from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 import { parseDecimal } from '@/utils/numbers'
 
 import {
+  ALLERGEN_LABEL_KEY_BY_CODE,
   DEFAULT_EXTRA_PORTIONS,
   DEFAULT_MEAL_TYPES,
   DEFAULT_MODES,
   PLAN_STEP,
   PREVIOUS_STEP,
+  SLOT_MEAL_PRIORITY,
 } from './constants'
 import type { WhenValues } from './schemas'
 import type {
@@ -32,30 +41,93 @@ export function createInitialFlowState(today = new Date()): PlanFlowState {
       },
       modes: DEFAULT_MODES,
     },
+    plan: null,
   }
 }
 
 export function planFlowReducer(
-  { step, draft }: PlanFlowState,
+  state: PlanFlowState,
   action: PlanFlowAction,
 ): PlanFlowState {
+  const { step, draft, plan } = state
   switch (action.type) {
     case 'peopleSubmitted':
       return {
+        ...state,
         step: PLAN_STEP.WHEN,
         draft: { ...draft, participants: action.participants },
       }
     case 'whenSubmitted':
       return {
+        ...state,
         step: PLAN_STEP.PRIORITIES,
         draft: { ...draft, when: action.when },
       }
     case 'whenBack':
-      return { step: PLAN_STEP.PEOPLE, draft: { ...draft, when: action.when } }
+      return {
+        ...state,
+        step: PLAN_STEP.PEOPLE,
+        draft: { ...draft, when: action.when },
+      }
     case 'prioritiesBack':
-      return { step: PLAN_STEP.WHEN, draft: { ...draft, modes: action.modes } }
+      return {
+        ...state,
+        step: PLAN_STEP.WHEN,
+        draft: { ...draft, modes: action.modes },
+      }
+    case 'planCreated':
+      return { ...state, step: PLAN_STEP.OPTIONS, plan: action.plan }
+    case 'planRevised':
+      return plan
+        ? { ...state, plan: { ...plan, revision: action.revision } }
+        : state
+    case 'optionsClosed':
+      return { ...state, step: PLAN_STEP.PRIORITIES, plan: null }
     case 'back':
-      return { step: PREVIOUS_STEP[step], draft }
+      return { ...state, step: PREVIOUS_STEP[step] }
+  }
+}
+
+export function getFirstSlot({
+  periodStart,
+  mealTypes,
+}: Pick<CreatePlanBody, 'periodStart' | 'mealTypes'>): PlanSlot {
+  const mealType = SLOT_MEAL_PRIORITY.find((type) => mealTypes.includes(type))
+  if (!mealType) throw new Error('A plan needs at least one meal type')
+  return { mealDate: periodStart, mealType }
+}
+
+export function countExcluded(
+  { excluded }: PlanCandidates,
+  reason: PlanCandidates['excluded'][number]['reason'],
+) {
+  return excluded.find((entry) => entry.reason === reason)?.count ?? 0
+}
+
+export function describeAllergens(codes: readonly string[]) {
+  return codes
+    .map((code) => {
+      const labelKey = ALLERGEN_LABEL_KEY_BY_CODE.get(code)
+      return labelKey ? i18next.t(labelKey) : code
+    })
+    .join(', ')
+}
+
+export function collectAllergens({ portions }: PlanCandidate) {
+  const badges = portions.map(({ badge }) => badge)
+  return {
+    contains: [...new Set(badges.flatMap(({ allergens }) => allergens))],
+    mayContain: [
+      ...new Set(
+        badges.flatMap(({ mayContainAllergens }) => mayContainAllergens),
+      ),
+    ],
+    possible: [
+      ...new Set(badges.flatMap(({ possibleAllergens }) => possibleAllergens)),
+    ],
+    hasUnverified: badges.some(
+      ({ unverifiedIngredientIds }) => unverifiedIngredientIds.length > 0,
+    ),
   }
 }
 

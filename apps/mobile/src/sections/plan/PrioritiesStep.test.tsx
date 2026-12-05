@@ -8,33 +8,33 @@ async function renderStep({
   initialModes = DEFAULT_MODES,
   errorMessage = null as string | null,
 } = {}) {
-  const onSave = jest.fn()
+  const onGenerate = jest.fn()
   const onBack = jest.fn()
   await render(
     <PrioritiesStep
       participantCount={participantCount}
       initialModes={initialModes}
-      isSaving={false}
+      isGenerating={false}
       errorMessage={errorMessage}
-      onSave={onSave}
+      onGenerate={onGenerate}
       onBack={onBack}
     />,
   )
-  return { onSave, onBack, user: userEvent.setup() }
+  return { onGenerate, onBack, user: userEvent.setup() }
 }
 
 describe('PrioritiesStep', () => {
   it('saves every mode off when nothing is chosen', async () => {
-    const { onSave, user } = await renderStep()
+    const { onGenerate, user } = await renderStep()
 
-    await user.press(screen.getByRole('button', { name: 'Save draft' }))
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
     expect(screen.getByText('Step 3 of 3')).toBeTruthy()
-    expect(onSave).toHaveBeenCalledWith(DEFAULT_MODES)
+    expect(onGenerate).toHaveBeenCalledWith(DEFAULT_MODES)
   })
 
   it('saves the chosen modes', async () => {
-    const { onSave, user } = await renderStep()
+    const { onGenerate, user } = await renderStep()
 
     await user.press(screen.getByRole('radio', { name: '30 min' }))
     await user.press(screen.getByRole('radio', { name: 'Medium' }))
@@ -42,9 +42,9 @@ describe('PrioritiesStep', () => {
     await user.press(screen.getByRole('checkbox', { name: 'Macro fit' }))
     await user.press(screen.getByRole('checkbox', { name: 'Variety' }))
     await user.press(screen.getByRole('checkbox', { name: 'Prep ahead' }))
-    await user.press(screen.getByRole('button', { name: 'Save draft' }))
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
-    expect(onSave).toHaveBeenCalledWith({
+    expect(onGenerate).toHaveBeenCalledWith({
       maxCookingMinutes: 30,
       budgetTier: 'MEDIUM',
       pantryMode: 'STRICT',
@@ -55,25 +55,25 @@ describe('PrioritiesStep', () => {
   })
 
   it('clears a single choice when it is pressed again', async () => {
-    const { onSave, user } = await renderStep()
+    const { onGenerate, user } = await renderStep()
 
     await user.press(screen.getByRole('radio', { name: '15 min' }))
     await user.press(screen.getByRole('radio', { name: '15 min' }))
-    await user.press(screen.getByRole('button', { name: 'Save draft' }))
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
-    expect(onSave).toHaveBeenCalledWith(
+    expect(onGenerate).toHaveBeenCalledWith(
       expect.objectContaining({ maxCookingMinutes: null }),
     )
   })
 
   it('switches between the options of one choice', async () => {
-    const { onSave, user } = await renderStep()
+    const { onGenerate, user } = await renderStep()
 
     await user.press(screen.getByRole('radio', { name: 'Strict' }))
     await user.press(screen.getByRole('radio', { name: 'Flexible' }))
-    await user.press(screen.getByRole('button', { name: 'Save draft' }))
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
-    expect(onSave).toHaveBeenCalledWith(
+    expect(onGenerate).toHaveBeenCalledWith(
       expect.objectContaining({ pantryMode: 'FLEXIBLE' }),
     )
   })
