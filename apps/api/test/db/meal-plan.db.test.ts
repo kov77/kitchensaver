@@ -2,91 +2,22 @@ import { randomUUID } from 'node:crypto'
 
 import { describe, expect, test } from 'vitest'
 
-import {
-  Prisma,
-  type PlanStatus,
-  type PrismaClient,
-} from '../../src/generated/prisma/client.js'
+import { Prisma, type PlanStatus } from '../../src/generated/prisma/client.js'
 import {
   createCatalogClient,
   isStillWaiting,
   openTransaction,
 } from '../support/catalog.js'
-
-const VALID_CONFIG = {
-  schemaVersion: 1,
-  mealTypes: ['DINNER'],
-  modes: { quickMinutes: 30 },
-} satisfies Prisma.InputJsonObject
-
-const GOAL_SNAPSHOT = {
-  dailyKcal: 2000,
-  proteinG: 120,
-  fatG: 70,
-  carbsG: 220,
-  revision: 3,
-} satisfies Prisma.InputJsonObject
-
-const RESTRICTIONS_SNAPSHOT = {
-  allergyStatus: 'HAS_ALLERGIES',
-  allergies: [{ code: 'PEANUT' }],
-  exclusions: [],
-} satisfies Prisma.InputJsonObject
-
-const PREFERENCES_SNAPSHOT = { items: [] } satisfies Prisma.InputJsonObject
-
-async function createAccount(prisma: PrismaClient) {
-  return prisma.account.create({
-    data: { externalAuthSubject: `test-${randomUUID()}` },
-  })
-}
-
-async function createPerson(prisma: PrismaClient, accountId: string) {
-  return prisma.personProfile.create({
-    data: {
-      accountId,
-      name: 'Test person',
-      dateOfBirth: new Date('1990-01-01'),
-    },
-  })
-}
-
-async function createPlan(
-  prisma: PrismaClient,
-  accountId: string,
-  overrides: Partial<Prisma.MealPlanUncheckedCreateInput> = {},
-) {
-  return prisma.mealPlan.create({
-    data: {
-      accountId,
-      periodStartDate: new Date('2026-12-05'),
-      periodDays: 3,
-      timezone: 'Europe/Berlin',
-      config: VALID_CONFIG,
-      ...overrides,
-    },
-  })
-}
-
-async function addParticipant(
-  prisma: PrismaClient,
-  planId: string,
-  personId: string,
-  accountId: string,
-  overrides: Partial<Prisma.PlanParticipantUncheckedCreateInput> = {},
-) {
-  return prisma.planParticipant.create({
-    data: {
-      planId,
-      personId,
-      accountId,
-      goalSnapshot: GOAL_SNAPSHOT,
-      restrictionsSnapshot: RESTRICTIONS_SNAPSHOT,
-      preferencesSnapshot: PREFERENCES_SNAPSHOT,
-      ...overrides,
-    },
-  })
-}
+import {
+  addParticipant,
+  createAccount,
+  createPerson,
+  createPlan,
+  GOAL_SNAPSHOT,
+  moveTo,
+  PREFERENCES_SNAPSHOT,
+  RESTRICTIONS_SNAPSHOT,
+} from '../support/plan-fixtures.js'
 
 async function world() {
   const prisma = createCatalogClient()
@@ -94,29 +25,6 @@ async function world() {
   const person = await createPerson(prisma, account.id)
   const plan = await createPlan(prisma, account.id)
   return { prisma, account, person, plan }
-}
-
-const PATH_TO: Record<PlanStatus, PlanStatus[]> = {
-  DRAFT: [],
-  SAVED: ['SAVED'],
-  ACTIVE: ['SAVED', 'ACTIVE'],
-  ARCHIVED: ['ARCHIVED'],
-}
-
-async function moveTo(
-  prisma: PrismaClient,
-  planId: string,
-  status: PlanStatus,
-) {
-  for (const step of PATH_TO[status]) {
-    await prisma.mealPlan.update({
-      where: { id: planId },
-      data: {
-        status: step,
-        archivedAt: step === 'ARCHIVED' ? new Date() : null,
-      },
-    })
-  }
 }
 
 describe('a meal plan', () => {

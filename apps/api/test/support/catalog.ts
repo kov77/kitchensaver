@@ -158,10 +158,13 @@ export function reviewRecipeVersion(prisma: PrismaClient, id: string) {
   })
 }
 
-export async function createDraftVersionWithContent(prisma: PrismaClient) {
+export async function createDraftVersionWithContent(
+  prisma: PrismaClient,
+  versionOverrides: Partial<Prisma.RecipeVersionUncheckedCreateInput> = {},
+) {
   const food = await createFoodItem(prisma)
   await reviewFood(prisma, food)
-  const version = await createRecipeVersion(prisma)
+  const version = await createRecipeVersion(prisma, versionOverrides)
   const component = await prisma.recipeComponent.create({
     data: { recipeVersionId: version.id, key: 'main', position: 0 },
   })
