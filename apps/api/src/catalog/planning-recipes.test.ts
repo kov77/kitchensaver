@@ -1,0 +1,244 @@
+import { describe, expect, test } from 'vitest'
+
+import {
+  type PlanningIngredientInput,
+  type PlanningRecipeInput,
+  toPlanningRecipe,
+  toRecipeSummary,
+} from './planning-recipes.js'
+
+function ingredientWith(
+  foodItem: Partial<PlanningIngredientInput['foodItem']> = {},
+  localId = 'ingredient-0',
+): PlanningIngredientInput {
+  return {
+    localId,
+    foodItem: {
+      allergenKnowledge: 'KNOWN',
+      allergenEvidence: 'INHERENT',
+      unknownReason: null,
+      allergens: [],
+      mayContain: [],
+      otherAllergenLabels: [],
+      possibleAllergens: [],
+      food: { aliases: [{ term: 'rice' }, { term: 'arroz' }] },
+      ...foodItem,
+    },
+  }
+}
+
+function recipeWith(
+  changes: Partial<PlanningRecipeInput> = {},
+): PlanningRecipeInput {
+  return {
+    id: 'version-1',
+    version: 3,
+    mealType: 'DINNER',
+    cuisine: 'Thai',
+    totalMinutes: 35,
+    servings: 2,
+    servingsMin: 1,
+    servingsMax: 6,
+    classification: { technique: 'STIR_FRY', structure: 'RICE_DISH' },
+    computed: {
+      nutrition: {
+        perServing: { kcal: 550, proteinG: 30, fatG: 15, carbsG: 60 },
+        missing: [],
+        energyCheck: null,
+      },
+    },
+    recipe: { slug: 'chicken-fried-rice' },
+    translations: [{ title: 'Chicken fried rice' }],
+    ingredients: [ingredientWith()],
+    ...changes,
+  }
+}
+
+describe('toPlanningRecipe', () => {
+  test('maps the recipe version to the input of the candidate search', () => {
+    const { recipe, title, slug, cuisine } = toPlanningRecipe(recipeWith())
+
+    expect(recipe).toEqual({
+      id: 'version-1',
+      version: 3,
+      mealType: 'DINNER',
+      varietyKey: 'STIR_FRY:RICE_DISH',
+      totalMinutes: 35,
+      servings: 2,
+      servingsMin: 1,
+      servingsMax: 6,
+      kcalPerServing: 550,
+      ingredients: [
+        {
+          id: 'ingredient-0',
+          names: ['rice', 'arroz'],
+          allergenMetadata: {
+            status: 'KNOWN',
+            evidence: 'INHERENT',
+            allergens: [],
+            mayContain: [],
+            otherAllergenLabels: [],
+          },
+        },
+      ],
+    })
+    expect([title, slug, cuisine]).toEqual([
+      'Chicken fried rice',
+      'chicken-fried-rice',
+      'Thai',
+    ])
+  })
+
+  test('keeps the allergens, may contain and free text labels of a known food', () => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({
+        ingredients: [
+          ingredientWith({
+            allergens: ['PEANUT'],
+            mayContain: ['MILK'],
+            otherAllergenLabels: ['kiwi'],
+          }),
+        ],
+      }),
+    )
+
+    expect(recipe.ingredients[0]?.allergenMetadata).toEqual({
+      status: 'KNOWN',
+      evidence: 'INHERENT',
+      allergens: ['PEANUT'],
+      mayContain: ['MILK'],
+      otherAllergenLabels: ['kiwi'],
+    })
+  })
+
+  test('keeps the possible allergens of a food with an unknown composition', () => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({
+        ingredients: [
+          ingredientWith({
+            allergenKnowledge: 'UNKNOWN',
+            allergenEvidence: null,
+            unknownReason: 'BRAND_DEPENDENT',
+            possibleAllergens: [{ code: 'MILK', basis: 'TYPICAL_FORMULATION' }],
+          }),
+        ],
+      }),
+    )
+
+    expect(recipe.ingredients[0]?.allergenMetadata).toEqual({
+      status: 'UNKNOWN',
+      reason: 'BRAND_DEPENDENT',
+      possibleAllergens: [{ code: 'MILK', basis: 'TYPICAL_FORMULATION' }],
+    })
+  })
+
+  test.each<[string, Partial<PlanningIngredientInput['foodItem']>]>([
+    [
+      'a known food without evidence',
+      { allergenKnowledge: 'KNOWN', allergenEvidence: null },
+    ],
+    [
+      'an unknown food without a reason',
+      {
+        allergenKnowledge: 'UNKNOWN',
+        allergenEvidence: null,
+        unknownReason: null,
+      },
+    ],
+    [
+      'possible allergens that cannot be read',
+      {
+        allergenKnowledge: 'UNKNOWN',
+        allergenEvidence: null,
+        unknownReason: 'DATA_GAP',
+        possibleAllergens: [{ code: 'nuts', basis: 'GUESS' }],
+      },
+    ],
+    [
+      'possible allergens that are not a list',
+      {
+        allergenKnowledge: 'UNKNOWN',
+        allergenEvidence: null,
+        unknownReason: 'DATA_GAP',
+        possibleAllergens: 'MILK',
+      },
+    ],
+  ])('treats %s as an unknown composition', (_name, foodItem) => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({ ingredients: [ingredientWith(foodItem)] }),
+    )
+
+    expect(recipe.ingredients[0]?.allergenMetadata).toEqual({
+      status: 'UNKNOWN',
+      reason: 'DATA_GAP',
+      possibleAllergens: [],
+    })
+  })
+
+  test('uses every name of the food, so a never include item can match any of them', () => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({
+        ingredients: [
+          ingredientWith({
+            food: { aliases: [{ term: 'cilantro' }, { term: 'coriander' }] },
+          }),
+        ],
+      }),
+    )
+
+    expect(recipe.ingredients[0]?.names).toEqual(['cilantro', 'coriander'])
+  })
+
+  test('gives a food without any name an empty list, so the search refuses the recipe', () => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({
+        ingredients: [ingredientWith({ food: { aliases: [] } })],
+      }),
+    )
+
+    expect(recipe.ingredients[0]?.names).toEqual([])
+  })
+
+  test.each([
+    ['no stored result', null],
+    ['a result without nutrition', { nutrition: null }],
+    ['an unreadable result', { nutrition: 'many' }],
+    ['an empty object', {}],
+  ])('has no energy for %s', (_name, computed) => {
+    expect(
+      toPlanningRecipe(recipeWith({ computed })).recipe.kcalPerServing,
+    ).toBe(null)
+  })
+
+  test.each([
+    ['no classification', null],
+    ['an unreadable classification', { technique: 5 }],
+    ['a classification without a structure', { technique: 'BAKE' }],
+  ])(
+    'falls back to the slug as the variety key for %s',
+    (_name, classification) => {
+      expect(
+        toPlanningRecipe(recipeWith({ classification })).recipe.varietyKey,
+      ).toBe('chicken-fried-rice')
+    },
+  )
+
+  test('falls back to the slug when there is no English title', () => {
+    expect(toPlanningRecipe(recipeWith({ translations: [] })).title).toBe(
+      'chicken-fried-rice',
+    )
+  })
+})
+
+describe('toRecipeSummary', () => {
+  test('shows the version, the title and the time of the recipe', () => {
+    expect(toRecipeSummary(toPlanningRecipe(recipeWith()))).toEqual({
+      recipeVersionId: 'version-1',
+      slug: 'chicken-fried-rice',
+      version: 3,
+      title: 'Chicken fried rice',
+      cuisine: 'Thai',
+      totalMinutes: 35,
+    })
+  })
+})

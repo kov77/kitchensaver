@@ -29,3 +29,20 @@ export function participantNotInPlan(personId: string) {
     { personId },
   )
 }
+
+export function slotOutsidePlan() {
+  return new ApiException(
+    422,
+    'PLAN_SLOT_NOT_IN_PLAN',
+    'The day or the meal type is not part of this plan',
+  )
+}
+
+export function candidateNotAvailable(reason?: string) {
+  return new ApiException(
+    422,
+    'PLAN_CANDIDATE_NOT_AVAILABLE',
+    'This recipe cannot be chosen for these people and this meal',
+    reason === undefined ? undefined : { reason },
+  )
+}

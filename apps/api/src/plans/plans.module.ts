@@ -1,12 +1,15 @@
 import { Module } from '@nestjs/common'
 
+import { CatalogModule } from '../catalog/catalog.module.js'
 import { PeopleModule } from '../people/people.module.js'
+import { PlanCandidatesController } from './plan-candidates.controller.js'
+import { PlanCandidatesService } from './plan-candidates.service.js'
 import { PlansController } from './plans.controller.js'
 import { PlansService } from './plans.service.js'
 
 @Module({
-  imports: [PeopleModule],
-  controllers: [PlansController],
-  providers: [PlansService],
+  imports: [CatalogModule, PeopleModule],
+  controllers: [PlansController, PlanCandidatesController],
+  providers: [PlansService, PlanCandidatesService],
 })
 export class PlansModule {}

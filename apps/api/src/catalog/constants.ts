@@ -1,3 +1,5 @@
+import type { Prisma } from '../generated/prisma/client.js'
+
 export const RECIPE_TECHNIQUES = [
   'NO_COOK',
   'SKILLET',
@@ -168,3 +170,22 @@ export const SAFETY_SOURCE = {
 } as const
 
 export const ESTIMATE_SOURCE_PREFIX = 'Estimate from a similar product'
+
+export const PLANNING_LANGUAGE = 'en'
+
+export const PLANNING_RECIPE_ARGS = {
+  include: {
+    recipe: { select: { slug: true } },
+    translations: { where: { language: PLANNING_LANGUAGE } },
+    ingredients: {
+      orderBy: { position: 'asc' },
+      include: {
+        foodItem: {
+          include: {
+            food: { include: { aliases: { select: { term: true } } } },
+          },
+        },
+      },
+    },
+  },
+} satisfies Prisma.RecipeVersionDefaultArgs

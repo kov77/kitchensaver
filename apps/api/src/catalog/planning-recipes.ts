@@ -1,0 +1,172 @@
+import {
+  ALLERGEN_CODES,
+  POSSIBLE_ALLERGEN_BASES,
+  type AllergenMetadata,
+  type CandidateRecipe,
+  type CheckedIngredient,
+} from '@kitchensaver/nutrition'
+import * as zod from 'zod'
+
+import type {
+  AllergenCode,
+  AllergenEvidence,
+  AllergenKnowledge,
+  MealType,
+  Prisma,
+  UnknownAllergenReason,
+} from '../generated/prisma/client.js'
+import { computedSchema } from './catalog-review.js'
+
+export interface RecipeSummary {
+  recipeVersionId: string
+  slug: string
+  version: number
+  title: string
+  cuisine: string
+  totalMinutes: number
+}
+
+export interface PlanningRecipe {
+  recipe: CandidateRecipe
+  slug: string
+  title: string
+  cuisine: string
+}
+
+const classificationSchema = zod.object({
+  technique: zod.string().min(1),
+  structure: zod.string().min(1),
+})
+
+const possibleAllergensSchema = zod.array(
+  zod.object({
+    code: zod.enum(ALLERGEN_CODES),
+    basis: zod.enum(POSSIBLE_ALLERGEN_BASES),
+  }),
+)
+
+export interface PlanningIngredientInput {
+  localId: string
+  foodItem: {
+    allergenKnowledge: AllergenKnowledge
+    allergenEvidence: AllergenEvidence | null
+    unknownReason: UnknownAllergenReason | null
+    allergens: AllergenCode[]
+    mayContain: AllergenCode[]
+    otherAllergenLabels: string[]
+    possibleAllergens: Prisma.JsonValue
+    food: { aliases: { term: string }[] }
+  }
+}
+
+export interface PlanningRecipeInput {
+  id: string
+  version: number
+  mealType: MealType
+  cuisine: string
+  totalMinutes: number
+  servings: number
+  servingsMin: number
+  servingsMax: number
+  classification: Prisma.JsonValue | null
+  computed: Prisma.JsonValue | null
+  recipe: { slug: string }
+  translations: { title: string }[]
+  ingredients: PlanningIngredientInput[]
+}
+
+type IngredientRow = PlanningIngredientInput
+
+const UNREADABLE_METADATA: AllergenMetadata = {
+  status: 'UNKNOWN',
+  reason: 'DATA_GAP',
+  possibleAllergens: [],
+}
+
+function allergenMetadataOf({ foodItem }: IngredientRow): AllergenMetadata {
+  const {
+    allergenKnowledge,
+    allergenEvidence,
+    unknownReason,
+    allergens,
+    mayContain,
+    otherAllergenLabels,
+    possibleAllergens,
+  } = foodItem
+  if (allergenKnowledge === 'KNOWN') {
+    if (allergenEvidence === null) return UNREADABLE_METADATA
+    return {
+      status: 'KNOWN',
+      evidence: allergenEvidence,
+      allergens,
+      mayContain,
+      otherAllergenLabels,
+    }
+  }
+  const possible = possibleAllergensSchema.safeParse(possibleAllergens)
+  if (unknownReason === null || !possible.success) return UNREADABLE_METADATA
+  return {
+    status: 'UNKNOWN',
+    reason: unknownReason,
+    possibleAllergens: possible.data,
+  }
+}
+
+function toCheckedIngredient(row: IngredientRow): CheckedIngredient {
+  return {
+    id: row.localId,
+    names: row.foodItem.food.aliases.map(({ term }) => term),
+    allergenMetadata: allergenMetadataOf(row),
+  }
+}
+
+function varietyKeyOf(classification: unknown, slug: string) {
+  const parsed = classificationSchema.safeParse(classification)
+  return parsed.success
+    ? `${parsed.data.technique}:${parsed.data.structure}`
+    : slug
+}
+
+function kcalPerServingOf(computed: unknown) {
+  const parsed = computedSchema.safeParse(computed)
+  return parsed.success
+    ? (parsed.data.nutrition?.perServing.kcal ?? null)
+    : null
+}
+
+export function toPlanningRecipe(row: PlanningRecipeInput): PlanningRecipe {
+  const { slug } = row.recipe
+  return {
+    slug,
+    title: row.translations[0]?.title ?? slug,
+    cuisine: row.cuisine,
+    recipe: {
+      id: row.id,
+      version: row.version,
+      mealType: row.mealType,
+      varietyKey: varietyKeyOf(row.classification, slug),
+      totalMinutes: row.totalMinutes,
+      servings: row.servings,
+      servingsMin: row.servingsMin,
+      servingsMax: row.servingsMax,
+      kcalPerServing: kcalPerServingOf(row.computed),
+      ingredients: row.ingredients.map(toCheckedIngredient),
+    },
+  }
+}
+
+export function toRecipeSummary({
+  recipe,
+  slug,
+  title,
+  cuisine,
+}: PlanningRecipe): RecipeSummary {
+  return {
+    recipeVersionId: recipe.id,
+    slug,
+    version: recipe.version,
+    title,
+    cuisine,
+    totalMinutes: recipe.totalMinutes,
+  }
+}

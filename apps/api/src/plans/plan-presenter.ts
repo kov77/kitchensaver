@@ -1,5 +1,7 @@
 import type { Prisma } from '../generated/prisma/client.js'
+import type { RecipeSummary } from '../catalog/planning-recipes.js'
 import type { PLAN_DETAIL_INCLUDE, PLAN_SUMMARY_SELECT } from './constants.js'
+import { mealTotalsSchema } from './plan-meals.js'
 import { storedPlanConfigSchema } from './plan-config.js'
 import { effectiveTargets } from './plan-kcal.js'
 import {
@@ -9,6 +11,7 @@ import {
 } from './plan-snapshots.js'
 import type {
   PlanDetailDto,
+  PlanMealDto,
   PlanParticipantDto,
   PlanSummaryDto,
 } from './plans.dto.js'
@@ -18,11 +21,13 @@ type PlanSummaryRow = Prisma.MealPlanGetPayload<{
   select: typeof PLAN_SUMMARY_SELECT
 }>
 
-type PlanDetailRow = Prisma.MealPlanGetPayload<{
+export type PlanDetailRow = Prisma.MealPlanGetPayload<{
   include: typeof PLAN_DETAIL_INCLUDE
 }>
 
 type ParticipantRow = PlanDetailRow['participants'][number]
+
+type MealRow = PlanDetailRow['meals'][number]
 
 function summaryFields(
   {
@@ -88,16 +93,41 @@ function toParticipant({
   }
 }
 
-export function toPlanDetail({
-  participants,
-  config,
-  ...plan
-}: PlanDetailRow): PlanDetailDto {
+function toMeal(
+  { id, mealDate, mealType, status, recipeVersionId, portions }: MealRow,
+  recipes: ReadonlyMap<string, RecipeSummary>,
+  extraPortions: number,
+): PlanMealDto {
+  const recipe = recipes.get(recipeVersionId)
+  if (!recipe)
+    throw new Error('A plan meal points to an unknown recipe version')
+  const rows = portions.map(({ personId, factor, nutritionTotals }) => ({
+    personId,
+    factor: factor.toNumber(),
+    ...mealTotalsSchema.parse(nutritionTotals),
+  }))
+  return {
+    id,
+    mealDate: toIsoDate(mealDate),
+    mealType,
+    status,
+    recipe,
+    servingsNeeded:
+      rows.reduce((total, { factor }) => total + factor, 0) + extraPortions,
+    portions: rows,
+  }
+}
+
+export function toPlanDetail(
+  { participants, meals, config, ...plan }: PlanDetailRow,
+  recipes: ReadonlyMap<string, RecipeSummary>,
+): PlanDetailDto {
   const { mealTypes, modes } = storedPlanConfigSchema.parse(config)
   return {
     ...summaryFields(plan, participants.length),
     mealTypes,
     modes,
     participants: participants.map(toParticipant),
+    meals: meals.map((meal) => toMeal(meal, recipes, plan.extraPortions)),
   }
 }

@@ -1,0 +1,172 @@
+import { randomUUID } from 'node:crypto'
+
+import { normalizeName } from '@kitchensaver/nutrition'
+import { onTestFinished } from 'vitest'
+
+import type {
+  AllergenCode,
+  MealType,
+  PrismaClient,
+} from '../../src/generated/prisma/client.js'
+import {
+  CLASSIFICATION_SCHEMA_VERSION,
+  RECIPE_STRUCTURES,
+} from '../../src/catalog/constants.js'
+import { createFoodItem, createRecipeVersion, reviewFood } from './catalog.js'
+
+export interface IngredientSpec {
+  name: string
+  allergens?: AllergenCode[]
+  mayContain?: AllergenCode[]
+  possibleAllergens?: AllergenCode[]
+}
+
+export interface PlanningRecipeSpec {
+  title?: string
+  mealType?: MealType
+  kcalPerServing?: number | null
+  totalMinutes?: number
+  servings?: { base: number; min: number; max: number }
+  technique?: string
+  structure?: string
+  ingredients: IngredientSpec[]
+}
+
+let recipeCounter = 0
+
+function nextStructure() {
+  const structure = RECIPE_STRUCTURES[recipeCounter % RECIPE_STRUCTURES.length]
+  recipeCounter += 1
+  return structure ?? 'PLATE'
+}
+
+function computedFor(kcalPerServing: number | null) {
+  return {
+    nutrition:
+      kcalPerServing === null
+        ? null
+        : {
+            perServing: {
+              kcal: kcalPerServing,
+              proteinG: 30,
+              fatG: 15,
+              carbsG: 50,
+            },
+            missing: [],
+            energyCheck: null,
+          },
+  }
+}
+
+async function createIngredientFood(
+  prisma: PrismaClient,
+  { name, allergens = [], mayContain = [], possibleAllergens }: IngredientSpec,
+) {
+  const food = await createFoodItem(
+    prisma,
+    possibleAllergens
+      ? {
+          allergenKnowledge: 'UNKNOWN',
+          allergenEvidence: null,
+          unknownReason: 'BRAND_DEPENDENT',
+          possibleAllergens: possibleAllergens.map((code) => ({
+            code,
+            basis: 'TYPICAL_FORMULATION',
+          })),
+        }
+      : { allergens, mayContain },
+  )
+  await prisma.foodAlias.create({
+    data: {
+      foodKey: food.foodKey,
+      language: 'en',
+      term: name,
+      normalizedKey: normalizeName(name),
+    },
+  })
+  await reviewFood(prisma, food)
+  return food
+}
+
+export async function publishPlanningRecipe(
+  prisma: PrismaClient,
+  {
+    title = `Dish ${randomUUID()}`,
+    mealType = 'DINNER',
+    kcalPerServing = 500,
+    totalMinutes = 30,
+    servings = { base: 2, min: 1, max: 6 },
+    technique = 'SIMMER',
+    structure = nextStructure(),
+    ingredients,
+  }: PlanningRecipeSpec,
+) {
+  const version = await createRecipeVersion(prisma, {
+    mealType,
+    totalMinutes,
+    activeMinutes: totalMinutes,
+    unattendedMinutes: 0,
+    servings: servings.base,
+    servingsMin: servings.min,
+    servingsMax: servings.max,
+  })
+  const component = await prisma.recipeComponent.create({
+    data: { recipeVersionId: version.id, key: 'main', position: 0 },
+  })
+  for (const [position, spec] of ingredients.entries()) {
+    const food = await createIngredientFood(prisma, spec)
+    await prisma.recipeIngredient.create({
+      data: {
+        recipeVersionId: version.id,
+        localId: `ingredient-${position}`,
+        position,
+        foodKey: food.foodKey,
+        foodRevision: food.revision,
+        grams: 100,
+        form: 'RAW',
+        role: position === 0 ? 'MAIN' : 'SIDE',
+        componentId: component.id,
+      },
+    })
+  }
+  await prisma.recipeTranslation.create({
+    data: {
+      recipeVersionId: version.id,
+      language: 'en',
+      title,
+      summary: 'A test dish',
+    },
+  })
+  await prisma.recipeVersion.update({
+    where: { id: version.id },
+    data: {
+      status: 'REVIEWED',
+      reviewedBy: 'tester',
+      reviewedAt: new Date(),
+      computed: computedFor(kcalPerServing),
+      inputHash: 'hash',
+      classification: {
+        schemaVersion: CLASSIFICATION_SCHEMA_VERSION,
+        technique,
+        structure,
+        flavorBase: 'test',
+        culinaryFamily: `family-${recipeCounter}`,
+      },
+    },
+  })
+  const published = await prisma.recipeVersion.update({
+    where: { id: version.id },
+    data: { status: 'PUBLISHED' },
+  })
+  onTestFinished(async () => {
+    await prisma.recipeVersion.update({
+      where: { id: published.id },
+      data: {
+        status: 'RETIRED',
+        retiredAt: new Date(),
+        retiredReason: 'SUPERSEDED',
+      },
+    })
+  })
+  return { id: published.id, title }
+}
