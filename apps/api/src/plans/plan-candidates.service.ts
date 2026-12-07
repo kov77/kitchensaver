@@ -31,7 +31,7 @@ import {
   planNotFound,
   planRevisionConflict,
 } from './plans.errors.js'
-import { toDbDate } from './utils.js'
+import { toDbDate } from '../common/dates.js'
 
 type PlanWithParticipants = MealPlan & { participants: StoredParticipant[] }
 

@@ -15,7 +15,7 @@ import type {
   PlanParticipantDto,
   PlanSummaryDto,
 } from './plans.dto.js'
-import { toIsoDate } from './utils.js'
+import { toIsoDate } from '../common/dates.js'
 
 type PlanSummaryRow = Prisma.MealPlanGetPayload<{
   select: typeof PLAN_SUMMARY_SELECT

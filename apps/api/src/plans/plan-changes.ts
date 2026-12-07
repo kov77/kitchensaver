@@ -8,7 +8,7 @@ import { ALLOWED_STATUS_MOVES, MAX_PLAN_PARTICIPANTS } from './constants.js'
 import { buildStoredConfig, type StoredPlanConfig } from './plan-config.js'
 import { participantNotInPlan } from './plans.errors.js'
 import type { UpdatePlanRequest } from './plans.dto.js'
-import { toDbDate } from './utils.js'
+import { toDbDate } from '../common/dates.js'
 
 export function assertStatusMove(from: PlanStatus, to: PlanStatus) {
   if (from === to || ALLOWED_STATUS_MOVES[from].includes(to)) return
