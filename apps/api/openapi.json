@@ -2518,6 +2518,58 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/meals/{mealId}": {
+      "get": {
+        "operationId": "PlanMealsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mealId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanMealDetailDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND or PLAN_MEAL_NOT_FOUND"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/favorites": {
       "get": {
         "operationId": "FavoritesController_list",
@@ -4716,6 +4768,603 @@
           "candidates",
           "consideredCount",
           "excluded"
+        ]
+      },
+      "MealRecipeDetailDto": {
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recipeVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "REVIEWED",
+              "PUBLISHED",
+              "RETIRED"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "cuisine": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "number"
+          },
+          "servings": {
+            "type": "number",
+            "description": "Servings of the recipe as written"
+          },
+          "activeMinutes": {
+            "type": "number"
+          },
+          "unattendedMinutes": {
+            "type": "number"
+          },
+          "totalMinutes": {
+            "type": "number"
+          },
+          "isVegetarian": {
+            "type": "boolean"
+          },
+          "isVegan": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recipeId",
+          "recipeVersionId",
+          "slug",
+          "version",
+          "status",
+          "title",
+          "summary",
+          "cuisine",
+          "difficulty",
+          "servings",
+          "activeMinutes",
+          "unattendedMinutes",
+          "totalMinutes",
+          "isVegetarian",
+          "isVegan"
+        ]
+      },
+      "PlanMealCheckDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "CHECKED",
+              "NOT_CHECKED"
+            ],
+            "description": "NOT_CHECKED when the plan is archived or the profile of the person cannot be read"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "BLOCKED",
+              "NEEDS_VERIFICATION",
+              "NO_KNOWN_CONFLICT"
+            ],
+            "nullable": true,
+            "description": "NO_KNOWN_CONFLICT is not a guarantee of safety"
+          },
+          "badge": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CandidateAllergenBadgeDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "verdict",
+          "badge"
+        ]
+      },
+      "PlanMealDetailPortionDto": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "factor": {
+            "type": "number"
+          },
+          "kcal": {
+            "type": "number"
+          },
+          "targetKcal": {
+            "type": "number"
+          },
+          "deviationRatio": {
+            "type": "number"
+          },
+          "bound": {
+            "type": "string",
+            "enum": [
+              "MIN",
+              "MAX"
+            ],
+            "nullable": true
+          },
+          "proteinG": {
+            "type": "number",
+            "nullable": true
+          },
+          "fatG": {
+            "type": "number",
+            "nullable": true
+          },
+          "carbsG": {
+            "type": "number",
+            "nullable": true
+          },
+          "check": {
+            "$ref": "#/components/schemas/PlanMealCheckDto"
+          }
+        },
+        "required": [
+          "personId",
+          "name",
+          "factor",
+          "kcal",
+          "targetKcal",
+          "deviationRatio",
+          "bound",
+          "proteinG",
+          "fatG",
+          "carbsG",
+          "check"
+        ]
+      },
+      "MealIngredientSourceDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "USDA_FDC",
+              "LABEL",
+              "DERIVED"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "retrievedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "isEstimate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "description",
+          "retrievedOn",
+          "url",
+          "isEstimate"
+        ]
+      },
+      "MealIngredientSafetyDto": {
+        "type": "object",
+        "properties": {
+          "productClass": {
+            "type": "string"
+          },
+          "minInternalTempF": {
+            "type": "number"
+          },
+          "restMinutes": {
+            "type": "number"
+          },
+          "sourceName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productClass",
+          "minInternalTempF",
+          "restMinutes",
+          "sourceName"
+        ]
+      },
+      "MealIngredientDto": {
+        "type": "object",
+        "properties": {
+          "localId": {
+            "type": "string"
+          },
+          "foodKey": {
+            "type": "string"
+          },
+          "foodRevision": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "SIDE",
+              "SAUCE",
+              "SEASONING",
+              "FAT",
+              "GARNISH"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "form": {
+            "type": "string",
+            "description": "RAW, COOKED or READY as stored for the food"
+          },
+          "totalGrams": {
+            "type": "number",
+            "description": "Grams for the whole cooking, all servings"
+          },
+          "displayAmount": {
+            "type": "number",
+            "nullable": true
+          },
+          "displayUnit": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "$ref": "#/components/schemas/MealIngredientSourceDto"
+          },
+          "safety": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MealIngredientSafetyDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "localId",
+          "foodKey",
+          "foodRevision",
+          "name",
+          "role",
+          "required",
+          "form",
+          "totalGrams",
+          "displayAmount",
+          "displayUnit",
+          "source",
+          "safety"
+        ]
+      },
+      "MealStepDto": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "number"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "PREP",
+              "COOK",
+              "REST",
+              "SERVE"
+            ]
+          },
+          "attended": {
+            "type": "boolean"
+          },
+          "durationMinutes": {
+            "type": "number"
+          },
+          "text": {
+            "type": "string"
+          },
+          "ingredientIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "n",
+          "phase",
+          "attended",
+          "durationMinutes",
+          "text",
+          "ingredientIds"
+        ]
+      },
+      "PerServingNutritionDto": {
+        "type": "object",
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "nullable": true
+          },
+          "proteinG": {
+            "type": "number",
+            "nullable": true
+          },
+          "fatG": {
+            "type": "number",
+            "nullable": true
+          },
+          "carbsG": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "kcal",
+          "proteinG",
+          "fatG",
+          "carbsG"
+        ]
+      },
+      "NutritionProvenanceDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "RECIPE_COMPUTED",
+              "UNAVAILABLE"
+            ]
+          },
+          "missingValueCount": {
+            "type": "number",
+            "nullable": true
+          },
+          "energyDifferenceRatio": {
+            "type": "number",
+            "nullable": true
+          },
+          "estimatedIngredientIds": {
+            "description": "Ingredients whose food data is an estimate from a similar product",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "portionEngineVersion": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "method",
+          "missingValueCount",
+          "energyDifferenceRatio",
+          "estimatedIngredientIds",
+          "portionEngineVersion"
+        ]
+      },
+      "MealNutritionDto": {
+        "type": "object",
+        "properties": {
+          "perServing": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PerServingNutritionDto"
+              }
+            ]
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/NutritionProvenanceDto"
+          }
+        },
+        "required": [
+          "perServing",
+          "provenance"
+        ]
+      },
+      "PlanMealReviewReasonDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "BLOCKED_BY_RESTRICTION",
+              "NEEDS_VERIFICATION",
+              "PERSON_NOT_CHECKED",
+              "PLAN_ARCHIVED",
+              "RECIPE_NOT_PUBLISHED"
+            ]
+          },
+          "personId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "required": [
+          "code",
+          "personId"
+        ]
+      },
+      "PlanMealReviewDto": {
+        "type": "object",
+        "properties": {
+          "required": {
+            "type": "boolean",
+            "description": "True when the meal must not be cooked before the reasons are resolved"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanMealReviewReasonDto"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NO_RESTRICTIONS_CHECKED",
+                "EXTRA_PORTIONS_NOT_CHECKED"
+              ]
+            }
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the restrictions were read from the live profiles; null when they were not checked"
+          }
+        },
+        "required": [
+          "required",
+          "reasons",
+          "warnings",
+          "checkedAt"
+        ]
+      },
+      "PlanMealDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planStatus": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "SAVED",
+              "ACTIVE",
+              "ARCHIVED"
+            ]
+          },
+          "planRevision": {
+            "type": "number"
+          },
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "ADJUSTED",
+              "REPLACED"
+            ]
+          },
+          "recipe": {
+            "$ref": "#/components/schemas/MealRecipeDetailDto"
+          },
+          "servingsNeeded": {
+            "type": "number",
+            "description": "Sum of the portions plus the extra portions"
+          },
+          "extraPortions": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number",
+            "description": "servingsNeeded divided by the recipe servings"
+          },
+          "portions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanMealDetailPortionDto"
+            }
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MealIngredientDto"
+            }
+          },
+          "instructionsWithheld": {
+            "type": "boolean",
+            "description": "True when the steps are withheld because the recipe was retired for a safety defect"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MealStepDto"
+            }
+          },
+          "nutrition": {
+            "$ref": "#/components/schemas/MealNutritionDto"
+          },
+          "review": {
+            "$ref": "#/components/schemas/PlanMealReviewDto"
+          }
+        },
+        "required": [
+          "id",
+          "planId",
+          "planStatus",
+          "planRevision",
+          "mealDate",
+          "mealType",
+          "status",
+          "recipe",
+          "servingsNeeded",
+          "extraPortions",
+          "scale",
+          "portions",
+          "ingredients",
+          "instructionsWithheld",
+          "steps",
+          "nutrition",
+          "review"
         ]
       },
       "RecipeMarkDto": {

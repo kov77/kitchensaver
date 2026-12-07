@@ -46,3 +46,7 @@ export function candidateNotAvailable(reason?: string) {
     reason === undefined ? undefined : { reason },
   )
 }
+
+export function planMealNotFound() {
+  return new ApiException(404, 'PLAN_MEAL_NOT_FOUND', 'Meal not found')
+}
