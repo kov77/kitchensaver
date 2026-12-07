@@ -3,6 +3,8 @@ import auth from './locales/es/auth.json'
 import body from './locales/es/body.json'
 import common from './locales/es/common.json'
 import consent from './locales/es/consent.json'
+import cook from './locales/es/cook.json'
+import favorites from './locales/es/favorites.json'
 import food from './locales/es/food.json'
 import goal from './locales/es/goal.json'
 import onboarding from './locales/es/onboarding.json'
@@ -17,6 +19,8 @@ export const es = {
   body,
   auth,
   consent,
+  cook,
+  favorites,
   onboarding,
   food,
   goal,
