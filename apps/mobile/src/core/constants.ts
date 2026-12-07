@@ -66,6 +66,10 @@ export const ALLERGEN_LABEL_KEYS: Record<AllergenCode, CommonKey> = {
   OTHER: 'common:allergens-OTHER',
 }
 
+export const ALLERGEN_LABEL_KEY_BY_CODE = new Map(
+  Object.entries(ALLERGEN_LABEL_KEYS),
+)
+
 export const GOAL_TYPE_LABEL_KEYS: Record<GoalType, CommonKey> = {
   LOSE: 'common:goal-types-LOSE',
   MAINTAIN: 'common:goal-types-MAINTAIN',
@@ -118,4 +122,6 @@ export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
     'common:errors-codes-PLAN_CANDIDATE_NOT_AVAILABLE',
   ],
   ['PLAN_SLOT_NOT_IN_PLAN', 'common:errors-codes-PLAN_SLOT_NOT_IN_PLAN'],
+  ['PLAN_MEAL_NOT_FOUND', 'common:errors-codes-PLAN_MEAL_NOT_FOUND'],
+  ['RECIPE_NOT_FOUND', 'common:errors-codes-RECIPE_NOT_FOUND'],
 ])
