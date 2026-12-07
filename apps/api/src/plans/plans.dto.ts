@@ -3,6 +3,7 @@ import { ApiProperty } from '@nestjs/swagger'
 import * as zod from 'zod'
 
 import { nameSchema } from '../common/name.schema.js'
+import { pageQueryShape } from '../common/constants.js'
 import {
   AllergenCode,
   AllergyStatus,
@@ -13,10 +14,8 @@ import {
 } from '../generated/prisma/client.js'
 import {
   BUDGET_TIERS,
-  DEFAULT_PLAN_PAGE_SIZE,
   MAX_EXTRA_PORTIONS,
   MAX_PLAN_DAYS,
-  MAX_PLAN_PAGE_SIZE,
   MAX_PLAN_PARTICIPANTS,
   PANTRY_MODES,
   PLAN_LIST_FILTERS,
@@ -27,7 +26,6 @@ import {
   planModesSchema,
   timezoneSchema,
 } from './plan-config.js'
-import { decodeCursor } from './utils.js'
 
 const MAX_DAILY_KCAL = 10_000
 
@@ -104,21 +102,9 @@ export const updatePlanSchema = zod
     { message: 'Provide at least one field to change' },
   )
 
-const cursorSchema = zod
-  .string()
-  .max(64)
-  .transform(decodeCursor)
-  .pipe(zod.uuid())
-
 export const listPlansQuerySchema = zod.object({
   status: zod.enum(PLAN_LIST_FILTERS).default('open'),
-  limit: zod.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(MAX_PLAN_PAGE_SIZE)
-    .default(DEFAULT_PLAN_PAGE_SIZE),
-  cursor: cursorSchema.optional(),
+  ...pageQueryShape,
 })
 
 export type CreatePlanRequest = zod.infer<typeof createPlanSchema>
