@@ -2,7 +2,12 @@ import { Injectable } from '@nestjs/common'
 
 import type { MealType } from '../generated/prisma/client.js'
 import { PrismaService } from '../prisma/prisma.service.js'
-import { PLANNING_LANGUAGE, PLANNING_RECIPE_ARGS } from './constants.js'
+import {
+  MEAL_RECIPE_ARGS,
+  PLANNING_LANGUAGE,
+  PLANNING_RECIPE_ARGS,
+} from './constants.js'
+import { type MealRecipe, toMealRecipe } from './meal-recipe.js'
 import {
   type PlanningRecipe,
   type RecipeSummary,
@@ -36,6 +41,14 @@ export class CatalogService {
       ...PLANNING_RECIPE_ARGS,
     })
     return version ? toPlanningRecipe(version) : null
+  }
+
+  async findMealRecipe(recipeVersionId: string): Promise<MealRecipe | null> {
+    const version = await this.prisma.recipeVersion.findUnique({
+      where: { id: recipeVersionId },
+      ...MEAL_RECIPE_ARGS,
+    })
+    return version ? toMealRecipe(version) : null
   }
 
   async describeVersions(

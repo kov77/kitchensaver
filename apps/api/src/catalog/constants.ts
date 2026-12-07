@@ -189,3 +189,33 @@ export const PLANNING_RECIPE_ARGS = {
     },
   },
 } satisfies Prisma.RecipeVersionDefaultArgs
+
+export const MEAL_RECIPE_ARGS = {
+  include: {
+    recipe: { select: { id: true, slug: true } },
+    translations: { where: { language: PLANNING_LANGUAGE } },
+    ingredients: {
+      orderBy: { position: 'asc' },
+      include: {
+        safetyRules: true,
+        foodItem: {
+          include: {
+            food: {
+              include: {
+                aliases: {
+                  where: { language: PLANNING_LANGUAGE },
+                  orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+                  select: { term: true },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    steps: {
+      orderBy: { n: 'asc' },
+      include: { translations: { where: { language: PLANNING_LANGUAGE } } },
+    },
+  },
+} satisfies Prisma.RecipeVersionDefaultArgs

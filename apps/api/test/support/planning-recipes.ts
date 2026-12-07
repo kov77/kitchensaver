@@ -19,6 +19,10 @@ export interface IngredientSpec {
   allergens?: AllergenCode[]
   mayContain?: AllergenCode[]
   possibleAllergens?: AllergenCode[]
+  grams?: number
+  displayAmount?: number
+  displayUnit?: string
+  safeTemperatureF?: number
 }
 
 export interface PlanningRecipeSpec {
@@ -29,6 +33,7 @@ export interface PlanningRecipeSpec {
   servings?: { base: number; min: number; max: number }
   technique?: string
   structure?: string
+  steps?: string[]
   ingredients: IngredientSpec[]
 }
 
@@ -98,6 +103,7 @@ export async function publishPlanningRecipe(
     servings = { base: 2, min: 1, max: 6 },
     technique = 'SIMMER',
     structure = nextStructure(),
+    steps = [],
     ingredients,
   }: PlanningRecipeSpec,
 ) {
@@ -115,18 +121,49 @@ export async function publishPlanningRecipe(
   })
   for (const [position, spec] of ingredients.entries()) {
     const food = await createIngredientFood(prisma, spec)
-    await prisma.recipeIngredient.create({
+    const ingredient = await prisma.recipeIngredient.create({
       data: {
         recipeVersionId: version.id,
         localId: `ingredient-${position}`,
         position,
         foodKey: food.foodKey,
         foodRevision: food.revision,
-        grams: 100,
+        grams: spec.grams ?? 100,
         form: 'RAW',
         role: position === 0 ? 'MAIN' : 'SIDE',
         componentId: component.id,
+        displayAmount: spec.displayAmount,
+        displayUnit: spec.displayUnit,
       },
+    })
+    if (spec.safeTemperatureF !== undefined) {
+      await prisma.recipeSafety.create({
+        data: {
+          recipeVersionId: version.id,
+          ingredientId: ingredient.id,
+          productClass: 'poultry',
+          minInternalTempF: spec.safeTemperatureF,
+          restMinutes: 0,
+          sourceName: 'Test source',
+          sourceRetrievedAt: new Date('2026-11-28'),
+        },
+      })
+    }
+  }
+  for (const [index, text] of steps.entries()) {
+    const step = await prisma.recipeStep.create({
+      data: {
+        recipeVersionId: version.id,
+        localId: `step-${index}`,
+        n: index + 1,
+        phase: 'COOK',
+        attended: true,
+        durationMinutes: 5,
+        ingredientIds: ['ingredient-0'],
+      },
+    })
+    await prisma.recipeStepTranslation.create({
+      data: { recipeStepId: step.id, language: 'en', text },
     })
   }
   await prisma.recipeTranslation.create({

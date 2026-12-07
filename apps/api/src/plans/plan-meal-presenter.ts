@@ -1,0 +1,130 @@
+import type { SharedMealParticipantResult } from '@kitchensaver/nutrition'
+
+import type { MealRecipe } from '../catalog/meal-recipe.js'
+import { toIsoDate } from '../common/dates.js'
+import type {
+  MealParticipantPortion,
+  PlanMeal,
+} from '../generated/prisma/client.js'
+import type { PlanMealDetailDto } from './plan-meal-detail.dto.js'
+import {
+  type MealReview,
+  portionMacros,
+  scaleAmount,
+  scaleGrams,
+  toPersonCheck,
+} from './plan-meal-detail.js'
+import { mealTotalsSchema } from './plan-meals.js'
+
+export interface PlanMealDetailSource {
+  plan: {
+    id: string
+    status: PlanMealDetailDto['planStatus']
+    currentRevision: number
+    extraPortions: number
+  }
+  meal: PlanMeal & { portions: MealParticipantPortion[] }
+  recipe: MealRecipe
+  names: ReadonlyMap<string, string>
+  checks: ReadonlyMap<string, SharedMealParticipantResult>
+  review: MealReview
+  checkedAt: Date | null
+}
+
+const SCALE_ROUNDING_FACTOR = 1000
+
+function isWithheld({ status, retiredReason }: MealRecipe) {
+  return status === 'RETIRED' && retiredReason === 'SAFETY_DEFECT'
+}
+
+export function toPlanMealDetail({
+  plan,
+  meal,
+  recipe,
+  names,
+  checks,
+  review,
+  checkedAt,
+}: PlanMealDetailSource): PlanMealDetailDto {
+  const portions = meal.portions.map(
+    ({ personId, factor, nutritionTotals, engineVersion }) => ({
+      personId,
+      factor: factor.toNumber(),
+      engineVersion,
+      ...mealTotalsSchema.parse(nutritionTotals),
+    }),
+  )
+  const servingsNeeded =
+    portions.reduce((total, { factor }) => total + factor, 0) +
+    plan.extraPortions
+  const scale = servingsNeeded / recipe.servings
+  const withheld = isWithheld(recipe)
+  const [firstPortion] = portions
+  return {
+    id: meal.id,
+    planId: plan.id,
+    planStatus: plan.status,
+    planRevision: plan.currentRevision,
+    mealDate: toIsoDate(meal.mealDate),
+    mealType: meal.mealType,
+    status: meal.status,
+    recipe: {
+      recipeId: recipe.recipeId,
+      recipeVersionId: recipe.recipeVersionId,
+      slug: recipe.slug,
+      version: recipe.version,
+      status: recipe.status,
+      title: recipe.title,
+      summary: recipe.summary,
+      cuisine: recipe.cuisine,
+      difficulty: recipe.difficulty,
+      servings: recipe.servings,
+      activeMinutes: recipe.activeMinutes,
+      unattendedMinutes: recipe.unattendedMinutes,
+      totalMinutes: recipe.totalMinutes,
+      isVegetarian: recipe.isVegetarian,
+      isVegan: recipe.isVegan,
+    },
+    servingsNeeded,
+    extraPortions: plan.extraPortions,
+    scale: Math.round(scale * SCALE_ROUNDING_FACTOR) / SCALE_ROUNDING_FACTOR,
+    portions: portions.map(
+      ({ personId, factor, kcal, targetKcal, deviationRatio, bound }) => ({
+        personId,
+        name: names.get(personId) ?? '',
+        factor,
+        kcal,
+        targetKcal,
+        deviationRatio,
+        bound,
+        ...portionMacros(recipe.perServing, factor),
+        check: toPersonCheck(checks.get(personId)),
+      }),
+    ),
+    ingredients: recipe.ingredients.map(
+      ({ grams, displayAmount, ...ingredient }) => ({
+        ...ingredient,
+        totalGrams: scaleGrams(grams, scale),
+        displayAmount: scaleAmount(displayAmount, scale),
+      }),
+    ),
+    instructionsWithheld: withheld,
+    steps: withheld ? [] : recipe.steps,
+    nutrition: {
+      perServing: recipe.perServing,
+      provenance: {
+        method: recipe.perServing ? 'RECIPE_COMPUTED' : 'UNAVAILABLE',
+        missingValueCount: recipe.missingNutritionCount,
+        energyDifferenceRatio: recipe.energyDifferenceRatio,
+        estimatedIngredientIds: recipe.ingredients
+          .filter(({ source }) => source.isEstimate)
+          .map(({ localId }) => localId),
+        portionEngineVersion: firstPortion?.engineVersion ?? null,
+      },
+    },
+    review: {
+      ...review,
+      checkedAt: checkedAt?.toISOString() ?? null,
+    },
+  }
+}

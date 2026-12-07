@@ -37,7 +37,7 @@ import {
   planRevisionConflict,
 } from './plans.errors.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
-import { toDbDate } from './utils.js'
+import { toDbDate } from '../common/dates.js'
 
 const LIST_FILTERS = {
   open: { status: { not: 'ARCHIVED' } },

@@ -3,7 +3,7 @@ import type { MealType } from '@kitchensaver/nutrition'
 import type { MealPlan } from '../generated/prisma/client.js'
 import { storedPlanConfigSchema } from './plan-config.js'
 import { slotOutsidePlan } from './plans.errors.js'
-import { toDbDate } from './utils.js'
+import { toDbDate } from '../common/dates.js'
 
 const MILLISECONDS_PER_DAY = 86_400_000
 

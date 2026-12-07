@@ -57,3 +57,18 @@ export const PLAN_SUMMARY_SELECT = {
   updatedAt: true,
   _count: { select: { participants: true } },
 } satisfies Prisma.MealPlanSelect
+
+export const MEAL_REVIEW_REASON_CODES = [
+  'BLOCKED_BY_RESTRICTION',
+  'NEEDS_VERIFICATION',
+  'PERSON_NOT_CHECKED',
+  'PLAN_ARCHIVED',
+  'RECIPE_NOT_PUBLISHED',
+] as const
+
+export const MEAL_WARNING_CODES = [
+  'NO_RESTRICTIONS_CHECKED',
+  'EXTRA_PORTIONS_NOT_CHECKED',
+] as const
+
+export const MEAL_CHECK_STATUSES = ['CHECKED', 'NOT_CHECKED'] as const
