@@ -52,6 +52,8 @@ export type PlanCandidates = Schemas['PlanCandidatesDto']
 
 export type PlanCandidate = PlanCandidates['candidates'][number]
 
+export type AllergenBadge = PlanCandidate['portions'][number]['badge']
+
 export type CandidateExclusionReason =
   PlanCandidates['excluded'][number]['reason']
 
@@ -61,3 +63,19 @@ export type PlanSlot = Pick<PlanCandidates, 'mealDate' | 'mealType'>
 
 export type SelectCandidateBody =
   paths['/api/v1/plans/{id}/select-candidate']['post']['requestBody']['content']['application/json']
+
+export type PlanMealDetail = Schemas['PlanMealDetailDto']
+
+export type MealReviewReason = PlanMealDetail['review']['reasons'][number]
+
+export type MealWarningCode = PlanMealDetail['review']['warnings'][number]
+
+export type MealPortion = PlanMealDetail['portions'][number]
+
+export type MealIngredient = PlanMealDetail['ingredients'][number]
+
+export type MealStep = PlanMealDetail['steps'][number]
+
+export type RecipeMarkValue = NonNullable<PlanMealDetail['recipeMark']>
+
+export type RecipeMarkCard = Schemas['RecipeMarkDto']
