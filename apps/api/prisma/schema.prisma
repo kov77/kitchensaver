@@ -17,6 +17,8 @@ model Account {
   people              PersonProfile[]
   onboardingRequests  OnboardingRequest[]
   plans               MealPlan[]
+  favoriteRecipes     FavoriteRecipe[]
+  dislikedRecipes     DislikedRecipe[]
 
   @@map("account")
 }
@@ -400,6 +402,8 @@ model Recipe {
   kind      RecipeKind
   createdAt DateTime        @default(now()) @db.Timestamptz(3)
   versions  RecipeVersion[]
+  favorites FavoriteRecipe[]
+  dislikes  DislikedRecipe[]
 
   @@map("recipe")
 }
@@ -683,4 +687,28 @@ model MealParticipantPortion {
   @@id([planMealId, personId])
   @@index([planId, personId])
   @@map("meal_participant_portion")
+}
+
+model FavoriteRecipe {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  accountId String   @db.Uuid
+  recipeId  String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([accountId, recipeId])
+  @@map("favorite_recipe")
+}
+
+model DislikedRecipe {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  accountId String   @db.Uuid
+  recipeId  String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  recipe    Recipe   @relation(fields: [recipeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([accountId, recipeId])
+  @@map("disliked_recipe")
 }

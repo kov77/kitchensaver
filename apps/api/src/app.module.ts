@@ -14,6 +14,7 @@ import { PeopleModule } from './people/people.module.js'
 import { PlansModule } from './plans/plans.module.js'
 import { PrismaModule } from './prisma/prisma.module.js'
 import { RateLimitModule } from './rate-limit/rate-limit.module.js'
+import { RecipeMarksModule } from './recipe-marks/recipe-marks.module.js'
 import { RestrictionsModule } from './restrictions/restrictions.module.js'
 
 @Module({
@@ -32,6 +33,7 @@ import { RestrictionsModule } from './restrictions/restrictions.module.js'
     NutritionGoalsModule,
     RestrictionsModule,
     PlansModule,
+    RecipeMarksModule,
     OnboardingModule,
   ],
   controllers: [HealthController],

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common'
 
 import type { Prisma } from '../generated/prisma/client.js'
 import { CatalogService } from '../catalog/catalog.service.js'
+import { encodeCursor } from '../common/pagination.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { PLAN_DETAIL_INCLUDE, PLAN_SUMMARY_SELECT } from './constants.js'
@@ -36,7 +37,7 @@ import {
   planRevisionConflict,
 } from './plans.errors.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
-import { encodeCursor, toDbDate } from './utils.js'
+import { toDbDate } from './utils.js'
 
 const LIST_FILTERS = {
   open: { status: { not: 'ARCHIVED' } },

@@ -12,10 +12,6 @@ export const PLAN_CONFIG_SCHEMA_VERSION = 1
 
 export const PLAN_SNAPSHOT_SCHEMA_VERSION = 1
 
-export const DEFAULT_PLAN_PAGE_SIZE = 20
-
-export const MAX_PLAN_PAGE_SIZE = 100
-
 export const QUICK_MINUTES = [15, 30, 45] as const
 
 export const BUDGET_TIERS = ['LOW', 'MEDIUM'] as const
