@@ -27,6 +27,8 @@ export const RECIPE_MARK_SELECT = {
   },
 } as const
 
+export const RECIPE_MARK_VALUES = ['FAVORITE', 'NOT_FOR_ME'] as const
+
 export const MARKABLE_RECIPE_WHERE = {
   kind: 'DISH',
   versions: { some: { status: 'PUBLISHED' } },

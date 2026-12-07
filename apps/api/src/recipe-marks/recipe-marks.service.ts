@@ -7,7 +7,7 @@ import { RECIPE_MARK_STORES } from './recipe-mark-stores.js'
 import type { ListRecipeMarksQuery } from './recipe-marks.dto.js'
 import { recipeNotFound } from './recipe-marks.errors.js'
 import { toRecipeMark } from './recipe-marks.presenter.js'
-import type { RecipeMarkKind } from './types.js'
+import type { RecipeMark, RecipeMarkKind } from './types.js'
 
 @Injectable()
 export class RecipeMarksService {
@@ -31,6 +31,19 @@ export class RecipeMarksService {
       nextCursor:
         rows.length > limit && lastRow ? encodeCursor(lastRow.id) : null,
     }
+  }
+
+  async markOf(
+    accountId: string,
+    recipeId: string,
+  ): Promise<RecipeMark | null> {
+    const where = { accountId, recipeId }
+    const [favorite, disliked] = await Promise.all([
+      this.prisma.favoriteRecipe.findFirst({ where, select: { id: true } }),
+      this.prisma.dislikedRecipe.findFirst({ where, select: { id: true } }),
+    ])
+    if (favorite) return 'FAVORITE'
+    return disliked ? 'NOT_FOR_ME' : null
   }
 
   async add(kind: RecipeMarkKind, accountId: string, recipeId: string) {

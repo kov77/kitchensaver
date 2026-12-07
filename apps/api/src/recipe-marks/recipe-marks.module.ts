@@ -7,5 +7,6 @@ import { RecipeMarksService } from './recipe-marks.service.js'
 @Module({
   controllers: [FavoritesController, DislikedRecipesController],
   providers: [RecipeMarksService],
+  exports: [RecipeMarksService],
 })
 export class RecipeMarksModule {}

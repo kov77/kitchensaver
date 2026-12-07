@@ -6,6 +6,7 @@ import type {
   MealParticipantPortion,
   PlanMeal,
 } from '../generated/prisma/client.js'
+import type { RecipeMark } from '../recipe-marks/types.js'
 import type { PlanMealDetailDto } from './plan-meal-detail.dto.js'
 import {
   type MealReview,
@@ -25,6 +26,7 @@ export interface PlanMealDetailSource {
   }
   meal: PlanMeal & { portions: MealParticipantPortion[] }
   recipe: MealRecipe
+  recipeMark: RecipeMark | null
   names: ReadonlyMap<string, string>
   checks: ReadonlyMap<string, SharedMealParticipantResult>
   review: MealReview
@@ -41,6 +43,7 @@ export function toPlanMealDetail({
   plan,
   meal,
   recipe,
+  recipeMark,
   names,
   checks,
   review,
@@ -85,6 +88,7 @@ export function toPlanMealDetail({
       isVegetarian: recipe.isVegetarian,
       isVegan: recipe.isVegan,
     },
+    recipeMark,
     servingsNeeded,
     extraPortions: plan.extraPortions,
     scale: Math.round(scale * SCALE_ROUNDING_FACTOR) / SCALE_ROUNDING_FACTOR,

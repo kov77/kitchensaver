@@ -1,5 +1,8 @@
 import type { Prisma } from '../generated/prisma/client.js'
+import type { RECIPE_MARK_VALUES } from './constants.js'
 import type { RecipeMarkRow } from './recipe-marks.presenter.js'
+
+export type RecipeMark = (typeof RECIPE_MARK_VALUES)[number]
 
 export type RecipeMarkKind = 'favorite' | 'disliked'
 

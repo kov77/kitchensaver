@@ -5307,6 +5307,15 @@
           "recipe": {
             "$ref": "#/components/schemas/MealRecipeDetailDto"
           },
+          "recipeMark": {
+            "type": "string",
+            "enum": [
+              "FAVORITE",
+              "NOT_FOR_ME"
+            ],
+            "nullable": true,
+            "description": "Whether the account marked the recipe as a favorite or Not For Me"
+          },
           "servingsNeeded": {
             "type": "number",
             "description": "Sum of the portions plus the extra portions"
@@ -5356,6 +5365,7 @@
           "mealType",
           "status",
           "recipe",
+          "recipeMark",
           "servingsNeeded",
           "extraPortions",
           "scale",

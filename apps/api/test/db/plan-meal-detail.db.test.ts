@@ -14,6 +14,10 @@ import {
   setup,
 } from '../support/plan-api.js'
 import {
+  createRecipeMarksClient,
+  RECIPE_MARK_PATHS,
+} from '../support/recipe-marks-client.js'
+import {
   type PlanningRecipeSpec,
   publishPlanningRecipe,
 } from '../support/planning-recipes.js'
@@ -468,6 +472,42 @@ describe('GET /plans/:id/meals/:mealId', () => {
 
     expect(stale.body.code).toBe('PLAN_MEAL_NOT_FOUND')
     expect(current.body.recipe.recipeVersionId).toBe(other.id)
+  })
+
+  test('tells whether the account marked the recipe, and only for its own account', async () => {
+    const { plansApi, server, user, otherUser, plan, mealId } =
+      await world().then(async (context) => ({
+        ...context,
+        ...(await context.personWithMeal()),
+      }))
+    const first = await plansApi.meal(plan.id, mealId)
+    const { recipeId } = first.body.recipe
+    const favorites = createRecipeMarksClient(
+      server,
+      user,
+      RECIPE_MARK_PATHS.favorite,
+    )
+    const disliked = createRecipeMarksClient(
+      server,
+      user,
+      RECIPE_MARK_PATHS.disliked,
+    )
+    const otherDisliked = createRecipeMarksClient(
+      server,
+      otherUser,
+      RECIPE_MARK_PATHS.disliked,
+    )
+    await otherDisliked.add(recipeId)
+
+    const unmarked = await plansApi.meal(plan.id, mealId)
+    await favorites.add(recipeId)
+    const favorite = await plansApi.meal(plan.id, mealId)
+    await disliked.add(recipeId)
+    const notForMe = await plansApi.meal(plan.id, mealId)
+
+    expect(unmarked.body.recipeMark).toBeNull()
+    expect(favorite.body.recipeMark).toBe('FAVORITE')
+    expect(notForMe.body.recipeMark).toBe('NOT_FOR_ME')
   })
 
   test('answers 401 to an anonymous request', async () => {

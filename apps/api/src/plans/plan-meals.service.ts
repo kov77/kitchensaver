@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common'
 import { CatalogService } from '../catalog/catalog.service.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { RecipeMarksService } from '../recipe-marks/recipe-marks.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
 import { toCandidateParticipant } from './plan-candidate-input.js'
 import { reviewMeal } from './plan-meal-detail.js'
@@ -16,6 +17,7 @@ export class PlanMealsService {
     private readonly prisma: PrismaService,
     private readonly people: PeopleService,
     private readonly catalog: CatalogService,
+    private readonly recipeMarks: RecipeMarksService,
   ) {}
 
   async get(accountId: string, planId: string, mealId: string) {
@@ -37,6 +39,7 @@ export class PlanMealsService {
     const recipe = await this.catalog.findMealRecipe(meal.recipeVersionId)
     if (!recipe) throw new Error('A plan meal points to an unknown recipe')
 
+    const recipeMark = await this.recipeMarks.markOf(accountId, recipe.recipeId)
     const isArchived = plan.status === 'ARCHIVED'
     const live = isArchived
       ? []
@@ -78,6 +81,7 @@ export class PlanMealsService {
       },
       meal,
       recipe,
+      recipeMark,
       names: new Map(
         plan.participants.map(({ personId, person }) => [
           personId,
