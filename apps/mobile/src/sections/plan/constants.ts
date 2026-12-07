@@ -8,8 +8,6 @@ import type {
   QuickMinutes,
 } from '@/api/types'
 
-import { ALLERGEN_LABEL_KEYS } from '@/core/constants'
-
 import type { FlowStep, PlanModesDraft } from './types'
 
 type PlanKey = ParseKeys<'plan'>
@@ -67,10 +65,6 @@ export const CANDIDATE_WARNING_KEYS = {
   NO_RESTRICTIONS_CHECKED: 'warning-NO_RESTRICTIONS_CHECKED',
   EXTRA_PORTIONS_NOT_CHECKED: 'warning-EXTRA_PORTIONS_NOT_CHECKED',
 } as const satisfies Record<CandidateWarningCode, PlanKey>
-
-export const ALLERGEN_LABEL_KEY_BY_CODE = new Map(
-  Object.entries(ALLERGEN_LABEL_KEYS),
-)
 
 export const DEFAULT_MEAL_TYPES: readonly MealType[] = ['DINNER']
 

@@ -15,7 +15,7 @@ import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
 import { CandidateCard } from './CandidateCard'
 import { MEAL_LABEL_KEYS } from './constants'
 import type { DraftPlan } from './types'
-import { countExcluded } from './utils'
+import { countExcluded, findSlotMealId } from './utils'
 
 type StoredMeal = {
   candidateId: string
@@ -27,7 +27,7 @@ type PlanOptionsStepProps = {
   isLeaving: boolean
   leaveError: unknown
   onRevised: (revision: number) => void
-  onSaved: () => void
+  onSaved: (mealId: string | null) => void
   onActionStart: () => void
   onChangeSettings: () => void
 }
@@ -66,7 +66,7 @@ export function PlanOptionsStep({
     if (storedMeal?.candidateId === selectedId) {
       savePlan.mutate(
         { planId, revision: storedMeal.revision },
-        { onSuccess: onSaved },
+        { onSuccess: (saved) => onSaved(findSlotMealId(saved, slot)) },
       )
       return
     }
@@ -81,7 +81,7 @@ export function PlanOptionsStep({
           setStoredMeal({ candidateId: selectedId, revision: selectedRevision })
           savePlan.mutate(
             { planId, revision: selectedRevision },
-            { onSuccess: onSaved },
+            { onSuccess: (saved) => onSaved(findSlotMealId(saved, slot)) },
           )
         },
       },
@@ -93,7 +93,7 @@ export function PlanOptionsStep({
     reloadPlan.mutate(planId, {
       onSuccess: ({ revision: currentRevision, status }) => {
         if (status === 'SAVED' || status === 'ACTIVE') {
-          onSaved()
+          onSaved(null)
           return
         }
         if (status === 'ARCHIVED') {

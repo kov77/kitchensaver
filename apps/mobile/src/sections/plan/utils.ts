@@ -1,16 +1,13 @@
-import i18next from 'i18next'
-
 import type {
   CreatePlanBody,
-  PlanCandidate,
   PlanCandidates,
+  PlanDetail,
   PlanSlot,
 } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 import { parseDecimal } from '@/utils/numbers'
 
 import {
-  ALLERGEN_LABEL_KEY_BY_CODE,
   DEFAULT_EXTRA_PORTIONS,
   DEFAULT_MEAL_TYPES,
   DEFAULT_MODES,
@@ -97,38 +94,22 @@ export function getFirstSlot({
   return { mealDate: periodStart, mealType }
 }
 
+export function findSlotMealId(
+  { meals }: Pick<PlanDetail, 'meals'>,
+  { mealDate, mealType }: PlanSlot,
+) {
+  return (
+    meals.find(
+      (meal) => meal.mealDate === mealDate && meal.mealType === mealType,
+    )?.id ?? null
+  )
+}
+
 export function countExcluded(
   { excluded }: PlanCandidates,
   reason: PlanCandidates['excluded'][number]['reason'],
 ) {
   return excluded.find((entry) => entry.reason === reason)?.count ?? 0
-}
-
-export function describeAllergens(codes: readonly string[]) {
-  return codes
-    .map((code) => {
-      const labelKey = ALLERGEN_LABEL_KEY_BY_CODE.get(code)
-      return labelKey ? i18next.t(labelKey) : code
-    })
-    .join(', ')
-}
-
-export function collectAllergens({ portions }: PlanCandidate) {
-  const badges = portions.map(({ badge }) => badge)
-  return {
-    contains: [...new Set(badges.flatMap(({ allergens }) => allergens))],
-    mayContain: [
-      ...new Set(
-        badges.flatMap(({ mayContainAllergens }) => mayContainAllergens),
-      ),
-    ],
-    possible: [
-      ...new Set(badges.flatMap(({ possibleAllergens }) => possibleAllergens)),
-    ],
-    hasUnverified: badges.some(
-      ({ unverifiedIngredientIds }) => unverifiedIngredientIds.length > 0,
-    ),
-  }
 }
 
 export function getSelectedPersonIds(participants: ParticipantDrafts) {

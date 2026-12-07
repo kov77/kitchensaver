@@ -428,6 +428,14 @@ describe('CreatePlanScreen options', () => {
   const SLOT = { mealDate: toIsoDate(new Date()), mealType: 'DINNER' }
   const SELECT_PATH = '/api/v1/plans/{id}/select-candidate'
   const ARCHIVE_PATH = '/api/v1/plans/{id}/archive'
+  const COOK_ROUTE = {
+    pathname: '/cook/[planId]/[mealId]',
+    params: { planId: 'plan-1', mealId: 'meal-1' },
+  }
+
+  function savedPlan(revision: number) {
+    return { id: 'plan-1', revision, meals: [{ id: 'meal-1', ...SLOT }] }
+  }
 
   function postedPaths() {
     return jest.mocked(apiClient.POST).mock.calls.map((call) => String(call[0]))
@@ -483,15 +491,14 @@ describe('CreatePlanScreen options', () => {
       .fn()
       .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
     routePost({ [SELECT_PATH]: select })
-    jest
-      .mocked(apiClient.PATCH)
-      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 3 }))
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
     await user.press(await screen.findByRole('radio', { name: /^Bean stew/ }))
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    expect(mockBack).not.toHaveBeenCalled()
     expect(apiClient.POST).toHaveBeenCalledWith(SELECT_PATH, {
       params: { path: { id: 'plan-1' } },
       body: { revision: 1, ...SLOT, candidateId: 'recipe-version-2' },
@@ -503,22 +510,20 @@ describe('CreatePlanScreen options', () => {
     expect(showToast).toHaveBeenCalledWith({ message: 'Plan saved.' })
   })
 
-  it('opens the people list after saving when there is no history', async () => {
+  it('opens the saved meal even when there is no history', async () => {
     mockCanGoBack.mockReturnValue(false)
     routePost({
       [SELECT_PATH]: jest
         .fn()
         .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 })),
     })
-    jest
-      .mocked(apiClient.PATCH)
-      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 3 }))
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
     await user.press(await screen.findByRole('radio', { name: /^Bean stew/ }))
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
   })
 
   it('does not create a second draft when saving is retried', async () => {
@@ -529,7 +534,7 @@ describe('CreatePlanScreen options', () => {
     jest
       .mocked(apiClient.PATCH)
       .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
-      .mockResolvedValueOnce(apiResult(200, { id: 'plan-1', revision: 3 }))
+      .mockResolvedValueOnce(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
     await user.press(
       await screen.findByRole('radio', { name: /^Lemon chicken/ }),
@@ -541,7 +546,8 @@ describe('CreatePlanScreen options', () => {
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    expect(mockBack).not.toHaveBeenCalled()
     expect(
       postedPaths().filter((path) => path === '/api/v1/plans'),
     ).toHaveLength(1)
@@ -563,7 +569,7 @@ describe('CreatePlanScreen options', () => {
     jest
       .mocked(apiClient.PATCH)
       .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
-      .mockResolvedValueOnce(apiResult(200, { id: 'plan-1', revision: 4 }))
+      .mockResolvedValueOnce(apiResult(200, savedPlan(4)))
     const user = await reachOptions()
     await user.press(
       await screen.findByRole('radio', { name: /^Lemon chicken/ }),
@@ -574,7 +580,8 @@ describe('CreatePlanScreen options', () => {
     await user.press(screen.getByRole('radio', { name: /^Bean stew/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    expect(mockBack).not.toHaveBeenCalled()
     expect(select).toHaveBeenCalledTimes(2)
     expect(jest.mocked(apiClient.POST).mock.calls[2]?.[1]).toMatchObject({
       body: { revision: 2, candidateId: 'recipe-version-2' },
@@ -628,9 +635,7 @@ describe('CreatePlanScreen options', () => {
     getPlan.mockResolvedValue(
       apiResult(200, { id: 'plan-1', revision: 5, status: 'DRAFT' }),
     )
-    jest
-      .mocked(apiClient.PATCH)
-      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 7 }))
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(7)))
     const user = await reachOptions()
     await user.press(
       await screen.findByRole('radio', { name: /^Lemon chicken/ }),
@@ -655,7 +660,8 @@ describe('CreatePlanScreen options', () => {
     )
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    expect(mockBack).not.toHaveBeenCalled()
     expect(select.mock.calls).toHaveLength(2)
     expect(jest.mocked(apiClient.POST).mock.calls[2]?.[1]).toMatchObject({
       body: { revision: 5 },
@@ -840,9 +846,7 @@ describe('CreatePlanScreen options', () => {
     getPlan.mockResolvedValue(
       apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
     )
-    jest
-      .mocked(apiClient.PATCH)
-      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 3 }))
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
     await user.press(screen.getByRole('button', { name: 'Change settings' }))
     await screen.findByText('The server had a problem. Please try again.')
@@ -852,7 +856,8 @@ describe('CreatePlanScreen options', () => {
     )
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    expect(mockBack).not.toHaveBeenCalled()
     expect(
       screen.queryByText('The server had a problem. Please try again.'),
     ).toBeNull()
