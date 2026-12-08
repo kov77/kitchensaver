@@ -6,9 +6,11 @@ import {
   CANDIDATE_SCORING,
   MEAL_TYPES,
 } from './constants.js'
+import { compareText } from './compare-text.js'
 import { NutritionInputError } from './errors.js'
 import { normalizeName } from './normalize-name.js'
 import { planPersonPortion, validateMealShares } from './portions.js'
+import { sumServings } from './servings.js'
 import { checkSharedMeal } from './shared-meal.js'
 import type {
   CandidateExclusion,
@@ -212,15 +214,6 @@ function buildWarnings(
     : bounded
 }
 
-function sumServings(
-  portions: readonly CandidatePortion[],
-  extraPortions: number,
-) {
-  return (
-    portions.reduce((total, { factor }) => total + factor, 0) + extraPortions
-  )
-}
-
 function evaluateRecipe(
   recipe: CandidateRecipe,
   request: CandidateRequest,
@@ -239,7 +232,10 @@ function evaluateRecipe(
     return exclude(recipe, 'PORTION_UNAVAILABLE', planned.unavailablePersonId)
   }
   const { portions } = planned
-  const servingsNeeded = sumServings(portions, extraPortions)
+  const servingsNeeded = sumServings(
+    portions.map(({ factor }) => factor),
+    extraPortions,
+  )
   if (
     servingsNeeded < recipe.servingsMin ||
     servingsNeeded > recipe.servingsMax
@@ -275,11 +271,6 @@ function evaluateRecipe(
       warnings: buildWarnings(portions, participants, extraPortions),
     },
   }
-}
-
-function compareText(first: string, second: string) {
-  if (first < second) return -1
-  return first > second ? 1 : 0
 }
 
 function rankKey(value: number) {
@@ -323,7 +314,10 @@ export function verifyMenuCandidate(
     participants.length === 0
       ? !hasUnverifiedComposition(recipe)
       : checks.every(({ result }) => isEligibleForAutoPlan(result))
-  const servings = sumServings(candidate.portions, extraPortions)
+  const servings = sumServings(
+    candidate.portions.map(({ factor }) => factor),
+    extraPortions,
+  )
   const samePeople =
     candidate.portions.length === participants.length &&
     participants.every(

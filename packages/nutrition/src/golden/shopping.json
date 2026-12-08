@@ -1,0 +1,846 @@
+{
+  "cases": [
+    {
+      "name": "one cooking at its own servings keeps the recipe grams",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 1,
+              "name": "Onion",
+              "form": "RAW",
+              "grams": 100,
+              "required": true
+            },
+            {
+              "localId": "oil",
+              "foodKey": "food:olive-oil",
+              "foodRevision": 1,
+              "name": "Olive oil",
+              "form": "READY",
+              "grams": 15,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:olive-oil",
+          "form": "READY",
+          "name": "Olive oil",
+          "requiredG": 15,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        },
+        {
+          "foodKey": "food:onion",
+          "form": "RAW",
+          "name": "Onion",
+          "requiredG": 100,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "six servings from a four serving recipe scale by one and a half",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 4,
+          "servingsNeeded": 6,
+          "ingredients": [
+            {
+              "localId": "chicken",
+              "foodKey": "food:chicken-breast",
+              "foodRevision": 1,
+              "name": "Chicken breast",
+              "form": "RAW",
+              "grams": 400,
+              "required": true
+            },
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Rice",
+              "form": "DRIED",
+              "grams": 200,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:chicken-breast",
+          "form": "RAW",
+          "name": "Chicken breast",
+          "requiredG": 600,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        },
+        {
+          "foodKey": "food:rice",
+          "form": "DRIED",
+          "name": "Rice",
+          "requiredG": 300,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "the same food in two cookings is added once per cooking",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 1,
+              "name": "Onion",
+              "form": "RAW",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 4,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 1,
+              "name": "Onion",
+              "form": "RAW",
+              "grams": 200,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:onion",
+          "form": "RAW",
+          "name": "Onion",
+          "requiredG": 200,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["mA", "mB"]
+        }
+      ]
+    },
+    {
+      "name": "rounding happens after the sum, not on every line",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 3,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Rice",
+              "form": "DRIED",
+              "grams": 10,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "m2",
+          "recipeServings": 3,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Rice",
+              "form": "DRIED",
+              "grams": 10,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "m3",
+          "recipeServings": 3,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Rice",
+              "form": "DRIED",
+              "grams": 10,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:rice",
+          "form": "DRIED",
+          "name": "Rice",
+          "requiredG": 10,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1", "m2", "m3"]
+        }
+      ]
+    },
+    {
+      "name": "different forms of one food stay on separate lines",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 1,
+              "name": "Onion",
+              "form": "RAW",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 1,
+              "name": "Onion",
+              "form": "COOKED",
+              "grams": 50,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:onion",
+          "form": "COOKED",
+          "name": "Onion",
+          "requiredG": 50,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["mB"]
+        },
+        {
+          "foodKey": "food:onion",
+          "form": "RAW",
+          "name": "Onion",
+          "requiredG": 100,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["mA"]
+        }
+      ]
+    },
+    {
+      "name": "optional amounts are kept apart from required ones",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "parsley",
+              "foodKey": "food:parsley",
+              "foodRevision": 1,
+              "name": "Parsley",
+              "form": "RAW",
+              "grams": 30,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "parsley",
+              "foodKey": "food:parsley",
+              "foodRevision": 1,
+              "name": "Parsley",
+              "form": "RAW",
+              "grams": 20,
+              "required": false
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:parsley",
+          "form": "RAW",
+          "name": "Parsley",
+          "requiredG": 30,
+          "optionalG": 20,
+          "unmeasured": false,
+          "mealIds": ["mA", "mB"]
+        }
+      ]
+    },
+    {
+      "name": "three servings from a two serving recipe scale by one and a half",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 2,
+          "servingsNeeded": 3,
+          "ingredients": [
+            {
+              "localId": "pasta",
+              "foodKey": "food:pasta",
+              "foodRevision": 1,
+              "name": "Pasta",
+              "form": "DRIED",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:pasta",
+          "form": "DRIED",
+          "name": "Pasta",
+          "requiredG": 150,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "a zero amount stays on the list as unmeasured",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "salt",
+              "foodKey": "food:salt",
+              "foodRevision": 1,
+              "name": "Salt",
+              "form": "READY",
+              "grams": 0,
+              "required": true
+            },
+            {
+              "localId": "pepper",
+              "foodKey": "food:pepper",
+              "foodRevision": 1,
+              "name": "Pepper",
+              "form": "READY",
+              "grams": 0,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "salt",
+              "foodKey": "food:salt",
+              "foodRevision": 1,
+              "name": "Salt",
+              "form": "READY",
+              "grams": 5,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:pepper",
+          "form": "READY",
+          "name": "Pepper",
+          "requiredG": 0,
+          "optionalG": 0,
+          "unmeasured": true,
+          "mealIds": ["mA"]
+        },
+        {
+          "foodKey": "food:salt",
+          "form": "READY",
+          "name": "Salt",
+          "requiredG": 5,
+          "optionalG": 0,
+          "unmeasured": true,
+          "mealIds": ["mA", "mB"]
+        }
+      ]
+    },
+    {
+      "name": "an amount that rounds to zero stays on the list as unmeasured",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 24,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "saffron",
+              "foodKey": "food:saffron",
+              "foodRevision": 1,
+              "name": "Saffron",
+              "form": "DRIED",
+              "grams": 1,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:saffron",
+          "form": "DRIED",
+          "name": "Saffron",
+          "requiredG": 0,
+          "optionalG": 0,
+          "unmeasured": true,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "order follows code units, not the locale",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "a",
+              "foodKey": "food:apple",
+              "foodRevision": 1,
+              "name": "apple",
+              "form": "RAW",
+              "grams": 100,
+              "required": true
+            },
+            {
+              "localId": "z",
+              "foodKey": "food:zucchini",
+              "foodRevision": 1,
+              "name": "Zucchini",
+              "form": "RAW",
+              "grams": 200,
+              "required": true
+            },
+            {
+              "localId": "b",
+              "foodKey": "food:bread",
+              "foodRevision": 1,
+              "name": "Bread",
+              "form": "READY",
+              "grams": 300,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:bread",
+          "form": "READY",
+          "name": "Bread",
+          "requiredG": 300,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        },
+        {
+          "foodKey": "food:zucchini",
+          "form": "RAW",
+          "name": "Zucchini",
+          "requiredG": 200,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        },
+        {
+          "foodKey": "food:apple",
+          "form": "RAW",
+          "name": "apple",
+          "requiredG": 100,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "the latest food revision names the line",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 1,
+              "name": "Onion",
+              "form": "RAW",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "onion",
+              "foodKey": "food:onion",
+              "foodRevision": 2,
+              "name": "Yellow onion",
+              "form": "RAW",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:onion",
+          "form": "RAW",
+          "name": "Yellow onion",
+          "requiredG": 200,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["mA", "mB"]
+        }
+      ]
+    },
+    {
+      "name": "quarter servings give exact grams",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 4,
+          "servingsNeeded": 2.75,
+          "ingredients": [
+            {
+              "localId": "beef",
+              "foodKey": "food:beef",
+              "foodRevision": 1,
+              "name": "Beef",
+              "form": "RAW",
+              "grams": 160,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:beef",
+          "form": "RAW",
+          "name": "Beef",
+          "requiredG": 110,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "two lines of one food in one recipe are added",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 2,
+          "servingsNeeded": 2,
+          "ingredients": [
+            {
+              "localId": "flour-dough",
+              "foodKey": "food:flour",
+              "foodRevision": 1,
+              "name": "Flour",
+              "form": "DRIED",
+              "grams": 50,
+              "required": true
+            },
+            {
+              "localId": "flour-dust",
+              "foodKey": "food:flour",
+              "foodRevision": 1,
+              "name": "Flour",
+              "form": "DRIED",
+              "grams": 25,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:flour",
+          "form": "DRIED",
+          "name": "Flour",
+          "requiredG": 75,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "a plan without cookings has an empty list",
+      "meals": [],
+      "expected": []
+    },
+    {
+      "name": "a tie that double arithmetic puts just below half rounds up",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 2,
+          "servingsNeeded": 3,
+          "ingredients": [
+            {
+              "localId": "spice",
+              "foodKey": "food:spice",
+              "foodRevision": 1,
+              "name": "Spice",
+              "form": "DRIED",
+              "grams": 0.7,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:spice",
+          "form": "DRIED",
+          "name": "Spice",
+          "requiredG": 1.1,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "a scaled amount of 0.15 g rounds to 0.2 g",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 2,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "spice",
+              "foodKey": "food:spice",
+              "foodRevision": 1,
+              "name": "Spice",
+              "form": "DRIED",
+              "grams": 0.3,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:spice",
+          "form": "DRIED",
+          "name": "Spice",
+          "requiredG": 0.2,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["m1"]
+        }
+      ]
+    },
+    {
+      "name": "the name of the highest food revision wins when it is in the first cooking",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 2,
+              "name": "Rice (new name)",
+              "form": "DRIED",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Rice",
+              "form": "DRIED",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:rice",
+          "form": "DRIED",
+          "name": "Rice (new name)",
+          "requiredG": 200,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["mA", "mB"]
+        }
+      ]
+    },
+    {
+      "name": "with the same food revision the smaller name wins",
+      "meals": [
+        {
+          "mealId": "mA",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Rice",
+              "form": "DRIED",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        },
+        {
+          "mealId": "mB",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "rice",
+              "foodKey": "food:rice",
+              "foodRevision": 1,
+              "name": "Basmati rice",
+              "form": "DRIED",
+              "grams": 100,
+              "required": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:rice",
+          "form": "DRIED",
+          "name": "Basmati rice",
+          "requiredG": 200,
+          "optionalG": 0,
+          "unmeasured": false,
+          "mealIds": ["mA", "mB"]
+        }
+      ]
+    },
+    {
+      "name": "a required part that rounds to zero marks the line unmeasured even when the optional part is listed",
+      "meals": [
+        {
+          "mealId": "m1",
+          "recipeServings": 1,
+          "servingsNeeded": 1,
+          "ingredients": [
+            {
+              "localId": "saffron",
+              "foodKey": "food:saffron",
+              "foodRevision": 1,
+              "name": "Saffron",
+              "form": "DRIED",
+              "grams": 0.04,
+              "required": true
+            },
+            {
+              "localId": "saffron-garnish",
+              "foodKey": "food:saffron",
+              "foodRevision": 1,
+              "name": "Saffron",
+              "form": "DRIED",
+              "grams": 20,
+              "required": false
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "foodKey": "food:saffron",
+          "form": "DRIED",
+          "name": "Saffron",
+          "requiredG": 0,
+          "optionalG": 20,
+          "unmeasured": true,
+          "mealIds": ["m1"]
+        }
+      ]
+    }
+  ]
+}

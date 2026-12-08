@@ -228,3 +228,30 @@ export interface CandidateResult {
   excluded: CandidateExclusion[]
   consideredCount: number
 }
+
+export interface ShoppingIngredient {
+  localId: string
+  foodKey: string
+  foodRevision: number
+  name: string
+  form: FoodState
+  grams: number
+  required: boolean
+}
+
+export interface ShoppingMeal {
+  mealId: string
+  servingsNeeded: number
+  recipeServings: number
+  ingredients: readonly ShoppingIngredient[]
+}
+
+export interface ShoppingItem {
+  foodKey: string
+  form: FoodState
+  name: string
+  requiredG: number
+  optionalG: number
+  unmeasured: boolean
+  mealIds: string[]
+}

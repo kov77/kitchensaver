@@ -55,6 +55,7 @@ export const NUTRITION_INPUT_ERROR_CODES = [
   'PORTION_INPUT_INVALID',
   'CANDIDATE_REQUEST_INVALID',
   'ROUNDING_INPUT_INVALID',
+  'SHOPPING_INPUT_INVALID',
 ] as const
 
 export const ROUNDING_TOLERANCE = 1e-9
@@ -167,3 +168,7 @@ export const CANDIDATE_WARNING_CODES = [
   'NO_RESTRICTIONS_CHECKED',
   'EXTRA_PORTIONS_NOT_CHECKED',
 ] as const
+
+export const SHOPPING_LIMITS = {
+  maxServingsNeeded: 100,
+} as const
