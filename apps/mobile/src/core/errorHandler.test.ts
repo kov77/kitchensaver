@@ -19,10 +19,12 @@ function toastMessages() {
 
 beforeEach(() => {
   jest.clearAllMocks()
+  jest.useFakeTimers()
 })
 
 afterEach(() => {
   getToasts().forEach(({ id }) => dismissToast(id))
+  jest.useRealTimers()
 })
 
 describe('handleError', () => {

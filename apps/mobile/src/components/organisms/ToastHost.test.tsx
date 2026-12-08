@@ -4,8 +4,13 @@ import { dismissToast, getToasts, showToast } from '@/core/toast/toastStore'
 
 import { ToastHost } from './ToastHost'
 
+beforeEach(() => {
+  jest.useFakeTimers()
+})
+
 afterEach(() => {
   getToasts().forEach(({ id }) => dismissToast(id))
+  jest.useRealTimers()
 })
 
 describe('ToastHost', () => {
@@ -32,7 +37,7 @@ describe('ToastHost', () => {
     )
 
     await userEvent
-      .setup()
+      .setup({ advanceTimers: jest.advanceTimersByTime })
       .press(screen.getByRole('alert', { name: 'No connection' }))
 
     expect(screen.queryByRole('alert')).toBeNull()

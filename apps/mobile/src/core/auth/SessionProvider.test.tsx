@@ -1,8 +1,10 @@
 import { act, renderHook } from '@testing-library/react-native'
 import { AuthApiError, type Session } from '@supabase/supabase-js'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { type QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { AppState, type AppStateStatus } from 'react-native'
+
+import { createTestQueryClient } from '@/test-utils/renderWithQuery'
 
 import { SessionProvider, useSession } from './SessionProvider'
 
@@ -41,7 +43,7 @@ function wrapper({ children }: { children: ReactNode }) {
 
 beforeEach(() => {
   jest.clearAllMocks()
-  queryClient = new QueryClient()
+  queryClient = createTestQueryClient()
   unsubscribe = jest.fn()
   mockAuth.onAuthStateChange.mockImplementation((callback) => {
     emitAuthState = callback

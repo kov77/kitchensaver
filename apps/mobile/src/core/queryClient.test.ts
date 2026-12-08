@@ -32,11 +32,13 @@ function failingQuery(error: Error, meta?: Record<string, unknown>) {
 
 beforeEach(() => {
   jest.clearAllMocks()
+  jest.useFakeTimers()
 })
 
 afterEach(() => {
   queryClient.clear()
   getToasts().forEach(({ id }) => dismissToast(id))
+  jest.useRealTimers()
 })
 
 describe('queryClient', () => {
