@@ -1,8 +1,9 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react-native'
 import type { ReactNode } from 'react'
 
 import { apiClient } from '@/api/apiClient'
+import { createTestQueryClient } from '@/test-utils/renderWithQuery'
 
 import { useAppAccess } from './useAppAccess'
 
@@ -17,9 +18,7 @@ jest.mock('./auth/SessionProvider', () => ({
 }))
 
 function wrapper({ children }: { children: ReactNode }) {
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  })
+  const queryClient = createTestQueryClient()
   return (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   )

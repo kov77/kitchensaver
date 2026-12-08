@@ -1,11 +1,13 @@
-import { QueryClient } from '@tanstack/react-query'
 import { screen, userEvent } from '@testing-library/react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type { PersonListItem } from '@/api/types'
 import { shouldRetryRequest } from '@/utils/errors'
 import { apiResult } from '@/test-utils/apiResult'
-import { renderWithQuery } from '@/test-utils/renderWithQuery'
+import {
+  createTestQueryClient,
+  renderWithQuery,
+} from '@/test-utils/renderWithQuery'
 
 import { PeopleScreen } from './PeopleScreen'
 
@@ -49,9 +51,7 @@ function respondWith(status: number, data?: unknown) {
 async function renderPeople() {
   await renderWithQuery(
     <PeopleScreen />,
-    new QueryClient({
-      defaultOptions: { queries: { retry: shouldRetryRequest } },
-    }),
+    createTestQueryClient({ retry: shouldRetryRequest }),
   )
 }
 
