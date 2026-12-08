@@ -3,6 +3,8 @@ import { ApiProperty } from '@nestjs/swagger'
 
 import { CandidateAllergenBadgeDto } from './plan-candidates.dto.js'
 import { PlanMealStatus, PlanStatus } from '../generated/prisma/client.js'
+import { RECIPE_MARK_VALUES } from '../recipe-marks/constants.js'
+import type { RecipeMark } from '../recipe-marks/types.js'
 import {
   MEAL_CHECK_STATUSES,
   MEAL_REVIEW_REASON_CODES,
@@ -179,6 +181,14 @@ export class PlanMealDetailDto {
   @ApiProperty({ enum: MEAL_TYPES }) mealType: string
   @ApiProperty({ enum: PlanMealStatus }) status: PlanMealStatus
   @ApiProperty({ type: MealRecipeDetailDto }) recipe: MealRecipeDetailDto
+  @ApiProperty({
+    enum: RECIPE_MARK_VALUES,
+    nullable: true,
+    type: String,
+    description:
+      'Whether the account marked the recipe as a favorite or Not For Me',
+  })
+  recipeMark: RecipeMark | null
   @ApiProperty({ description: 'Sum of the portions plus the extra portions' })
   servingsNeeded: number
   @ApiProperty() extraPortions: number

@@ -66,6 +66,21 @@ export function CreatePlanScreen() {
     leave()
   }, [t, leave])
 
+  const openMeal = useCallback(
+    (mealId: string | null) => {
+      if (!plan || mealId === null) {
+        finish()
+        return
+      }
+      showToast({ message: t('saved') })
+      router.replace({
+        pathname: '/cook/[planId]/[mealId]',
+        params: { planId: plan.id, mealId },
+      })
+    },
+    [plan, finish, t, router],
+  )
+
   const closeOptions = useCallback(() => {
     if (!plan) return
     discard(plan.id, {
@@ -145,7 +160,7 @@ export function CreatePlanScreen() {
           isLeaving={isArchiving}
           leaveError={discardDraft.error}
           onRevised={(revision) => dispatch({ type: 'planRevised', revision })}
-          onSaved={finish}
+          onSaved={openMeal}
           onActionStart={discardDraft.reset}
           onChangeSettings={closeOptions}
         />

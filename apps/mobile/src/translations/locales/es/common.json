@@ -66,5 +66,13 @@
   "errors-codes-PLAN_REVISION_CONFLICT": "Este plan se cambió en otro lugar. Recarga las opciones e inténtalo de nuevo.",
   "errors-codes-PLAN_ARCHIVED": "Este plan ya no está disponible. Vuelve atrás y empieza de nuevo.",
   "errors-codes-PLAN_CANDIDATE_NOT_AVAILABLE": "Esta comida ya no está disponible. Recarga las opciones y elige otra.",
-  "errors-codes-PLAN_SLOT_NOT_IN_PLAN": "Ese día o esa comida no forma parte de este plan."
+  "errors-codes-PLAN_SLOT_NOT_IN_PLAN": "Ese día o esa comida no forma parte de este plan.",
+  "allergens-contains": "Contiene: {{list}}",
+  "allergens-may-contain": "Puede contener: {{list}}",
+  "allergens-possible": "Posible: {{list}}",
+  "allergens-unverified": "Algunos ingredientes no están verificados en cuanto a alérgenos.",
+  "tabs-people": "Personas",
+  "tabs-favorites": "Favoritos",
+  "errors-codes-PLAN_MEAL_NOT_FOUND": "Esta comida ya no está en el plan.",
+  "errors-codes-RECIPE_NOT_FOUND": "Esta receta ya no está disponible."
 }

@@ -61,10 +61,6 @@
   "candidate-meta": "{{cuisine}} · {{minutes}} min",
   "candidate-servings": "Portions à cuisiner : {{count}}",
   "portion-line": "{{name}} : portion ×{{factor}}, {{kcal}} sur {{target}} kcal",
-  "allergens-contains": "Contient : {{list}}",
-  "allergens-may-contain": "Peut contenir : {{list}}",
-  "allergens-possible": "Possible : {{list}}",
-  "allergens-unverified": "Certains ingrédients ne sont pas vérifiés pour les allergènes.",
   "warning-PORTION_BOUNDED": "La portion de {{name}} est limitée à la plage autorisée, les calories diffèrent donc de l’objectif.",
   "warning-NO_RESTRICTIONS_CHECKED": "Il n’y avait ni allergie ni exclusion à vérifier.",
   "warning-EXTRA_PORTIONS_NOT_CHECKED": "Les portions supplémentaires sont des portions simples, non vérifiées pour les allergènes."

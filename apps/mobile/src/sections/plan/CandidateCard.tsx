@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 
 import type { PlanCandidate } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
+import { AllergenLines } from '@/components/organisms/AllergenLines'
 
 import { styles } from './CandidateCard.styles'
 import { CANDIDATE_WARNING_KEYS } from './constants'
-import { collectAllergens, describeAllergens } from './utils'
 
 type CandidateCardProps = {
   candidate: PlanCandidate
@@ -21,7 +21,6 @@ export function CandidateCard({
 }: CandidateCardProps) {
   const { t } = useTranslation('plan')
   const { recipe, servingsNeeded, portions, warnings } = candidate
-  const allergens = collectAllergens(candidate)
   const meta = t('candidate-meta', {
     cuisine: recipe.cuisine,
     minutes: recipe.totalMinutes,
@@ -47,32 +46,7 @@ export function CandidateCard({
           {t('portion-line', { name, factor, kcal, target: targetKcal })}
         </Text>
       ))}
-      {allergens.contains.length > 0 ? (
-        <Text variant="subtitle" color="warning">
-          {t('allergens-contains', {
-            list: describeAllergens(allergens.contains),
-          })}
-        </Text>
-      ) : null}
-      {allergens.mayContain.length > 0 ? (
-        <Text variant="subtitle" color="warning">
-          {t('allergens-may-contain', {
-            list: describeAllergens(allergens.mayContain),
-          })}
-        </Text>
-      ) : null}
-      {allergens.possible.length > 0 ? (
-        <Text variant="subtitle" color="warning">
-          {t('allergens-possible', {
-            list: describeAllergens(allergens.possible),
-          })}
-        </Text>
-      ) : null}
-      {allergens.hasUnverified ? (
-        <Text variant="subtitle" color="warning">
-          {t('allergens-unverified')}
-        </Text>
-      ) : null}
+      <AllergenLines badges={portions.map(({ badge }) => badge)} />
       {warnings.map(({ code, personId }) => (
         <Text
           key={`${code}-${personId ?? ''}`}

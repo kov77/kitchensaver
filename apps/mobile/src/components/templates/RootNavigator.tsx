@@ -22,11 +22,12 @@ export function RootNavigator({ access }: RootNavigatorProps) {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={access === 'ready'}>
-        <Stack.Screen name="index" />
+        <Stack.Screen name="(tabs)" />
         <Stack.Screen name="add-person" />
         <Stack.Screen name="person/[personId]" />
         <Stack.Screen name="goal/[personId]" />
         <Stack.Screen name="create-plan" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="cook/[planId]/[mealId]" />
       </Stack.Protected>
       <Stack.Protected guard={access === 'consentRequired'}>
         <Stack.Screen name="consent" />

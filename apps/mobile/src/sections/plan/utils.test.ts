@@ -1,15 +1,14 @@
-import type { PlanCandidate } from '@/api/types'
+import type { PlanDetail } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
 import { DEFAULT_MODES } from './constants'
 import type { DraftPlan, PlanDraft } from './types'
 import {
   buildCreatePlanBody,
-  collectAllergens,
   confirmKcalWarning,
   countExcluded,
   createInitialFlowState,
-  describeAllergens,
+  findSlotMealId,
   getFirstSlot,
   getSelectedPersonIds,
   planFlowReducer,
@@ -159,83 +158,6 @@ describe('getFirstSlot', () => {
   })
 })
 
-function candidateWithBadges(
-  badges: Partial<PlanCandidate['portions'][number]['badge']>[],
-): PlanCandidate {
-  return {
-    candidateId: 'c-1',
-    recipe: {
-      recipeVersionId: 'c-1',
-      slug: 'dish',
-      version: 1,
-      title: 'Dish',
-      cuisine: 'Any',
-      totalMinutes: 20,
-    },
-    servingsNeeded: badges.length,
-    extraPortions: 0,
-    warnings: [],
-    portions: badges.map((badge, index) => ({
-      personId: `p-${index}`,
-      name: `Person ${index}`,
-      factor: 1,
-      kcal: 500,
-      targetKcal: 500,
-      deviationRatio: 0,
-      bound: null,
-      verdict: 'NO_KNOWN_CONFLICT' as const,
-      badge: {
-        allergens: [],
-        mayContainAllergens: [],
-        possibleAllergens: [],
-        unverifiedIngredientIds: [],
-        ...badge,
-      },
-    })),
-  }
-}
-
-describe('collectAllergens', () => {
-  it('joins the badges of all portions without repeating a code', () => {
-    const result = collectAllergens(
-      candidateWithBadges([
-        { allergens: ['MILK', 'EGG'], mayContainAllergens: ['SOY'] },
-        { allergens: ['MILK'], possibleAllergens: ['WHEAT'] },
-      ]),
-    )
-
-    expect(result).toEqual({
-      contains: ['MILK', 'EGG'],
-      mayContain: ['SOY'],
-      possible: ['WHEAT'],
-      hasUnverified: false,
-    })
-  })
-
-  it('reports unverified ingredients of any portion', () => {
-    const result = collectAllergens(
-      candidateWithBadges([{}, { unverifiedIngredientIds: ['ingredient-1'] }]),
-    )
-
-    expect(result.hasUnverified).toBe(true)
-  })
-
-  it('has nothing to report for extra portions only', () => {
-    expect(collectAllergens(candidateWithBadges([]))).toEqual({
-      contains: [],
-      mayContain: [],
-      possible: [],
-      hasUnverified: false,
-    })
-  })
-})
-
-describe('describeAllergens', () => {
-  it('names known allergens and keeps an unknown code visible', () => {
-    expect(describeAllergens(['MILK', 'NEW_CODE'])).toBe('Milk, NEW_CODE')
-  })
-})
-
 describe('countExcluded', () => {
   const candidates = {
     mealDate: '2026-12-07',
@@ -362,5 +284,47 @@ describe('confirmKcalWarning', () => {
       { personId: 'a', dailyKcal: 3500, warningConfirmedFor: 3500 },
       { personId: 'b', dailyKcal: 3600 },
     ])
+  })
+})
+
+function mealOf(
+  id: string,
+  mealDate: string,
+  mealType: PlanDetail['meals'][number]['mealType'],
+): PlanDetail['meals'][number] {
+  return {
+    id,
+    mealDate,
+    mealType,
+    status: 'PLANNED',
+    recipe: {
+      recipeVersionId: 'version-1',
+      slug: 'dish',
+      version: 1,
+      title: 'Dish',
+      cuisine: 'Any',
+      totalMinutes: 20,
+    },
+    servingsNeeded: 1,
+    portions: [],
+  }
+}
+
+describe('findSlotMealId', () => {
+  const meals = [
+    mealOf('meal-1', '2026-12-07', 'DINNER'),
+    mealOf('meal-2', '2026-12-08', 'DINNER'),
+  ]
+
+  it('finds the meal of the slot', () => {
+    expect(
+      findSlotMealId({ meals }, { mealDate: '2026-12-08', mealType: 'DINNER' }),
+    ).toBe('meal-2')
+  })
+
+  it('has no meal for another slot', () => {
+    expect(
+      findSlotMealId({ meals }, { mealDate: '2026-12-07', mealType: 'LUNCH' }),
+    ).toBeNull()
   })
 })

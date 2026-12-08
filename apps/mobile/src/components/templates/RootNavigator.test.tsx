@@ -18,10 +18,12 @@ jest.mock('expo-router', () => {
 })
 
 const ALL_SCREENS = [
-  'index',
+  '(tabs)',
   'add-person',
   'person/[personId]',
   'goal/[personId]',
+  'create-plan',
+  'cook/[planId]/[mealId]',
   'consent',
   'onboarding',
   'sign-in',
@@ -55,10 +57,12 @@ describe('RootNavigator', () => {
     await render(<RootNavigator access="ready" />)
 
     expect(renderedScreens()).toEqual([
-      'index',
+      '(tabs)',
       'add-person',
       'person/[personId]',
       'goal/[personId]',
+      'create-plan',
+      'cook/[planId]/[mealId]',
     ])
   })
 
