@@ -1,6 +1,7 @@
 import {
   OUTPUT_DECIMALS,
   roundTo,
+  sumServings,
   type SharedMealParticipantResult,
 } from '@kitchensaver/nutrition'
 
@@ -62,9 +63,10 @@ export function toPlanMealDetail({
       ...mealTotalsSchema.parse(nutritionTotals),
     }),
   )
-  const servingsNeeded =
-    portions.reduce((total, { factor }) => total + factor, 0) +
-    plan.extraPortions
+  const servingsNeeded = sumServings(
+    portions.map(({ factor }) => factor),
+    plan.extraPortions,
+  )
   const scale = servingsNeeded / recipe.servings
   const withheld = isWithheld(recipe)
   const [firstPortion] = portions

@@ -1,3 +1,5 @@
+import { sumServings } from '@kitchensaver/nutrition'
+
 import type { Prisma } from '../generated/prisma/client.js'
 import type { RecipeSummary } from '../catalog/planning-recipes.js'
 import type { PLAN_DETAIL_INCLUDE, PLAN_SUMMARY_SELECT } from './constants.js'
@@ -117,8 +119,10 @@ function toMeal(
     mealType,
     status,
     recipe,
-    servingsNeeded:
-      rows.reduce((total, { factor }) => total + factor, 0) + extraPortions,
+    servingsNeeded: sumServings(
+      rows.map(({ factor }) => factor),
+      extraPortions,
+    ),
     portions: rows,
   }
 }
