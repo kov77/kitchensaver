@@ -2,7 +2,9 @@ import {
   DAILY_KCAL_ISSUES,
   DAILY_KCAL_LIMITS,
   GOAL_PACES,
+  OUTPUT_DECIMALS,
 } from './constants.js'
+import { roundTo } from './rounding.js'
 
 export type GoalType = 'LOSE' | 'MAINTAIN' | 'GAIN' | 'CUSTOM'
 
@@ -67,12 +69,17 @@ export function compareMacroEnergy(dailyKcal: number, macros: Macros) {
 export function suggestMacros(kcal: number, ageYears: number): Macros | null {
   if (ageYears < MIN_AGE_FOR_MACRO_SUGGESTION) return null
   return {
-    proteinG: Math.round(
+    proteinG: roundTo(
       (kcal * SUGGESTED_ENERGY_SHARE.protein) / KCAL_PER_GRAM.protein,
+      OUTPUT_DECIMALS.targetGrams,
     ),
-    fatG: Math.round((kcal * SUGGESTED_ENERGY_SHARE.fat) / KCAL_PER_GRAM.fat),
-    carbsG: Math.round(
+    fatG: roundTo(
+      (kcal * SUGGESTED_ENERGY_SHARE.fat) / KCAL_PER_GRAM.fat,
+      OUTPUT_DECIMALS.targetGrams,
+    ),
+    carbsG: roundTo(
       (kcal * SUGGESTED_ENERGY_SHARE.carbohydrate) / KCAL_PER_GRAM.carbohydrate,
+      OUTPUT_DECIMALS.targetGrams,
     ),
   }
 }

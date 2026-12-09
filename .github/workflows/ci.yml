@@ -68,9 +68,15 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kitchensaver_test
 
       - name: Test
-        run: pnpm test
+        run: |
+          pnpm test:coverage
+          pnpm --filter @kitchensaver/mobile test
         env:
           TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kitchensaver_test
+
+      - name: Coverage summary
+        if: always()
+        run: node .github/scripts/coverage-summary.mjs >> "$GITHUB_STEP_SUMMARY"
 
       - name: Dependency audit
         run: pnpm audit --audit-level=high

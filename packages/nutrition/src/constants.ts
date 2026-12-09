@@ -54,7 +54,18 @@ export const NUTRITION_INPUT_ERROR_CODES = [
   'MEAL_SHARES_INVALID',
   'PORTION_INPUT_INVALID',
   'CANDIDATE_REQUEST_INVALID',
+  'ROUNDING_INPUT_INVALID',
 ] as const
+
+export const ROUNDING_TOLERANCE = 1e-9
+
+export const OUTPUT_DECIMALS = {
+  kcal: 0,
+  targetGrams: 0,
+  grams: 1,
+  amount: 3,
+  ratio: 3,
+} as const
 
 export const MEAL_TYPES = ['BREAKFAST', 'LUNCH', 'DINNER', 'SNACK'] as const
 

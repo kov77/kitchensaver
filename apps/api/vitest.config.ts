@@ -9,8 +9,34 @@ const authEnv = {
   AUTH_AUDIENCE: 'authenticated',
 }
 
+const COVERAGE_FLOORS = Object.fromEntries(
+  [
+    'auth',
+    'people',
+    'plans',
+    'nutrition-goals',
+    'restrictions',
+    'onboarding',
+    'consent',
+    'recipe-marks',
+  ].map((area) => [`src/${area}/**`, { lines: 95 }]),
+)
+
 export default defineConfig({
   test: {
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      exclude: [
+        'src/generated/**',
+        'src/**/*.test.ts',
+        'src/**/*.cli.ts',
+        'src/main.ts',
+        'src/openapi/**',
+      ],
+      reporter: ['text', 'json-summary'],
+      thresholds: COVERAGE_FLOORS,
+    },
     projects: [
       {
         test: {

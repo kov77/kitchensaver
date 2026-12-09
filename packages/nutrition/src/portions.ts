@@ -3,6 +3,7 @@ import {
   MEAL_SHARE_SUM_TOLERANCE,
   MEAL_TYPES,
   PORTION_LIMITS,
+  ROUNDING_TOLERANCE,
 } from './constants.js'
 import { NutritionInputError } from './errors.js'
 import type { MealShares, PortionRequest, PortionResult } from './types.js'
@@ -21,8 +22,6 @@ function assertFiniteNonNegative(value: number | null) {
     throw new NutritionInputError('PORTION_INPUT_INVALID')
   }
 }
-
-const ROUNDING_TOLERANCE = 1e-9
 
 export function planPersonPortion({
   dailyKcal,

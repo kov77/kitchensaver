@@ -1,4 +1,8 @@
-import { assessDailyKcal } from '@kitchensaver/nutrition'
+import {
+  assessDailyKcal,
+  OUTPUT_DECIMALS,
+  roundTo,
+} from '@kitchensaver/nutrition'
 import * as zod from 'zod'
 
 import { ApiException } from '../common/api-exception.js'
@@ -48,7 +52,9 @@ export function resolveKcalOverride(
 }
 
 function scaleGrams(grams: number | null, factor: number) {
-  return grams === null ? null : Math.round(grams * factor)
+  return grams === null
+    ? null
+    : roundTo(grams * factor, OUTPUT_DECIMALS.targetGrams)
 }
 
 export function effectiveTargets(

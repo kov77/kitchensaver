@@ -1,3 +1,6 @@
+import { OUTPUT_DECIMALS } from './constants.js'
+import { roundTo } from './rounding.js'
+
 export type ActivityLevel = 'INACTIVE' | 'LOW_ACTIVE' | 'ACTIVE' | 'VERY_ACTIVE'
 
 export type FormulaSex = 'MALE' | 'FEMALE'
@@ -115,5 +118,5 @@ export function estimateMaintenanceEnergy({
   const growth = isAdult ? 0 : growthEnergyCost(ageYears, formulaSex)
   const kcal =
     intercept + age * ageYears + height * heightCm + weight * weightKg + growth
-  return { maintenanceKcal: Math.round(kcal), method }
+  return { maintenanceKcal: roundTo(kcal, OUTPUT_DECIMALS.kcal), method }
 }
