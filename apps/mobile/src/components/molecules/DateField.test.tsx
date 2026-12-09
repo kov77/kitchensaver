@@ -97,7 +97,7 @@ describe('DateField', () => {
     await openPicker()
     const picked = new Date(2005, 5, 15)
 
-    fireEvent(
+    await fireEvent(
       screen.getByTestId('date-picker'),
       'onChange',
       { type: 'set' },
@@ -111,7 +111,7 @@ describe('DateField', () => {
     const onChange = await renderField()
     await openPicker()
 
-    fireEvent(
+    await fireEvent(
       screen.getByTestId('date-picker'),
       'onChange',
       { type: 'dismissed' },

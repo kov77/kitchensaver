@@ -77,7 +77,7 @@ async function fillProfile(name = 'Alex') {
       name: new RegExp('Date of birth'),
     }),
   )
-  fireEvent(
+  await fireEvent(
     screen.getByTestId('date-picker'),
     'onChange',
     { type: 'set' },

@@ -72,7 +72,7 @@ describe('FormDateField', () => {
     await userEvent
       .setup()
       .press(screen.getByRole('button', { name: /Date of birth/ }))
-    fireEvent(
+    await fireEvent(
       screen.getByTestId('date-picker'),
       'onChange',
       { type: 'set' },
