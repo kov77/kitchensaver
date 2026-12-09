@@ -554,7 +554,7 @@ describe('POST /plans/:id/select-candidate', () => {
     expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
-  test('answers 404 for the plan of another account and 401 without a token', async () => {
+  test('answers 404 for the plan of another account and 401 without a token when a candidate is selected', async () => {
     const { otherPlansApi, recipe, plan, server } = await planWithDinner()
     const body = { revision: 1, ...SLOT, candidateId: recipe.id }
 
