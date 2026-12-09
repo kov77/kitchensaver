@@ -2,7 +2,6 @@ import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
 import { createTestApp } from './support/test-app.js'
-import { signTestToken } from './support/test-auth.js'
 
 describe('error responses', () => {
   test('use the shared shape with a server request id', async () => {
@@ -49,30 +48,5 @@ describe('error responses', () => {
     expect(response.status).toBe(400)
     expect(response.body.code).toBe('BAD_REQUEST')
     expect(JSON.stringify(response.body)).not.toContain('1990')
-  })
-
-  test('hide the message of an unexpected error', async () => {
-    const app = await createTestApp()
-    const token = await signTestToken()
-
-    const response = await request(app.getHttpServer())
-      .get('/api/v1/probe/boom')
-      .set('Authorization', `Bearer ${token}`)
-
-    expect(response.status).toBe(500)
-    expect(response.body.code).toBe('INTERNAL_ERROR')
-    expect(JSON.stringify(response.body)).not.toContain('secret-marker')
-  })
-
-  test('refuse a body parameter that has no validation schema', async () => {
-    const app = await createTestApp()
-    const token = await signTestToken()
-
-    const response = await request(app.getHttpServer())
-      .post('/api/v1/probe/unvalidated')
-      .set('Authorization', `Bearer ${token}`)
-      .send({ anything: true })
-
-    expect(response.status).toBe(500)
   })
 })

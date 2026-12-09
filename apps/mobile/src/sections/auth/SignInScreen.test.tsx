@@ -1,4 +1,10 @@
-import { render, screen, userEvent } from '@testing-library/react-native'
+import {
+  act,
+  render,
+  screen,
+  userEvent,
+  waitFor,
+} from '@testing-library/react-native'
 
 import { SignInScreen } from './SignInScreen'
 
@@ -17,6 +23,15 @@ async function fillAndSubmit(email: string, password: string) {
   await user.type(screen.getByLabelText('Email'), email)
   await user.type(screen.getByLabelText('Password'), password)
   await user.press(screen.getByRole('button', { name: 'Log in' }))
+  await waitForSubmitToFinish()
+}
+
+async function waitForSubmitToFinish() {
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: 'Log in' }).props.accessibilityState,
+    ).toMatchObject({ busy: false }),
+  )
 }
 
 beforeEach(() => {
@@ -40,10 +55,13 @@ describe('SignInScreen', () => {
 
     await fillAndSubmit('  cook@example.com  ', ' pass word ')
 
-    expect(mockSignIn).toHaveBeenCalledWith({
-      email: 'cook@example.com',
-      password: ' pass word ',
-    })
+    await waitFor(() =>
+      expect(mockSignIn).toHaveBeenCalledWith({
+        email: 'cook@example.com',
+        password: ' pass word ',
+      }),
+    )
+    await waitForSubmitToFinish()
   })
 
   it('shows a plain message when the credentials are wrong', async () => {
@@ -89,7 +107,8 @@ describe('SignInScreen', () => {
     expect(
       screen.getByRole('button', { name: 'Log in' }).props.accessibilityState,
     ).toMatchObject({ busy: true, disabled: true })
-    finishSignIn({ ok: true })
+    await act(async () => finishSignIn({ ok: true }))
+    await waitForSubmitToFinish()
   })
 
   it('hides the password until the user asks to show it', async () => {

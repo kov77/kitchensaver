@@ -8,6 +8,10 @@ import {
   createPeopleClient,
   type PeopleClient,
 } from '../support/people-client.js'
+import {
+  captureServerErrorLog,
+  loggedFailure,
+} from '../support/server-error-log.js'
 import { createTestApp } from '../support/test-app.js'
 import { createActor } from '../support/test-auth.js'
 
@@ -444,6 +448,7 @@ describe('access control', () => {
 describe('lock wait', () => {
   test('answers 503 when the account lock is held too long', async () => {
     const { asUser, prisma, user } = await setup()
+    const serverErrorLog = captureServerErrorLog()
     let release: () => void = () => undefined
     const held = new Promise<void>((resolve) => {
       release = resolve
@@ -466,6 +471,9 @@ describe('lock wait', () => {
 
     expect(response.status).toBe(503)
     expect(response.body.code).toBe('SERVICE_BUSY')
+    expect(serverErrorLog).toHaveBeenCalledExactlyOnceWith(
+      loggedFailure('ApiException'),
+    )
     expect(
       await prisma.personProfile.count({
         where: { accountId: user.accountId },
