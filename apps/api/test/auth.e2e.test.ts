@@ -2,6 +2,10 @@ import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
 import { TokenVerificationUnavailableError } from '../src/auth/token-verifier.js'
+import {
+  captureServerErrorLog,
+  loggedFailure,
+} from './support/server-error-log.js'
 import { createTestApp } from './support/test-app.js'
 import { createUnsignedTestToken, signTestToken } from './support/test-auth.js'
 
@@ -74,6 +78,7 @@ describe('authentication guard', () => {
       verify: () =>
         Promise.reject(new TokenVerificationUnavailableError('test_outage')),
     })
+    const serverErrorLog = captureServerErrorLog()
     const token = await signTestToken()
 
     const response = await request(app.getHttpServer())
@@ -82,6 +87,13 @@ describe('authentication guard', () => {
 
     expect(response.status).toBe(503)
     expect(JSON.stringify(response.body)).not.toContain('test_outage')
+    expect(serverErrorLog).toHaveBeenCalledTimes(2)
+    expect(serverErrorLog).toHaveBeenCalledWith(
+      'Access token not verifiable: test_outage',
+    )
+    expect(serverErrorLog).toHaveBeenCalledWith(
+      loggedFailure('ServiceUnavailableException'),
+    )
   })
 
   test('keeps the health endpoint public', async () => {

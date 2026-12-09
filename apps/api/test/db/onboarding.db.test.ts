@@ -8,6 +8,10 @@ import { PrismaService } from '../../src/prisma/prisma.service.js'
 import { birthDateForAge } from '../support/dates.js'
 import { createConsentedActor } from '../support/factories.js'
 import { createPeopleClient } from '../support/people-client.js'
+import {
+  captureServerErrorLog,
+  loggedFailure,
+} from '../support/server-error-log.js'
 import { createTestApp } from '../support/test-app.js'
 import { createActor } from '../support/test-auth.js'
 
@@ -502,12 +506,16 @@ describe('onboarding is all or nothing', () => {
     onTestFinished(() => {
       vi.restoreAllMocks()
     })
+    const serverErrorLog = captureServerErrorLog()
     const key = randomUUID()
 
     const failed = await asUser.onboard(fullRequest, key)
     const retried = await asUser.onboard(fullRequest, key)
 
     expect(failed.status).toBe(500)
+    expect(serverErrorLog).toHaveBeenCalledExactlyOnceWith(
+      loggedFailure('Error'),
+    )
     expect(retried.status).toBe(201)
     expect(await countProfiles(user.accountId)).toBe(1)
     expect(await countKeys(user.accountId)).toBe(1)
