@@ -11,7 +11,8 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,yml,yaml}\"",
     "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "test:coverage": "pnpm --filter @kitchensaver/api --filter @kitchensaver/nutrition test:coverage"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

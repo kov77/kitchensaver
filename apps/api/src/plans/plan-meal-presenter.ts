@@ -1,4 +1,8 @@
-import type { SharedMealParticipantResult } from '@kitchensaver/nutrition'
+import {
+  OUTPUT_DECIMALS,
+  roundTo,
+  type SharedMealParticipantResult,
+} from '@kitchensaver/nutrition'
 
 import type { MealRecipe } from '../catalog/meal-recipe.js'
 import { toIsoDate } from '../common/dates.js'
@@ -11,6 +15,9 @@ import type { PlanMealDetailDto } from './plan-meal-detail.dto.js'
 import {
   type MealReview,
   portionMacros,
+  roundPerServing,
+  roundPortionTotals,
+  roundRatio,
   scaleAmount,
   scaleGrams,
   toPersonCheck,
@@ -32,8 +39,6 @@ export interface PlanMealDetailSource {
   review: MealReview
   checkedAt: Date | null
 }
-
-const SCALE_ROUNDING_FACTOR = 1000
 
 function isWithheld({ status, retiredReason }: MealRecipe) {
   return status === 'RETIRED' && retiredReason === 'SAFETY_DEFECT'
@@ -91,20 +96,16 @@ export function toPlanMealDetail({
     recipeMark,
     servingsNeeded,
     extraPortions: plan.extraPortions,
-    scale: Math.round(scale * SCALE_ROUNDING_FACTOR) / SCALE_ROUNDING_FACTOR,
-    portions: portions.map(
-      ({ personId, factor, kcal, targetKcal, deviationRatio, bound }) => ({
-        personId,
-        name: names.get(personId) ?? '',
-        factor,
-        kcal,
-        targetKcal,
-        deviationRatio,
-        bound,
-        ...portionMacros(recipe.perServing, factor),
-        check: toPersonCheck(checks.get(personId)),
-      }),
-    ),
+    scale: roundTo(scale, OUTPUT_DECIMALS.amount),
+    portions: portions.map(({ personId, factor, bound, ...totals }) => ({
+      personId,
+      name: names.get(personId) ?? '',
+      factor,
+      ...roundPortionTotals(totals),
+      bound,
+      ...portionMacros(recipe.perServing, factor),
+      check: toPersonCheck(checks.get(personId)),
+    })),
     ingredients: recipe.ingredients.map(
       ({ grams, displayAmount, ...ingredient }) => ({
         ...ingredient,
@@ -115,11 +116,11 @@ export function toPlanMealDetail({
     instructionsWithheld: withheld,
     steps: withheld ? [] : recipe.steps,
     nutrition: {
-      perServing: recipe.perServing,
+      perServing: roundPerServing(recipe.perServing),
       provenance: {
         method: recipe.perServing ? 'RECIPE_COMPUTED' : 'UNAVAILABLE',
         missingValueCount: recipe.missingNutritionCount,
-        energyDifferenceRatio: recipe.energyDifferenceRatio,
+        energyDifferenceRatio: roundRatio(recipe.energyDifferenceRatio),
         estimatedIngredientIds: recipe.ingredients
           .filter(({ source }) => source.isEstimate)
           .map(({ localId }) => localId),

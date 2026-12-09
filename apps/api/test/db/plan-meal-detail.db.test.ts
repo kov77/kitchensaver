@@ -185,6 +185,49 @@ describe('GET /plans/:id/meals/:mealId', () => {
     expect(typeof response.body.review.checkedAt).toBe('string')
   })
 
+  test('rounds the stored portion totals at the output edge and leaves the stored snapshot raw', async () => {
+    const { prisma, plansApi, plan, mealId } = await world().then(
+      async (context) => ({ ...context, ...(await context.personWithMeal()) }),
+    )
+    const rawTotals = {
+      kcal: 512.3333333333333,
+      targetKcal: 700.5,
+      deviationRatio: -0.0744444,
+      bound: null,
+    }
+    await prisma.mealParticipantPortion.updateMany({
+      where: { planMealId: mealId },
+      data: { nutritionTotals: rawTotals },
+    })
+
+    const meal = await plansApi.meal(plan.id, mealId)
+    const detail = await plansApi.get(plan.id)
+
+    const rounded = { kcal: 512, targetKcal: 701, deviationRatio: -0.074 }
+    expect(meal.body.portions[0]).toMatchObject(rounded)
+    expect(detail.body.meals[0].portions[0]).toMatchObject(rounded)
+    const stored = await prisma.mealParticipantPortion.findFirstOrThrow({
+      where: { planMealId: mealId },
+    })
+    expect(stored.nutritionTotals).toEqual(rawTotals)
+  })
+
+  test('rounds the scale and the nutrition of a serving at the output edge', async () => {
+    const { plansApi, plan, mealId } = await world().then(async (context) => ({
+      ...context,
+      ...(await context.personWithMeal({
+        kcalPerServing: 205.5,
+        servings: { base: 3, min: 1, max: 6 },
+      })),
+    }))
+
+    const response = await plansApi.meal(plan.id, mealId)
+
+    expect(response.status).toBe(200)
+    expect(response.body.scale).toBe(0.333)
+    expect(response.body.nutrition.perServing).toMatchObject({ kcal: 206 })
+  })
+
   test('reads nothing into the plan: revision and snapshots stay as they were', async () => {
     const { plansApi, prisma, plan, mealId } = await world().then(
       async (context) => ({ ...context, ...(await context.personWithMeal()) }),

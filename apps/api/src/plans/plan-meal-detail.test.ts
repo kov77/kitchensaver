@@ -5,6 +5,9 @@ import type { MealRecipe } from '../catalog/meal-recipe.js'
 import {
   portionMacros,
   reviewMeal,
+  roundPerServing,
+  roundPortionTotals,
+  roundRatio,
   scaleAmount,
   scaleGrams,
 } from './plan-meal-detail.js'
@@ -133,5 +136,40 @@ describe('reviewMeal', () => {
       reasons: [],
       warnings: ['NO_RESTRICTIONS_CHECKED', 'EXTRA_PORTIONS_NOT_CHECKED'],
     })
+  })
+})
+
+describe('rounding at the output edge', () => {
+  test('rounds a tie of the scaled grams up', () => {
+    expect(Math.round(0.7 * 1.5 * 10) / 10).toBe(1)
+    expect(scaleGrams(0.7, 1.5)).toBe(1.1)
+    expect(scaleAmount(0.5005, 1)).toBe(0.501)
+  })
+
+  test('rounds the totals of a portion to whole kcal and a ratio of 0.001', () => {
+    expect(
+      roundPortionTotals({
+        kcal: 512.3333333333333,
+        targetKcal: 700.5,
+        deviationRatio: -0.0744444,
+      }),
+    ).toEqual({ kcal: 512, targetKcal: 701, deviationRatio: -0.074 })
+  })
+
+  test('rounds the nutrition of a serving and keeps unknown values unknown', () => {
+    expect(
+      roundPerServing({
+        kcal: 512.3333333333333,
+        proteinG: 31.45,
+        fatG: null,
+        carbsG: 60.04,
+      }),
+    ).toEqual({ kcal: 512, proteinG: 31.5, fatG: null, carbsG: 60 })
+    expect(roundPerServing(null)).toBeNull()
+  })
+
+  test('rounds an optional ratio', () => {
+    expect(roundRatio(0.0123456)).toBe(0.012)
+    expect(roundRatio(null)).toBeNull()
   })
 })

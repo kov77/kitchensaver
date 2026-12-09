@@ -1,5 +1,7 @@
 import {
   isVerifiedComposition,
+  OUTPUT_DECIMALS,
+  roundTo,
   type SharedMealParticipantResult,
 } from '@kitchensaver/nutrition'
 
@@ -9,11 +11,8 @@ import type {
   PlanMealCheckDto,
   PlanMealReviewReasonDto,
 } from './plan-meal-detail.dto.js'
+import type { MealTotals } from './plan-meals.js'
 import type { MealWarningCode } from './types.js'
-
-const GRAMS_ROUNDING_FACTOR = 10
-
-const AMOUNT_ROUNDING_FACTOR = 1000
 
 export interface MealReview {
   required: boolean
@@ -22,22 +21,50 @@ export interface MealReview {
 }
 
 export function scaleGrams(grams: number, scale: number) {
-  return (
-    Math.round(grams * scale * GRAMS_ROUNDING_FACTOR) / GRAMS_ROUNDING_FACTOR
-  )
+  return roundTo(grams * scale, OUTPUT_DECIMALS.grams)
 }
 
 export function scaleAmount(amount: number | null, scale: number) {
   return amount === null
     ? null
-    : Math.round(amount * scale * AMOUNT_ROUNDING_FACTOR) /
-        AMOUNT_ROUNDING_FACTOR
+    : roundTo(amount * scale, OUTPUT_DECIMALS.amount)
 }
 
 function portionValue(value: number | null | undefined, factor: number) {
   return typeof value === 'number'
-    ? Math.round(value * factor * GRAMS_ROUNDING_FACTOR) / GRAMS_ROUNDING_FACTOR
+    ? roundTo(value * factor, OUTPUT_DECIMALS.grams)
     : null
+}
+
+function nullableRounded(value: number | null, decimals: number) {
+  return value === null ? null : roundTo(value, decimals)
+}
+
+export function roundPortionTotals({
+  kcal,
+  targetKcal,
+  deviationRatio,
+}: Pick<MealTotals, 'kcal' | 'targetKcal' | 'deviationRatio'>) {
+  return {
+    kcal: roundTo(kcal, OUTPUT_DECIMALS.kcal),
+    targetKcal: roundTo(targetKcal, OUTPUT_DECIMALS.kcal),
+    deviationRatio: roundTo(deviationRatio, OUTPUT_DECIMALS.ratio),
+  }
+}
+
+export function roundPerServing(perServing: PerServingNutrition | null) {
+  if (perServing === null) return null
+  const { kcal, proteinG, fatG, carbsG } = perServing
+  return {
+    kcal: nullableRounded(kcal, OUTPUT_DECIMALS.kcal),
+    proteinG: nullableRounded(proteinG, OUTPUT_DECIMALS.grams),
+    fatG: nullableRounded(fatG, OUTPUT_DECIMALS.grams),
+    carbsG: nullableRounded(carbsG, OUTPUT_DECIMALS.grams),
+  }
+}
+
+export function roundRatio(ratio: number | null) {
+  return nullableRounded(ratio, OUTPUT_DECIMALS.ratio)
 }
 
 export function portionMacros(

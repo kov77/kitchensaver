@@ -157,6 +157,29 @@ describe('GET /plans/:id/candidates', () => {
     })
   })
 
+  test('rounds the portion numbers of a candidate at the output edge', async () => {
+    const { peopleApi, plansApi, dish } = await world()
+    const recipe = await dish({ kcalPerServing: 331 })
+    const personId = await createReadyPerson(peopleApi)
+    const plan = await createPlan(plansApi, [personId], {
+      kcalOverrides: [{ personId, dailyKcal: 1500 }],
+      extraPortions: 1,
+    })
+
+    const response = await plansApi.candidates(plan.id, SLOT_QUERY)
+
+    const candidate = response.body.candidates.find(
+      ({ candidateId }: { candidateId: string }) => candidateId === recipe.id,
+    )
+    expect(candidate.portions[0]).toMatchObject({
+      factor: 0.5,
+      kcal: 166,
+      targetKcal: 150,
+      deviationRatio: 0.103,
+      bound: 'MIN',
+    })
+  })
+
   test('leaves out a dish that holds an allergen of the snapshot', async () => {
     const { peopleApi, plansApi, dish } = await world()
     const safe = await dish()

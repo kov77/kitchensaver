@@ -1,6 +1,7 @@
 import type { Prisma } from '../generated/prisma/client.js'
 import type { RecipeSummary } from '../catalog/planning-recipes.js'
 import type { PLAN_DETAIL_INCLUDE, PLAN_SUMMARY_SELECT } from './constants.js'
+import { roundPortionTotals } from './plan-meal-detail.js'
 import { mealTotalsSchema } from './plan-meals.js'
 import { storedPlanConfigSchema } from './plan-config.js'
 import { effectiveTargets } from './plan-kcal.js'
@@ -101,11 +102,15 @@ function toMeal(
   const recipe = recipes.get(recipeVersionId)
   if (!recipe)
     throw new Error('A plan meal points to an unknown recipe version')
-  const rows = portions.map(({ personId, factor, nutritionTotals }) => ({
-    personId,
-    factor: factor.toNumber(),
-    ...mealTotalsSchema.parse(nutritionTotals),
-  }))
+  const rows = portions.map(({ personId, factor, nutritionTotals }) => {
+    const { bound, ...totals } = mealTotalsSchema.parse(nutritionTotals)
+    return {
+      personId,
+      factor: factor.toNumber(),
+      ...roundPortionTotals(totals),
+      bound,
+    }
+  })
   return {
     id,
     mealDate: toIsoDate(mealDate),

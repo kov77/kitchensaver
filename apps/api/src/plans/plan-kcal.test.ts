@@ -32,6 +32,12 @@ describe('effectiveTargets', () => {
     })
   })
 
+  test('rounds a tie in the scaled macro up', () => {
+    expect(
+      effectiveTargets({ ...goal, proteinG: 45, fatG: 15, carbsG: 15 }, 1400),
+    ).toEqual({ dailyKcal: 1400, proteinG: 32, fatG: 11, carbsG: 11 })
+  })
+
   test('keeps missing macros missing', () => {
     expect(
       effectiveTargets(

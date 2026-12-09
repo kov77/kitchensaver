@@ -165,7 +165,7 @@ export default tseslint.config(
   },
   {
     files: ['**/*.{ts,tsx}'],
-    ignores: ['apps/api/*.config.ts'],
+    ignores: ['apps/api/*.config.ts', 'packages/nutrition/*.config.ts'],
     languageOptions: {
       parserOptions: {
         projectService: true,

@@ -13,6 +13,7 @@ import type {
   CandidateExclusionCountDto,
   PlanCandidatesDto,
 } from './plan-candidates.dto.js'
+import { roundPortionTotals } from './plan-meal-detail.js'
 
 function toCandidate(
   candidate: MenuCandidate,
@@ -27,21 +28,11 @@ function toCandidate(
     servingsNeeded: candidate.servingsNeeded,
     extraPortions: candidate.extraPortions,
     portions: candidate.portions.map(
-      ({
-        personId,
-        factor,
-        kcal,
-        targetKcal,
-        deviationRatio,
-        bound,
-        check,
-      }) => ({
+      ({ personId, factor, bound, check, ...totals }) => ({
         personId,
         name: names.get(personId) ?? '',
         factor,
-        kcal,
-        targetKcal,
-        deviationRatio,
+        ...roundPortionTotals(totals),
         bound,
         verdict: check.verdict,
         badge: check.badge,

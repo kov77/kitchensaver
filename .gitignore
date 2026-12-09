@@ -28,3 +28,6 @@ apps/mobile/android/
 
 # project documentation (local only)
 docs/
+
+# test coverage
+coverage/

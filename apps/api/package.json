@@ -13,6 +13,8 @@
     "typecheck": "tsc --noEmit",
     "pretest": "pnpm --filter @kitchensaver/nutrition build",
     "test": "vitest run",
+    "pretest:coverage": "pnpm --filter @kitchensaver/nutrition build",
+    "test:coverage": "vitest run --coverage",
     "preopenapi:export": "pnpm build",
     "openapi:export": "node dist/openapi/export-openapi.js openapi.json",
     "db:generate": "prisma generate",
@@ -48,6 +50,7 @@
     "@types/node": "24.19.4",
     "@types/pg": "8.23.1",
     "@types/supertest": "7.2.1",
+    "@vitest/coverage-v8": "5.1.0",
     "dotenv": "18.0.10",
     "prisma": "7.10.1",
     "supertest": "7.3.2"
