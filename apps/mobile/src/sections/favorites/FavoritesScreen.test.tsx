@@ -71,7 +71,7 @@ describe('FavoritesScreen', () => {
     expect(
       await screen.findByText('No favorites yet. Add one from a meal.'),
     ).toBeOnTheScreen()
-    expect(screen.getByText('Nothing here.')).toBeOnTheScreen()
+    expect(await screen.findByText('Nothing here.')).toBeOnTheScreen()
   })
 
   it('removes a recipe from its own list only', async () => {
