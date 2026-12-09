@@ -60,6 +60,13 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Migrations match the schema
+        run: |
+          pnpm --filter @kitchensaver/api db:migrate:deploy
+          pnpm --filter @kitchensaver/api exec prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/kitchensaver_test
+
       - name: Test
         run: pnpm test
         env:
@@ -67,3 +74,29 @@ jobs:
 
       - name: Dependency audit
         run: pnpm audit --audit-level=high
+
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Enable pnpm
+        run: corepack enable pnpm
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Expo export
+        run: pnpm --filter @kitchensaver/mobile exec expo export --platform ios --platform android --output-dir "$RUNNER_TEMP/expo-export"
+        env:
+          EXPO_PUBLIC_API_URL: http://localhost:3000
+          EXPO_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
