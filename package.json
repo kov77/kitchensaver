@@ -6,6 +6,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "prelint": "pnpm --filter @kitchensaver/nutrition build",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,yml,yaml}\"",

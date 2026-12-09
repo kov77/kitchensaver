@@ -75,7 +75,7 @@ async function fillProfile(name = 'Alena') {
   const user = userEvent.setup()
   await user.type(screen.getByLabelText('Name'), name)
   await user.press(screen.getByRole('button', { name: /Date of birth/ }))
-  fireEvent(
+  await fireEvent(
     screen.getByTestId('date-picker'),
     'onChange',
     { type: 'set' },
@@ -216,7 +216,7 @@ describe('AddPersonScreen', () => {
     )
     await goToTheAllergyStep()
     await answerNoAndFinish()
-    screenUnderTest.unmount()
+    await screenUnderTest.unmount()
 
     respond(apiResult(201, { person: NEW_PERSON }))
 
