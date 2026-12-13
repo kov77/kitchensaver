@@ -1,4 +1,8 @@
-import { DISPLAY_DATE_FORMAT, DISPLAY_DATE_LOCALE } from '@/core/constants'
+import {
+  DISPLAY_DATE_FORMAT,
+  DISPLAY_DATE_LOCALE,
+  DISPLAY_DAY_FORMAT,
+} from '@/core/constants'
 
 const MONTH_NUMBER_OFFSET = 1
 const DATE_PART_LENGTH = 2
@@ -21,6 +25,13 @@ export function formatDisplayDate(date: Date) {
   ).format(date)
 }
 
+export function formatDisplayDay(date: Date) {
+  return new Intl.DateTimeFormat(
+    DISPLAY_DATE_LOCALE,
+    DISPLAY_DAY_FORMAT,
+  ).format(date)
+}
+
 function getLastDayOfMonth(year: number, monthIndex: number) {
   return new Date(year, monthIndex + MONTH_NUMBER_OFFSET, 0).getDate()
 }
@@ -39,4 +50,8 @@ export function addYears(date: Date, years: number) {
 export function parseIsoDate(isoDate: string) {
   const [year = 0, month = 0, day = 0] = isoDate.split('-').map(Number)
   return new Date(year, month - MONTH_NUMBER_OFFSET, day)
+}
+
+export function addDays(date: Date, days: number) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
 }

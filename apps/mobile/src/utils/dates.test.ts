@@ -1,6 +1,8 @@
 import {
+  addDays,
   addYears,
   formatDisplayDate,
+  formatDisplayDay,
   parseIsoDate,
   subtractYears,
   toIsoDate,
@@ -64,5 +66,29 @@ describe('addYears', () => {
 
   it('moves a leap day to the last day of February', () => {
     expect(toIsoDate(addYears(new Date(2028, 1, 29), 1))).toBe('2029-02-28')
+  })
+})
+
+describe('formatDisplayDay', () => {
+  it('names the weekday and writes the month as a word', () => {
+    expect(formatDisplayDay(new Date(2026, 11, 7))).toMatch(
+      /^Monday,? 7 December$/,
+    )
+  })
+})
+
+describe('addDays', () => {
+  it('crosses a month and a year end', () => {
+    expect(toIsoDate(addDays(new Date(2026, 11, 30), 3))).toBe('2027-01-02')
+  })
+
+  it('does not move the date for zero days', () => {
+    expect(toIsoDate(addDays(new Date(2026, 11, 7), 0))).toBe('2026-12-07')
+  })
+
+  it('does not change the date it is given', () => {
+    const start = new Date(2026, 11, 7)
+    addDays(start, 5)
+    expect(toIsoDate(start)).toBe('2026-12-07')
   })
 })

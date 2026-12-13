@@ -1,9 +1,12 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
+import { PLANS_LIST_QUERY_KEY } from '../constants'
 import { unwrapResponse } from '../unwrapResponse'
 
 export function useDiscardDraftPlan() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     meta: { skipGlobalError: true },
     mutationFn: async (planId: string) => {
@@ -19,6 +22,9 @@ export function useDiscardDraftPlan() {
         }),
       )
       return { status, isDiscarded: true }
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
     },
   })
 }

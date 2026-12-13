@@ -30,6 +30,11 @@ export const NETWORK_ERROR_PATTERN = /network request failed|failed to fetch/i
 
 export const DISPLAY_DATE_LOCALE = 'en-GB'
 export const DISPLAY_DATE_FORMAT = { dateStyle: 'long' } as const
+export const DISPLAY_DAY_FORMAT = {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+} as const
 
 export const MIN_PROFILE_AGE = 18
 export const MAX_PROFILE_AGE = 120

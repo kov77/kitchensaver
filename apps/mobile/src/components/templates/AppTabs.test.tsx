@@ -21,11 +21,11 @@ jest.mock('expo-router', () => {
 })
 
 describe('AppTabs', () => {
-  it('has the two root screens, People first', async () => {
+  it('has the root screens, People first', async () => {
     await render(<AppTabs />)
 
     expect(
       screen.getAllByText(/:/).map((node) => node.props.children.join('')),
-    ).toEqual(['index:People', 'favorites:Favorites'])
+    ).toEqual(['index:People', 'plans:Plans', 'favorites:Favorites'])
   })
 })

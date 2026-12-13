@@ -1,7 +1,7 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
-import { PLAN_WRITE_MUTATION_KEY } from '../constants'
+import { PLAN_WRITE_MUTATION_KEY, PLANS_LIST_QUERY_KEY } from '../constants'
 import { unwrapResponse } from '../unwrapResponse'
 
 type SavePlanVariables = {
@@ -10,6 +10,8 @@ type SavePlanVariables = {
 }
 
 export function useSavePlan() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     mutationKey: PLAN_WRITE_MUTATION_KEY,
     meta: { skipGlobalError: true },
@@ -20,5 +22,8 @@ export function useSavePlan() {
           body: { revision, status: 'SAVED' },
         }),
       ),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
+    },
   })
 }

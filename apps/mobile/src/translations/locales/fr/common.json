@@ -72,6 +72,7 @@
   "allergens-possible": "Possible : {{list}}",
   "allergens-unverified": "Certains ingrédients ne sont pas vérifiés pour les allergènes.",
   "tabs-people": "Personnes",
+  "tabs-plans": "Plans",
   "tabs-favorites": "Favoris",
   "errors-codes-PLAN_MEAL_NOT_FOUND": "Ce repas ne fait plus partie du plan.",
   "errors-codes-RECIPE_NOT_FOUND": "Cette recette n’est plus disponible."
