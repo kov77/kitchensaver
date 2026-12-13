@@ -9,6 +9,8 @@ import type {
   CHECK_VERDICTS,
   FOOD_STATES,
   MEAL_TYPES,
+  MENU_EMPHASES,
+  MENU_UNFILLED_REASONS,
   NUTRIENT_KEYS,
   NUTRITION_INPUT_ERROR_CODES,
   POSSIBLE_ALLERGEN_BASES,
@@ -160,6 +162,8 @@ export interface CandidateRecipe {
   version: number
   mealType: MealType
   varietyKey: string
+  familyKey: string
+  foodKeys: readonly string[]
   totalMinutes: number
   servings: number
   servingsMin: number
@@ -216,6 +220,74 @@ export interface MenuCandidate {
   maxDeviationRatio: number
   score: number
   warnings: CandidateWarning[]
+}
+
+export type MenuEmphasis = (typeof MENU_EMPHASES)[number]
+
+export type MenuUnfilledReason = (typeof MENU_UNFILLED_REASONS)[number]
+
+export interface MenuSlot {
+  date: string
+  mealType: MealType
+}
+
+export interface LockedMeal extends MenuSlot {
+  recipeId: string
+}
+
+export interface MenuPlanRequest {
+  slots: readonly MenuSlot[]
+  participants: readonly CandidateParticipant[]
+  extraPortions: number
+  recipes: readonly CandidateRecipe[]
+  dislikedRecipeIds?: readonly string[]
+  maxMinutes?: number | null
+  mealShares?: MealShares
+  lockedMeals?: readonly LockedMeal[]
+  variants?: number
+}
+
+export type MenuSlotResult =
+  | (MenuSlot & {
+      status: 'FILLED'
+      candidate: MenuCandidate
+      locked: boolean
+    })
+  | (MenuSlot & { status: 'UNFILLED'; reason: MenuUnfilledReason })
+
+export interface MenuPlanWarning {
+  code: 'REPEATED_RECIPE'
+  recipeId: string
+  slots: MenuSlot[]
+}
+
+export interface MenuPlanVariant {
+  emphasis: MenuEmphasis
+  slots: MenuSlotResult[]
+  warnings: MenuPlanWarning[]
+}
+
+export interface MenuPoolSummary {
+  mealType: MealType
+  consideredCount: number
+  eligibleCount: number
+  excluded: CandidateExclusion[]
+}
+
+export interface MenuPlanResult {
+  variants: MenuPlanVariant[]
+  pools: MenuPoolSummary[]
+}
+
+export interface MealPoolEntry {
+  candidate: MenuCandidate
+  recipe: CandidateRecipe
+}
+
+export interface MealPool {
+  entries: MealPoolEntry[]
+  excluded: CandidateExclusion[]
+  consideredCount: number
 }
 
 export interface CandidateExclusion {

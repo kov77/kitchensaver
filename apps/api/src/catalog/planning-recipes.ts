@@ -39,6 +39,8 @@ const classificationSchema = zod.object({
   structure: zod.string().min(1),
 })
 
+const familySchema = zod.object({ culinaryFamily: zod.string().min(1) })
+
 const possibleAllergensSchema = zod.array(
   zod.object({
     code: zod.enum(ALLERGEN_CODES),
@@ -49,6 +51,7 @@ const possibleAllergensSchema = zod.array(
 export interface PlanningIngredientInput {
   localId: string
   foodItem: {
+    foodKey: string
     allergenKnowledge: AllergenKnowledge
     allergenEvidence: AllergenEvidence | null
     unknownReason: UnknownAllergenReason | null
@@ -128,6 +131,11 @@ function varietyKeyOf(classification: unknown, slug: string) {
     : slug
 }
 
+function familyKeyOf(classification: unknown, slug: string) {
+  const parsed = familySchema.safeParse(classification)
+  return parsed.success ? parsed.data.culinaryFamily : slug
+}
+
 function kcalPerServingOf(computed: unknown) {
   const parsed = computedSchema.safeParse(computed)
   return parsed.success
@@ -147,6 +155,10 @@ export function toPlanningRecipe(row: PlanningRecipeInput): PlanningRecipe {
       version: row.version,
       mealType: row.mealType,
       varietyKey: varietyKeyOf(row.classification, slug),
+      familyKey: familyKeyOf(row.classification, slug),
+      foodKeys: [
+        ...new Set(row.ingredients.map(({ foodItem }) => foodItem.foodKey)),
+      ],
       totalMinutes: row.totalMinutes,
       servings: row.servings,
       servingsMin: row.servingsMin,

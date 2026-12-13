@@ -11,12 +11,13 @@ import {
 } from './constants.js'
 import golden from './golden/candidates.json' with { type: 'json' }
 import { checkSharedMeal } from './shared-meal.js'
-import {
-  allergenCodeArbitrary,
-  allergiesArbitrary,
-  anyIngredientArbitrary,
-} from './test-support/allergen-arbitraries.js'
+import { allergenCodeArbitrary } from './test-support/allergen-arbitraries.js'
 import { codeOf } from './test-support/arbitraries.js'
+import {
+  consistentRequestArbitrary,
+  requestArbitrary,
+  requestArbitraryFor,
+} from './test-support/candidate-arbitraries.js'
 import {
   INGREDIENT_LIBRARY,
   knownIngredient,
@@ -903,121 +904,6 @@ describe('verifyMenuCandidate', () => {
     ).toBe(false)
   })
 })
-
-const nameArbitrary = fastCheck.constantFrom(
-  'rice',
-  'chicken',
-  'peanut butter',
-  'soy sauce',
-  'cilantro',
-  'kiwi',
-  'olive oil',
-)
-
-const recipeArbitrary = fastCheck
-  .record({
-    id: fastCheck.uuid(),
-    varietyKey: fastCheck.constantFrom('a', 'b', 'c', 'd', 'e'),
-    totalMinutes: fastCheck.integer({ min: 5, max: 120 }),
-    servingsMax: fastCheck.integer({ min: 4, max: 12 }),
-    kcalPerServing: fastCheck.double({
-      min: 100,
-      max: 1500,
-      noNaN: true,
-      noDefaultInfinity: true,
-    }),
-    ingredients: fastCheck.array(anyIngredientArbitrary, {
-      minLength: 1,
-      maxLength: 4,
-    }),
-  })
-  .map((parts): CandidateRecipe => ({
-    ...parts,
-    version: 1,
-    mealType: 'DINNER',
-    servings: 2,
-    servingsMin: 1,
-  }))
-
-const restrictionsArbitrary = fastCheck
-  .record({
-    allergies: allergiesArbitrary(0),
-    exclusions: fastCheck.array(nameArbitrary, { maxLength: 2 }),
-    status: fastCheck.constantFrom(null, 'UNKNOWN', 'NONE', 'HAS_ALLERGIES'),
-  })
-  .map(({ allergies, exclusions, status }): PersonRestrictions => ({
-    allergyStatus: status,
-    allergies: status === 'HAS_ALLERGIES' ? allergies : [],
-    exclusions,
-  }))
-
-const consistentRestrictionsArbitrary = fastCheck
-  .record({
-    allergies: allergiesArbitrary(1),
-    exclusions: fastCheck.array(nameArbitrary, { maxLength: 2 }),
-    hasAllergies: fastCheck.boolean(),
-  })
-  .map(({ allergies, exclusions, hasAllergies }): PersonRestrictions => ({
-    allergyStatus: hasAllergies ? 'HAS_ALLERGIES' : 'NONE',
-    allergies: hasAllergies ? allergies : [],
-    exclusions,
-  }))
-
-function participantArbitraryWith(
-  restrictions: fastCheck.Arbitrary<PersonRestrictions>,
-) {
-  return fastCheck
-    .record({
-      personId: fastCheck.uuid(),
-      dailyKcal: fastCheck.double({
-        min: 800,
-        max: 4000,
-        noNaN: true,
-        noDefaultInfinity: true,
-      }),
-      restrictions,
-      preferences: fastCheck.uniqueArray(
-        fastCheck.record({
-          name: nameArbitrary,
-          rating: fastCheck.integer({ min: 1, max: 5 }),
-        }),
-        { maxLength: 3, selector: ({ name }) => name },
-      ),
-    })
-    .map((parts): CandidateParticipant => parts)
-}
-
-function requestArbitraryFor(
-  minParticipants: number,
-  restrictions: fastCheck.Arbitrary<PersonRestrictions> = restrictionsArbitrary,
-) {
-  return fastCheck
-    .record({
-      participants: fastCheck.uniqueArray(
-        participantArbitraryWith(restrictions),
-        {
-          minLength: minParticipants,
-          maxLength: 3,
-          selector: ({ personId }) => personId,
-        },
-      ),
-      recipes: fastCheck.uniqueArray(recipeArbitrary, {
-        maxLength: 12,
-        selector: ({ id }) => id,
-      }),
-      extraPortions: fastCheck.integer({
-        min: minParticipants === 0 ? 1 : 0,
-        max: 4,
-      }),
-    })
-    .map((parts): CandidateRequest => ({ ...parts, mealType: 'DINNER' }))
-}
-
-const requestArbitrary = requestArbitraryFor(1)
-const consistentRequestArbitrary = requestArbitraryFor(
-  1,
-  consistentRestrictionsArbitrary,
-)
 
 interface RankKey {
   scoreKey: number

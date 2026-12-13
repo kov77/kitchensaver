@@ -95,6 +95,8 @@ export function recipeWith(
     version: 1,
     mealType: 'DINNER',
     varietyKey: id,
+    familyKey: id,
+    foodKeys: ingredients.map(({ id: ingredientId }) => ingredientId),
     totalMinutes: 30,
     servings: 2,
     servingsMin: 1,
@@ -127,6 +129,8 @@ export function toRecipe(
   return {
     ...rest,
     version: 1,
+    familyKey: rest.varietyKey,
+    foodKeys: ingredients,
     mealType: narrow(mealTypes, mealType),
     ingredients: ingredients.map(ingredientOf),
   }

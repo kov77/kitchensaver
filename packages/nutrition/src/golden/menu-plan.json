@@ -1,0 +1,333 @@
+{
+  "people": {
+    "solo": {
+      "personId": "solo",
+      "dailyKcal": 2000,
+      "allergyStatus": "NONE",
+      "allergies": [],
+      "exclusions": [],
+      "preferences": [
+        {
+          "name": "chicken",
+          "rating": 5
+        },
+        {
+          "name": "salmon",
+          "rating": 4
+        },
+        {
+          "name": "tofu",
+          "rating": 3
+        },
+        {
+          "name": "beef",
+          "rating": 2
+        },
+        {
+          "name": "beans",
+          "rating": 1
+        }
+      ]
+    },
+    "allergic": {
+      "personId": "allergic",
+      "dailyKcal": 2000,
+      "allergyStatus": "HAS_ALLERGIES",
+      "allergies": ["FISH"],
+      "exclusions": [],
+      "preferences": [
+        {
+          "name": "chicken",
+          "rating": 5
+        },
+        {
+          "name": "salmon",
+          "rating": 4
+        },
+        {
+          "name": "tofu",
+          "rating": 3
+        },
+        {
+          "name": "beef",
+          "rating": 2
+        },
+        {
+          "name": "beans",
+          "rating": 1
+        }
+      ]
+    }
+  },
+  "recipes": [
+    {
+      "id": "r-chicken",
+      "mealType": "DINNER",
+      "varietyKey": "r-chicken",
+      "totalMinutes": 30,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 500,
+      "ingredients": ["chicken", "rice"]
+    },
+    {
+      "id": "r-salmon",
+      "mealType": "DINNER",
+      "varietyKey": "r-salmon",
+      "totalMinutes": 30,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 500,
+      "ingredients": ["salmon", "rice"]
+    },
+    {
+      "id": "r-tofu",
+      "mealType": "DINNER",
+      "varietyKey": "r-tofu",
+      "totalMinutes": 30,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 500,
+      "ingredients": ["tofu", "rice"]
+    },
+    {
+      "id": "r-beef",
+      "mealType": "DINNER",
+      "varietyKey": "r-beef",
+      "totalMinutes": 30,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 500,
+      "ingredients": ["beef", "rice"]
+    },
+    {
+      "id": "r-beans",
+      "mealType": "DINNER",
+      "varietyKey": "r-beans",
+      "totalMinutes": 30,
+      "servings": 2,
+      "servingsMin": 1,
+      "servingsMax": 6,
+      "kcalPerServing": 500,
+      "ingredients": ["beans", "rice"]
+    }
+  ],
+  "cases": [
+    {
+      "name": "balanced takes the best unused dinner each day and the variety variant takes different ones",
+      "people": ["solo"],
+      "slots": [
+        {
+          "date": "2026-01-05",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-06",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-07",
+          "mealType": "DINNER"
+        }
+      ],
+      "variants": 2,
+      "expectedPools": [
+        {
+          "mealType": "DINNER",
+          "consideredCount": 5,
+          "eligibleCount": 5,
+          "excluded": []
+        }
+      ],
+      "expectedVariants": [
+        {
+          "emphasis": "BALANCED",
+          "slots": ["r-chicken", "r-salmon", "r-tofu"],
+          "repeated": []
+        },
+        {
+          "emphasis": "VARIETY",
+          "slots": ["r-salmon", "r-chicken", "r-beef"],
+          "repeated": []
+        }
+      ]
+    },
+    {
+      "name": "an allergy keeps the blocked recipe out and a forced repeat is warned about",
+      "people": ["allergic"],
+      "slots": [
+        {
+          "date": "2026-01-05",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-06",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-07",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-08",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-09",
+          "mealType": "DINNER"
+        }
+      ],
+      "variants": 1,
+      "expectedPools": [
+        {
+          "mealType": "DINNER",
+          "consideredCount": 5,
+          "eligibleCount": 4,
+          "excluded": [
+            {
+              "recipeId": "r-salmon",
+              "reason": "BLOCKED_BY_RESTRICTION",
+              "personId": "allergic"
+            }
+          ]
+        }
+      ],
+      "expectedVariants": [
+        {
+          "emphasis": "BALANCED",
+          "slots": ["r-chicken", "r-tofu", "r-beef", "r-beans", "r-chicken"],
+          "repeated": [
+            {
+              "recipeId": "r-chicken",
+              "dates": ["2026-01-05", "2026-01-09"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a locked meal stays and the other days plan around it",
+      "people": ["solo"],
+      "slots": [
+        {
+          "date": "2026-01-05",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-06",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-07",
+          "mealType": "DINNER"
+        }
+      ],
+      "locked": [
+        {
+          "date": "2026-01-06",
+          "mealType": "DINNER",
+          "recipeId": "r-beans"
+        }
+      ],
+      "variants": 1,
+      "expectedPools": [
+        {
+          "mealType": "DINNER",
+          "consideredCount": 5,
+          "eligibleCount": 5,
+          "excluded": []
+        }
+      ],
+      "expectedVariants": [
+        {
+          "emphasis": "BALANCED",
+          "slots": ["r-chicken", "locked:r-beans", "r-salmon"],
+          "repeated": []
+        }
+      ]
+    },
+    {
+      "name": "a locked recipe that is blocked is reported and never replaced",
+      "people": ["allergic"],
+      "slots": [
+        {
+          "date": "2026-01-05",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-06",
+          "mealType": "DINNER"
+        }
+      ],
+      "locked": [
+        {
+          "date": "2026-01-05",
+          "mealType": "DINNER",
+          "recipeId": "r-salmon"
+        }
+      ],
+      "variants": 1,
+      "expectedPools": [
+        {
+          "mealType": "DINNER",
+          "consideredCount": 5,
+          "eligibleCount": 4,
+          "excluded": [
+            {
+              "recipeId": "r-salmon",
+              "reason": "BLOCKED_BY_RESTRICTION",
+              "personId": "allergic"
+            }
+          ]
+        }
+      ],
+      "expectedVariants": [
+        {
+          "emphasis": "BALANCED",
+          "slots": ["unfilled:LOCKED_RECIPE_NOT_ELIGIBLE", "r-chicken"],
+          "repeated": []
+        }
+      ]
+    },
+    {
+      "name": "a meal type without recipes leaves its slot unfilled",
+      "people": ["solo"],
+      "slots": [
+        {
+          "date": "2026-01-05",
+          "mealType": "DINNER"
+        },
+        {
+          "date": "2026-01-05",
+          "mealType": "LUNCH"
+        }
+      ],
+      "variants": 1,
+      "expectedPools": [
+        {
+          "mealType": "LUNCH",
+          "consideredCount": 0,
+          "eligibleCount": 0,
+          "excluded": []
+        },
+        {
+          "mealType": "DINNER",
+          "consideredCount": 5,
+          "eligibleCount": 5,
+          "excluded": []
+        }
+      ],
+      "expectedVariants": [
+        {
+          "emphasis": "BALANCED",
+          "slots": ["unfilled:NO_ELIGIBLE_RECIPE", "r-chicken"],
+          "repeated": []
+        }
+      ]
+    }
+  ]
+}
