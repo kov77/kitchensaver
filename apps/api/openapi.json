@@ -2518,6 +2518,187 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/menus": {
+      "get": {
+        "operationId": "PlanMenusController_list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "variants",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 3,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "keepMeals",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "true",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanMenusDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "409": {
+            "description": "PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/plans/{id}/select-menu": {
+      "post": {
+        "operationId": "PlanMenusController_select",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "meals": {
+                    "minItems": 1,
+                    "maxItems": 28,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mealDate": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "mealType": {
+                          "type": "string",
+                          "enum": [
+                            "BREAKFAST",
+                            "LUNCH",
+                            "DINNER",
+                            "SNACK"
+                          ]
+                        },
+                        "candidateId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "required": [
+                        "mealDate",
+                        "mealType",
+                        "candidateId"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "revision",
+                  "meals"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDetailDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "409": {
+            "description": "PLAN_REVISION_CONFLICT or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED, PLAN_SLOT_NOT_IN_PLAN or PLAN_CANDIDATE_NOT_AVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/plans/{id}/meals/{mealId}": {
       "get": {
         "operationId": "PlanMealsController_get",
@@ -4768,6 +4949,261 @@
           "candidates",
           "consideredCount",
           "excluded"
+        ]
+      },
+      "FilledMenuSlotDto": {
+        "type": "object",
+        "properties": {
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FILLED"
+            ]
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "True when the meal is the one already stored in the plan"
+          },
+          "candidateId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The id of the recipe version, one of the shared recipes"
+          },
+          "servingsNeeded": {
+            "type": "number"
+          },
+          "portions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidatePortionDto"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateWarningDto"
+            }
+          }
+        },
+        "required": [
+          "mealDate",
+          "mealType",
+          "status",
+          "locked",
+          "candidateId",
+          "servingsNeeded",
+          "portions",
+          "warnings"
+        ]
+      },
+      "UnfilledMenuSlotDto": {
+        "type": "object",
+        "properties": {
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "UNFILLED"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "NO_ELIGIBLE_RECIPE",
+              "LOCKED_RECIPE_NOT_ELIGIBLE"
+            ]
+          }
+        },
+        "required": [
+          "mealDate",
+          "mealType",
+          "status",
+          "reason"
+        ]
+      },
+      "MenuSlotRefDto": {
+        "type": "object",
+        "properties": {
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          }
+        },
+        "required": [
+          "mealDate",
+          "mealType"
+        ]
+      },
+      "MenuWarningDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "REPEATED_RECIPE"
+            ]
+          },
+          "recipeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuSlotRefDto"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "recipeId",
+          "slots"
+        ]
+      },
+      "MenuVariantDto": {
+        "type": "object",
+        "properties": {
+          "emphasis": {
+            "type": "string",
+            "enum": [
+              "BALANCED",
+              "VARIETY",
+              "REUSE"
+            ]
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FilledMenuSlotDto"
+                },
+                {
+                  "$ref": "#/components/schemas/UnfilledMenuSlotDto"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "status",
+                "mapping": {
+                  "FILLED": "#/components/schemas/FilledMenuSlotDto",
+                  "UNFILLED": "#/components/schemas/UnfilledMenuSlotDto"
+                }
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuWarningDto"
+            }
+          }
+        },
+        "required": [
+          "emphasis",
+          "slots",
+          "warnings"
+        ]
+      },
+      "MenuPoolDto": {
+        "type": "object",
+        "properties": {
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "consideredCount": {
+            "type": "number",
+            "description": "Recipes of this meal type that were examined"
+          },
+          "eligibleCount": {
+            "type": "number",
+            "description": "Recipes that fit these people"
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateExclusionCountDto"
+            }
+          }
+        },
+        "required": [
+          "mealType",
+          "consideredCount",
+          "eligibleCount",
+          "excluded"
+        ]
+      },
+      "PlanMenusDto": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "number",
+            "description": "The plan revision this proposal was computed against"
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuVariantDto"
+            }
+          },
+          "recipes": {
+            "description": "Every recipe the variants refer to, once",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanMealRecipeDto"
+            }
+          },
+          "pools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuPoolDto"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "variants",
+          "recipes",
+          "pools"
         ]
       },
       "MealRecipeDetailDto": {

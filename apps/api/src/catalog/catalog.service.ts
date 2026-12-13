@@ -43,6 +43,21 @@ export class CatalogService {
     return version ? toPlanningRecipe(version) : null
   }
 
+  async findPlanningRecipesByIds(
+    recipeVersionIds: readonly string[],
+  ): Promise<PlanningRecipe[]> {
+    const versions = await this.prisma.recipeVersion.findMany({
+      where: {
+        id: { in: [...recipeVersionIds] },
+        status: 'PUBLISHED',
+        recipe: { kind: 'DISH' },
+      },
+      ...PLANNING_RECIPE_ARGS,
+      orderBy: { id: 'asc' },
+    })
+    return versions.map(toPlanningRecipe)
+  }
+
   async findMealRecipe(recipeVersionId: string): Promise<MealRecipe | null> {
     const version = await this.prisma.recipeVersion.findUnique({
       where: { id: recipeVersionId },

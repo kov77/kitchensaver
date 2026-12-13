@@ -8,21 +8,22 @@ import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
 import type { PlanningRecipe } from '../catalog/planning-recipes.js'
-import type { MealPlan, Prisma } from '../generated/prisma/client.js'
+import type { Prisma } from '../generated/prisma/client.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
-import { storedPlanConfigSchema } from './plan-config.js'
-import {
-  type StoredParticipant,
-  toCandidateParticipant,
-} from './plan-candidate-input.js'
 import { toPlanCandidates } from './plan-candidate-presenter.js'
 import type {
   ListCandidatesQuery,
   SelectCandidateRequest,
 } from './plan-candidates.dto.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
+import { writePlanMeal } from './plan-meal-write.js'
+import {
+  findDislikedVersionIds,
+  loadPlanParticipants,
+  type PlanWithParticipants,
+} from './plan-request-input.js'
 import { assertSlotInPlan } from './plan-slot.js'
 import { PlansService } from './plans.service.js'
 import {
@@ -31,9 +32,6 @@ import {
   planNotFound,
   planRevisionConflict,
 } from './plans.errors.js'
-import { toDbDate } from '../common/dates.js'
-
-type PlanWithParticipants = MealPlan & { participants: StoredParticipant[] }
 
 @Injectable()
 export class PlanCandidatesService {
@@ -63,7 +61,7 @@ export class PlanCandidatesService {
       plan,
       mealType,
       planningRecipes,
-      await this.findDislikedVersionIds(accountId, planningRecipes),
+      await findDislikedVersionIds(this.prisma, accountId, planningRecipes),
     )
     return toPlanCandidates(
       { mealDate, mealType },
@@ -111,51 +109,15 @@ export class PlanCandidatesService {
         throw candidateNotAvailable(excluded[0]?.reason)
       }
 
-      await tx.planMeal.deleteMany({
-        where: { planId, accountId, mealDate: toDbDate(mealDate), mealType },
-      })
-      const { id: planMealId } = await tx.planMeal.create({
-        data: {
-          planId,
-          accountId,
-          mealDate: toDbDate(mealDate),
-          mealType,
-          recipeVersionId: candidate.recipeId,
-        },
-        select: { id: true },
-      })
-      await tx.mealParticipantPortion.createMany({
-        data: candidate.portions.map(
-          ({ personId, factor, kcal, targetKcal, deviationRatio, bound }) => ({
-            planMealId,
-            planId,
-            personId,
-            factor,
-            nutritionTotals: { kcal, targetKcal, deviationRatio, bound },
-          }),
-        ),
-      })
+      await writePlanMeal(
+        tx,
+        { planId, accountId, mealDate, mealType },
+        candidate,
+      )
       await raiseRevision(tx, accountId, planId, revision)
       return this.plans.findDetail(tx, accountId, planId)
     })
     return this.plans.present(stored)
-  }
-
-  private async findDislikedVersionIds(
-    accountId: string,
-    planningRecipes: readonly PlanningRecipe[],
-  ) {
-    const disliked = await this.prisma.dislikedRecipe.findMany({
-      where: {
-        accountId,
-        recipeId: { in: planningRecipes.map(({ recipeId }) => recipeId) },
-      },
-      select: { recipeId: true },
-    })
-    const dislikedRecipeIds = new Set(disliked.map(({ recipeId }) => recipeId))
-    return planningRecipes
-      .filter(({ recipeId }) => dislikedRecipeIds.has(recipeId))
-      .map(({ recipe }) => recipe.id)
   }
 
   private async buildRequest(
@@ -166,26 +128,20 @@ export class PlanCandidatesService {
     planningRecipes: readonly PlanningRecipe[],
     dislikedRecipeIds: readonly string[],
   ) {
-    const live = await this.people.loadForPlanning(
+    const { participants, names, maxMinutes } = await loadPlanParticipants(
+      this.people,
       reader,
       accountId,
-      plan.participants.map(({ personId }) => personId),
+      plan,
     )
-    const liveById = new Map(live.map((person) => [person.id, person]))
-    const { modes } = storedPlanConfigSchema.parse(plan.config)
     const request: CandidateRequest = {
       mealType,
-      participants: plan.participants.map((participant) =>
-        toCandidateParticipant(participant, liveById.get(participant.personId)),
-      ),
+      participants,
       extraPortions: plan.extraPortions,
       recipes: planningRecipes.map(({ recipe }) => recipe),
       dislikedRecipeIds,
-      maxMinutes: modes.maxCookingMinutes,
+      maxMinutes,
     }
-    return {
-      request,
-      names: new Map(live.map(({ id, name }) => [id, name])),
-    }
+    return { request, names }
   }
 }
