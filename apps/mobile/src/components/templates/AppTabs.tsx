@@ -21,6 +21,7 @@ export function AppTabs() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: t('tabs-people') }} />
+      <Tabs.Screen name="plans" options={{ title: t('tabs-plans') }} />
       <Tabs.Screen name="favorites" options={{ title: t('tabs-favorites') }} />
     </Tabs>
   )

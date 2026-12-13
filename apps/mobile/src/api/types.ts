@@ -46,7 +46,13 @@ export type BudgetTier = NonNullable<PlanModes['budgetTier']>
 
 export type PantryMode = NonNullable<PlanModes['pantryMode']>
 
+export type PlanSummary = Schemas['PlanSummaryDto']
+
 export type PlanDetail = Schemas['PlanDetailDto']
+
+export type PlanStatus = PlanSummary['status']
+
+export type PlanMeal = PlanDetail['meals'][number]
 
 export type PlanCandidates = Schemas['PlanCandidatesDto']
 

@@ -1,4 +1,4 @@
-import type { PlanDetail } from '@/api/types'
+import type { PlanDetail, PlanMeal } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
 import { DEFAULT_MODES } from './constants'
@@ -9,8 +9,11 @@ import {
   countExcluded,
   createInitialFlowState,
   findSlotMealId,
+  formatPlanPeriod,
   getFirstSlot,
+  getMealsOfDay,
   getSelectedPersonIds,
+  listPlanDays,
   planFlowReducer,
 } from './utils'
 
@@ -326,5 +329,75 @@ describe('findSlotMealId', () => {
     expect(
       findSlotMealId({ meals }, { mealDate: '2026-12-07', mealType: 'LUNCH' }),
     ).toBeNull()
+  })
+})
+
+describe('listPlanDays', () => {
+  it('lists every day of the plan, across a month end', () => {
+    expect(listPlanDays('2026-12-30', 4)).toEqual([
+      '2026-12-30',
+      '2026-12-31',
+      '2027-01-01',
+      '2027-01-02',
+    ])
+  })
+
+  it('lists one day for a one day plan', () => {
+    expect(listPlanDays('2026-12-07', 1)).toEqual(['2026-12-07'])
+  })
+})
+
+describe('formatPlanPeriod', () => {
+  it('writes one date for one day', () => {
+    expect(formatPlanPeriod('2026-12-07', 1)).toBe('7 December 2026')
+  })
+
+  it('writes the first and the last day for several days', () => {
+    expect(formatPlanPeriod('2026-12-30', 3)).toBe(
+      '30 December 2026 – 1 January 2027',
+    )
+  })
+})
+
+describe('getMealsOfDay', () => {
+  function mealOf(mealDate: string, mealType: PlanMeal['mealType']): PlanMeal {
+    return {
+      id: `${mealDate}-${mealType}`,
+      mealDate,
+      mealType,
+      status: 'PLANNED',
+      recipe: {
+        recipeVersionId: 'version-1',
+        slug: 'rice',
+        version: 1,
+        title: 'Rice',
+        cuisine: 'Any',
+        totalMinutes: 20,
+      },
+      servingsNeeded: 2,
+      portions: [],
+    }
+  }
+
+  it('keeps only the day and orders it from breakfast to snack', () => {
+    const meals = [
+      mealOf('2026-12-07', 'SNACK'),
+      mealOf('2026-12-08', 'DINNER'),
+      mealOf('2026-12-07', 'DINNER'),
+      mealOf('2026-12-07', 'BREAKFAST'),
+    ]
+
+    expect(getMealsOfDay(meals, '2026-12-07').map(({ id }) => id)).toEqual([
+      '2026-12-07-BREAKFAST',
+      '2026-12-07-DINNER',
+      '2026-12-07-SNACK',
+    ])
+  })
+
+  it('returns nothing for a day without meals and leaves the input alone', () => {
+    const meals = [mealOf('2026-12-07', 'DINNER')]
+
+    expect(getMealsOfDay(meals, '2026-12-09')).toEqual([])
+    expect(meals).toHaveLength(1)
   })
 })

@@ -2,15 +2,22 @@ import type {
   CreatePlanBody,
   PlanCandidates,
   PlanDetail,
+  PlanMeal,
   PlanSlot,
 } from '@/api/types'
-import { toIsoDate } from '@/utils/dates'
+import {
+  addDays,
+  formatDisplayDate,
+  parseIsoDate,
+  toIsoDate,
+} from '@/utils/dates'
 import { parseDecimal } from '@/utils/numbers'
 
 import {
   DEFAULT_EXTRA_PORTIONS,
   DEFAULT_MEAL_TYPES,
   DEFAULT_MODES,
+  MEAL_TYPES,
   PLAN_STEP,
   PREVIOUS_STEP,
   SLOT_MEAL_PRIORITY,
@@ -167,4 +174,27 @@ export function toWhenDraft({
 }: WhenValues): WhenDraft | null {
   if (startDate === null || days === null) return null
   return { startDate, days, mealTypes, hasExtraPortions, extraPortions }
+}
+
+export function listPlanDays(periodStart: string, days: number) {
+  const start = parseIsoDate(periodStart)
+  return Array.from({ length: days }, (_day, index) =>
+    toIsoDate(addDays(start, index)),
+  )
+}
+
+export function formatPlanPeriod(periodStart: string, days: number) {
+  const start = parseIsoDate(periodStart)
+  if (days === 1) return formatDisplayDate(start)
+  return `${formatDisplayDate(start)} – ${formatDisplayDate(addDays(start, days - 1))}`
+}
+
+export function getMealsOfDay(meals: readonly PlanMeal[], mealDate: string) {
+  return meals
+    .filter((meal) => meal.mealDate === mealDate)
+    .sort(
+      (first, second) =>
+        MEAL_TYPES.indexOf(first.mealType) -
+        MEAL_TYPES.indexOf(second.mealType),
+    )
 }

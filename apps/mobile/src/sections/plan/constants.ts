@@ -5,6 +5,7 @@ import type {
   CandidateWarningCode,
   MealType,
   PantryMode,
+  PlanStatus,
   QuickMinutes,
 } from '@/api/types'
 
@@ -88,6 +89,13 @@ export const MEAL_LABEL_KEYS: Record<MealType, PlanKey> = {
   LUNCH: 'meal-LUNCH',
   DINNER: 'meal-DINNER',
   SNACK: 'meal-SNACK',
+}
+
+export const PLAN_STATUS_LABEL_KEYS: Record<PlanStatus, PlanKey> = {
+  DRAFT: 'status-DRAFT',
+  SAVED: 'status-SAVED',
+  ACTIVE: 'status-ACTIVE',
+  ARCHIVED: 'status-ARCHIVED',
 }
 
 export const QUICK_LABEL_KEYS: Record<QuickMinutes, PlanKey> = {
