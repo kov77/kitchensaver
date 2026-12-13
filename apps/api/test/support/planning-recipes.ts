@@ -20,6 +20,7 @@ export interface IngredientSpec {
   mayContain?: AllergenCode[]
   possibleAllergens?: AllergenCode[]
   grams?: number
+  required?: boolean
   displayAmount?: number
   displayUnit?: string
   safeTemperatureF?: number
@@ -129,6 +130,7 @@ export async function publishPlanningRecipe(
         foodKey: food.foodKey,
         foodRevision: food.revision,
         grams: spec.grams ?? 100,
+        required: spec.required,
         form: 'RAW',
         role: position === 0 ? 'MAIN' : 'SIDE',
         componentId: component.id,
