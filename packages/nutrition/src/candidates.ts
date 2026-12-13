@@ -217,6 +217,7 @@ function buildWarnings(
 function evaluateRecipe(
   recipe: CandidateRecipe,
   request: CandidateRequest,
+  dislikedRecipeIds: ReadonlySet<string>,
 ): Evaluation {
   const { participants, extraPortions, maxMinutes = null } = request
   if (!isRecipeValid(recipe)) return exclude(recipe, 'RECIPE_INVALID')
@@ -253,6 +254,7 @@ function evaluateRecipe(
     preferenceMean: preferenceScore,
     deviationMean: meanOf(deviations),
     totalMinutes: recipe.totalMinutes,
+    isNotForMe: dislikedRecipeIds.has(recipe.id),
   })
   return {
     varietyKey: recipe.varietyKey,
@@ -350,8 +352,9 @@ export function findMealCandidates(request: CandidateRequest): CandidateResult {
   const considered = request.recipes.filter(
     ({ mealType }) => mealType === request.mealType,
   )
+  const dislikedRecipeIds = new Set(request.dislikedRecipeIds)
   const evaluations = considered.map((recipe) =>
-    evaluateRecipe(recipe, request),
+    evaluateRecipe(recipe, request, dislikedRecipeIds),
   )
   const exclusions = evaluations.flatMap(({ exclusion }) =>
     exclusion ? [exclusion] : [],

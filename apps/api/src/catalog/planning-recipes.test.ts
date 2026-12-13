@@ -47,7 +47,7 @@ function recipeWith(
         energyCheck: null,
       },
     },
-    recipe: { slug: 'chicken-fried-rice' },
+    recipe: { id: 'recipe-1', slug: 'chicken-fried-rice' },
     translations: [{ title: 'Chicken fried rice' }],
     ingredients: [ingredientWith()],
     ...changes,
@@ -55,6 +55,13 @@ function recipeWith(
 }
 
 describe('toPlanningRecipe', () => {
+  test('keeps the id of the recipe next to the id of the version', () => {
+    const { recipeId, recipe } = toPlanningRecipe(recipeWith())
+
+    expect(recipeId).toBe('recipe-1')
+    expect(recipe.id).toBe('version-1')
+  })
+
   test('maps the recipe version to the input of the candidate search', () => {
     const { recipe, title, slug, cuisine } = toPlanningRecipe(recipeWith())
 

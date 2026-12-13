@@ -9,6 +9,10 @@ import {
   setup,
 } from '../support/plan-api.js'
 import {
+  createRecipeMarksClient,
+  RECIPE_MARK_PATHS,
+} from '../support/recipe-marks-client.js'
+import {
   type IngredientSpec,
   type PlanningRecipeSpec,
   publishPlanningRecipe,
@@ -134,6 +138,49 @@ describe('GET /plans/:id/candidates', () => {
       own.filter((id) => pasta.some((entry) => entry.id === id)),
     ).toHaveLength(1)
     expect(response.body.candidates.length).toBeLessThanOrEqual(3)
+  })
+
+  test('ranks a dish the account marked Not For Me below an equal one, for that account only', async () => {
+    const { prisma, server, user, otherUser, peopleApi, plansApi, dish } =
+      await world()
+    const first = await dish({ technique: 'BAKE', structure: 'PLATE' })
+    const second = await dish({ technique: 'SIMMER', structure: 'STEW' })
+    const { recipeId } = await prisma.recipeVersion.findUniqueOrThrow({
+      where: { id: first.id },
+      select: { recipeId: true },
+    })
+    const { recipeId: secondRecipeId } =
+      await prisma.recipeVersion.findUniqueOrThrow({
+        where: { id: second.id },
+        select: { recipeId: true },
+      })
+    const personId = await createReadyPerson(peopleApi)
+    const plan = await createPlan(plansApi, [personId])
+    const order = async () =>
+      candidateIds((await plansApi.candidates(plan.id, SLOT_QUERY)).body, [
+        first,
+        second,
+      ])
+    const disliked = createRecipeMarksClient(
+      server,
+      user,
+      RECIPE_MARK_PATHS.disliked,
+    )
+    const otherDisliked = createRecipeMarksClient(
+      server,
+      otherUser,
+      RECIPE_MARK_PATHS.disliked,
+    )
+
+    const unmarked = await order()
+    await otherDisliked.add(secondRecipeId)
+    const afterOtherAccount = await order()
+    await disliked.add(recipeId)
+    const afterOwnMark = await order()
+
+    expect(unmarked).toEqual([first.id, second.id])
+    expect(afterOtherAccount).toEqual(unmarked)
+    expect(afterOwnMark).toEqual([second.id, first.id])
   })
 
   test('uses the calorie override of the plan for the portion', async () => {

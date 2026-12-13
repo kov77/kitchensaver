@@ -285,6 +285,125 @@ describe('findMealCandidates details', () => {
     )
   })
 
+  describe('the Not For Me penalty', () => {
+    const rice = knownIngredient('rice')
+    const twins = [
+      recipeWith('a-twin', [rice], { kcalPerServing: 500, totalMinutes: 30 }),
+      recipeWith('b-twin', [rice], { kcalPerServing: 500, totalMinutes: 30 }),
+    ]
+    const request: CandidateRequest = { ...baseRequest, recipes: twins }
+
+    function scoreOf(
+      result: ReturnType<typeof findMealCandidates>,
+      id: string,
+    ) {
+      const candidate = result.candidates.find(
+        ({ recipeId }) => recipeId === id,
+      )
+      return candidate?.score ?? Number.NaN
+    }
+
+    test('ranks a disliked dish below an equal one that comes later by id', () => {
+      const plain = findMealCandidates(request)
+      const penalised = findMealCandidates({
+        ...request,
+        dislikedRecipeIds: ['a-twin'],
+      })
+
+      expect(plain.candidates.map(({ recipeId }) => recipeId)).toEqual([
+        'a-twin',
+        'b-twin',
+      ])
+      expect(penalised.candidates.map(({ recipeId }) => recipeId)).toEqual([
+        'b-twin',
+        'a-twin',
+      ])
+      expect(
+        scoreOf(plain, 'a-twin') - scoreOf(penalised, 'a-twin'),
+      ).toBeCloseTo(4, 9)
+      expect(scoreOf(penalised, 'b-twin')).toBe(scoreOf(plain, 'b-twin'))
+    })
+
+    test('takes the same points whatever the number of people', () => {
+      const clone = { ...anna, personId: 'anna-twin' }
+      const penaltyFor = (participants: CandidateParticipant[]) => {
+        const alone = { ...request, participants, recipes: [twins[0]!] }
+        return (
+          scoreOf(findMealCandidates(alone), 'a-twin') -
+          scoreOf(
+            findMealCandidates({ ...alone, dislikedRecipeIds: ['a-twin'] }),
+            'a-twin',
+          )
+        )
+      }
+
+      expect(penaltyFor([anna])).toBeCloseTo(4, 9)
+      expect(penaltyFor([anna, clone, bob])).toBeCloseTo(4, 9)
+    })
+
+    test('still offers a disliked dish when nothing else fits', () => {
+      const result = findMealCandidates({
+        ...request,
+        recipes: [twins[0]!],
+        dislikedRecipeIds: ['a-twin'],
+      })
+
+      expect(result.candidates.map(({ recipeId }) => recipeId)).toEqual([
+        'a-twin',
+      ])
+      expect(result.excluded).toEqual([])
+    })
+
+    test('ignores ids that belong to no recipe of the request', () => {
+      expect(
+        findMealCandidates({ ...request, dislikedRecipeIds: ['unknown'] }),
+      ).toEqual(findMealCandidates(request))
+    })
+
+    test('never makes a blocked dish eligible and never blocks an allowed one', () => {
+      const soyAllergic = withRestrictions(anna, {
+        allergyStatus: 'HAS_ALLERGIES',
+        allergies: [{ allergenCode: 'SOY', label: '' }],
+        exclusions: [],
+      })
+      const soy = recipeWith('c-soy', [INGREDIENT_LIBRARY['tofu']!])
+
+      const result = findMealCandidates({
+        ...request,
+        participants: [soyAllergic],
+        recipes: [...twins, soy],
+        dislikedRecipeIds: ['b-twin', 'c-soy'],
+      })
+
+      expect(result.candidates.map(({ recipeId }) => recipeId)).toEqual([
+        'a-twin',
+        'b-twin',
+      ])
+      expect(result.excluded).toEqual([
+        {
+          recipeId: 'c-soy',
+          reason: 'BLOCKED_BY_RESTRICTION',
+          personId: 'anna',
+        },
+      ])
+    })
+
+    test('does not make a disliked dish fail the final check', () => {
+      const [candidate] = findMealCandidates({
+        ...request,
+        dislikedRecipeIds: ['a-twin'],
+      }).candidates.filter(({ recipeId }) => recipeId === 'a-twin')
+
+      expect(candidate).toBeDefined()
+      expect(
+        verifyMenuCandidate(candidate!, twins[0]!, {
+          ...request,
+          dislikedRecipeIds: ['a-twin'],
+        }),
+      ).toBe(true)
+    })
+  })
+
   test('leaves out a recipe whose serving range does not fit the portions', () => {
     const result = findMealCandidates({
       ...baseRequest,
@@ -1015,6 +1134,40 @@ describe('findMealCandidates properties', () => {
 
         return JSON.stringify(forward) === JSON.stringify(backward)
       }),
+    )
+  })
+
+  test('a Not For Me list never changes what is excluded, and never depends on any order', () => {
+    const dislikedArbitrary = requestArbitrary.chain((request) =>
+      fastCheck.subarray(request.recipes.map(({ id }) => id)).map((ids) => ({
+        request,
+        dislikedRecipeIds: [...ids, 'unknown-recipe'],
+      })),
+    )
+
+    fastCheck.assert(
+      fastCheck.property(
+        dislikedArbitrary,
+        ({ request, dislikedRecipeIds }) => {
+          const plain = findMealCandidates(request)
+          const withDislikes = findMealCandidates({
+            ...request,
+            dislikedRecipeIds,
+          })
+          const reordered = findMealCandidates({
+            ...request,
+            recipes: [...request.recipes].reverse(),
+            dislikedRecipeIds: [...dislikedRecipeIds].reverse(),
+          })
+
+          return (
+            JSON.stringify(withDislikes.excluded) ===
+              JSON.stringify(plain.excluded) &&
+            withDislikes.consideredCount === plain.consideredCount &&
+            JSON.stringify(withDislikes) === JSON.stringify(reordered)
+          )
+        },
+      ),
     )
   })
 

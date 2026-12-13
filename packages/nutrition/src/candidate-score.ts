@@ -37,15 +37,19 @@ export function scoreCandidate({
   preferenceMean,
   deviationMean,
   totalMinutes,
+  isNotForMe,
 }: {
   preferenceMean: number
   deviationMean: number
   totalMinutes: number
+  isNotForMe: boolean
 }) {
-  const { deviationPointsPerRatio, minutesPerPoint } = CANDIDATE_SCORING
+  const { deviationPointsPerRatio, minutesPerPoint, notForMePenalty } =
+    CANDIDATE_SCORING
   return (
     preferenceMean -
     deviationMean * deviationPointsPerRatio -
-    totalMinutes / minutesPerPoint
+    totalMinutes / minutesPerPoint -
+    (isNotForMe ? notForMePenalty : 0)
   )
 }

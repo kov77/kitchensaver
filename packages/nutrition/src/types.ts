@@ -185,6 +185,7 @@ export interface CandidateRequest {
   participants: readonly CandidateParticipant[]
   extraPortions: number
   recipes: readonly CandidateRecipe[]
+  dislikedRecipeIds?: readonly string[]
   maxMinutes?: number | null
   mealShares?: MealShares
   limit?: number

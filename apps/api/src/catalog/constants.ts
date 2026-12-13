@@ -175,7 +175,7 @@ export const PLANNING_LANGUAGE = 'en'
 
 export const PLANNING_RECIPE_ARGS = {
   include: {
-    recipe: { select: { slug: true } },
+    recipe: { select: { id: true, slug: true } },
     translations: { where: { language: PLANNING_LANGUAGE } },
     ingredients: {
       orderBy: { position: 'asc' },
