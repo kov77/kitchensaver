@@ -12,6 +12,7 @@ import {
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
+  ApiHeader,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiTags,
@@ -20,6 +21,7 @@ import {
 } from '@nestjs/swagger'
 
 import { CurrentAccount } from '../auth/current-account.decorator.js'
+import { IdempotencyKey } from '../common/idempotency-key.decorator.js'
 import { PlanId } from './plan-id.param.js'
 import {
   type CreatePlanRequest,
@@ -42,17 +44,25 @@ export class PlansController {
   constructor(private readonly plans: PlansService) {}
 
   @Post()
+  @ApiHeader({
+    name: 'Idempotency-Key',
+    required: true,
+    description:
+      '16-64 characters (letters, digits, - and _), one key per attempt to create a plan; a repeat within 24 hours returns the first plan as it is now',
+  })
   @ApiCreatedResponse({ type: PlanDetailDto })
   @ApiNotFoundResponse({ description: 'PERSON_NOT_FOUND' })
+  @ApiConflictResponse({ description: 'IDEMPOTENCY_KEY_REUSED' })
   @ApiUnprocessableEntityResponse({
     description:
-      'VALIDATION_FAILED, PERSON_NOT_READY, PERSON_ARCHIVED, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM',
+      'IDEMPOTENCY_KEY_INVALID, VALIDATION_FAILED, PERSON_NOT_READY, PERSON_ARCHIVED, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM',
   })
   create(
     @CurrentAccount() accountId: string,
+    @IdempotencyKey() idempotencyKey: string,
     @Body({ schema: createPlanSchema }) body: CreatePlanRequest,
   ) {
-    return this.plans.create(accountId, body)
+    return this.plans.create(accountId, idempotencyKey, body)
   }
 
   @Get()

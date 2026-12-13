@@ -32,6 +32,11 @@ type ParticipantRow = PlanDetailRow['participants'][number]
 
 type MealRow = PlanDetailRow['meals'][number]
 
+interface PlanCounts {
+  participantCount: number
+  mealCount: number
+}
+
 function summaryFields(
   {
     id,
@@ -46,7 +51,7 @@ function summaryFields(
     createdAt,
     updatedAt,
   }: Omit<PlanSummaryRow, '_count'>,
-  participantCount: number,
+  { participantCount, mealCount }: PlanCounts,
 ): PlanSummaryDto {
   return {
     id,
@@ -56,6 +61,7 @@ function summaryFields(
     days: periodDays,
     timezone,
     participantCount,
+    mealCount,
     extraPortions,
     revision: currentRevision,
     archivedAt: archivedAt?.toISOString() ?? null,
@@ -68,7 +74,10 @@ export function toPlanSummary({
   _count,
   ...plan
 }: PlanSummaryRow): PlanSummaryDto {
-  return summaryFields(plan, _count.participants)
+  return summaryFields(plan, {
+    participantCount: _count.participants,
+    mealCount: _count.meals,
+  })
 }
 
 function toParticipant({
@@ -133,7 +142,10 @@ export function toPlanDetail(
 ): PlanDetailDto {
   const { mealTypes, modes } = storedPlanConfigSchema.parse(config)
   return {
-    ...summaryFields(plan, participants.length),
+    ...summaryFields(plan, {
+      participantCount: participants.length,
+      mealCount: meals.length,
+    }),
     mealTypes,
     modes,
     participants: participants.map(toParticipant),

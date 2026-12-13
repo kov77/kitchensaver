@@ -621,10 +621,25 @@ model MealPlan {
   account         Account           @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
   participants    PlanParticipant[]
   meals           PlanMeal[]
+  createRequest   PlanCreateRequest?
 
   @@unique([id, accountId])
   @@index([accountId, status, periodStartDate])
   @@map("meal_plan")
+}
+
+model PlanCreateRequest {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  accountId      String   @db.Uuid
+  idempotencyKey String
+  requestHash    String
+  planId         String   @db.Uuid
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  plan           MealPlan @relation(fields: [planId, accountId], references: [id, accountId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([planId, accountId])
+  @@unique([accountId, idempotencyKey])
+  @@map("plan_create_request")
 }
 
 model PlanParticipant {

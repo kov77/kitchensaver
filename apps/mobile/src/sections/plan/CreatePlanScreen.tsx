@@ -11,6 +11,7 @@ import type { CreatePlanBody } from '@/api/types'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { showToast } from '@/core/toast/toastStore'
+import { useAttemptKey } from '@/core/useAttemptKey'
 import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 
 import { PLAN_STEP } from './constants'
@@ -39,9 +40,10 @@ export function CreatePlanScreen() {
     mutate: createPlan,
     error,
     isPending,
-    variables: attemptedBody,
+    variables: attempt,
     reset: resetAttempt,
   } = useCreatePlan()
+  const { getAttemptKey, clearAttemptKey } = useAttemptKey()
   const discardDraft = useDiscardDraftPlan()
   const { mutate: discard, isPending: isArchiving } = discardDraft
   const isSavingPlan =
@@ -55,10 +57,15 @@ export function CreatePlanScreen() {
 
   const send = (body: CreatePlanBody) => {
     const slot = getFirstSlot(body)
-    createPlan(body, {
-      onSuccess: ({ id, revision }) =>
-        dispatch({ type: 'planCreated', plan: { id, revision, slot } }),
-    })
+    createPlan(
+      { body, idempotencyKey: getAttemptKey(JSON.stringify(body)) },
+      {
+        onSuccess: ({ id, revision }) => {
+          clearAttemptKey()
+          dispatch({ type: 'planCreated', plan: { id, revision, slot } })
+        },
+      },
+    )
   }
 
   const finish = useCallback(() => {
@@ -165,10 +172,10 @@ export function CreatePlanScreen() {
           onChangeSettings={closeOptions}
         />
       ) : null}
-      {warnedPersonId !== undefined && attemptedBody ? (
+      {warnedPersonId !== undefined && attempt ? (
         <KcalWarningDialog
           onConfirm={() =>
-            send(confirmKcalWarning(attemptedBody, warnedPersonId))
+            send(confirmKcalWarning(attempt.body, warnedPersonId))
           }
           onCancel={resetAttempt}
         />

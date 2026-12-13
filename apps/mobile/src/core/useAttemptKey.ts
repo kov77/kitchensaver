@@ -6,10 +6,15 @@ type Attempt = { fingerprint: string; key: string }
 export function useAttemptKey() {
   const attempt = useRef<Attempt | null>(null)
 
-  return (fingerprint: string) => {
+  const getAttemptKey = (fingerprint: string) => {
     if (attempt.current?.fingerprint !== fingerprint) {
       attempt.current = { fingerprint, key: randomUUID() }
     }
     return attempt.current.key
   }
+  const clearAttemptKey = () => {
+    attempt.current = null
+  }
+
+  return { getAttemptKey, clearAttemptKey }
 }

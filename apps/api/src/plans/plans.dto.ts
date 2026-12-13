@@ -131,6 +131,11 @@ export class PlanSummaryDto {
   @ApiProperty() days: number
   @ApiProperty() timezone: string
   @ApiProperty() participantCount: number
+  @ApiProperty({
+    description:
+      'Number of chosen meals; 0 for a draft that nothing was chosen for',
+  })
+  mealCount: number
   @ApiProperty() extraPortions: number
   @ApiProperty({ description: 'Raised by 1 on every real change' })
   revision: number

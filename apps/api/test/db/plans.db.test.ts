@@ -13,6 +13,7 @@ import {
   planDefaults,
   setup,
 } from '../support/plan-api.js'
+import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 describe('POST /plans', () => {
   test('creates a draft with snapshots and revision 1', async () => {
@@ -590,12 +591,47 @@ describe('GET /plans', () => {
       days: 3,
       timezone: 'Europe/Kyiv',
       participantCount: 1,
+      mealCount: 0,
       extraPortions: 0,
       revision: 1,
       archivedAt: null,
       createdAt: expect.any(String),
       updatedAt: expect.any(String),
     })
+  })
+
+  test('counts the chosen meals of a plan and of no other plan', async () => {
+    const { peopleApi, plansApi, prisma } = await setup()
+    const personId = await createReadyPerson(peopleApi)
+    const recipe = await publishPlanningRecipe(prisma, {
+      mealType: 'SNACK',
+      kcalPerServing: 200,
+      ingredients: [{ name: `rice ${randomUUID()}` }],
+    })
+    const plan = await createPlan(plansApi, [personId], {
+      mealTypes: ['SNACK'],
+    })
+    const untouched = await createPlan(plansApi, [personId])
+    await plansApi.selectCandidate(plan.id, {
+      revision: 1,
+      mealDate: '2026-12-07',
+      mealType: 'SNACK',
+      candidateId: recipe.id,
+    })
+    await plansApi.selectCandidate(plan.id, {
+      revision: 2,
+      mealDate: '2026-12-08',
+      mealType: 'SNACK',
+      candidateId: recipe.id,
+    })
+
+    const list = await plansApi.list('?status=all')
+    const detail = await plansApi.get(plan.id)
+
+    const countOf = (id: string) =>
+      list.body.items.find((item: { id: string }) => item.id === id).mealCount
+    expect([countOf(plan.id), countOf(untouched.id)]).toEqual([2, 0])
+    expect(detail.body.mealCount).toBe(2)
   })
 
   test('hides archived plans by default and finds them with the filter', async () => {
