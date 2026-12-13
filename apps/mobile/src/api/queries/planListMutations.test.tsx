@@ -11,7 +11,7 @@ import { PLANS_LIST_QUERY_KEY } from '../constants'
 import { useCreatePlan } from './useCreatePlan'
 import { useDiscardDraftPlan } from './useDiscardDraftPlan'
 import { useSavePlan } from './useSavePlan'
-import { useSelectCandidate } from './useSelectCandidate'
+import { useSelectMenu } from './useSelectMenu'
 
 jest.mock('@/api/apiClient', () => ({
   apiClient: { GET: jest.fn(), POST: jest.fn(), PATCH: jest.fn() },
@@ -57,17 +57,21 @@ describe('plan writes refresh the list of plans', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })
   })
 
-  it('after a dish is chosen', async () => {
+  it('after a menu is chosen', async () => {
     const { invalidate, wrapper } = setup()
-    const { result } = await renderHook(() => useSelectCandidate(), { wrapper })
+    const { result } = await renderHook(() => useSelectMenu(), { wrapper })
 
     result.current.mutate({
       planId: 'plan-1',
       body: {
         revision: 1,
-        mealDate: '2026-12-07',
-        mealType: 'DINNER',
-        candidateId: 'candidate-1',
+        meals: [
+          {
+            mealDate: '2026-12-07',
+            mealType: 'DINNER',
+            candidateId: 'candidate-1',
+          },
+        ],
       },
     })
 

@@ -16,14 +16,13 @@ import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 
 import { PLAN_STEP } from './constants'
 import { PeopleStep } from './PeopleStep'
-import { PlanOptionsStep } from './PlanOptionsStep'
+import { PlanMenuStep } from './PlanMenuStep'
 import { PrioritiesStep } from './PrioritiesStep'
 import { WhenStep } from './WhenStep'
 import {
   buildCreatePlanBody,
   confirmKcalWarning,
   createInitialFlowState,
-  getFirstSlot,
   getSelectedPersonIds,
   planFlowReducer,
 } from './utils'
@@ -56,44 +55,32 @@ export function CreatePlanScreen() {
   )
 
   const send = (body: CreatePlanBody) => {
-    const slot = getFirstSlot(body)
     createPlan(
       { body, idempotencyKey: getAttemptKey(JSON.stringify(body)) },
       {
-        onSuccess: ({ id, revision }) => {
+        onSuccess: ({ id }) => {
           clearAttemptKey()
-          dispatch({ type: 'planCreated', plan: { id, revision, slot } })
+          dispatch({ type: 'planCreated', plan: { id } })
         },
       },
     )
   }
 
-  const finish = useCallback(() => {
+  const openPlan = useCallback(() => {
+    if (!plan) return
     showToast({ message: t('saved') })
-    leave()
-  }, [t, leave])
-
-  const openMeal = useCallback(
-    (mealId: string | null) => {
-      if (!plan || mealId === null) {
-        finish()
-        return
-      }
-      showToast({ message: t('saved') })
-      router.replace({
-        pathname: '/cook/[planId]/[mealId]',
-        params: { planId: plan.id, mealId },
-      })
-    },
-    [plan, finish, t, router],
-  )
+    router.replace({
+      pathname: '/plan/[planId]',
+      params: { planId: plan.id },
+    })
+  }, [plan, t, router])
 
   const closeOptions = useCallback(() => {
     if (!plan) return
     discard(plan.id, {
       onSuccess: ({ status, isDiscarded }) => {
         if (status === 'SAVED' || status === 'ACTIVE') {
-          finish()
+          openPlan()
           return
         }
         if (isDiscarded || status === 'ARCHIVED') {
@@ -102,7 +89,7 @@ export function CreatePlanScreen() {
         }
       },
     })
-  }, [plan, discard, resetAttempt, finish])
+  }, [plan, discard, resetAttempt, openPlan])
 
   const warnedPersonId = isKcalWarningError(error) ? error.personId : undefined
 
@@ -162,12 +149,11 @@ export function CreatePlanScreen() {
         />
       ) : null}
       {step === PLAN_STEP.OPTIONS && plan ? (
-        <PlanOptionsStep
+        <PlanMenuStep
           plan={plan}
           isLeaving={isArchiving}
           leaveError={discardDraft.error}
-          onRevised={(revision) => dispatch({ type: 'planRevised', revision })}
-          onSaved={openMeal}
+          onSaved={openPlan}
           onActionStart={discardDraft.reset}
           onChangeSettings={closeOptions}
         />

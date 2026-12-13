@@ -7,7 +7,7 @@ import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
   card: {
-    gap: spacing.sm,
+    gap: spacing.md,
     padding: spacing.lg,
     minHeight: sizes.touchTargetMin,
     borderWidth: sizes.checkboxBorderWidth,
@@ -17,5 +17,8 @@ export const styles = StyleSheet.create({
   },
   selected: {
     borderColor: colors.brandPrimary,
+  },
+  day: {
+    gap: spacing.sm,
   },
 })

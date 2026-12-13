@@ -62,21 +62,28 @@ export type ShoppingListMeal = ShoppingList['meals'][number]
 
 export type FoodForm = ShoppingListItem['form']
 
-export type PlanCandidates = Schemas['PlanCandidatesDto']
+export type PlanMenus = Schemas['PlanMenusDto']
 
-export type PlanCandidate = PlanCandidates['candidates'][number]
+export type MenuVariant = PlanMenus['variants'][number]
 
-export type AllergenBadge = PlanCandidate['portions'][number]['badge']
+export type MenuSlot = MenuVariant['slots'][number]
 
-export type CandidateExclusionReason =
-  PlanCandidates['excluded'][number]['reason']
+export type FilledMenuSlot = Extract<MenuSlot, { status: 'FILLED' }>
 
-export type CandidateWarningCode = PlanCandidate['warnings'][number]['code']
+export type UnfilledMenuSlot = Extract<MenuSlot, { status: 'UNFILLED' }>
 
-export type PlanSlot = Pick<PlanCandidates, 'mealDate' | 'mealType'>
+export type MenuRecipe = PlanMenus['recipes'][number]
 
-export type SelectCandidateBody =
-  paths['/api/v1/plans/{id}/select-candidate']['post']['requestBody']['content']['application/json']
+export type MenuPool = PlanMenus['pools'][number]
+
+export type MenuExclusionReason = MenuPool['excluded'][number]['reason']
+
+export type AllergenBadge = FilledMenuSlot['portions'][number]['badge']
+
+export type CandidateWarningCode = FilledMenuSlot['warnings'][number]['code']
+
+export type SelectMenuBody =
+  paths['/api/v1/plans/{id}/select-menu']['post']['requestBody']['content']['application/json']
 
 export type PlanMealDetail = Schemas['PlanMealDetailDto']
 

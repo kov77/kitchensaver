@@ -2,7 +2,6 @@ import type {
   BudgetTier,
   MealType,
   PantryMode,
-  PlanSlot,
   QuickMinutes,
 } from '@/api/types'
 
@@ -41,7 +40,7 @@ export type PlanDraft = {
   modes: PlanModesDraft
 }
 
-export type DraftPlan = { id: string; revision: number; slot: PlanSlot }
+export type DraftPlan = { id: string }
 
 export type PlanFlowState = {
   step: FlowStep
@@ -55,6 +54,5 @@ export type PlanFlowAction =
   | { type: 'whenBack'; when: WhenDraft }
   | { type: 'prioritiesBack'; modes: PlanModesDraft }
   | { type: 'planCreated'; plan: DraftPlan }
-  | { type: 'planRevised'; revision: number }
   | { type: 'optionsClosed' }
   | { type: 'back' }

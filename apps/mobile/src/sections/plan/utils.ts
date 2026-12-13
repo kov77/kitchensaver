@@ -1,9 +1,12 @@
 import type {
   CreatePlanBody,
-  PlanCandidates,
-  PlanDetail,
+  FilledMenuSlot,
+  MenuExclusionReason,
+  MenuPool,
+  MenuRecipe,
+  MenuSlot,
+  MenuVariant,
   PlanMeal,
-  PlanSlot,
   ShoppingListItem,
   ShoppingListMeal,
 } from '@/api/types'
@@ -22,7 +25,6 @@ import {
   MEAL_TYPES,
   PLAN_STEP,
   PREVIOUS_STEP,
-  SLOT_MEAL_PRIORITY,
 } from './constants'
 import type { WhenValues } from './schemas'
 import type {
@@ -55,7 +57,7 @@ export function planFlowReducer(
   state: PlanFlowState,
   action: PlanFlowAction,
 ): PlanFlowState {
-  const { step, draft, plan } = state
+  const { step, draft } = state
   switch (action.type) {
     case 'peopleSubmitted':
       return {
@@ -83,42 +85,11 @@ export function planFlowReducer(
       }
     case 'planCreated':
       return { ...state, step: PLAN_STEP.OPTIONS, plan: action.plan }
-    case 'planRevised':
-      return plan
-        ? { ...state, plan: { ...plan, revision: action.revision } }
-        : state
     case 'optionsClosed':
       return { ...state, step: PLAN_STEP.PRIORITIES, plan: null }
     case 'back':
       return { ...state, step: PREVIOUS_STEP[step] }
   }
-}
-
-export function getFirstSlot({
-  periodStart,
-  mealTypes,
-}: Pick<CreatePlanBody, 'periodStart' | 'mealTypes'>): PlanSlot {
-  const mealType = SLOT_MEAL_PRIORITY.find((type) => mealTypes.includes(type))
-  if (!mealType) throw new Error('A plan needs at least one meal type')
-  return { mealDate: periodStart, mealType }
-}
-
-export function findSlotMealId(
-  { meals }: Pick<PlanDetail, 'meals'>,
-  { mealDate, mealType }: PlanSlot,
-) {
-  return (
-    meals.find(
-      (meal) => meal.mealDate === mealDate && meal.mealType === mealType,
-    )?.id ?? null
-  )
-}
-
-export function countExcluded(
-  { excluded }: PlanCandidates,
-  reason: PlanCandidates['excluded'][number]['reason'],
-) {
-  return excluded.find((entry) => entry.reason === reason)?.count ?? 0
 }
 
 export function getSelectedPersonIds(participants: ParticipantDrafts) {
@@ -210,4 +181,66 @@ export function findItemReviewMeals(
   meals: readonly ShoppingListMeal[],
 ) {
   return meals.filter(({ mealId }) => reviewMealIds.includes(mealId))
+}
+
+function isFilledSlot(slot: MenuSlot): slot is FilledMenuSlot {
+  return slot.status === 'FILLED'
+}
+
+export function getFilledSlots({ slots }: MenuVariant) {
+  return slots.filter(isFilledSlot)
+}
+
+export function buildMenuSelection(variant: MenuVariant) {
+  return getFilledSlots(variant).map(({ mealDate, mealType, candidateId }) => ({
+    mealDate,
+    mealType,
+    candidateId,
+  }))
+}
+
+export function groupSlotsByDay({ slots }: MenuVariant) {
+  const days = new Map<string, MenuSlot[]>()
+  for (const slot of slots) {
+    days.set(slot.mealDate, [...(days.get(slot.mealDate) ?? []), slot])
+  }
+  return [...days].map(([mealDate, daySlots]) => ({
+    mealDate,
+    slots: daySlots,
+  }))
+}
+
+export function countExcluded(
+  pools: readonly MenuPool[],
+  reason: MenuExclusionReason,
+) {
+  return pools.reduce(
+    (total, { excluded }) =>
+      total + (excluded.find((entry) => entry.reason === reason)?.count ?? 0),
+    0,
+  )
+}
+
+export function hasStoredMealThatNoLongerFits({ slots }: MenuVariant) {
+  return slots.some(
+    (slot) =>
+      slot.status === 'UNFILLED' &&
+      slot.reason === 'LOCKED_RECIPE_NOT_ELIGIBLE',
+  )
+}
+
+export function hasUnknownRecipe(
+  variant: MenuVariant,
+  recipes: ReadonlyMap<string, MenuRecipe>,
+) {
+  return getFilledSlots(variant).some(
+    ({ candidateId }) => !recipes.has(candidateId),
+  )
+}
+
+export function hasEmptyMeal({ slots }: MenuVariant) {
+  return slots.some(
+    (slot) =>
+      slot.status === 'UNFILLED' && slot.reason === 'NO_ELIGIBLE_RECIPE',
+  )
 }

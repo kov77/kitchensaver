@@ -1,5 +1,8 @@
 import type {
-  PlanDetail,
+  FilledMenuSlot,
+  MenuPool,
+  MenuRecipe,
+  MenuVariant,
   PlanMeal,
   ShoppingListItem,
   ShoppingListMeal,
@@ -10,15 +13,19 @@ import { DEFAULT_MODES } from './constants'
 import type { DraftPlan, PlanDraft } from './types'
 import {
   buildCreatePlanBody,
+  buildMenuSelection,
   confirmKcalWarning,
   countExcluded,
   createInitialFlowState,
   findItemReviewMeals,
   findMealsToReview,
-  findSlotMealId,
   formatPlanPeriod,
-  getFirstSlot,
+  getFilledSlots,
   getMealsOfDay,
+  groupSlotsByDay,
+  hasEmptyMeal,
+  hasStoredMealThatNoLongerFits,
+  hasUnknownRecipe,
   getSelectedPersonIds,
   listPlanDays,
   planFlowReducer,
@@ -90,8 +97,6 @@ describe('planFlowReducer', () => {
   it('opens the options with the created plan and keeps the draft', () => {
     const plan: DraftPlan = {
       id: 'plan-1',
-      revision: 1,
-      slot: { mealDate: '2026-12-03', mealType: 'DINNER' },
     }
 
     const state = planFlowReducer(
@@ -104,33 +109,9 @@ describe('planFlowReducer', () => {
     expect(state.draft).toBe(initial.draft)
   })
 
-  it('updates only the revision of the plan', () => {
-    const plan: DraftPlan = {
-      id: 'plan-1',
-      revision: 1,
-      slot: { mealDate: '2026-12-03', mealType: 'DINNER' },
-    }
-
-    const state = planFlowReducer(
-      { ...initial, step: 'options', plan },
-      { type: 'planRevised', revision: 4 },
-    )
-
-    expect(state.plan).toEqual({ ...plan, revision: 4 })
-    expect(state.step).toBe('options')
-  })
-
-  it('ignores a new revision when there is no plan', () => {
-    expect(planFlowReducer(initial, { type: 'planRevised', revision: 2 })).toBe(
-      initial,
-    )
-  })
-
   it('closes the options back to the last step and forgets the plan', () => {
     const plan: DraftPlan = {
       id: 'plan-1',
-      revision: 1,
-      slot: { mealDate: '2026-12-03', mealType: 'DINNER' },
     }
 
     const state = planFlowReducer(
@@ -149,37 +130,33 @@ describe('planFlowReducer', () => {
   })
 })
 
-describe('getFirstSlot', () => {
-  it.each([
-    [['DINNER', 'LUNCH'], 'DINNER'],
-    [['SNACK', 'LUNCH'], 'LUNCH'],
-    [['SNACK', 'BREAKFAST'], 'BREAKFAST'],
-    [['SNACK'], 'SNACK'],
-  ] as const)('picks the meal for %j', (mealTypes, expected) => {
-    expect(
-      getFirstSlot({ periodStart: '2026-12-07', mealTypes: [...mealTypes] }),
-    ).toEqual({ mealDate: '2026-12-07', mealType: expected })
-  })
-
-  it('refuses a plan without a meal type', () => {
-    expect(() =>
-      getFirstSlot({ periodStart: '2026-12-07', mealTypes: [] }),
-    ).toThrow()
-  })
-})
-
 describe('countExcluded', () => {
-  const candidates = {
-    mealDate: '2026-12-07',
-    mealType: 'DINNER' as const,
-    candidates: [],
-    consideredCount: 5,
-    excluded: [{ reason: 'TOO_SLOW' as const, count: 3 }],
-  }
+  const pools: MenuPool[] = [
+    {
+      mealType: 'LUNCH',
+      consideredCount: 5,
+      eligibleCount: 1,
+      excluded: [{ reason: 'TOO_SLOW', count: 3 }],
+    },
+    {
+      mealType: 'DINNER',
+      consideredCount: 6,
+      eligibleCount: 2,
+      excluded: [
+        { reason: 'TOO_SLOW', count: 2 },
+        { reason: 'BLOCKED_BY_RESTRICTION', count: 1 },
+      ],
+    },
+  ]
 
-  it('counts one reason and gives zero for a missing one', () => {
-    expect(countExcluded(candidates, 'TOO_SLOW')).toBe(3)
-    expect(countExcluded(candidates, 'BLOCKED_BY_RESTRICTION')).toBe(0)
+  it('adds one reason over all meal types and gives zero for a missing one', () => {
+    expect(countExcluded(pools, 'TOO_SLOW')).toBe(5)
+    expect(countExcluded(pools, 'BLOCKED_BY_RESTRICTION')).toBe(1)
+    expect(countExcluded(pools, 'NEEDS_VERIFICATION')).toBe(0)
+  })
+
+  it('gives zero without any pool', () => {
+    expect(countExcluded([], 'TOO_SLOW')).toBe(0)
   })
 })
 
@@ -294,48 +271,6 @@ describe('confirmKcalWarning', () => {
       { personId: 'a', dailyKcal: 3500, warningConfirmedFor: 3500 },
       { personId: 'b', dailyKcal: 3600 },
     ])
-  })
-})
-
-function mealOf(
-  id: string,
-  mealDate: string,
-  mealType: PlanDetail['meals'][number]['mealType'],
-): PlanDetail['meals'][number] {
-  return {
-    id,
-    mealDate,
-    mealType,
-    status: 'PLANNED',
-    recipe: {
-      recipeVersionId: 'version-1',
-      slug: 'dish',
-      version: 1,
-      title: 'Dish',
-      cuisine: 'Any',
-      totalMinutes: 20,
-    },
-    servingsNeeded: 1,
-    portions: [],
-  }
-}
-
-describe('findSlotMealId', () => {
-  const meals = [
-    mealOf('meal-1', '2026-12-07', 'DINNER'),
-    mealOf('meal-2', '2026-12-08', 'DINNER'),
-  ]
-
-  it('finds the meal of the slot', () => {
-    expect(
-      findSlotMealId({ meals }, { mealDate: '2026-12-08', mealType: 'DINNER' }),
-    ).toBe('meal-2')
-  })
-
-  it('has no meal for another slot', () => {
-    expect(
-      findSlotMealId({ meals }, { mealDate: '2026-12-07', mealType: 'LUNCH' }),
-    ).toBeNull()
   })
 })
 
@@ -461,5 +396,134 @@ describe('shopping list review helpers', () => {
   it('finds nothing for an item that points to no meal or to an unknown meal', () => {
     expect(findItemReviewMeals(itemWith([]), MEALS)).toEqual([])
     expect(findItemReviewMeals(itemWith(['meal-9']), MEALS)).toEqual([])
+  })
+})
+
+describe('menu variant helpers', () => {
+  function filled(
+    mealDate: string,
+    mealType: FilledMenuSlot['mealType'],
+    candidateId: string,
+  ): FilledMenuSlot {
+    return {
+      mealDate,
+      mealType,
+      status: 'FILLED',
+      locked: false,
+      candidateId,
+      servingsNeeded: 2,
+      portions: [],
+      warnings: [],
+    }
+  }
+
+  const VARIANT: MenuVariant = {
+    emphasis: 'BALANCED',
+    slots: [
+      filled('2026-12-07', 'LUNCH', 'recipe-1'),
+      {
+        mealDate: '2026-12-07',
+        mealType: 'DINNER',
+        status: 'UNFILLED',
+        reason: 'NO_ELIGIBLE_RECIPE',
+      },
+      filled('2026-12-08', 'DINNER', 'recipe-2'),
+    ],
+    warnings: [],
+  }
+
+  it('keeps only the filled slots', () => {
+    expect(
+      getFilledSlots(VARIANT).map(({ candidateId }) => candidateId),
+    ).toEqual(['recipe-1', 'recipe-2'])
+  })
+
+  it('selects only the filled slots and names the recipe of each', () => {
+    expect(buildMenuSelection(VARIANT)).toEqual([
+      { mealDate: '2026-12-07', mealType: 'LUNCH', candidateId: 'recipe-1' },
+      { mealDate: '2026-12-08', mealType: 'DINNER', candidateId: 'recipe-2' },
+    ])
+  })
+
+  it('selects nothing from a variant without a filled slot', () => {
+    const empty: MenuVariant = {
+      emphasis: 'VARIETY',
+      slots: [
+        {
+          mealDate: '2026-12-07',
+          mealType: 'DINNER',
+          status: 'UNFILLED',
+          reason: 'NO_ELIGIBLE_RECIPE',
+        },
+      ],
+      warnings: [],
+    }
+
+    expect(buildMenuSelection(empty)).toEqual([])
+  })
+
+  it('groups the slots by day in the order they come, empty slots included', () => {
+    const days = groupSlotsByDay(VARIANT)
+
+    expect(days.map(({ mealDate }) => mealDate)).toEqual([
+      '2026-12-07',
+      '2026-12-08',
+    ])
+    expect(days.map(({ slots }) => slots.length)).toEqual([2, 1])
+  })
+
+  function variantWith(...slots: MenuVariant['slots']): MenuVariant {
+    return { emphasis: 'BALANCED', slots, warnings: [] }
+  }
+
+  const LOCKED_MISMATCH: MenuVariant['slots'][number] = {
+    mealDate: '2026-12-07',
+    mealType: 'DINNER',
+    status: 'UNFILLED',
+    reason: 'LOCKED_RECIPE_NOT_ELIGIBLE',
+  }
+
+  it('tells a stored meal that no longer fits from a meal without a recipe', () => {
+    const noRecipe = variantWith(
+      VARIANT.slots[1] as MenuVariant['slots'][number],
+    )
+
+    expect(hasStoredMealThatNoLongerFits(variantWith(LOCKED_MISMATCH))).toBe(
+      true,
+    )
+    expect(hasStoredMealThatNoLongerFits(noRecipe)).toBe(false)
+    expect(hasEmptyMeal(noRecipe)).toBe(true)
+    expect(hasEmptyMeal(variantWith(LOCKED_MISMATCH))).toBe(false)
+    expect(hasEmptyMeal(variantWith(filled('2026-12-07', 'LUNCH', 'r')))).toBe(
+      false,
+    )
+  })
+
+  it('finds a filled slot whose recipe is not in the list of recipes', () => {
+    const recipe: MenuRecipe = {
+      recipeVersionId: 'recipe-1',
+      slug: 'rice',
+      version: 1,
+      title: 'Rice',
+      cuisine: 'Any',
+      totalMinutes: 20,
+    }
+    const known = new Map([['recipe-1', recipe]])
+
+    expect(
+      hasUnknownRecipe(
+        variantWith(filled('2026-12-07', 'LUNCH', 'recipe-1')),
+        known,
+      ),
+    ).toBe(false)
+    expect(
+      hasUnknownRecipe(
+        variantWith(filled('2026-12-07', 'LUNCH', 'recipe-9')),
+        known,
+      ),
+    ).toBe(true)
+    expect(hasUnknownRecipe(variantWith(LOCKED_MISMATCH), new Map())).toBe(
+      false,
+    )
   })
 })

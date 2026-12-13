@@ -3,7 +3,13 @@ import { randomUUID } from 'expo-crypto'
 import { BackHandler } from 'react-native'
 
 import { apiClient } from '@/api/apiClient'
-import type { PersonListItem, PlanCandidate } from '@/api/types'
+import type {
+  MenuPool,
+  MenuRecipe,
+  MenuSlot,
+  MenuVariant,
+  PersonListItem,
+} from '@/api/types'
 import { showToast } from '@/core/toast/toastStore'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
@@ -67,73 +73,104 @@ function kcalWarning(personId = 'person-1') {
 
 const CREATED_PLAN = { id: 'plan-1', revision: 1 }
 
-const CANDIDATE: PlanCandidate = {
-  candidateId: 'recipe-version-1',
-  recipe: {
-    recipeVersionId: 'recipe-version-1',
-    slug: 'lemon-chicken',
-    version: 1,
-    title: 'Lemon chicken',
-    cuisine: 'Mediterranean',
-    totalMinutes: 30,
-  },
-  servingsNeeded: 1,
-  extraPortions: 0,
-  portions: [
-    {
-      personId: 'person-1',
-      name: 'Max',
-      factor: 1,
-      kcal: 700,
-      targetKcal: 700,
-      deviationRatio: 0,
-      bound: null,
-      verdict: 'NO_KNOWN_CONFLICT',
-      badge: {
-        allergens: ['MILK'],
-        mayContainAllergens: [],
-        possibleAllergens: [],
-        unverifiedIngredientIds: [],
+const MENU_DATE = toIsoDate(new Date())
+
+const LEMON_CHICKEN: MenuRecipe = {
+  recipeVersionId: 'recipe-version-1',
+  slug: 'lemon-chicken',
+  version: 1,
+  title: 'Lemon chicken',
+  cuisine: 'Mediterranean',
+  totalMinutes: 30,
+}
+
+const BEAN_STEW: MenuRecipe = {
+  ...LEMON_CHICKEN,
+  recipeVersionId: 'recipe-version-2',
+  slug: 'bean-stew',
+  title: 'Bean stew',
+}
+
+function filledSlot(
+  recipe: MenuRecipe,
+  mealType: MenuSlot['mealType'] = 'DINNER',
+  mealDate = MENU_DATE,
+): MenuSlot {
+  return {
+    mealDate,
+    mealType,
+    status: 'FILLED',
+    locked: false,
+    candidateId: recipe.recipeVersionId,
+    servingsNeeded: 1,
+    portions: [
+      {
+        personId: 'person-1',
+        name: 'Max',
+        factor: 1,
+        kcal: 700,
+        targetKcal: 700,
+        deviationRatio: 0,
+        bound: null,
+        verdict: 'NO_KNOWN_CONFLICT',
+        badge: {
+          allergens: ['MILK'],
+          mayContainAllergens: [],
+          possibleAllergens: [],
+          unverifiedIngredientIds: [],
+        },
       },
-    },
-  ],
+    ],
+    warnings: [],
+  }
+}
+
+function unfilledSlot(
+  mealType: MenuSlot['mealType'],
+  mealDate = MENU_DATE,
+): MenuSlot {
+  return {
+    mealDate,
+    mealType,
+    status: 'UNFILLED',
+    reason: 'NO_ELIGIBLE_RECIPE',
+  }
+}
+
+const BALANCED_MENU: MenuVariant = {
+  emphasis: 'BALANCED',
+  slots: [filledSlot(LEMON_CHICKEN)],
   warnings: [],
 }
 
-const SECOND_CANDIDATE: PlanCandidate = {
-  ...CANDIDATE,
-  candidateId: 'recipe-version-2',
-  recipe: {
-    ...CANDIDATE.recipe,
-    recipeVersionId: 'recipe-version-2',
-    title: 'Bean stew',
-  },
+const VARIETY_MENU: MenuVariant = {
+  emphasis: 'VARIETY',
+  slots: [filledSlot(BEAN_STEW)],
+  warnings: [],
 }
 
-function candidatesResult(
-  candidates: PlanCandidate[],
-  excluded: object[] = [],
+function menusResult(
+  variants: MenuVariant[],
+  pools: MenuPool[] = [],
+  revision = 1,
 ) {
   return apiResult(200, {
-    mealDate: toIsoDate(new Date()),
-    mealType: 'DINNER',
-    candidates,
-    consideredCount: candidates.length,
-    excluded,
+    revision,
+    variants,
+    recipes: [LEMON_CHICKEN, BEAN_STEW],
+    pools,
   })
 }
 
-const getCandidates = jest.fn()
+const getMenus = jest.fn()
 const getPlan = jest.fn()
 
 async function renderScreen(people: PersonListItem[] = [MAX]) {
-  getCandidates.mockResolvedValue(
-    candidatesResult([CANDIDATE, SECOND_CANDIDATE]),
-  )
+  getMenus.mockResolvedValue(menusResult([BALANCED_MENU, VARIETY_MENU]))
   jest.mocked(apiClient.GET).mockImplementation(((path: string) => {
     if (path === '/api/v1/people')
       return Promise.resolve(apiResult(200, people))
-    if (path === '/api/v1/plans/{id}/candidates') return getCandidates(path)
+    if (path === '/api/v1/plans/{id}/menus') return getMenus(path)
     return getPlan(path)
   }) as never)
   await renderWithQuery(<CreatePlanScreen />)
@@ -176,7 +213,7 @@ describe('CreatePlanScreen', () => {
 
     await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
-    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
     expect(apiClient.POST).toHaveBeenCalledTimes(1)
     expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/plans', {
       body: {
@@ -198,16 +235,10 @@ describe('CreatePlanScreen', () => {
       },
       params: { header: { 'Idempotency-Key': expect.any(String) } },
     })
-    expect(getCandidates).toHaveBeenCalledTimes(1)
-    expect(apiClient.GET).toHaveBeenCalledWith(
-      '/api/v1/plans/{id}/candidates',
-      {
-        params: {
-          path: { id: 'plan-1' },
-          query: { mealDate: toIsoDate(new Date()), mealType: 'DINNER' },
-        },
-      },
-    )
+    expect(getMenus).toHaveBeenCalledTimes(1)
+    expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/plans/{id}/menus', {
+      params: { path: { id: 'plan-1' } },
+    })
     expect(showToast).not.toHaveBeenCalled()
     expect(mockBack).not.toHaveBeenCalled()
   })
@@ -270,7 +301,7 @@ describe('CreatePlanScreen', () => {
     expect(mockBack).not.toHaveBeenCalled()
     await user.press(screen.getByRole('button', { name: 'Save anyway' }))
 
-    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
     const [first, second] = jest.mocked(apiClient.POST).mock.calls
     expect(first?.[1]).toMatchObject({
       body: { kcalOverrides: [{ personId: 'person-1', dailyKcal: 3500 }] },
@@ -335,7 +366,7 @@ describe('CreatePlanScreen', () => {
       await screen.findByRole('button', { name: 'Generate options' }),
     )
 
-    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
     const [first, second] = createKeys()
     expect(first).toEqual(expect.any(String))
     expect(second).toBe(first)
@@ -357,7 +388,7 @@ describe('CreatePlanScreen', () => {
 
     await user.press(await screen.findByRole('button', { name: 'Save anyway' }))
 
-    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
     const [first, second] = createKeys()
     expect(second).not.toBe(first)
   })
@@ -377,7 +408,7 @@ describe('CreatePlanScreen', () => {
 
     expect(apiClient.POST).toHaveBeenCalledTimes(1)
     finish(apiResult(201, CREATED_PLAN))
-    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
   })
 
   it('asks for each warned person in turn and confirms only that person', async () => {
@@ -401,7 +432,7 @@ describe('CreatePlanScreen', () => {
     await user.press(await screen.findByRole('button', { name: 'Save anyway' }))
     await user.press(await screen.findByRole('button', { name: 'Save anyway' }))
 
-    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
     const bodies = jest
       .mocked(apiClient.POST)
       .mock.calls.map((call) => (call[1] as { body: object }).body)
@@ -486,16 +517,20 @@ describe('CreatePlanScreen going back', () => {
 })
 
 describe('CreatePlanScreen options', () => {
-  const SLOT = { mealDate: toIsoDate(new Date()), mealType: 'DINNER' }
-  const SELECT_PATH = '/api/v1/plans/{id}/select-candidate'
+  const SELECT_PATH = '/api/v1/plans/{id}/select-menu'
   const ARCHIVE_PATH = '/api/v1/plans/{id}/archive'
-  const COOK_ROUTE = {
-    pathname: '/cook/[planId]/[mealId]',
-    params: { planId: 'plan-1', mealId: 'meal-1' },
+  const PLAN_ROUTE = {
+    pathname: '/plan/[planId]',
+    params: { planId: 'plan-1' },
   }
+  const DINNER_SELECTION = (candidateId: string) => ({
+    mealDate: MENU_DATE,
+    mealType: 'DINNER',
+    candidateId,
+  })
 
   function savedPlan(revision: number) {
-    return { id: 'plan-1', revision, meals: [{ id: 'meal-1', ...SLOT }] }
+    return { id: 'plan-1', revision, status: 'SAVED' }
   }
 
   function postedPaths() {
@@ -509,22 +544,24 @@ describe('CreatePlanScreen options', () => {
     }) as never)
   }
 
-  async function reachOptions() {
+  async function reachOptions(variants?: MenuVariant[]) {
     const user = await renderScreen()
+    if (variants) getMenus.mockResolvedValue(menusResult(variants))
     await goToLastStep(user)
     await user.press(screen.getByRole('button', { name: 'Generate options' }))
-    await screen.findByText('Choose a meal')
+    await screen.findByText('Choose a menu')
     return user
   }
 
-  it('shows each option with its portions and the allergen note', async () => {
+  it('shows each menu with its meals and the allergen note', async () => {
     await reachOptions()
 
     expect(await screen.findByText('Lemon chicken')).toBeTruthy()
     expect(screen.getByText('Bean stew')).toBeTruthy()
-    expect(
-      screen.getAllByText('Max: 1× portion, 700 of 700 kcal'),
-    ).toHaveLength(2)
+    expect(screen.getByText('Balanced')).toBeTruthy()
+    expect(screen.getByText('More variety')).toBeTruthy()
+    expect(screen.getAllByText('1 of 1 meals')).toHaveLength(2)
+    expect(screen.getAllByText('Mediterranean · 30 min')).toHaveLength(2)
     expect(screen.getAllByText('Contains: Milk')).toHaveLength(2)
     expect(
       screen.getByText(
@@ -533,36 +570,222 @@ describe('CreatePlanScreen options', () => {
     ).toBeTruthy()
   })
 
-  it('keeps Save plan off until an option is chosen', async () => {
+  it('keeps Save plan off until a menu is chosen', async () => {
     const user = await reachOptions()
     await screen.findByText('Lemon chicken')
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
     expect(postedPaths()).toEqual(['/api/v1/plans'])
-    await user.press(screen.getByRole('radio', { name: /^Lemon chicken/ }))
+    await user.press(screen.getByRole('radio', { name: /^Balanced/ }))
     expect(
-      screen.getByRole('radio', { name: /^Lemon chicken/ }).props
-        .accessibilityState,
+      screen.getByRole('radio', { name: /^Balanced/ }).props.accessibilityState,
     ).toMatchObject({ checked: true })
   })
 
-  it('selects the meal, marks the plan saved and leaves', async () => {
+  it('shows a plan of several days day by day and says when a recipe repeats', async () => {
+    const nextDate = toIsoDate(new Date(Date.now() + 24 * 60 * 60 * 1000))
+    await reachOptions([
+      {
+        emphasis: 'REUSE',
+        slots: [
+          filledSlot(LEMON_CHICKEN),
+          filledSlot(LEMON_CHICKEN, 'DINNER', nextDate),
+        ],
+        warnings: [
+          {
+            code: 'REPEATED_RECIPE',
+            recipeId: 'recipe-version-1',
+            slots: [
+              { mealDate: MENU_DATE, mealType: 'DINNER' },
+              { mealDate: nextDate, mealType: 'DINNER' },
+            ],
+          },
+        ],
+      },
+    ])
+
+    expect(await screen.findByText('Fewer dishes to cook')).toBeTruthy()
+    expect(screen.getByText('2 of 2 meals')).toBeTruthy()
+    expect(screen.getAllByText('Lemon chicken')).toHaveLength(2)
+    expect(screen.getAllByRole('header')).toHaveLength(3)
+    expect(screen.getByText('Lemon chicken comes up 2 times.')).toBeTruthy()
+  })
+
+  it('shows a meal that has no recipe and saves only the meals that have one', async () => {
+    const select = jest
+      .fn()
+      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
+    routePost({ [SELECT_PATH]: select })
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
+    const user = await reachOptions([
+      {
+        emphasis: 'BALANCED',
+        slots: [filledSlot(LEMON_CHICKEN, 'LUNCH'), unfilledSlot('DINNER')],
+        warnings: [],
+      },
+    ])
+
+    expect(await screen.findByText('1 of 2 meals')).toBeTruthy()
+    expect(screen.getByText('No recipe fits this meal.')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Meals without a fitting recipe stay empty. Allergies and never-include items are never relaxed.',
+      ),
+    ).toBeTruthy()
+    await user.press(screen.getByRole('radio', { name: /^Balanced/ }))
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(apiClient.POST).toHaveBeenCalledWith(SELECT_PATH, {
+      params: { path: { id: 'plan-1' } },
+      body: {
+        revision: 1,
+        meals: [
+          {
+            mealDate: MENU_DATE,
+            mealType: 'LUNCH',
+            candidateId: 'recipe-version-1',
+          },
+        ],
+      },
+    })
+  })
+
+  it('does not save a menu that has no meal at all', async () => {
+    const user = await reachOptions([
+      { emphasis: 'BALANCED', slots: [unfilledSlot('DINNER')], warnings: [] },
+    ])
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    expect(postedPaths()).toEqual(['/api/v1/plans'])
+  })
+
+  it('names the dishes of a menu for a screen reader', async () => {
+    await reachOptions()
+
+    expect(
+      await screen.findByRole('radio', {
+        name: 'Balanced. 1 of 1 meals. Lemon chicken',
+      }),
+    ).toBeTruthy()
+  })
+
+  it('shows the warnings of a meal', async () => {
+    const warned = filledSlot(LEMON_CHICKEN)
+    if (warned.status !== 'FILLED') throw new Error('expected a filled slot')
+    await reachOptions([
+      {
+        emphasis: 'BALANCED',
+        slots: [
+          {
+            ...warned,
+            warnings: [{ code: 'PORTION_BOUNDED', personId: 'person-1' }],
+          },
+        ],
+        warnings: [],
+      },
+    ])
+
+    expect(
+      await screen.findByText(
+        'Max’s portion is limited to the allowed range, so the calories differ from the goal.',
+      ),
+    ).toBeTruthy()
+  })
+
+  it('does not save a menu while a meal stored in the plan no longer fits', async () => {
+    const user = await reachOptions([
+      {
+        emphasis: 'BALANCED',
+        slots: [
+          filledSlot(LEMON_CHICKEN, 'LUNCH'),
+          {
+            mealDate: MENU_DATE,
+            mealType: 'DINNER',
+            status: 'UNFILLED',
+            reason: 'LOCKED_RECIPE_NOT_ELIGIBLE',
+          },
+        ],
+        warnings: [],
+      },
+    ])
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+
+    expect(
+      screen.getByText('The meal already in the plan no longer fits.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(
+        'A meal stored in this plan no longer fits. Change settings to start the plan again.',
+      ),
+    ).toBeTruthy()
+    expect(
+      screen.queryByText(/^Meals without a fitting recipe stay empty/),
+    ).toBeNull()
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    expect(postedPaths()).toEqual(['/api/v1/plans'])
+  })
+
+  it('does not save a menu whose meal has no recipe in the list', async () => {
+    const user = await reachOptions([
+      {
+        emphasis: 'BALANCED',
+        slots: [
+          filledSlot({ ...LEMON_CHICKEN, recipeVersionId: 'recipe-version-9' }),
+        ],
+        warnings: [],
+      },
+    ])
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    expect(postedPaths()).toEqual(['/api/v1/plans'])
+  })
+
+  it('stores nothing and lets another menu be chosen when a dish is refused', async () => {
+    const select = jest
+      .fn()
+      .mockResolvedValueOnce(apiError(422, 'PLAN_CANDIDATE_NOT_AVAILABLE'))
+      .mockResolvedValueOnce(apiResult(200, { id: 'plan-1', revision: 2 }))
+    routePost({ [SELECT_PATH]: select })
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
+    const user = await reachOptions()
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await waitFor(() => expect(select).toHaveBeenCalledTimes(1))
+    expect(apiClient.PATCH).not.toHaveBeenCalled()
+
+    await user.press(screen.getByRole('radio', { name: /^More variety/ }))
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(jest.mocked(apiClient.POST).mock.calls[2]?.[1]).toMatchObject({
+      body: { meals: [DINNER_SELECTION('recipe-version-2')] },
+    })
+  })
+
+  it('selects the menu, marks the plan saved and opens the plan', async () => {
     const select = jest
       .fn()
       .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
     routePost({ [SELECT_PATH]: select })
     jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
-    await user.press(await screen.findByRole('radio', { name: /^Bean stew/ }))
+    await user.press(
+      await screen.findByRole('radio', { name: /^More variety/ }),
+    )
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
     expect(mockBack).not.toHaveBeenCalled()
     expect(apiClient.POST).toHaveBeenCalledWith(SELECT_PATH, {
       params: { path: { id: 'plan-1' } },
-      body: { revision: 1, ...SLOT, candidateId: 'recipe-version-2' },
+      body: { revision: 1, meals: [DINNER_SELECTION('recipe-version-2')] },
     })
     expect(apiClient.PATCH).toHaveBeenCalledWith('/api/v1/plans/{id}', {
       params: { path: { id: 'plan-1' } },
@@ -571,7 +794,7 @@ describe('CreatePlanScreen options', () => {
     expect(showToast).toHaveBeenCalledWith({ message: 'Plan saved.' })
   })
 
-  it('opens the saved meal even when there is no history', async () => {
+  it('opens the plan even when there is no history', async () => {
     mockCanGoBack.mockReturnValue(false)
     routePost({
       [SELECT_PATH]: jest
@@ -580,14 +803,14 @@ describe('CreatePlanScreen options', () => {
     })
     jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
-    await user.press(await screen.findByRole('radio', { name: /^Bean stew/ }))
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
   })
 
-  it('does not create a second draft when saving is retried', async () => {
+  it('does not store the menu twice when saving is retried', async () => {
     const select = jest
       .fn()
       .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
@@ -597,9 +820,7 @@ describe('CreatePlanScreen options', () => {
       .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
       .mockResolvedValueOnce(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
     expect(
       await screen.findByText('The server had a problem. Please try again.'),
@@ -607,8 +828,7 @@ describe('CreatePlanScreen options', () => {
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
-    expect(mockBack).not.toHaveBeenCalled()
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
     expect(
       postedPaths().filter((path) => path === '/api/v1/plans'),
     ).toHaveLength(1)
@@ -621,38 +841,34 @@ describe('CreatePlanScreen options', () => {
     })
   })
 
-  it('selects again when another option is chosen after a failed save', async () => {
+  it('keeps the stored menu fixed after a failed save, so no meal of another menu stays behind', async () => {
     const select = jest
       .fn()
-      .mockResolvedValueOnce(apiResult(200, { id: 'plan-1', revision: 2 }))
-      .mockResolvedValueOnce(apiResult(200, { id: 'plan-1', revision: 3 }))
+      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
     routePost({ [SELECT_PATH]: select })
     jest
       .mocked(apiClient.PATCH)
       .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
-      .mockResolvedValueOnce(apiResult(200, savedPlan(4)))
+      .mockResolvedValueOnce(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
     await screen.findByText('The server had a problem. Please try again.')
 
-    await user.press(screen.getByRole('radio', { name: /^Bean stew/ }))
-    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await user.press(screen.getByRole('radio', { name: /^More variety/ }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
-    expect(mockBack).not.toHaveBeenCalled()
-    expect(select).toHaveBeenCalledTimes(2)
-    expect(jest.mocked(apiClient.POST).mock.calls[2]?.[1]).toMatchObject({
-      body: { revision: 2, candidateId: 'recipe-version-2' },
-    })
-    expect(jest.mocked(apiClient.PATCH).mock.calls[1]?.[1]).toMatchObject({
-      body: { revision: 3, status: 'SAVED' },
+    expect(
+      screen.getByRole('radio', { name: /^Balanced/ }).props.accessibilityState,
+    ).toMatchObject({ checked: true })
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(select).toHaveBeenCalledTimes(1)
+    expect(jest.mocked(apiClient.POST).mock.calls[1]?.[1]).toMatchObject({
+      body: { meals: [DINNER_SELECTION('recipe-version-1')] },
     })
   })
 
-  it('finishes instead of archiving when the plan was already saved', async () => {
+  it('opens the plan instead of archiving it when it was already saved', async () => {
     const archive = jest.fn()
     routePost({ [ARCHIVE_PATH]: archive })
     getPlan.mockResolvedValue(
@@ -662,11 +878,11 @@ describe('CreatePlanScreen options', () => {
 
     await user.press(screen.getByRole('button', { name: 'Change settings' }))
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
     expect(archive).not.toHaveBeenCalled()
   })
 
-  it('finishes after a conflict when the reloaded plan is already saved', async () => {
+  it('opens the plan after a conflict when the reloaded plan is already saved', async () => {
     routePost({
       [SELECT_PATH]: jest
         .fn()
@@ -676,15 +892,13 @@ describe('CreatePlanScreen options', () => {
       apiResult(200, { id: 'plan-1', revision: 5, status: 'SAVED' }),
     )
     const user = await reachOptions()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
     await user.press(
       await screen.findByRole('button', { name: 'Reload options' }),
     )
 
-    await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
   })
 
   it('reloads the plan after a revision conflict and saves with the new revision', async () => {
@@ -696,11 +910,12 @@ describe('CreatePlanScreen options', () => {
     getPlan.mockResolvedValue(
       apiResult(200, { id: 'plan-1', revision: 5, status: 'DRAFT' }),
     )
+    getMenus
+      .mockResolvedValueOnce(menusResult([BALANCED_MENU], [], 1))
+      .mockResolvedValueOnce(menusResult([BALANCED_MENU], [], 5))
     jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(7)))
     const user = await reachOptions()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
     expect(
       await screen.findByText(
@@ -710,18 +925,16 @@ describe('CreatePlanScreen options', () => {
 
     await user.press(screen.getByRole('button', { name: 'Reload options' }))
 
-    await waitFor(() => expect(getCandidates).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(getMenus).toHaveBeenCalledTimes(2))
     expect(
       screen.queryByText(
         'This plan was changed elsewhere. Reload the options and try again.',
       ),
     ).toBeNull()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
     expect(mockBack).not.toHaveBeenCalled()
     expect(select.mock.calls).toHaveLength(2)
     expect(jest.mocked(apiClient.POST).mock.calls[2]?.[1]).toMatchObject({
@@ -731,14 +944,24 @@ describe('CreatePlanScreen options', () => {
 
   it('explains an empty result without offering to relax allergies', async () => {
     const user = await renderScreen()
-    getCandidates.mockResolvedValue(
-      candidatesResult([], [{ reason: 'TOO_SLOW', count: 3 }]),
+    getMenus.mockResolvedValue(
+      menusResult(
+        [],
+        [
+          {
+            mealType: 'DINNER',
+            consideredCount: 5,
+            eligibleCount: 0,
+            excluded: [{ reason: 'TOO_SLOW', count: 3 }],
+          },
+        ],
+      ),
     )
     await goToLastStep(user)
     await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
     expect(
-      await screen.findByText('No meal fits everyone for this slot.'),
+      await screen.findByText('No menu fits everyone for this plan.'),
     ).toBeTruthy()
     expect(
       screen.getByText(
@@ -754,9 +977,9 @@ describe('CreatePlanScreen options', () => {
 
   it('retries loading the options without creating another draft', async () => {
     const user = await renderScreen()
-    getCandidates
+    getMenus
       .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
-      .mockResolvedValueOnce(candidatesResult([CANDIDATE]))
+      .mockResolvedValueOnce(menusResult([BALANCED_MENU]))
     await goToLastStep(user)
     await user.press(screen.getByRole('button', { name: 'Generate options' }))
     await screen.findByText('Could not load the options.')
@@ -789,13 +1012,11 @@ describe('CreatePlanScreen options', () => {
       params: { path: { id: 'plan-1' } },
     })
     await user.press(screen.getByRole('button', { name: 'Generate options' }))
-    await screen.findByText('Choose a meal')
+    await screen.findByText('Choose a menu')
     expect(create).toHaveBeenCalledTimes(2)
     expect(apiClient.GET).toHaveBeenLastCalledWith(
-      '/api/v1/plans/{id}/candidates',
-      expect.objectContaining({
-        params: expect.objectContaining({ path: { id: 'plan-2' } }),
-      }),
+      '/api/v1/plans/{id}/menus',
+      expect.objectContaining({ params: { path: { id: 'plan-2' } } }),
     )
   })
 
@@ -813,7 +1034,7 @@ describe('CreatePlanScreen options', () => {
     expect(
       await screen.findByText('The server had a problem. Please try again.'),
     ).toBeTruthy()
-    expect(screen.getByText('Choose a meal')).toBeTruthy()
+    expect(screen.getByText('Choose a menu')).toBeTruthy()
     expect(screen.queryByText('Step 3 of 3')).toBeNull()
   })
 
@@ -838,13 +1059,11 @@ describe('CreatePlanScreen options', () => {
     backSpy.mockRestore()
   })
 
-  it('ignores hardware Back while the meal is being saved', async () => {
+  it('ignores hardware Back while the menu is being saved', async () => {
     const backSpy = jest.spyOn(BackHandler, 'addEventListener')
     routePost({ [SELECT_PATH]: jest.fn(() => new Promise(() => undefined)) })
     const user = await reachOptions()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
     const handler = backSpy.mock.calls.at(-1)?.[1]
     let handled = false
@@ -872,7 +1091,7 @@ describe('CreatePlanScreen options', () => {
     expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
     expect(archive).not.toHaveBeenCalled()
     expect(showToast).not.toHaveBeenCalled()
-    expect(mockBack).not.toHaveBeenCalled()
+    expect(mockReplace).not.toHaveBeenCalled()
   })
 
   it('goes back to the settings after a conflict when the reloaded plan is archived', async () => {
@@ -885,9 +1104,7 @@ describe('CreatePlanScreen options', () => {
       apiResult(200, { id: 'plan-1', revision: 5, status: 'ARCHIVED' }),
     )
     const user = await reachOptions()
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
     await user.press(
       await screen.findByRole('button', { name: 'Reload options' }),
@@ -912,12 +1129,10 @@ describe('CreatePlanScreen options', () => {
     await user.press(screen.getByRole('button', { name: 'Change settings' }))
     await screen.findByText('The server had a problem. Please try again.')
 
-    await user.press(
-      await screen.findByRole('radio', { name: /^Lemon chicken/ }),
-    )
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(COOK_ROUTE))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
     expect(mockBack).not.toHaveBeenCalled()
     expect(
       screen.queryByText('The server had a problem. Please try again.'),
