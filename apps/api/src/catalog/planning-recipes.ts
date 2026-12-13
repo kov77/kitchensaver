@@ -28,6 +28,7 @@ export interface RecipeSummary {
 
 export interface PlanningRecipe {
   recipe: CandidateRecipe
+  recipeId: string
   slug: string
   title: string
   cuisine: string
@@ -70,7 +71,7 @@ export interface PlanningRecipeInput {
   servingsMax: number
   classification: Prisma.JsonValue | null
   computed: Prisma.JsonValue | null
-  recipe: { slug: string }
+  recipe: { id: string; slug: string }
   translations: { title: string }[]
   ingredients: PlanningIngredientInput[]
 }
@@ -135,8 +136,9 @@ function kcalPerServingOf(computed: unknown) {
 }
 
 export function toPlanningRecipe(row: PlanningRecipeInput): PlanningRecipe {
-  const { slug } = row.recipe
+  const { id: recipeId, slug } = row.recipe
   return {
+    recipeId,
     slug,
     title: row.translations[0]?.title ?? slug,
     cuisine: row.cuisine,

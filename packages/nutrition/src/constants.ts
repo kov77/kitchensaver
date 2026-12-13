@@ -150,6 +150,7 @@ export const CANDIDATE_RATING_POINTS: ReadonlyMap<number, number> = new Map([
 export const CANDIDATE_SCORING = {
   deviationPointsPerRatio: 10,
   minutesPerPoint: 60,
+  notForMePenalty: 4,
   rankPrecision: 1e9,
 } as const
 

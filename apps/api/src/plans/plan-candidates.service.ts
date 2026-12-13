@@ -63,6 +63,7 @@ export class PlanCandidatesService {
       plan,
       mealType,
       planningRecipes,
+      await this.findDislikedVersionIds(accountId, planningRecipes),
     )
     return toPlanCandidates(
       { mealDate, mealType },
@@ -96,6 +97,7 @@ export class PlanCandidatesService {
         plan,
         mealType,
         [planningRecipe],
+        [],
       )
       const [candidate] = findMealCandidates({
         ...request,
@@ -139,12 +141,30 @@ export class PlanCandidatesService {
     return this.plans.present(stored)
   }
 
+  private async findDislikedVersionIds(
+    accountId: string,
+    planningRecipes: readonly PlanningRecipe[],
+  ) {
+    const disliked = await this.prisma.dislikedRecipe.findMany({
+      where: {
+        accountId,
+        recipeId: { in: planningRecipes.map(({ recipeId }) => recipeId) },
+      },
+      select: { recipeId: true },
+    })
+    const dislikedRecipeIds = new Set(disliked.map(({ recipeId }) => recipeId))
+    return planningRecipes
+      .filter(({ recipeId }) => dislikedRecipeIds.has(recipeId))
+      .map(({ recipe }) => recipe.id)
+  }
+
   private async buildRequest(
     reader: Prisma.TransactionClient,
     accountId: string,
     plan: PlanWithParticipants,
     mealType: MealType,
     planningRecipes: readonly PlanningRecipe[],
+    dislikedRecipeIds: readonly string[],
   ) {
     const live = await this.people.loadForPlanning(
       reader,
@@ -160,6 +180,7 @@ export class PlanCandidatesService {
       ),
       extraPortions: plan.extraPortions,
       recipes: planningRecipes.map(({ recipe }) => recipe),
+      dislikedRecipeIds,
       maxMinutes: modes.maxCookingMinutes,
     }
     return {
