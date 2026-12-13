@@ -1,64 +1,84 @@
-import {
-  buildShoppingList,
-  sumServings,
-  type ShoppingMeal,
-} from '@kitchensaver/nutrition'
+import { buildShoppingList, sumServings } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
+import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { PARTICIPANT_ORDER } from './constants.js'
+import { reviewMeal } from './plan-meal-detail.js'
+import { checkMeal, loadCheckableParticipants } from './plan-meal-review.js'
 import type { PlanShoppingListDto } from './plan-shopping.dto.js'
+import {
+  toShoppingListItems,
+  toShoppingListMeal,
+} from './plan-shopping-presenter.js'
 import { planNotFound } from './plans.errors.js'
 
 @Injectable()
 export class PlanShoppingService {
   constructor(
     private readonly prisma: PrismaService,
+    private readonly people: PeopleService,
     private readonly catalog: CatalogService,
   ) {}
 
   async get(accountId: string, planId: string): Promise<PlanShoppingListDto> {
     const plan = await this.prisma.mealPlan.findFirst({
       where: { id: planId, accountId },
-      select: {
-        currentRevision: true,
-        extraPortions: true,
+      include: {
+        participants: { orderBy: PARTICIPANT_ORDER },
         meals: {
-          select: {
-            id: true,
-            recipeVersionId: true,
-            portions: { select: { factor: true } },
-          },
-          orderBy: { id: 'asc' },
+          include: { portions: { select: { factor: true } } },
+          orderBy: [{ mealDate: 'asc' }, { mealType: 'asc' }],
         },
       },
     })
     if (!plan) throw planNotFound()
-    const recipes = await this.catalog.findShoppingRecipes(
+    const recipes = await this.catalog.findMealRecipes(
       plan.meals.map(({ recipeVersionId }) => recipeVersionId),
     )
-    const meals = plan.meals.flatMap(
-      ({ id, recipeVersionId, portions }): ShoppingMeal[] => {
-        const servingsNeeded = sumServings(
-          portions.map(({ factor }) => factor.toNumber()),
-          plan.extraPortions,
-        )
-        if (servingsNeeded === 0) return []
-        const recipe = recipes.get(recipeVersionId)
-        if (!recipe) throw new Error('A plan meal points to an unknown recipe')
-        return [
-          {
-            mealId: id,
-            servingsNeeded,
-            recipeServings: recipe.servings,
-            ingredients: recipe.ingredients,
-          },
-        ]
-      },
+    const checkable = await loadCheckableParticipants(
+      this.people,
+      this.prisma,
+      accountId,
+      plan,
+    )
+    const checkedAt = plan.status === 'ARCHIVED' ? null : new Date()
+    const participantIds = plan.participants.map(({ personId }) => personId)
+
+    const cookings = plan.meals.flatMap((meal) => {
+      const servingsNeeded = sumServings(
+        meal.portions.map(({ factor }) => factor.toNumber()),
+        plan.extraPortions,
+      )
+      if (servingsNeeded === 0) return []
+      const recipe = recipes.get(meal.recipeVersionId)
+      if (!recipe) throw new Error('A plan meal points to an unknown recipe')
+      const review = reviewMeal({
+        planStatus: plan.status,
+        recipe,
+        participantIds,
+        checks: checkMeal(recipe, checkable),
+        extraPortions: plan.extraPortions,
+      })
+      return [{ meal, recipe, servingsNeeded, review }]
+    })
+
+    const meals = cookings.map(({ meal, recipe, review }) =>
+      toShoppingListMeal(meal, recipe, review, checkedAt),
+    )
+    const items = buildShoppingList(
+      cookings.map(({ meal, recipe, servingsNeeded }) => ({
+        mealId: meal.id,
+        servingsNeeded,
+        recipeServings: recipe.servings,
+        ingredients: recipe.ingredients,
+      })),
     )
     return {
       revision: plan.currentRevision,
-      items: buildShoppingList(meals),
+      meals,
+      items: toShoppingListItems(items, meals),
     }
   }
 }

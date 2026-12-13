@@ -14,6 +14,8 @@ import {
   publishPlanningRecipe,
 } from '../support/planning-recipes.js'
 
+const PEANUT_ALLERGY = { allergenCode: 'PEANUT' } as const
+
 const [FIRST_DAY, SECOND_DAY] = ['2026-12-07', '2026-12-08'] as const
 
 function slot(mealDate: string) {
@@ -94,6 +96,20 @@ describe('GET /plans/:id/shopping-list', () => {
 
     expect(response.status).toBe(200)
     expect(response.body.revision).toBe(2)
+    expect(response.body.meals).toEqual([
+      {
+        mealId: meals[0]?.id,
+        mealDate: FIRST_DAY,
+        mealType: 'SNACK',
+        instructionsWithheld: false,
+        review: {
+          required: false,
+          reasons: [],
+          warnings: [],
+          checkedAt: expect.any(String),
+        },
+      },
+    ])
     expect(response.body.items).toEqual([
       {
         foodKey: expect.any(String),
@@ -103,6 +119,7 @@ describe('GET /plans/:id/shopping-list', () => {
         optionalG: 0,
         unmeasured: false,
         mealIds: [meals[0]?.id],
+        reviewMealIds: [],
       },
       {
         foodKey: expect.any(String),
@@ -112,6 +129,7 @@ describe('GET /plans/:id/shopping-list', () => {
         optionalG: 0,
         unmeasured: false,
         mealIds: [meals[0]?.id],
+        reviewMealIds: [],
       },
     ])
   })
@@ -149,6 +167,10 @@ describe('GET /plans/:id/shopping-list', () => {
     const response = await context.plansApi.shoppingList(context.plan.id)
 
     expect(amounts(response.body)).toEqual({ [rice.name]: 300 })
+    expect(response.body.meals[0].review).toMatchObject({
+      required: false,
+      warnings: ['EXTRA_PORTIONS_NOT_CHECKED'],
+    })
   })
 
   test('sums the portions of every participant', async () => {
@@ -233,7 +255,7 @@ describe('GET /plans/:id/shopping-list', () => {
     const response = await plansApi.shoppingList(plan.id)
 
     expect(response.status).toBe(200)
-    expect(response.body).toEqual({ revision: 1, items: [] })
+    expect(response.body).toEqual({ revision: 1, meals: [], items: [] })
   })
 
   test('keeps listing the recipe version of a meal after it was retired', async () => {
@@ -266,6 +288,15 @@ describe('GET /plans/:id/shopping-list', () => {
 
     expect(response.status).toBe(200)
     expect(amounts(response.body)).toEqual({ [rice.name]: 100 })
+    expect(response.body.meals[0].review).toEqual({
+      required: true,
+      reasons: [{ code: 'PLAN_ARCHIVED', personId: null }],
+      warnings: [],
+      checkedAt: null,
+    })
+    expect(response.body.items[0].reviewMealIds).toEqual(
+      response.body.items[0].mealIds,
+    )
   })
 
   test('leaves out a meal that nobody eats any more in an archived plan', async () => {
@@ -281,16 +312,166 @@ describe('GET /plans/:id/shopping-list', () => {
     expect(response.body.items).toEqual([])
   })
 
-  test('does not change the plan', async () => {
+  test('asks for a review of the meal when an allergy was added after the plan was saved', async () => {
     const context = await world()
-    const recipe = await context.dish()
+    const noodles = ingredient('noodles', 100)
+    const sauce = ingredient('sauce', 50, { allergens: ['PEANUT'] })
+    const recipe = await context.dish({ ingredients: [noodles, sauce] })
+    const { meals } = await chooseDish(
+      context,
+      context.plan.id,
+      1,
+      FIRST_DAY,
+      recipe.id,
+    )
+    const mealId = meals[0]?.id
+    await context.peopleApi
+      .restrictions('allergies')
+      .add(context.personId, PEANUT_ALLERGY)
+
+    const response = await context.plansApi.shoppingList(context.plan.id)
+
+    expect(response.status).toBe(200)
+    expect(response.body.meals[0].review).toMatchObject({
+      required: true,
+      reasons: [{ code: 'BLOCKED_BY_RESTRICTION', personId: context.personId }],
+      checkedAt: expect.any(String),
+    })
+    expect(amounts(response.body)).toEqual({
+      [noodles.name]: 50,
+      [sauce.name]: 25,
+    })
+    for (const item of response.body.items) {
+      expect(item.reviewMealIds).toEqual([mealId])
+    }
+  })
+
+  test('asks for a review when an unverified ingredient meets an allergy added later', async () => {
+    const context = await world()
+    const pesto = ingredient('pesto', 50, { possibleAllergens: ['MILK'] })
+    const recipe = await context.dish({
+      ingredients: [ingredient('noodles', 100), pesto],
+    })
+    const freeId = await createReadyPerson(
+      context.peopleApi,
+      undefined,
+      'Free',
+      undefined,
+      [],
+    )
+    const plan = await createDinnerPlan(context.plansApi, [freeId], {
+      mealTypes: ['SNACK'],
+    })
+    await chooseDish(context, plan.id, 1, FIRST_DAY, recipe.id)
+    await context.peopleApi
+      .restrictions('allergies')
+      .add(freeId, PEANUT_ALLERGY)
+
+    const response = await context.plansApi.shoppingList(plan.id)
+
+    expect(response.body.meals[0].review.reasons).toEqual([
+      { code: 'NEEDS_VERIFICATION', personId: freeId },
+    ])
+    expect(amounts(response.body)[pesto.name]).toBe(25)
+  })
+
+  test.each([
+    ['SAFETY_DEFECT', true],
+    ['SUPERSEDED', false],
+  ] as const)(
+    'asks for a review of a recipe retired for %s and keeps its lines',
+    async (retiredReason, instructionsWithheld) => {
+      const context = await world()
+      const rice = ingredient('rice', 200)
+      const recipe = await context.dish({ ingredients: [rice] })
+      const { meals } = await chooseDish(
+        context,
+        context.plan.id,
+        1,
+        FIRST_DAY,
+        recipe.id,
+      )
+      await context.prisma.recipeVersion.update({
+        where: { id: recipe.id },
+        data: { status: 'RETIRED', retiredAt: new Date(), retiredReason },
+      })
+
+      const response = await context.plansApi.shoppingList(context.plan.id)
+
+      expect(response.body.meals).toEqual([
+        expect.objectContaining({
+          mealId: meals[0]?.id,
+          instructionsWithheld,
+          review: expect.objectContaining({
+            required: true,
+            reasons: [{ code: 'RECIPE_NOT_PUBLISHED', personId: null }],
+          }),
+        }),
+      ])
+      expect(amounts(response.body)).toEqual({ [rice.name]: 100 })
+      expect(response.body.items[0].reviewMealIds).toEqual([meals[0]?.id])
+    },
+  )
+
+  test('lists the review of each meal apart from the others', async () => {
+    const context = await world()
+    const rice = ingredient('rice', 200)
+    const sauce = ingredient('sauce', 50, { allergens: ['PEANUT'] })
+    const safe = await context.dish({ ingredients: [rice] })
+    const peanut = await context.dish({ ingredients: [rice, sauce] })
+    await chooseDish(context, context.plan.id, 1, FIRST_DAY, safe.id)
+    const { meals } = await chooseDish(
+      context,
+      context.plan.id,
+      2,
+      SECOND_DAY,
+      peanut.id,
+    )
+    await context.peopleApi
+      .restrictions('allergies')
+      .add(context.personId, PEANUT_ALLERGY)
+
+    const response = await context.plansApi.shoppingList(context.plan.id)
+
+    const required = response.body.meals.map(
+      ({ review }: { review: { required: boolean } }) => review.required,
+    )
+    const [secondMeal] = meals.filter(({ mealDate }) => mealDate === SECOND_DAY)
+    expect(required).toEqual([false, true])
+    const sauceItem = response.body.items.find(
+      ({ name }: { name: string }) => name === sauce.name,
+    )
+    expect(sauceItem.reviewMealIds).toEqual([secondMeal?.id])
+  })
+
+  test('writes nothing, not even when a review is required', async () => {
+    const context = await world()
+    const recipe = await context.dish({
+      ingredients: [
+        ingredient('noodles', 100),
+        ingredient('sauce', 50, { allergens: ['PEANUT'] }),
+      ],
+    })
     await chooseDish(context, context.plan.id, 1, FIRST_DAY, recipe.id)
+    await context.peopleApi
+      .restrictions('allergies')
+      .add(context.personId, PEANUT_ALLERGY)
+    const stored = () =>
+      Promise.all([
+        context.prisma.mealPlan.findUniqueOrThrow({
+          where: { id: context.plan.id },
+        }),
+        context.prisma.planMeal.findMany({
+          where: { planId: context.plan.id },
+          include: { portions: true },
+        }),
+      ])
+    const before = await stored()
 
-    await context.plansApi.shoppingList(context.plan.id)
+    const response = await context.plansApi.shoppingList(context.plan.id)
 
-    const stored = await context.plansApi.get(context.plan.id)
-    expect(stored.body).toMatchObject({ revision: 2 })
-    expect(stored.body.meals).toHaveLength(1)
+    expect(response.body.meals[0].review.required).toBe(true)
+    expect(await stored()).toEqual(before)
   })
 
   test('answers 404 for the plan of another account and 401 without a token', async () => {

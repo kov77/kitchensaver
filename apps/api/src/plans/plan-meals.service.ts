@@ -1,4 +1,3 @@
-import { checkSharedMeal } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
@@ -6,8 +5,8 @@ import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { RecipeMarksService } from '../recipe-marks/recipe-marks.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
-import { toCandidateParticipant } from './plan-candidate-input.js'
 import { reviewMeal } from './plan-meal-detail.js'
+import { checkMeal, loadCheckableParticipants } from './plan-meal-review.js'
 import { toPlanMealDetail } from './plan-meal-presenter.js'
 import { planMealNotFound, planNotFound } from './plans.errors.js'
 
@@ -41,30 +40,13 @@ export class PlanMealsService {
 
     const recipeMark = await this.recipeMarks.markOf(accountId, recipe.recipeId)
     const isArchived = plan.status === 'ARCHIVED'
-    const live = isArchived
-      ? []
-      : await this.people.loadForPlanning(
-          this.prisma,
-          accountId,
-          plan.participants.map(({ personId }) => personId),
-        )
-    const liveById = new Map(live.map((person) => [person.id, person]))
-    const checkable = plan.participants.flatMap((participant) => {
-      const profile = liveById.get(participant.personId)
-      return profile ? [toCandidateParticipant(participant, profile)] : []
-    })
-    const results =
-      checkable.length === 0
-        ? []
-        : checkSharedMeal(
-            recipe.checked.ingredients,
-            checkable.map(({ personId, restrictions }) => ({
-              personId,
-              restrictions,
-              addOns: [],
-            })),
-          )
-    const checks = new Map(results.map((entry) => [entry.personId, entry]))
+    const checkable = await loadCheckableParticipants(
+      this.people,
+      this.prisma,
+      accountId,
+      plan,
+    )
+    const checks = checkMeal(recipe, checkable)
     const review = reviewMeal({
       planStatus: plan.status,
       recipe,
