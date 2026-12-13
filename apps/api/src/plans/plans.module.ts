@@ -5,6 +5,8 @@ import { PeopleModule } from '../people/people.module.js'
 import { RecipeMarksModule } from '../recipe-marks/recipe-marks.module.js'
 import { PlanCandidatesController } from './plan-candidates.controller.js'
 import { PlanCandidatesService } from './plan-candidates.service.js'
+import { PlanMenusController } from './plan-menus.controller.js'
+import { PlanMenusService } from './plan-menus.service.js'
 import { PlanMealsController } from './plan-meals.controller.js'
 import { PlanMealsService } from './plan-meals.service.js'
 import { PlansController } from './plans.controller.js'
@@ -12,7 +14,17 @@ import { PlansService } from './plans.service.js'
 
 @Module({
   imports: [CatalogModule, PeopleModule, RecipeMarksModule],
-  controllers: [PlansController, PlanCandidatesController, PlanMealsController],
-  providers: [PlansService, PlanCandidatesService, PlanMealsService],
+  controllers: [
+    PlansController,
+    PlanCandidatesController,
+    PlanMenusController,
+    PlanMealsController,
+  ],
+  providers: [
+    PlansService,
+    PlanCandidatesService,
+    PlanMenusService,
+    PlanMealsService,
+  ],
 })
 export class PlansModule {}

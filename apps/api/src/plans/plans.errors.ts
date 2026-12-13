@@ -38,12 +38,19 @@ export function slotOutsidePlan() {
   )
 }
 
-export function candidateNotAvailable(reason?: string) {
+export function candidateNotAvailable(
+  reason?: string,
+  slot?: { mealDate: string; mealType: string },
+) {
+  const details = {
+    ...(reason === undefined ? {} : { reason }),
+    ...slot,
+  }
   return new ApiException(
     422,
     'PLAN_CANDIDATE_NOT_AVAILABLE',
     'This recipe cannot be chosen for these people and this meal',
-    reason === undefined ? undefined : { reason },
+    Object.keys(details).length === 0 ? undefined : details,
   )
 }
 

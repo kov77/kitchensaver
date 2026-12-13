@@ -21,6 +21,9 @@ export function createPlansClient(
       send('get', `/${id}/candidates${query}`),
     selectCandidate: (id: string, body: object) =>
       send('post', `/${id}/select-candidate`).send(body),
+    menus: (id: string, query = '') => send('get', `/${id}/menus${query}`),
+    selectMenu: (id: string, body: object) =>
+      send('post', `/${id}/select-menu`).send(body),
   }
 }
 
