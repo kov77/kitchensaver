@@ -535,10 +535,12 @@ function recipeOf({ recipes }: MenuPlanRequest, recipeId: string) {
   throw new Error(`A slot points to an unknown recipe ${recipeId}`)
 }
 
+const COVERAGE_SAMPLE = { numRuns: 400, seed: 37 }
+
 describe('planMenus properties', () => {
   test('the generated requests fill slots, leave slots and repeat recipes', () => {
     const sampled = fastCheck
-      .sample(menuRequestArbitrary, 400)
+      .sample(menuRequestArbitrary, COVERAGE_SAMPLE)
       .map((request) => planMenus(request))
     const results = sampled.flatMap(({ variants }) => variants)
     const slots = results.flatMap((variant) => variant.slots)
