@@ -5,9 +5,11 @@ import type {
   CandidateWarningCode,
   FoodForm,
   MealType,
+  MenuVariant,
   PantryMode,
   PlanStatus,
   QuickMinutes,
+  UnfilledMenuSlot,
 } from '@/api/types'
 
 import type { FlowStep, PlanModesDraft } from './types'
@@ -55,13 +57,6 @@ export const PREVIOUS_STEP: Record<FlowStep, FlowStep> = {
   [PLAN_STEP.OPTIONS]: PLAN_STEP.PRIORITIES,
 }
 
-export const SLOT_MEAL_PRIORITY: readonly MealType[] = [
-  'DINNER',
-  'LUNCH',
-  'BREAKFAST',
-  'SNACK',
-]
-
 export const CANDIDATE_WARNING_KEYS = {
   PORTION_BOUNDED: 'warning-PORTION_BOUNDED',
   NO_RESTRICTIONS_CHECKED: 'warning-NO_RESTRICTIONS_CHECKED',
@@ -107,6 +102,23 @@ export const FOOD_FORM_LABEL_KEYS: Record<FoodForm, PlanKey> = {
   CANNED_WITH_LIQUID: 'form-CANNED_WITH_LIQUID',
   FROZEN: 'form-FROZEN',
   READY: 'form-READY',
+}
+
+export const VARIANT_EMPHASIS_LABEL_KEYS: Record<
+  MenuVariant['emphasis'],
+  PlanKey
+> = {
+  BALANCED: 'menu-emphasis-BALANCED',
+  VARIETY: 'menu-emphasis-VARIETY',
+  REUSE: 'menu-emphasis-REUSE',
+}
+
+export const UNFILLED_REASON_LABEL_KEYS: Record<
+  UnfilledMenuSlot['reason'],
+  PlanKey
+> = {
+  NO_ELIGIBLE_RECIPE: 'menu-unfilled-NO_ELIGIBLE_RECIPE',
+  LOCKED_RECIPE_NOT_ELIGIBLE: 'menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE',
 }
 
 export const QUICK_LABEL_KEYS: Record<QuickMinutes, PlanKey> = {

@@ -2,23 +2,23 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
 import { PLAN_WRITE_MUTATION_KEY, PLANS_LIST_QUERY_KEY } from '../constants'
-import type { SelectCandidateBody } from '../types'
+import type { SelectMenuBody } from '../types'
 import { unwrapResponse } from '../unwrapResponse'
 
-type SelectCandidateVariables = {
+type SelectMenuVariables = {
   planId: string
-  body: SelectCandidateBody
+  body: SelectMenuBody
 }
 
-export function useSelectCandidate() {
+export function useSelectMenu() {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationKey: PLAN_WRITE_MUTATION_KEY,
     meta: { skipGlobalError: true },
-    mutationFn: async ({ planId, body }: SelectCandidateVariables) =>
+    mutationFn: async ({ planId, body }: SelectMenuVariables) =>
       unwrapResponse(
-        await apiClient.POST('/api/v1/plans/{id}/select-candidate', {
+        await apiClient.POST('/api/v1/plans/{id}/select-menu', {
           params: { path: { id: planId } },
           body,
         }),
