@@ -5857,6 +5857,47 @@
           "review"
         ]
       },
+      "ShoppingListMealDto": {
+        "type": "object",
+        "properties": {
+          "mealId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mealDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "instructionsWithheld": {
+            "type": "boolean",
+            "description": "True when the recipe was retired for a safety defect (the same fact as in the meal detail)"
+          },
+          "review": {
+            "description": "The live review of the meal, the same rules as the meal detail (D067, D070); an archived plan always asks for a review",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PlanMealReviewDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mealId",
+          "mealDate",
+          "mealType",
+          "instructionsWithheld",
+          "review"
+        ]
+      },
       "ShoppingListItemDto": {
         "type": "object",
         "properties": {
@@ -5897,6 +5938,14 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          "reviewMealIds": {
+            "description": "The meals among mealIds whose review is required; the app must not present the item as a plain recommendation to buy while this list is not empty",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         },
         "required": [
@@ -5906,7 +5955,8 @@
           "requiredG",
           "optionalG",
           "unmeasured",
-          "mealIds"
+          "mealIds",
+          "reviewMealIds"
         ]
       },
       "PlanShoppingListDto": {
@@ -5915,6 +5965,13 @@
           "revision": {
             "type": "number",
             "description": "The plan revision the list was derived from"
+          },
+          "meals": {
+            "description": "The meals the list was built from, in plan order",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShoppingListMealDto"
+            }
           },
           "items": {
             "type": "array",
@@ -5925,6 +5982,7 @@
         },
         "required": [
           "revision",
+          "meals",
           "items"
         ]
       },

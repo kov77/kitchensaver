@@ -41,7 +41,7 @@ export interface PlanMealDetailSource {
   checkedAt: Date | null
 }
 
-function isWithheld({ status, retiredReason }: MealRecipe) {
+export function isWithheld({ status, retiredReason }: MealRecipe) {
   return status === 'RETIRED' && retiredReason === 'SAFETY_DEFECT'
 }
 

@@ -1,5 +1,7 @@
-import { FOOD_STATES } from '@kitchensaver/nutrition'
+import { FOOD_STATES, MEAL_TYPES } from '@kitchensaver/nutrition'
 import { ApiProperty } from '@nestjs/swagger'
+
+import { PlanMealReviewDto } from './plan-meal-detail.dto.js'
 
 export class ShoppingListItemDto {
   @ApiProperty() foodKey: string
@@ -25,6 +27,31 @@ export class ShoppingListItemDto {
     description: 'The meals of the plan that need this food',
   })
   mealIds: string[]
+  @ApiProperty({
+    type: String,
+    isArray: true,
+    format: 'uuid',
+    description:
+      'The meals among mealIds whose review is required; the app must not present the item as a plain recommendation to buy while this list is not empty',
+  })
+  reviewMealIds: string[]
+}
+
+export class ShoppingListMealDto {
+  @ApiProperty({ format: 'uuid' }) mealId: string
+  @ApiProperty({ format: 'date' }) mealDate: string
+  @ApiProperty({ enum: MEAL_TYPES }) mealType: string
+  @ApiProperty({
+    description:
+      'True when the recipe was retired for a safety defect (the same fact as in the meal detail)',
+  })
+  instructionsWithheld: boolean
+  @ApiProperty({
+    type: PlanMealReviewDto,
+    description:
+      'The live review of the meal, the same rules as the meal detail (D067, D070); an archived plan always asks for a review',
+  })
+  review: PlanMealReviewDto
 }
 
 export class PlanShoppingListDto {
@@ -32,6 +59,12 @@ export class PlanShoppingListDto {
     description: 'The plan revision the list was derived from',
   })
   revision: number
+  @ApiProperty({
+    type: ShoppingListMealDto,
+    isArray: true,
+    description: 'The meals the list was built from, in plan order',
+  })
+  meals: ShoppingListMealDto[]
   @ApiProperty({ type: ShoppingListItemDto, isArray: true })
   items: ShoppingListItemDto[]
 }
