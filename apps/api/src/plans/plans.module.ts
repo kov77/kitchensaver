@@ -9,6 +9,8 @@ import { PlanMenusController } from './plan-menus.controller.js'
 import { PlanMenusService } from './plan-menus.service.js'
 import { PlanMealsController } from './plan-meals.controller.js'
 import { PlanMealsService } from './plan-meals.service.js'
+import { PlanShoppingController } from './plan-shopping.controller.js'
+import { PlanShoppingService } from './plan-shopping.service.js'
 import { PlansController } from './plans.controller.js'
 import { PlansService } from './plans.service.js'
 
@@ -19,12 +21,14 @@ import { PlansService } from './plans.service.js'
     PlanCandidatesController,
     PlanMenusController,
     PlanMealsController,
+    PlanShoppingController,
   ],
   providers: [
     PlansService,
     PlanCandidatesService,
     PlanMenusService,
     PlanMealsService,
+    PlanShoppingService,
   ],
 })
 export class PlansModule {}

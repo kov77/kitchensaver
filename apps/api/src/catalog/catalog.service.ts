@@ -6,8 +6,10 @@ import {
   MEAL_RECIPE_ARGS,
   PLANNING_LANGUAGE,
   PLANNING_RECIPE_ARGS,
+  SHOPPING_RECIPE_ARGS,
 } from './constants.js'
 import { type MealRecipe, toMealRecipe } from './meal-recipe.js'
+import { type ShoppingRecipe, toShoppingRecipe } from './shopping-recipes.js'
 import {
   type PlanningRecipe,
   type RecipeSummary,
@@ -64,6 +66,18 @@ export class CatalogService {
       ...MEAL_RECIPE_ARGS,
     })
     return version ? toMealRecipe(version) : null
+  }
+
+  async findShoppingRecipes(
+    recipeVersionIds: readonly string[],
+  ): Promise<Map<string, ShoppingRecipe>> {
+    const versions = await this.prisma.recipeVersion.findMany({
+      where: { id: { in: [...recipeVersionIds] } },
+      ...SHOPPING_RECIPE_ARGS,
+    })
+    return new Map(
+      versions.map((version) => [version.id, toShoppingRecipe(version)]),
+    )
   }
 
   async describeVersions(

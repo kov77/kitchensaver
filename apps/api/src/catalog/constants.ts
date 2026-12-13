@@ -190,6 +190,39 @@ export const PLANNING_RECIPE_ARGS = {
   },
 } satisfies Prisma.RecipeVersionDefaultArgs
 
+export const FOOD_ITEM_WITH_NAME = {
+  include: {
+    food: {
+      include: {
+        aliases: {
+          where: { language: PLANNING_LANGUAGE },
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+          select: { term: true },
+        },
+      },
+    },
+  },
+} satisfies Prisma.FoodItemDefaultArgs
+
+export const SHOPPING_RECIPE_ARGS = {
+  select: {
+    id: true,
+    servings: true,
+    ingredients: {
+      orderBy: { position: 'asc' },
+      select: {
+        localId: true,
+        foodKey: true,
+        foodRevision: true,
+        form: true,
+        grams: true,
+        required: true,
+        foodItem: FOOD_ITEM_WITH_NAME,
+      },
+    },
+  },
+} satisfies Prisma.RecipeVersionDefaultArgs
+
 export const MEAL_RECIPE_ARGS = {
   include: {
     recipe: { select: { id: true, slug: true } },
@@ -198,19 +231,7 @@ export const MEAL_RECIPE_ARGS = {
       orderBy: { position: 'asc' },
       include: {
         safetyRules: true,
-        foodItem: {
-          include: {
-            food: {
-              include: {
-                aliases: {
-                  where: { language: PLANNING_LANGUAGE },
-                  orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-                  select: { term: true },
-                },
-              },
-            },
-          },
-        },
+        foodItem: FOOD_ITEM_WITH_NAME,
       },
     },
     steps: {

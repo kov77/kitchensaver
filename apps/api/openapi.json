@@ -2751,6 +2751,50 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/shopping-list": {
+      "get": {
+        "operationId": "PlanShoppingController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanShoppingListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/favorites": {
       "get": {
         "operationId": "FavoritesController_list",
@@ -5811,6 +5855,77 @@
           "steps",
           "nutrition",
           "review"
+        ]
+      },
+      "ShoppingListItemDto": {
+        "type": "object",
+        "properties": {
+          "foodKey": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "RAW",
+              "COOKED",
+              "DRIED",
+              "CANNED_DRAINED",
+              "CANNED_WITH_LIQUID",
+              "FROZEN",
+              "READY"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "requiredG": {
+            "type": "number",
+            "description": "Grams of the lines the recipes require, to 0.1 g"
+          },
+          "optionalG": {
+            "type": "number",
+            "description": "Grams of the optional lines, to 0.1 g, listed apart"
+          },
+          "unmeasured": {
+            "type": "boolean",
+            "description": "True when a line has no usable amount (0 g in the recipe, or 0.0 g after scaling); the app asks the person to check the recipe instead of showing 0 g"
+          },
+          "mealIds": {
+            "description": "The meals of the plan that need this food",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "foodKey",
+          "form",
+          "name",
+          "requiredG",
+          "optionalG",
+          "unmeasured",
+          "mealIds"
+        ]
+      },
+      "PlanShoppingListDto": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "number",
+            "description": "The plan revision the list was derived from"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShoppingListItemDto"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "items"
         ]
       },
       "RecipeMarkDto": {
