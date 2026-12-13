@@ -6,6 +6,7 @@ import type { AllergyAnswerValues } from '@/components/organisms/allergy/schemas
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { EMPTY_PROFILE } from '@/components/organisms/profile/constants'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useAttemptKey } from '@/core/useAttemptKey'
 import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 
 import { AllergyStep } from './AllergyStep'
@@ -13,7 +14,6 @@ import { INITIAL_FLOW_STATE } from './constants'
 import { GoalStep } from './GoalStep'
 import { ProfileStep } from './ProfileStep'
 import { buildOnboardingBody, onboardingFlowReducer } from './utils'
-import { useAttemptKey } from './useAttemptKey'
 
 type PersonSetupFlowProps = {
   title: string
@@ -35,7 +35,7 @@ export function PersonSetupFlow({
     variables: attempt,
     reset: resetAttempt,
   } = useCreateOnboarding()
-  const getAttemptKey = useAttemptKey()
+  const { getAttemptKey } = useAttemptKey()
   const [flow, dispatch] = useReducer(onboardingFlowReducer, INITIAL_FLOW_STATE)
 
   const send = (body: OnboardingBody) =>

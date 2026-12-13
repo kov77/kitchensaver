@@ -11,8 +11,8 @@ import {
 } from '@nestjs/swagger'
 
 import { CurrentAccount } from '../auth/current-account.decorator.js'
+import { IdempotencyKey } from '../common/idempotency-key.decorator.js'
 import { StrictRateLimit } from '../rate-limit/strict-rate-limit.decorator.js'
-import { IdempotencyKey } from './idempotency-key.decorator.js'
 import {
   OnboardingDto,
   type OnboardingRequest,

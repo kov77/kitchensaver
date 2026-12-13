@@ -1,5 +1,7 @@
 import type { Server } from 'node:http'
 
+import { randomUUID } from 'node:crypto'
+
 import request from 'supertest'
 
 export function createPlansClient(
@@ -11,7 +13,8 @@ export function createPlansClient(
       [method](`/api/v1/plans${path}`)
       .set('Authorization', authorization)
   return {
-    create: (body: object) => send('post', '').send(body),
+    create: (body: object, idempotencyKey = randomUUID()) =>
+      send('post', '').set('Idempotency-Key', idempotencyKey).send(body),
     list: (query = '') => send('get', query),
     get: (id: string) => send('get', `/${id}`),
     patch: (id: string, body: object) => send('patch', `/${id}`).send(body),

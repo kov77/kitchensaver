@@ -21,3 +21,5 @@ export const pageQueryShape = {
     .default(DEFAULT_PAGE_SIZE),
   cursor: cursorSchema.optional(),
 }
+
+export const IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000

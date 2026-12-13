@@ -1811,7 +1811,17 @@
     "/api/v1/plans": {
       "post": {
         "operationId": "PlansController_create",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "16-64 characters (letters, digits, - and _), one key per attempt to create a plan; a repeat within 24 hours returns the first plan as it is now",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1977,8 +1987,11 @@
           "404": {
             "description": "PERSON_NOT_FOUND"
           },
+          "409": {
+            "description": "IDEMPOTENCY_KEY_REUSED"
+          },
           "422": {
-            "description": "VALIDATION_FAILED, PERSON_NOT_READY, PERSON_ARCHIVED, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM"
+            "description": "IDEMPOTENCY_KEY_INVALID, VALIDATION_FAILED, PERSON_NOT_READY, PERSON_ARCHIVED, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM"
           }
         },
         "security": [
@@ -4622,6 +4635,10 @@
           "participantCount": {
             "type": "number"
           },
+          "mealCount": {
+            "type": "number",
+            "description": "Number of chosen meals; 0 for a draft that nothing was chosen for"
+          },
           "extraPortions": {
             "type": "number"
           },
@@ -4678,6 +4695,7 @@
           "days",
           "timezone",
           "participantCount",
+          "mealCount",
           "extraPortions",
           "revision",
           "archivedAt",
@@ -4722,6 +4740,10 @@
           "participantCount": {
             "type": "number"
           },
+          "mealCount": {
+            "type": "number",
+            "description": "Number of chosen meals; 0 for a draft that nothing was chosen for"
+          },
           "extraPortions": {
             "type": "number"
           },
@@ -4751,6 +4773,7 @@
           "days",
           "timezone",
           "participantCount",
+          "mealCount",
           "extraPortions",
           "revision",
           "archivedAt",

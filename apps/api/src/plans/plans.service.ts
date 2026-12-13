@@ -2,6 +2,11 @@ import { Injectable } from '@nestjs/common'
 
 import type { Prisma } from '../generated/prisma/client.js'
 import { CatalogService } from '../catalog/catalog.service.js'
+import {
+  hashRequest,
+  idempotencyKeyReused,
+  idempotencyWindowStart,
+} from '../common/idempotency.js'
 import { encodeCursor } from '../common/pagination.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -87,7 +92,11 @@ export class PlansService {
     return this.present(plan)
   }
 
-  async create(accountId: string, request: CreatePlanRequest) {
+  async create(
+    accountId: string,
+    idempotencyKey: string,
+    request: CreatePlanRequest,
+  ) {
     const {
       label,
       participantIds,
@@ -100,7 +109,22 @@ export class PlansService {
       extraPortions,
     } = request
     assertPlanComposition(participantIds.length, extraPortions, modes.macroFit)
+    const requestHash = hashRequest(request)
     const plan = await this.people.withAccountLock(accountId, async (tx) => {
+      await tx.planCreateRequest.deleteMany({
+        where: {
+          accountId,
+          createdAt: { lt: idempotencyWindowStart(new Date()) },
+        },
+      })
+      const earlier = await tx.planCreateRequest.findUnique({
+        where: { accountId_idempotencyKey: { accountId, idempotencyKey } },
+        select: { requestHash: true, planId: true },
+      })
+      if (earlier) {
+        if (earlier.requestHash !== requestHash) throw idempotencyKeyReused()
+        return this.findDetail(tx, accountId, earlier.planId)
+      }
       const overrides = new Map<string, KcalOverrideInput>()
       for (const override of kcalOverrides) {
         if (!participantIds.includes(override.personId)) {
@@ -128,6 +152,9 @@ export class PlansService {
       })
       await tx.planParticipant.createMany({
         data: rows.map((row) => ({ planId: id, accountId, ...row })),
+      })
+      await tx.planCreateRequest.create({
+        data: { accountId, idempotencyKey, requestHash, planId: id },
       })
       return this.findDetail(tx, accountId, id)
     })

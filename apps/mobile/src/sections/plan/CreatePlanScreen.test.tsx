@@ -1,4 +1,5 @@
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
+import { randomUUID } from 'expo-crypto'
 import { BackHandler } from 'react-native'
 
 import { apiClient } from '@/api/apiClient'
@@ -28,6 +29,8 @@ jest.mock('expo-router', () => ({
 }))
 
 jest.mock('@/core/toast/toastStore', () => ({ showToast: jest.fn() }))
+
+jest.mock('expo-crypto', () => ({ randomUUID: jest.fn() }))
 
 jest.mock('@react-native-community/datetimepicker', () => {
   const { View: MockView } = jest.requireActual('react-native')
@@ -146,9 +149,25 @@ async function goToLastStep(user: ReturnType<typeof userEvent.setup>) {
 
 beforeEach(() => {
   jest.clearAllMocks()
+  let keyCounter = 0
+  jest
+    .mocked(randomUUID)
+    .mockImplementation(() => `key-${++keyCounter}-0000000000000000`)
   mockCanGoBack.mockReturnValue(true)
   jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, CREATED_PLAN))
 })
+
+function createKeys() {
+  return jest
+    .mocked(apiClient.POST)
+    .mock.calls.filter((call) => call[0] === '/api/v1/plans')
+    .map((call) => {
+      const options = call[1] as {
+        params: { header: Record<string, string> }
+      }
+      return options.params.header['Idempotency-Key']
+    })
+}
 
 describe('CreatePlanScreen', () => {
   it('creates the draft from the three steps and shows the options', async () => {
@@ -177,6 +196,7 @@ describe('CreatePlanScreen', () => {
         },
         extraPortions: 0,
       },
+      params: { header: { 'Idempotency-Key': expect.any(String) } },
     })
     expect(getCandidates).toHaveBeenCalledTimes(1)
     expect(apiClient.GET).toHaveBeenCalledWith(
@@ -299,6 +319,47 @@ describe('CreatePlanScreen', () => {
     ).toBeTruthy()
     expect(mockBack).not.toHaveBeenCalled()
     expect(showToast).not.toHaveBeenCalled()
+  })
+
+  it('sends the same key again when the same request is retried after a failure', async () => {
+    jest
+      .mocked(apiClient.POST)
+      .mockResolvedValueOnce(apiError(500, 'INTERNAL_ERROR'))
+      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
+    const user = await renderScreen()
+    await goToLastStep(user)
+
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
+    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(1))
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
+    )
+
+    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    const [first, second] = createKeys()
+    expect(first).toEqual(expect.any(String))
+    expect(second).toBe(first)
+  })
+
+  it('sends a new key when the request changes after a calorie confirmation', async () => {
+    jest
+      .mocked(apiClient.POST)
+      .mockResolvedValueOnce(kcalWarning())
+      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
+    const user = await renderScreen()
+    await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
+    await user.type(screen.getByLabelText(KCAL_LABEL), '3500')
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+    await user.press(await screen.findByRole('button', { name: 'Next' }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
+    )
+
+    await user.press(await screen.findByRole('button', { name: 'Save anyway' }))
+
+    expect(await screen.findByText('Choose a meal')).toBeTruthy()
+    const [first, second] = createKeys()
+    expect(second).not.toBe(first)
   })
 
   it('does not send a second request while saving', async () => {

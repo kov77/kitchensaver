@@ -1,8 +1,10 @@
-import { createHash } from 'node:crypto'
-
 import { Injectable } from '@nestjs/common'
 
-import { ApiException } from '../common/api-exception.js'
+import {
+  hashRequest,
+  idempotencyKeyReused,
+  idempotencyWindowStart,
+} from '../common/idempotency.js'
 import { AllergyStatus } from '../generated/prisma/client.js'
 import { EntitlementsService } from '../entitlements/entitlements.service.js'
 import { BodyParametersService } from '../nutrition-goals/body-parameters.service.js'
@@ -21,8 +23,6 @@ import {
   preferenceRow,
 } from '../restrictions/restriction-rows.js'
 import type { OnboardingDto, OnboardingRequest } from './onboarding.dto.js'
-
-const IDEMPOTENCY_WINDOW_MS = 24 * 60 * 60 * 1000
 
 @Injectable()
 export class OnboardingService {
@@ -55,9 +55,7 @@ export class OnboardingService {
         now,
       )
     const limits = await this.entitlements.getLimits(accountId)
-    const requestHash = createHash('sha256')
-      .update(JSON.stringify(request))
-      .digest('hex')
+    const requestHash = hashRequest(request)
 
     const personProfileId = await this.people.withAccountLock(
       accountId,
@@ -65,7 +63,7 @@ export class OnboardingService {
         await tx.onboardingRequest.deleteMany({
           where: {
             accountId,
-            createdAt: { lt: new Date(now.getTime() - IDEMPOTENCY_WINDOW_MS) },
+            createdAt: { lt: idempotencyWindowStart(now) },
           },
         })
         const earlier = await tx.onboardingRequest.findUnique({
@@ -76,11 +74,7 @@ export class OnboardingService {
           if (earlier.requestHash === requestHash) {
             return earlier.personProfileId
           }
-          throw new ApiException(
-            409,
-            'IDEMPOTENCY_KEY_REUSED',
-            'This Idempotency-Key was already used with a different request',
-          )
+          throw idempotencyKeyReused()
         }
 
         await assertCanCreateProfile(tx, accountId, limits)

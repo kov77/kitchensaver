@@ -57,7 +57,7 @@ export const PLAN_SUMMARY_SELECT = {
   archivedAt: true,
   createdAt: true,
   updatedAt: true,
-  _count: { select: { participants: true } },
+  _count: { select: { participants: true, meals: true } },
 } satisfies Prisma.MealPlanSelect
 
 export const MEAL_REVIEW_REASON_CODES = [

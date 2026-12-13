@@ -2,7 +2,7 @@ import { createParamDecorator, type ExecutionContext } from '@nestjs/common'
 import type { Request } from 'express'
 import * as zod from 'zod'
 
-import { ApiException } from '../common/api-exception.js'
+import { ApiException } from './api-exception.js'
 
 const KEY_MIN_LENGTH = 16
 const KEY_MAX_LENGTH = 64
