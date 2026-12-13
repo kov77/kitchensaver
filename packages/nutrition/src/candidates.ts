@@ -1,9 +1,13 @@
 import { isEligibleForAutoPlan, isVerifiedComposition } from './allergens.js'
-import { meanOf, preferencePoints, scoreCandidate } from './candidate-score.js'
+import {
+  meanOf,
+  preferencePoints,
+  rankKey,
+  scoreCandidate,
+} from './candidate-score.js'
 import {
   CANDIDATE_LIMITS,
   CANDIDATE_RATING_POINTS,
-  CANDIDATE_SCORING,
   MEAL_TYPES,
 } from './constants.js'
 import { compareText } from './compare-text.js'
@@ -21,12 +25,14 @@ import type {
   CandidateRequest,
   CandidateResult,
   CandidateWarning,
+  MealPool,
+  MealPoolEntry,
   MenuCandidate,
   SharedMealParticipantResult,
 } from './types.js'
 
 type Evaluation =
-  | { candidate: MenuCandidate; varietyKey: string; exclusion?: undefined }
+  | { candidate: MenuCandidate; exclusion?: undefined }
   | { exclusion: CandidateExclusion; candidate?: undefined }
 
 function isNonNegativeFinite(value: number) {
@@ -257,7 +263,6 @@ function evaluateRecipe(
     isNotForMe: dislikedRecipeIds.has(recipe.id),
   })
   return {
-    varietyKey: recipe.varietyKey,
     candidate: {
       recipeId: recipe.id,
       recipeVersion: recipe.version,
@@ -275,14 +280,7 @@ function evaluateRecipe(
   }
 }
 
-function rankKey(value: number) {
-  return Math.round(value * CANDIDATE_SCORING.rankPrecision)
-}
-
-function byScoreThenId(
-  first: { candidate: MenuCandidate },
-  second: { candidate: MenuCandidate },
-) {
+function byScoreThenId(first: MealPoolEntry, second: MealPoolEntry) {
   return (
     rankKey(second.candidate.score) - rankKey(first.candidate.score) ||
     rankKey(first.candidate.maxDeviationRatio) -
@@ -291,14 +289,12 @@ function byScoreThenId(
   )
 }
 
-function pickDistinct(
-  ranked: readonly { candidate: MenuCandidate; varietyKey: string }[],
-  limit: number,
-) {
+function pickDistinct(ranked: readonly MealPoolEntry[], limit: number) {
   const usedKeys = new Set<string>()
   const picked: MenuCandidate[] = []
-  for (const { candidate, varietyKey } of ranked) {
+  for (const { candidate, recipe } of ranked) {
     if (picked.length >= limit) break
+    const { varietyKey } = recipe
     if (usedKeys.has(varietyKey)) continue
     usedKeys.add(varietyKey)
     picked.push(candidate)
@@ -346,35 +342,38 @@ function byRecipeIdThenReason(
   )
 }
 
-export function findMealCandidates(request: CandidateRequest): CandidateResult {
+export function evaluateMealPool(request: CandidateRequest): MealPool {
   validateRequest(request)
-  const { limit = CANDIDATE_LIMITS.maxCandidates } = request
   const considered = request.recipes.filter(
     ({ mealType }) => mealType === request.mealType,
   )
   const dislikedRecipeIds = new Set(request.dislikedRecipeIds)
-  const evaluations = considered.map((recipe) =>
-    evaluateRecipe(recipe, request, dislikedRecipeIds),
-  )
-  const exclusions = evaluations.flatMap(({ exclusion }) =>
-    exclusion ? [exclusion] : [],
-  )
-  const ranked = evaluations
-    .flatMap((evaluation) =>
-      evaluation.candidate
-        ? [
-            {
-              candidate: evaluation.candidate,
-              varietyKey: evaluation.varietyKey,
-            },
-          ]
-        : [],
+  const evaluations = considered.map((recipe) => ({
+    recipe,
+    evaluation: evaluateRecipe(recipe, request, dislikedRecipeIds),
+  }))
+  const entries = evaluations
+    .flatMap(({ recipe, evaluation }) =>
+      evaluation.candidate ? [{ candidate: evaluation.candidate, recipe }] : [],
     )
     .sort(byScoreThenId)
+  return {
+    entries,
+    excluded: evaluations.flatMap(({ evaluation }) =>
+      evaluation.exclusion ? [evaluation.exclusion] : [],
+    ),
+    consideredCount: considered.length,
+  }
+}
 
-  const recipesById = new Map(considered.map((recipe) => [recipe.id, recipe]))
+export function findMealCandidates(request: CandidateRequest): CandidateResult {
+  const { limit = CANDIDATE_LIMITS.maxCandidates } = request
+  const pool = evaluateMealPool(request)
+  const recipesById = new Map(
+    pool.entries.map(({ recipe }) => [recipe.id, recipe]),
+  )
   const failedFinalCheck: CandidateExclusion[] = []
-  const candidates = pickDistinct(ranked, limit).filter((candidate) => {
+  const candidates = pickDistinct(pool.entries, limit).filter((candidate) => {
     const recipe = recipesById.get(candidate.recipeId)
     if (recipe && verifyMenuCandidate(candidate, recipe, request)) return true
     failedFinalCheck.push({
@@ -386,7 +385,9 @@ export function findMealCandidates(request: CandidateRequest): CandidateResult {
 
   return {
     candidates,
-    excluded: [...exclusions, ...failedFinalCheck].sort(byRecipeIdThenReason),
-    consideredCount: considered.length,
+    excluded: [...pool.excluded, ...failedFinalCheck].sort(
+      byRecipeIdThenReason,
+    ),
+    consideredCount: pool.consideredCount,
   }
 }

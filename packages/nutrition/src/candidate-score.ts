@@ -33,6 +33,10 @@ export function meanOf(values: readonly number[]) {
   return values.reduce((total, value) => total + value, 0) / values.length
 }
 
+export function rankKey(value: number) {
+  return Math.round(value * CANDIDATE_SCORING.rankPrecision)
+}
+
 export function scoreCandidate({
   preferenceMean,
   deviationMean,

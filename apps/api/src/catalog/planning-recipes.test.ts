@@ -14,6 +14,7 @@ function ingredientWith(
   return {
     localId,
     foodItem: {
+      foodKey: 'rice',
       allergenKnowledge: 'KNOWN',
       allergenEvidence: 'INHERENT',
       unknownReason: null,
@@ -39,7 +40,11 @@ function recipeWith(
     servings: 2,
     servingsMin: 1,
     servingsMax: 6,
-    classification: { technique: 'STIR_FRY', structure: 'RICE_DISH' },
+    classification: {
+      technique: 'STIR_FRY',
+      structure: 'RICE_DISH',
+      culinaryFamily: 'thai',
+    },
     computed: {
       nutrition: {
         perServing: { kcal: 550, proteinG: 30, fatG: 15, carbsG: 60 },
@@ -70,6 +75,8 @@ describe('toPlanningRecipe', () => {
       version: 3,
       mealType: 'DINNER',
       varietyKey: 'STIR_FRY:RICE_DISH',
+      familyKey: 'thai',
+      foodKeys: ['rice'],
       totalMinutes: 35,
       servings: 2,
       servingsMin: 1,
@@ -229,6 +236,45 @@ describe('toPlanningRecipe', () => {
       ).toBe('chicken-fried-rice')
     },
   )
+
+  test.each([
+    ['no classification', null],
+    [
+      'a classification without a family',
+      { technique: 'BAKE', structure: 'CASSEROLE' },
+    ],
+  ])(
+    'falls back to the slug as the family key for %s',
+    (_name, classification) => {
+      expect(
+        toPlanningRecipe(recipeWith({ classification })).recipe.familyKey,
+      ).toBe('chicken-fried-rice')
+    },
+  )
+
+  test('keeps the variety key when the classification has no family', () => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({
+        classification: { technique: 'BAKE', structure: 'CASSEROLE' },
+      }),
+    )
+
+    expect(recipe.varietyKey).toBe('BAKE:CASSEROLE')
+  })
+
+  test('lists every food of the recipe once, in the order of the recipe', () => {
+    const { recipe } = toPlanningRecipe(
+      recipeWith({
+        ingredients: [
+          ingredientWith({ foodKey: 'rice' }, 'ingredient-0'),
+          ingredientWith({ foodKey: 'chicken' }, 'ingredient-1'),
+          ingredientWith({ foodKey: 'rice' }, 'ingredient-2'),
+        ],
+      }),
+    )
+
+    expect(recipe.foodKeys).toEqual(['rice', 'chicken'])
+  })
 
   test('falls back to the slug when there is no English title', () => {
     expect(toPlanningRecipe(recipeWith({ translations: [] })).title).toBe(

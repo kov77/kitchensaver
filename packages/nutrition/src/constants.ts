@@ -56,6 +56,7 @@ export const NUTRITION_INPUT_ERROR_CODES = [
   'CANDIDATE_REQUEST_INVALID',
   'ROUNDING_INPUT_INVALID',
   'SHOPPING_INPUT_INVALID',
+  'MENU_REQUEST_INVALID',
 ] as const
 
 export const ROUNDING_TOLERANCE = 1e-9
@@ -168,6 +169,55 @@ export const CANDIDATE_WARNING_CODES = [
   'PORTION_BOUNDED',
   'NO_RESTRICTIONS_CHECKED',
   'EXTRA_PORTIONS_NOT_CHECKED',
+] as const
+
+export const MENU_LIMITS = {
+  maxSlots: 28,
+  maxVariants: 3,
+  maxPoolPerMealType: 30,
+  maxSimilarity: 0.8,
+} as const
+
+export const MENU_EMPHASES = ['BALANCED', 'VARIETY', 'REUSE'] as const
+
+export const MENU_SCORING: Readonly<
+  Record<
+    (typeof MENU_EMPHASES)[number],
+    {
+      repeatPenalty: number
+      varietyPenalty: number
+      familyPenalty: number
+      reuseBonus: number
+      offeredPenalty: number
+    }
+  >
+> = {
+  BALANCED: {
+    repeatPenalty: 6,
+    varietyPenalty: 1.5,
+    familyPenalty: 0.75,
+    reuseBonus: 1,
+    offeredPenalty: 0,
+  },
+  VARIETY: {
+    repeatPenalty: 6,
+    varietyPenalty: 3,
+    familyPenalty: 1.5,
+    reuseBonus: 0,
+    offeredPenalty: 3,
+  },
+  REUSE: {
+    repeatPenalty: 6,
+    varietyPenalty: 0.75,
+    familyPenalty: 0.25,
+    reuseBonus: 3,
+    offeredPenalty: 3,
+  },
+}
+
+export const MENU_UNFILLED_REASONS = [
+  'NO_ELIGIBLE_RECIPE',
+  'LOCKED_RECIPE_NOT_ELIGIBLE',
 ] as const
 
 export const SHOPPING_LIMITS = {
