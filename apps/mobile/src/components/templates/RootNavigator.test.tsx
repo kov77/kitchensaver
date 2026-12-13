@@ -24,6 +24,7 @@ const ALL_SCREENS = [
   'goal/[personId]',
   'create-plan',
   'plan/[planId]',
+  'shopping-list/[planId]',
   'cook/[planId]/[mealId]',
   'consent',
   'onboarding',
@@ -64,6 +65,7 @@ describe('RootNavigator', () => {
       'goal/[personId]',
       'create-plan',
       'plan/[planId]',
+      'shopping-list/[planId]',
       'cook/[planId]/[mealId]',
     ])
   })

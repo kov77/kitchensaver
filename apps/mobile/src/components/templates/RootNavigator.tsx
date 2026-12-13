@@ -28,6 +28,7 @@ export function RootNavigator({ access }: RootNavigatorProps) {
         <Stack.Screen name="goal/[personId]" />
         <Stack.Screen name="create-plan" options={{ gestureEnabled: false }} />
         <Stack.Screen name="plan/[planId]" />
+        <Stack.Screen name="shopping-list/[planId]" />
         <Stack.Screen name="cook/[planId]/[mealId]" />
       </Stack.Protected>
       <Stack.Protected guard={access === 'consentRequired'}>

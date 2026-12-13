@@ -85,6 +85,17 @@ export function PlanScreen() {
           )
         }}
       </QueryContent>
+      {planQuery.data && planQuery.data.meals.length > 0 ? (
+        <Button
+          title={t('shopping-open')}
+          onPress={() =>
+            router.push({
+              pathname: '/shopping-list/[planId]',
+              params: { planId },
+            })
+          }
+        />
+      ) : null}
       <Button title={t('back')} variant="secondary" onPress={leave} />
     </AppScreen>
   )

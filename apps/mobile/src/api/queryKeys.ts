@@ -34,6 +34,10 @@ export function getPlanKey(planId: string) {
   return [...PLANS_QUERY_KEY, planId] as const
 }
 
+export function getPlanShoppingListKey(planId: string) {
+  return [...getPlanKey(planId), 'shopping-list'] as const
+}
+
 export function getPlanCandidatesKey(planId: string, slot: PlanSlot) {
   return [...getPlanKey(planId), 'candidates', slot] as const
 }
