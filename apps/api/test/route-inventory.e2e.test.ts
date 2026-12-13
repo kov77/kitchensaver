@@ -83,6 +83,14 @@ const PLAN_SELECT_CANDIDATE = tenant(
   'db/plan-candidates.db.test.ts',
   'answers 404 for the plan of another account and 401 without a token when a candidate is selected',
 )
+const PLAN_MENUS = tenant(
+  'db/plan-menus.db.test.ts',
+  'answers 404 for the plan of another account and 401 without a token',
+)
+const PLAN_SELECT_MENU = tenant(
+  'db/plan-menus.db.test.ts',
+  'answers 404 for the plan of another account and 401 without a token when a menu is selected',
+)
 const PLAN_MEAL = tenant(
   'db/plan-meal-detail.db.test.ts',
   'keeps accounts apart: another account gets 404 for the plan and the meal',
@@ -134,6 +142,8 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'POST /api/v1/plans/{id}/archive': PLAN,
   'GET /api/v1/plans/{id}/candidates': PLAN_CANDIDATES,
   'POST /api/v1/plans/{id}/select-candidate': PLAN_SELECT_CANDIDATE,
+  'GET /api/v1/plans/{id}/menus': PLAN_MENUS,
+  'POST /api/v1/plans/{id}/select-menu': PLAN_SELECT_MENU,
   'GET /api/v1/plans/{id}/meals/{mealId}': PLAN_MEAL,
   'GET /api/v1/favorites': RECIPE_MARKS,
   'POST /api/v1/favorites': RECIPE_MARKS,

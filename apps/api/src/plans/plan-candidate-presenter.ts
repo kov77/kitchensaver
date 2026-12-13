@@ -1,5 +1,6 @@
 import type {
   CandidateExclusion,
+  CandidatePortion,
   MealType,
   MenuCandidate,
 } from '@kitchensaver/nutrition'
@@ -11,9 +12,25 @@ import {
 import type {
   CandidateDto,
   CandidateExclusionCountDto,
+  CandidatePortionDto,
   PlanCandidatesDto,
 } from './plan-candidates.dto.js'
 import { roundPortionTotals } from './plan-meal-detail.js'
+
+export function toCandidatePortions(
+  portions: readonly CandidatePortion[],
+  names: ReadonlyMap<string, string>,
+): CandidatePortionDto[] {
+  return portions.map(({ personId, factor, bound, check, ...totals }) => ({
+    personId,
+    name: names.get(personId) ?? '',
+    factor,
+    ...roundPortionTotals(totals),
+    bound,
+    verdict: check.verdict,
+    badge: check.badge,
+  }))
+}
 
 function toCandidate(
   candidate: MenuCandidate,
@@ -27,17 +44,7 @@ function toCandidate(
     recipe: toRecipeSummary(recipe),
     servingsNeeded: candidate.servingsNeeded,
     extraPortions: candidate.extraPortions,
-    portions: candidate.portions.map(
-      ({ personId, factor, bound, check, ...totals }) => ({
-        personId,
-        name: names.get(personId) ?? '',
-        factor,
-        ...roundPortionTotals(totals),
-        bound,
-        verdict: check.verdict,
-        badge: check.badge,
-      }),
-    ),
+    portions: toCandidatePortions(candidate.portions, names),
     warnings: candidate.warnings,
   }
 }

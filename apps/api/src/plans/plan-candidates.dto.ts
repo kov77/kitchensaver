@@ -9,9 +9,9 @@ import * as zod from 'zod'
 
 import { PlanMealRecipeDto } from './plans.dto.js'
 
-const mealDateSchema = zod.iso.date()
+export const mealDateSchema = zod.iso.date()
 
-const mealTypeSchema = zod.enum(MEAL_TYPES)
+export const mealTypeSchema = zod.enum(MEAL_TYPES)
 
 export const listCandidatesQuerySchema = zod.object({
   mealDate: mealDateSchema,
