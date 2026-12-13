@@ -4,6 +4,8 @@ import type {
   PlanDetail,
   PlanMeal,
   PlanSlot,
+  ShoppingListItem,
+  ShoppingListMeal,
 } from '@/api/types'
 import {
   addDays,
@@ -197,4 +199,15 @@ export function getMealsOfDay(meals: readonly PlanMeal[], mealDate: string) {
         MEAL_TYPES.indexOf(first.mealType) -
         MEAL_TYPES.indexOf(second.mealType),
     )
+}
+
+export function findMealsToReview(meals: readonly ShoppingListMeal[]) {
+  return meals.filter(({ review }) => review.required)
+}
+
+export function findItemReviewMeals(
+  { reviewMealIds }: ShoppingListItem,
+  meals: readonly ShoppingListMeal[],
+) {
+  return meals.filter(({ mealId }) => reviewMealIds.includes(mealId))
 }

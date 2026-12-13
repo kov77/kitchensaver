@@ -54,6 +54,14 @@ export type PlanStatus = PlanSummary['status']
 
 export type PlanMeal = PlanDetail['meals'][number]
 
+export type ShoppingList = Schemas['PlanShoppingListDto']
+
+export type ShoppingListItem = ShoppingList['items'][number]
+
+export type ShoppingListMeal = ShoppingList['meals'][number]
+
+export type FoodForm = ShoppingListItem['form']
+
 export type PlanCandidates = Schemas['PlanCandidatesDto']
 
 export type PlanCandidate = PlanCandidates['candidates'][number]

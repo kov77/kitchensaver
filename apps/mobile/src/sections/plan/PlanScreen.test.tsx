@@ -165,6 +165,29 @@ describe('PlanScreen', () => {
     })
   })
 
+  it('opens the shopping list of the plan', async () => {
+    respondWith(planWith())
+    await renderWithQuery(<PlanScreen />)
+
+    await userEvent
+      .setup()
+      .press(await screen.findByRole('button', { name: 'Shopping list' }))
+
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/shopping-list/[planId]',
+      params: { planId: 'plan-1' },
+    })
+  })
+
+  it('offers no shopping list for a plan without meals', async () => {
+    respondWith(planWith({ meals: [], mealCount: 0 }))
+
+    await renderWithQuery(<PlanScreen />)
+
+    await screen.findByText(/^Monday,? 7 December$/)
+    expect(screen.queryByRole('button', { name: 'Shopping list' })).toBeNull()
+  })
+
   it('warns that an archived plan is not checked against the profiles', async () => {
     respondWith(planWith({ status: 'ARCHIVED' }))
 

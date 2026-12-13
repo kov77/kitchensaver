@@ -1,4 +1,9 @@
-import type { PlanDetail, PlanMeal } from '@/api/types'
+import type {
+  PlanDetail,
+  PlanMeal,
+  ShoppingListItem,
+  ShoppingListMeal,
+} from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
 import { DEFAULT_MODES } from './constants'
@@ -8,6 +13,8 @@ import {
   confirmKcalWarning,
   countExcluded,
   createInitialFlowState,
+  findItemReviewMeals,
+  findMealsToReview,
   findSlotMealId,
   formatPlanPeriod,
   getFirstSlot,
@@ -399,5 +406,60 @@ describe('getMealsOfDay', () => {
 
     expect(getMealsOfDay(meals, '2026-12-09')).toEqual([])
     expect(meals).toHaveLength(1)
+  })
+})
+
+describe('shopping list review helpers', () => {
+  function shoppingMeal(mealId: string, required: boolean): ShoppingListMeal {
+    return {
+      mealId,
+      mealDate: '2026-12-07',
+      mealType: 'DINNER',
+      instructionsWithheld: false,
+      review: { required, reasons: [], warnings: [], checkedAt: null },
+    }
+  }
+
+  const MEALS = [
+    shoppingMeal('meal-1', false),
+    shoppingMeal('meal-2', true),
+    shoppingMeal('meal-3', true),
+  ]
+
+  function itemWith(reviewMealIds: string[]): ShoppingListItem {
+    return {
+      foodKey: 'rice',
+      form: 'RAW',
+      name: 'Rice',
+      requiredG: 200,
+      optionalG: 0,
+      unmeasured: false,
+      mealIds: ['meal-1', 'meal-2', 'meal-3'],
+      reviewMealIds,
+    }
+  }
+
+  it('finds the meals whose review is required', () => {
+    expect(findMealsToReview(MEALS).map(({ mealId }) => mealId)).toEqual([
+      'meal-2',
+      'meal-3',
+    ])
+  })
+
+  it('finds nothing to review when every meal is clear', () => {
+    expect(findMealsToReview([shoppingMeal('meal-1', false)])).toEqual([])
+  })
+
+  it('finds the meals an item points to, in plan order', () => {
+    expect(
+      findItemReviewMeals(itemWith(['meal-3', 'meal-2']), MEALS).map(
+        ({ mealId }) => mealId,
+      ),
+    ).toEqual(['meal-2', 'meal-3'])
+  })
+
+  it('finds nothing for an item that points to no meal or to an unknown meal', () => {
+    expect(findItemReviewMeals(itemWith([]), MEALS)).toEqual([])
+    expect(findItemReviewMeals(itemWith(['meal-9']), MEALS)).toEqual([])
   })
 })

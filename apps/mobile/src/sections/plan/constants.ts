@@ -3,6 +3,7 @@ import type { ParseKeys } from 'i18next'
 import type {
   BudgetTier,
   CandidateWarningCode,
+  FoodForm,
   MealType,
   PantryMode,
   PlanStatus,
@@ -96,6 +97,16 @@ export const PLAN_STATUS_LABEL_KEYS: Record<PlanStatus, PlanKey> = {
   SAVED: 'status-SAVED',
   ACTIVE: 'status-ACTIVE',
   ARCHIVED: 'status-ARCHIVED',
+}
+
+export const FOOD_FORM_LABEL_KEYS: Record<FoodForm, PlanKey> = {
+  RAW: 'form-RAW',
+  COOKED: 'form-COOKED',
+  DRIED: 'form-DRIED',
+  CANNED_DRAINED: 'form-CANNED_DRAINED',
+  CANNED_WITH_LIQUID: 'form-CANNED_WITH_LIQUID',
+  FROZEN: 'form-FROZEN',
+  READY: 'form-READY',
 }
 
 export const QUICK_LABEL_KEYS: Record<QuickMinutes, PlanKey> = {
