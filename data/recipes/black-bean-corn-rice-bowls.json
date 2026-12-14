@@ -1,0 +1,238 @@
+{
+  "slug": "black-bean-corn-rice-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Black Bean and Corn Rice Bowls with Avocado"
+  },
+  "summary": {
+    "en": "Rice topped with warm cumin black beans and corn, a fresh tomato and red onion salad, avocado and lime."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "BOWL",
+    "flavorBase": "lime-cumin",
+    "culinaryFamily": "bean-rice-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "corn",
+      "food": {
+        "key": "food:corn",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "red-onion",
+      "food": {
+        "key": "food:red-onion",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["tomato", "red-onion", "avocado", "lime", "cilantro"],
+      "text": {
+        "en": "Dice the tomato, the red onion and the avocado, chop the cilantro and toss them in a bowl with the juice of the lime."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["skillet", "burner", "spatula"],
+      "ingredients": ["veg-oil", "black-beans", "corn", "cumin", "paprika"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium heat, add the beans (drained and rinsed), the corn, the cumin and the paprika and stir until everything is hot and the corn is tender."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s3", "s4"],
+      "uses": ["plate"],
+      "ingredients": [
+        "rice-white-raw",
+        "black-beans",
+        "corn",
+        "tomato",
+        "avocado"
+      ],
+      "text": {
+        "en": "Spoon the rice into bowls and top it with the hot beans and corn and the fresh tomato and avocado mixture. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

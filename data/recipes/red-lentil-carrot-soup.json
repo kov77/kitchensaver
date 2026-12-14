@@ -1,0 +1,235 @@
+{
+  "slug": "red-lentil-carrot-soup",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Red Lentil and Carrot Soup"
+  },
+  "summary": {
+    "en": "Red lentils, carrot, potato and onion simmered with cumin and turmeric until soft and finished with lemon."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Middle Eastern",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "cumin-turmeric-lemon",
+    "culinaryFamily": "red-lentil-soup"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "lentils-red",
+      "food": {
+        "key": "food:lentils-red",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 5,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "turmeric",
+      "food": {
+        "key": "food:turmeric",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": [
+        "lentils-red",
+        "carrot",
+        "potato",
+        "onion",
+        "garlic",
+        "lemon"
+      ],
+      "text": {
+        "en": "Rinse the lentils. Chop the onion, mince the garlic, dice the carrot and the potato and squeeze the lemon."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["soup-pot", "burner", "spatula"],
+      "ingredients": [
+        "veg-oil",
+        "onion",
+        "garlic",
+        "cumin",
+        "turmeric",
+        "paprika"
+      ],
+      "text": {
+        "en": "Heat the oil in a pot over medium heat, cook the onion until soft and stir in the garlic and the spices for one minute."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 22,
+      "after": ["s2"],
+      "uses": ["soup-pot", "burner"],
+      "ingredients": ["lentils-red", "carrot", "potato"],
+      "text": {
+        "en": "Add the lentils, the carrot, the potato and four cups (one liter) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the lentils and the vegetables are very soft."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3"],
+      "uses": ["soup-pot", "masher", "plate"],
+      "ingredients": ["lemon", "cilantro"],
+      "text": {
+        "en": "Mash the soup lightly for a thicker texture, stir in the lemon juice and serve topped with the cilantro. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

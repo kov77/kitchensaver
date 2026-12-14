@@ -48,6 +48,12 @@ def parse(path):
                 recipes.append(current)
             slug, title, summary, base, leftovers, burner, family, components = [part.strip() for part in line[1:].split('|')]
             current = {'slug': slug, 'title': title, 'summary': summary, 'base': int(base), 'leftovers': leftovers, 'burner': int(burner), 'family': family, 'components': [] if components == '-' else components.split(','), 'ingredients': [], 'steps': []}
+        elif line.startswith('m '):
+            parts = [part.strip() for part in line[2:].split('|')]
+            if current is None or len(parts) != 7 or parts[0] not in MEALS or parts[6] not in ('y', 'n') or not parts[2].isdigit():
+                raise SystemExit('bad line: ' + line)
+            meal, cuisine, difficulty, technique, structure, flavor, family_friendly = parts
+            current['meta'] = {'meal': meal, 'cuisine': cuisine, 'diff': int(difficulty), 'technique': technique, 'structure': structure, 'flavor': flavor, 'family': family_friendly == 'y'}
         elif line.startswith('i '):
             tokens = line[2:].split()
             optional = tokens[0].startswith('?')
@@ -74,7 +80,7 @@ def parse(path):
 
 
 def build(recipe):
-    c0 = BY_SLUG[recipe['slug']]
+    c0 = recipe.get('meta') or BY_SLUG[recipe['slug']]
     ingredients = []
     safety = []
     vegetarian = True
