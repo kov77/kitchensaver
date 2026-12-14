@@ -1,0 +1,232 @@
+{
+  "slug": "rosemary-pork-tenderloin-sheet-pan",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Rosemary Pork Tenderloin with Roasted Potatoes and Broccoli"
+  },
+  "summary": {
+    "en": "A pork tenderloin rubbed with rosemary, garlic and paprika, roasted on one pan with potatoes and broccoli and finished with lemon."
+  },
+  "mealType": "DINNER",
+  "cuisine": "European",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "SHEET_PAN",
+    "flavorBase": "rosemary-garlic-lemon",
+    "culinaryFamily": "pork-sheet-pan"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "pork-tenderloin",
+      "food": {
+        "key": "food:pork-tenderloin",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "rosemary",
+      "food": {
+        "key": "food:rosemary",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["oven", "cutting-board", "knife", "sheet-pan"],
+      "ingredients": ["potato", "broccoli", "olive-oil"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into chunks of about two centimeters and the broccoli into florets and toss the potatoes on a sheet pan with a third of the oil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast the potatoes until they begin to brown."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": [
+        "pork-tenderloin",
+        "olive-oil",
+        "rosemary",
+        "garlic",
+        "paprika"
+      ],
+      "text": {
+        "en": "Chop the rosemary and mince the garlic, mix them with the paprika and a third of the oil and rub the mixture over the pork. Wash the knife and the board with hot soapy water as soon as you are done cutting."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 22,
+      "after": ["s2", "s3"],
+      "uses": ["oven", "sheet-pan", "food-thermometer"],
+      "ingredients": ["pork-tenderloin", "broccoli", "potato", "olive-oil"],
+      "text": {
+        "en": "Toss the broccoli with the last third of the oil, push the potatoes aside, add the pork and the broccoli to the pan and wash your hands and the bowl that held the raw pork. Roast until a food thermometer in the thickest part of the pork reads 145°F (63°C); if it reads lower, roast longer and check again."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["cutting-board"],
+      "ingredients": [],
+      "text": {
+        "en": "Move the pork to a board and let it rest for three minutes."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["cutting-board", "knife", "plate"],
+      "ingredients": ["pork-tenderloin", "lemon"],
+      "text": {
+        "en": "Slice the pork, squeeze the lemon over the pork and the vegetables and serve. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-tenderloin",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}
