@@ -1,0 +1,177 @@
+@black-bean-corn-rice-bowls|Black Bean and Corn Rice Bowls with Avocado|Rice topped with warm cumin black beans and corn, a fresh tomato and red onion salad, avocado and lime.|2|-|2|bean-rice-bowl|-
+m Lunch|Mexican|2|Skillet|Bowl|lime-cumin|y
+i rice-white-raw 120 M
+i black-beans 240 M
+i corn 120 S
+i tomato 150 S
+i red-onion 40 S
+i avocado 100 S
+i lime 30 C
+i cilantro 8 G
+i cumin 3 E
+i paprika 2 E
+i veg-oil 14 F
+s PREP|a|3|-|pot,burner,colander|rice-white-raw|Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife,bowl|tomato,red-onion,avocado,lime,cilantro|Dice the tomato, the red onion and the avocado, chop the cilantro and toss them in a bowl with the juice of the lime.
+s COOK|a|8|-|skillet,burner,spatula|veg-oil,black-beans,corn,cumin,paprika|Heat the oil in a skillet over medium heat, add the beans (drained and rinsed), the corn, the cumin and the paprika and stir until everything is hot and the corn is tender.
+s SERVE|a|3|2,3,4|plate|rice-white-raw,black-beans,corn,tomato,avocado|Spoon the rice into bowls and top it with the hot beans and corn and the fresh tomato and avocado mixture. Refrigerate any leftovers within two hours.
+@chickpea-spinach-curry-rice|Chickpea and Spinach Curry with Rice|Chickpeas and spinach simmered in a ginger, cumin and turmeric tomato sauce and served over rice.|2|-|2|spinach-curry|-
+m Lunch|Indian|2|Simmer|Curry|ginger-cumin-tomato|y
+i rice-white-raw 100 M
+i chickpeas 300 M
+i spinach 150 S
+i tomatoes-canned 200 C
+i onion 80 S
+i garlic 9 E d:3:clove
+i ginger 10 E
+i cumin 4 E
+i turmeric 2 E
+i paprika 3 E
+i ?chili-flakes 1 E
+i veg-oil 20 F
+i lemon 20 C
+s PREP|a|3|-|pot,burner,colander|rice-white-raw|Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife,grater|onion,garlic,ginger,lemon|Chop the onion, mince the garlic, grate the ginger and squeeze the lemon.
+s COOK|a|6|3|curry-pot,burner,spatula|veg-oil,onion,garlic,ginger,cumin,turmeric,paprika,chili-flakes|Heat the oil in a pot over medium heat and cook the onion until soft. Add the garlic, the ginger, the spices and the chili flakes if you are using them and stir for one minute.
+s COOK|u|12|4|curry-pot,burner|tomatoes-canned,chickpeas|Add the tomatoes with their liquid and the chickpeas (drained and rinsed) and simmer, stirring now and then, until the sauce is thick.
+s COOK|a|3|5|curry-pot,burner,spatula|spinach,lemon|Stir in the spinach and cook until it wilts, then add the lemon juice.
+s SERVE|a|2|2,6|plate|rice-white-raw,chickpeas,spinach|Spoon the rice into bowls and ladle the curry over it. Refrigerate any leftovers within two hours.
+@lime-chicken-rice-noodle-salad|Lime Chicken and Rice Noodle Salad|Seared chicken strips over rice noodles with cucumber, carrot, romaine and a lime, ginger and honey dressing.|2|-|2|rice-noodle-salad|-
+m Lunch|Vietnamese|2|Pan sear|Noodle dish|lime-ginger-honey|n
+i chicken-breast 280 M
+i rice-noodles 100 M
+i cucumber 150 S
+i carrot 100 S
+i romaine 60 S
+i cilantro 10 G
+i lime 40 C
+i vinegar-rice 15 C
+i honey 15 C
+i ginger 8 C
+i ?chili-flakes 1 E
+i veg-oil 14 F
+s PREP|a|6|-|cutting-board,knife,grater,small-bowl,whisk|cucumber,carrot,romaine,cilantro,lime,vinegar-rice,honey,ginger,chili-flakes|Cut the cucumber and the carrot into thin strips, tear the romaine and chop the cilantro. In a small bowl whisk the lime juice, the rice vinegar, the honey, the grated ginger and the chili flakes if you are using them.
+s PREP|a|3|1|cutting-board,knife|chicken-breast|Cut the chicken into thin strips. Wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw chicken.
+s COOK|u|8|-|pasta-pot,burner|-|Bring a large pot of water to a boil.
+s COOK|u|6|3|pasta-pot,burner,colander|rice-noodles|Take the pot off the heat, add the noodles and let them soak until tender, then drain them and rinse them with cold water.
+s COOK|a|8|2|skillet,burner,food-thermometer,spatula|chicken-breast,veg-oil|Heat the oil in a skillet over medium-high heat and cook the chicken strips until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|3|1,4,5|large-bowl|rice-noodles,cucumber,carrot,romaine,chicken-breast,lime,vinegar-rice,honey,ginger,chili-flakes,cilantro|Toss the noodles, the vegetables and the chicken with the dressing and top with the cilantro. Refrigerate any leftovers within two hours.
+@turkey-sweet-potato-skillet-hash|Turkey and Sweet Potato Skillet Hash|Diced sweet potato, pepper and onion browned in one skillet with ground turkey, paprika and cumin and finished with spinach.|2|-|1|skillet-hash|-
+m Lunch|American|2|Skillet|One pan|smoky-paprika|y
+i turkey-ground 300 M
+i sweet-potato 350 M
+i bell-pepper 150 S
+i onion 80 S
+i spinach 80 S
+i paprika 4 E
+i cumin 2 E
+i veg-oil 20 F
+s PREP|a|8|-|cutting-board,knife|sweet-potato,bell-pepper,onion|Cut the sweet potato into small cubes of about one centimeter and chop the pepper and the onion.
+s COOK|a|12|1|large-skillet,burner,spatula|veg-oil,sweet-potato|Heat the oil in a large skillet over medium heat, add the sweet potato, cover and cook, stirring every few minutes, until it is tender and browned in places.
+s COOK|a|4|2|large-skillet,burner,spatula|bell-pepper,onion|Add the pepper and the onion and cook until they soften.
+s COOK|a|8|3|large-skillet,burner,spatula,food-thermometer|turkey-ground,paprika,cumin|Push the vegetables to one side, add the turkey and the spices and break the turkey up as it cooks, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|3|4|large-skillet,burner,plate|spinach|Stir in the spinach until it wilts, mix everything together and serve from the skillet. Refrigerate any leftovers within two hours.
+@spiced-lamb-rice-bowls|Spiced Lamb Rice Bowls with Cucumber Salad|Cumin and cinnamon lamb over rice with a fresh cucumber, tomato and parsley salad dressed with lemon.|2|-|2|lamb-rice-bowl|-
+m Lunch|Middle Eastern|2|Skillet|Bowl|cumin-cinnamon|n
+i rice-white-raw 110 M
+i lamb-ground 220 M
+i cucumber 150 S
+i tomato 150 S
+i red-onion 40 S
+i parsley 15 G
+i lemon 40 C
+i cumin 4 E
+i cinnamon 2 E
+i paprika 3 E
+i veg-oil 10 F
+s PREP|a|3|-|pot,burner,colander|rice-white-raw|Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife,bowl|cucumber,tomato,red-onion,parsley,lemon|Dice the cucumber, the tomato and the red onion, chop the parsley and toss them in a bowl with the lemon juice.
+s COOK|a|9|-|skillet,burner,spatula,food-thermometer|lamb-ground,veg-oil,cumin,cinnamon,paprika|Heat the oil in a skillet over medium-high heat, add the lamb and the spices and break the lamb up as it cooks, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|3|2,3,4|plate|rice-white-raw,lamb-ground,cucumber,tomato|Spoon the rice into bowls and top it with the lamb and the cucumber salad. Refrigerate any leftovers within two hours.
+@red-lentil-carrot-soup|Red Lentil and Carrot Soup|Red lentils, carrot, potato and onion simmered with cumin and turmeric until soft and finished with lemon.|2|-|1|red-lentil-soup|-
+m Lunch|Middle Eastern|1|Simmer|Soup|cumin-turmeric-lemon|y
+i lentils-red 150 M
+i carrot 200 S
+i potato 100 S
+i onion 100 S
+i garlic 9 E d:3:clove
+i cumin 5 E
+i turmeric 2 E
+i paprika 2 E
+i veg-oil 20 F
+i lemon 40 C
+i cilantro 8 G
+s PREP|a|8|-|cutting-board,knife,colander|lentils-red,carrot,potato,onion,garlic,lemon|Rinse the lentils. Chop the onion, mince the garlic, dice the carrot and the potato and squeeze the lemon.
+s COOK|a|5|1|soup-pot,burner,spatula|veg-oil,onion,garlic,cumin,turmeric,paprika|Heat the oil in a pot over medium heat, cook the onion until soft and stir in the garlic and the spices for one minute.
+s COOK|u|22|2|soup-pot,burner|lentils-red,carrot,potato|Add the lentils, the carrot, the potato and four cups (one liter) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the lentils and the vegetables are very soft.
+s SERVE|a|3|3|soup-pot,masher,plate|lemon,cilantro|Mash the soup lightly for a thicker texture, stir in the lemon juice and serve topped with the cilantro. Refrigerate any leftovers within two hours.
+@quinoa-chickpea-herb-salad|Quinoa and Chickpea Salad with Lemon and Herbs|Cooled quinoa tossed with chickpeas, cucumber, cherry tomatoes, parsley and a lemon and olive oil dressing.|2|-|1|quinoa-salad|-
+m Lunch|Mediterranean|1|Boil|Salad|lemon-oregano|y
+i quinoa 90 M
+i chickpeas 240 M
+i cucumber 150 S
+i cherry-tomato 150 S
+i parsley 20 G
+i lemon 50 C
+i olive-oil 25 F
+i oregano 2 E
+s PREP|a|3|-|pot,burner,colander|quinoa|Rinse the quinoa in a strainer. Put it in a pot with twice its volume of water and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and simmer until the water is absorbed, then take it off the heat.
+s PREP|a|8|-|cutting-board,knife,large-bowl,whisk|cucumber,cherry-tomato,parsley,lemon,olive-oil,oregano,chickpeas|Dice the cucumber, halve the cherry tomatoes and chop the parsley. In a large bowl whisk the lemon juice, the olive oil and the oregano, then add the chickpeas (drained and rinsed) and the vegetables.
+s REST|u|5|2|plate|quinoa|Spread the quinoa on a plate and let it cool for a few minutes.
+s SERVE|a|3|3,4|large-bowl|quinoa,chickpeas|Fold the quinoa into the bowl and mix well. Refrigerate any leftovers within two hours.
+@ginger-beef-cabbage-stir-fry|Ginger Beef and Cabbage Stir-Fry with Rice|Thin beef strips stir-fried with cabbage, carrot, green onion, ginger and garlic in a rice vinegar and honey glaze, served over rice.|2|-|2|beef-stir-fry|-
+m Lunch|Chinese|2|Stir fry|Rice dish|ginger-garlic-honey|n
+i rice-white-raw 110 M
+i beef-sirloin 250 M
+i cabbage 250 S
+i carrot 100 S
+i green-onion 40 S
+i ginger 12 E
+i garlic 9 E d:3:clove
+i vinegar-rice 20 C
+i honey 15 C
+i ?chili-flakes 1 E
+i veg-oil 25 F
+s PREP|a|3|-|pot,burner,colander|rice-white-raw|Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat.
+s PREP|a|10|-|cutting-board,knife,grater,small-bowl|beef-sirloin,cabbage,carrot,green-onion,ginger,garlic,vinegar-rice,honey,chili-flakes|Cut the beef into thin strips across the grain; wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw beef. Shred the cabbage, cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey and the chili flakes if you are using them in a small bowl.
+s COOK|a|5|3|wok,burner,spatula,food-thermometer|beef-sirloin,veg-oil|Heat half of the oil in a wok over high heat and stir-fry the beef until it is browned and a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Move it to a plate. Wash your hands afterwards.
+s REST|u|3|4|plate|-|Let the beef rest on the plate for three minutes.
+s COOK|a|6|4|wok,burner,spatula|veg-oil,cabbage,carrot,green-onion,ginger,garlic,vinegar-rice,honey|Heat the rest of the oil in the wok, stir-fry the cabbage and the carrot for four minutes, add the green onion, the ginger and the garlic for one minute, then pour in the vinegar and honey mixture.
+s SERVE|a|3|2,5,6|plate,wok,burner|rice-white-raw,beef-sirloin|Return the beef and its juices to the wok, toss for one minute and serve over the rice. Refrigerate any leftovers within two hours.
+@smashed-chickpea-avocado-salad|Smashed Chickpea and Avocado Salad in Lettuce Leaves|Coarsely mashed chickpeas and avocado with celery, green onion, parsley, cumin and lemon, spooned into romaine leaves. Nothing to cook.|2|-|0|smashed-chickpea-salad|-
+m Lunch|Mediterranean|1|No cook|Salad|lemon-cumin|y
+i chickpeas 300 M
+i avocado 150 M
+i celery 80 S
+i green-onion 25 S
+i romaine 120 S
+i parsley 10 G
+i lemon 50 C
+i cumin 2 E
+i olive-oil 10 F
+s PREP|a|4|-|cutting-board,knife,bowl,fork|chickpeas,avocado,lemon,cumin,olive-oil|Drain and rinse the chickpeas, then mash them and the avocado coarsely with a fork in a bowl together with the lemon juice, the cumin and the olive oil.
+s PREP|a|4|-|cutting-board,knife,bowl|celery,green-onion,parsley|Dice the celery, slice the green onion, chop the parsley and fold them into the bowl.
+s SERVE|a|2|1,2|plate|romaine|Spoon the mixture into the romaine leaves. Refrigerate any leftovers within two hours.
+@chicken-lettuce-cups-lime-chili|Chicken Lettuce Cups with Lime and Chili|Quick-seared chicken pieces in a lime, ginger and honey sauce, wrapped in romaine leaves with cucumber and carrot, with warm rice on the side.|2|-|1|lettuce-cups|-
+m Lunch|Thai|2|Skillet|Wrap|lime-ginger-chili|n
+i chicken-breast 300 M
+i rice-white-cooked 250 S
+i romaine 150 S
+i carrot 80 S
+i cucumber 100 S
+i green-onion 30 G
+i cilantro 12 G
+i lime 45 C
+i honey 10 C
+i ginger 8 C
+i chili-flakes 1.5 E
+i veg-oil 14 F
+s PREP|a|4|-|cutting-board,knife,grater,small-bowl|chicken-breast,carrot,cucumber,green-onion,cilantro,lime,honey,ginger,chili-flakes|Cut the chicken into small pieces and wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw chicken. Cut the carrot and the cucumber into thin strips, slice the green onion and chop the cilantro. Mix the lime juice, the honey, the grated ginger and the chili flakes in a small bowl.
+s COOK|a|2|-|bowl,microwave|rice-white-cooked|Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking.
+s COOK|a|6|1|skillet,burner,spatula,food-thermometer|veg-oil,chicken-breast,lime,honey,ginger,chili-flakes|Heat the oil in a skillet over medium-high heat and cook the chicken until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again, then pour in the sauce and toss for one minute. Wash your hands afterwards.
+s SERVE|a|2|2,3|plate|romaine,carrot,cucumber,green-onion,cilantro,rice-white-cooked|Fill the romaine leaves with the chicken, the carrot and the cucumber, top with the green onion and the cilantro and serve the rice on the side. Refrigerate any leftovers within two hours.

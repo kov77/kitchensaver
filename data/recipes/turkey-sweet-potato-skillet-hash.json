@@ -1,0 +1,209 @@
+{
+  "slug": "turkey-sweet-potato-skillet-hash",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Turkey and Sweet Potato Skillet Hash"
+  },
+  "summary": {
+    "en": "Diced sweet potato, pepper and onion browned in one skillet with ground turkey, paprika and cumin and finished with spinach."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "smoky-paprika",
+    "culinaryFamily": "skillet-hash"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "turkey-ground",
+      "food": {
+        "key": "food:turkey-ground",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["sweet-potato", "bell-pepper", "onion"],
+      "text": {
+        "en": "Cut the sweet potato into small cubes of about one centimeter and chop the pepper and the onion."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": ["s1"],
+      "uses": ["large-skillet", "burner", "spatula"],
+      "ingredients": ["veg-oil", "sweet-potato"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium heat, add the sweet potato, cover and cook, stirring every few minutes, until it is tender and browned in places."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": ["large-skillet", "burner", "spatula"],
+      "ingredients": ["bell-pepper", "onion"],
+      "text": {
+        "en": "Add the pepper and the onion and cook until they soften."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["large-skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["turkey-ground", "paprika", "cumin"],
+      "text": {
+        "en": "Push the vegetables to one side, add the turkey and the spices and break the turkey up as it cooks, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["large-skillet", "burner", "plate"],
+      "ingredients": ["spinach"],
+      "text": {
+        "en": "Stir in the spinach until it wilts, mix everything together and serve from the skillet. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "turkey-ground",
+      "productClass": "GROUND_POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

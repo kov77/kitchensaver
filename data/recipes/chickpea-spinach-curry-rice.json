@@ -1,0 +1,293 @@
+{
+  "slug": "chickpea-spinach-curry-rice",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chickpea and Spinach Curry with Rice"
+  },
+  "summary": {
+    "en": "Chickpeas and spinach simmered in a ginger, cumin and turmeric tomato sauce and served over rice."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Indian",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "CURRY",
+    "flavorBase": "ginger-cumin-tomato",
+    "culinaryFamily": "spinach-curry"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "turmeric",
+      "food": {
+        "key": "food:turmeric",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "chili-flakes",
+      "food": {
+        "key": "food:chili-flakes",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": false
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "grater"],
+      "ingredients": ["onion", "garlic", "ginger", "lemon"],
+      "text": {
+        "en": "Chop the onion, mince the garlic, grate the ginger and squeeze the lemon."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s3"],
+      "uses": ["curry-pot", "burner", "spatula"],
+      "ingredients": [
+        "veg-oil",
+        "onion",
+        "garlic",
+        "ginger",
+        "cumin",
+        "turmeric",
+        "paprika",
+        "chili-flakes"
+      ],
+      "text": {
+        "en": "Heat the oil in a pot over medium heat and cook the onion until soft. Add the garlic, the ginger, the spices and the chili flakes if you are using them and stir for one minute."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 12,
+      "after": ["s4"],
+      "uses": ["curry-pot", "burner"],
+      "ingredients": ["tomatoes-canned", "chickpeas"],
+      "text": {
+        "en": "Add the tomatoes with their liquid and the chickpeas (drained and rinsed) and simmer, stirring now and then, until the sauce is thick."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s5"],
+      "uses": ["curry-pot", "burner", "spatula"],
+      "ingredients": ["spinach", "lemon"],
+      "text": {
+        "en": "Stir in the spinach and cook until it wilts, then add the lemon juice."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s6"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-raw", "chickpeas", "spinach"],
+      "text": {
+        "en": "Spoon the rice into bowls and ladle the curry over it. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

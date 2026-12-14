@@ -1,0 +1,205 @@
+{
+  "slug": "quinoa-chickpea-herb-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Quinoa and Chickpea Salad with Lemon and Herbs"
+  },
+  "summary": {
+    "en": "Cooled quinoa tossed with chickpeas, cucumber, cherry tomatoes, parsley and a lemon and olive oil dressing."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mediterranean",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "SALAD",
+    "flavorBase": "lemon-oregano",
+    "culinaryFamily": "quinoa-salad"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "quinoa",
+      "food": {
+        "key": "food:quinoa",
+        "revision": 1
+      },
+      "grams": 90,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 25,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["quinoa"],
+      "text": {
+        "en": "Rinse the quinoa in a strainer. Put it in a pot with twice its volume of water and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover the pot, lower the heat and simmer until the water is absorbed, then take it off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "large-bowl", "whisk"],
+      "ingredients": [
+        "cucumber",
+        "cherry-tomato",
+        "parsley",
+        "lemon",
+        "olive-oil",
+        "oregano",
+        "chickpeas"
+      ],
+      "text": {
+        "en": "Dice the cucumber, halve the cherry tomatoes and chop the parsley. In a large bowl whisk the lemon juice, the olive oil and the oregano, then add the chickpeas (drained and rinsed) and the vegetables."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["plate"],
+      "ingredients": ["quinoa"],
+      "text": {
+        "en": "Spread the quinoa on a plate and let it cool for a few minutes."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s3", "s4"],
+      "uses": ["large-bowl"],
+      "ingredients": ["quinoa", "chickpeas"],
+      "text": {
+        "en": "Fold the quinoa into the bowl and mix well. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}
