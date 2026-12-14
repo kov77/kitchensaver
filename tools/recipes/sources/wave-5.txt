@@ -476,3 +476,146 @@ i cinnamon 1 E
 i maple-syrup 20 C
 s PREP|a|3|-|cutting-board,knife|banana,strawberries,blueberries|Rinse the blueberries and the strawberries and slice the strawberries and the banana.
 s SERVE|a|2|1|bowl,spoon|yogurt-greek,blueberries,strawberries,banana,chia,cinnamon,maple-syrup|Spoon the yogurt into bowls and top with the blueberries, the strawberries, the banana, the chia, the cinnamon and the maple syrup. Refrigerate any leftovers within two hours.
+@turkey-zucchini-tomato-rice-skillet|Turkey, Zucchini and Tomato Rice Skillet|Ground turkey, zucchini and onion simmered with tomatoes and oregano, folded into warm rice and topped with basil.|2|-|1|turkey-rice-skillet|-
+m Dinner|American|1|Skillet|One pan|tomato-oregano|y
+i turkey-ground 280 M
+i zucchini 300 S
+i tomatoes-canned 200 C
+i onion 80 S
+i garlic 9 E d:3:clove
+i oregano 2 E
+i rice-white-cooked 350 S
+i basil 4 G
+i olive-oil 15 F
+s PREP|a|6|-|cutting-board,knife|zucchini,onion,garlic|Dice the zucchini and the onion and mince the garlic.
+s COOK|a|4|1|large-skillet,burner,spatula|olive-oil,onion,zucchini|Heat the oil in a large skillet over medium heat and cook the onion and the zucchini until they begin to soften.
+s COOK|a|7|2|large-skillet,burner,spatula,food-thermometer|turkey-ground,garlic|Add the turkey and the garlic and break the turkey up as it cooks, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s COOK|u|6|3|large-skillet,burner|tomatoes-canned,oregano|Add the tomatoes with their liquid and the oregano and simmer until the sauce thickens.
+s COOK|a|2|4|large-skillet,burner,spatula|rice-white-cooked|Stir in the cooked rice (leftover rice should have been refrigerated within two hours of cooking) and heat until it is steaming hot.
+s SERVE|a|1|5|plate|basil|Tear the basil over the skillet and serve. Refrigerate any leftovers within two hours.
+@chicken-broccoli-rice-noodle-stir-fry|Chicken and Broccoli Rice Noodle Stir-Fry|Chicken, broccoli, carrot and pepper stir-fried with ginger and garlic and tossed with rice noodles in a lime, honey and rice vinegar sauce.|2|-|1|chicken-noodle-stir-fry|-
+m Dinner|Asian|2|Stir fry|Noodle dish|lime-ginger-honey|n
+i chicken-breast 300 M
+i rice-noodles 100 M
+i broccoli 250 S
+i carrot 100 S
+i bell-pepper 100 S
+i ginger 10 E
+i garlic 9 E d:3:clove
+i lime 40 C
+i honey 15 C
+i vinegar-rice 15 C
+i ?chili-flakes 1 E
+i cilantro 8 G
+i veg-oil 25 F
+s COOK|u|8|-|pasta-pot,burner|-|Bring a large pot of water to a boil.
+s PREP|a|4|-|cutting-board,knife|chicken-breast|Cut the chicken into thin strips. Wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw chicken.
+s PREP|a|6|2|cutting-board,knife,grater,small-bowl|broccoli,carrot,bell-pepper,ginger,garlic,lime,honey,vinegar-rice,chili-flakes,cilantro|Cut the broccoli into small florets, cut the carrot into thin strips, slice the pepper, grate the ginger and mince the garlic. Mix the lime juice, the honey, the rice vinegar and the chili flakes if you are using them in a small bowl and chop the cilantro.
+s COOK|a|6|3|wok,burner,spatula,food-thermometer|veg-oil,chicken-breast|Heat half of the oil in a wok over high heat and stir-fry the chicken until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Move it to a plate. Wash your hands afterwards.
+s COOK|u|5|1,4|pasta-pot,colander|rice-noodles|Take the pot off the heat, add the noodles and let them soak until tender, then drain them.
+s COOK|a|5|4|wok,burner,spatula|veg-oil,broccoli,carrot,bell-pepper,ginger,garlic|Heat the rest of the oil in the wok and stir-fry the broccoli and the carrot for three minutes, then add the pepper, the ginger and the garlic for two more minutes.
+s SERVE|a|3|5,6|wok,burner,plate|rice-noodles,chicken-breast,lime,honey,vinegar-rice,chili-flakes,cilantro|Return the chicken to the wok, add the noodles and the sauce and toss until everything is hot, then top with the cilantro. Refrigerate any leftovers within two hours.
+@black-bean-sweet-potato-chili|Black Bean and Sweet Potato Chili|Black beans, sweet potato, corn and peppers simmered in a cumin, paprika and tomato base and finished with lime and cilantro.|2|-|1|bean-chili|-
+m Dinner|Mexican|2|Simmer|Stew|cumin-paprika-tomato|y
+i black-beans 400 M
+i sweet-potato 300 M
+i tomatoes-canned 400 C
+i corn 100 S
+i onion 120 S
+i bell-pepper 150 S
+i garlic 9 E d:3:clove
+i cumin 6 E
+i paprika 4 E
+i oregano 2 E
+i ?chili-flakes 1 E
+i veg-oil 20 F
+i lime 30 C
+i cilantro 8 G
+s PREP|a|8|-|cutting-board,knife,colander|black-beans,sweet-potato,onion,bell-pepper,garlic,lime|Drain and rinse the beans. Cut the sweet potato into small cubes of about 1.5 centimeters, chop the onion and the pepper, mince the garlic and squeeze the lime.
+s COOK|a|6|1|soup-pot,burner,spatula|veg-oil,onion,bell-pepper,garlic,cumin,paprika,oregano,chili-flakes|Heat the oil in a pot over medium heat, cook the onion and the pepper until soft and stir in the garlic and the spices, with the chili flakes if you are using them, for one minute.
+s COOK|u|20|2|soup-pot,burner|tomatoes-canned,black-beans,sweet-potato,corn|Add the tomatoes with their liquid, the beans, the sweet potato, the corn and one cup (250 ml) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the sweet potato is tender.
+s SERVE|a|2|3|soup-pot,plate|lime,cilantro|Stir in the lime juice, chop the cilantro over the chili and serve. Refrigerate any leftovers within two hours.
+@rosemary-pork-tenderloin-sheet-pan|Rosemary Pork Tenderloin with Roasted Potatoes and Broccoli|A pork tenderloin rubbed with rosemary, garlic and paprika, roasted on one pan with potatoes and broccoli and finished with lemon.|2|-|0|pork-sheet-pan|-
+m Dinner|European|2|Roast|Sheet pan|rosemary-garlic-lemon|y
+i pork-tenderloin 400 M
+i potato 500 S
+i broccoli 300 S
+i olive-oil 30 F
+i rosemary 3 E
+i garlic 9 E d:3:clove
+i paprika 3 E
+i lemon 30 C
+s PREP|a|8|-|oven,cutting-board,knife,sheet-pan|potato,broccoli,olive-oil|Heat the oven to 425°F (220°C). Cut the potatoes into chunks of about two centimeters and the broccoli into florets and toss the potatoes on a sheet pan with a third of the oil.
+s COOK|u|15|1|oven,sheet-pan|-|Roast the potatoes until they begin to brown.
+s PREP|a|5|1|cutting-board,knife,bowl|pork-tenderloin,olive-oil,rosemary,garlic,paprika|Chop the rosemary and mince the garlic, mix them with the paprika and a third of the oil and rub the mixture over the pork. Wash the knife and the board with hot soapy water as soon as you are done cutting.
+s COOK|u|22|2,3|oven,sheet-pan,food-thermometer|pork-tenderloin,broccoli,potato,olive-oil|Toss the broccoli with the last third of the oil, push the potatoes aside, add the pork and the broccoli to the pan and wash your hands and the bowl that held the raw pork. Roast until a food thermometer in the thickest part of the pork reads 145°F (63°C); if it reads lower, roast longer and check again.
+s REST|u|3|4|cutting-board|-|Move the pork to a board and let it rest for three minutes.
+s SERVE|a|3|5|cutting-board,knife,plate|pork-tenderloin,lemon|Slice the pork, squeeze the lemon over the pork and the vegetables and serve. Refrigerate any leftovers within two hours.
+@beef-potato-carrot-stew|Beef, Potato and Carrot Stew|Beef chuck braised slowly with onion, celery, tomato paste, thyme and rosemary, with potatoes, carrots and peas added near the end.|2|-|1|beef-stew|-
+m Dinner|European|3|Braise|Stew|tomato-thyme-rosemary|y
+i beef-chuck 450 M
+i potato 400 S
+i carrot 250 S
+i onion 150 S
+i celery 100 S
+i peas 100 S
+i tomato-paste 30 C
+i garlic 9 E d:3:clove
+i thyme 2 E
+i rosemary 2 E
+i olive-oil 20 F
+s PREP|a|12|-|cutting-board,knife|beef-chuck,potato,carrot,onion,celery,garlic|Cut the beef into cubes of about three centimeters and wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw beef. Cut the potatoes and the carrots into large chunks, chop the onion and the celery and mince the garlic.
+s COOK|a|8|1|dutch-oven,burner,spatula|olive-oil,beef-chuck|Heat the oil in a Dutch oven over medium-high heat and brown the beef on all sides. Wash your hands afterwards.
+s COOK|a|4|2|dutch-oven,burner,spatula|onion,celery,garlic,tomato-paste|Add the onion, the celery, the garlic and the tomato paste and cook, stirring, for three minutes.
+s COOK|u|75|3|dutch-oven,burner|thyme,rosemary|Add the thyme, the rosemary and three cups (700 ml) of water, bring to a boil, cover, lower the heat and simmer, stirring now and then.
+s COOK|u|30|4|dutch-oven,burner,food-thermometer|potato,carrot|Add the potatoes and the carrots and simmer, covered, until the beef is fork-tender and a food thermometer reads at least 145°F (63°C).
+s COOK|a|3|5|dutch-oven,burner,spatula|peas|Stir in the peas and cook until they are hot.
+s REST|u|3|6|dutch-oven|-|Take the pot off the heat and let the stew stand for three minutes.
+s SERVE|a|2|7|plate|beef-chuck,potato,carrot,peas|Ladle the stew into bowls. Refrigerate any leftovers within two hours.
+@seared-cod-quinoa-garlic-spinach|Seared Cod with Quinoa, Garlic Spinach and Lemon|Pan-seared cod over quinoa with spinach and cherry tomatoes cooked with garlic and finished with lemon and parsley.|2|-|2|cod-quinoa-plate|-
+m Dinner|Mediterranean|2|Pan sear|Plate|lemon-garlic|n
+i cod 350 M
+i quinoa 100 S
+i spinach 150 S
+i cherry-tomato 150 S
+i garlic 6 E d:2:clove
+i lemon 50 C
+i parsley 10 G
+i olive-oil 25 F
+s PREP|a|3|-|pot,burner,colander|quinoa|Rinse the quinoa in a strainer. Put it in a pot with one and a quarter cups (300 ml) of water and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and simmer until the water is absorbed, then take it off the heat.
+s PREP|a|6|-|cutting-board,knife|cherry-tomato,garlic,lemon,parsley|Halve the cherry tomatoes, mince the garlic, squeeze the lemon and chop the parsley.
+s COOK|a|8|3|skillet,burner,spatula,food-thermometer|cod,olive-oil|Pat the cod dry, heat half of the oil in a skillet over medium-high heat and sear the fish for about four minutes per side, until a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Move it to a plate. Wash your hands and anything that touched the raw fish afterwards.
+s COOK|a|3|4|skillet,burner,spatula|olive-oil,cherry-tomato,garlic,spinach|Add the rest of the oil to the skillet and cook the tomatoes and the garlic for one minute, then add the spinach and cook until it wilts.
+s SERVE|a|2|2,5|plate|quinoa,cod,spinach,cherry-tomato,lemon,parsley|Spoon the quinoa onto plates, top with the spinach and the tomatoes and the cod, squeeze the lemon over it and sprinkle with the parsley. Refrigerate any leftovers within two hours.
+@garlic-shrimp-spinach-tomato-rice|Garlic Shrimp with Spinach and Tomato over Rice|Shrimp seared with garlic, paprika and chili, wilted with spinach and cherry tomatoes, finished with lemon and parsley and served over warm rice.|2|-|1|garlic-shrimp-rice|-
+m Dinner|Spanish|2|Skillet|Bowl|garlic-paprika-lemon|n
+i shrimp 300 M
+i rice-white-cooked 300 S
+i spinach 150 S
+i cherry-tomato 150 S
+i garlic 12 E d:4:clove
+i lemon 40 C
+i parsley 8 G
+i paprika 3 E
+i chili-flakes 1 E
+i olive-oil 20 F
+s PREP|a|5|-|cutting-board,knife|cherry-tomato,garlic,lemon,parsley|Halve the cherry tomatoes, mince the garlic, squeeze the lemon and chop the parsley.
+s COOK|a|6|1|skillet,burner,spatula,food-thermometer|olive-oil,garlic,shrimp,paprika,chili-flakes|Heat the oil in a skillet over medium-high heat, add the garlic for thirty seconds, then the thawed, peeled and deveined shrimp, the paprika and the chili flakes and cook until the shrimp are pink and firm and a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Move the shrimp to a plate. Wash your hands afterwards.
+s COOK|a|3|2|skillet,burner,spatula|spinach,cherry-tomato,lemon|Add the spinach and the tomatoes to the skillet and cook until the spinach wilts, then add the lemon juice.
+s COOK|a|2|3|bowl,microwave|rice-white-cooked|Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking.
+s SERVE|a|2|3,4|plate|rice-white-cooked,shrimp,parsley|Spoon the rice into bowls, top with the shrimp and the vegetables and sprinkle with the parsley. Refrigerate any leftovers within two hours.
+@chicken-feta-spinach-rice-skillet|Chicken, Spinach and Feta Rice Skillet|Diced chicken cooked with oregano, then tossed with spinach, cherry tomatoes and warm rice and topped with crumbled feta and lemon.|2|-|1|chicken-feta-rice|-
+m Dinner|Greek|1|Skillet|Rice dish|oregano-lemon-feta|y
+i chicken-breast 300 M
+i rice-white-cooked 350 S
+i spinach 120 S
+i cherry-tomato 150 S
+i feta 70 C
+i oregano 2 E
+i lemon 30 C
+i olive-oil 20 F
+s PREP|a|6|-|cutting-board,knife,bowl|chicken-breast,cherry-tomato,feta,lemon|Cut the chicken into small pieces and wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw chicken. Halve the cherry tomatoes, crumble the feta and squeeze the lemon.
+s COOK|a|7|1|large-skillet,burner,spatula,food-thermometer|olive-oil,chicken-breast,oregano|Heat the oil in a large skillet over medium-high heat and cook the chicken with the oregano until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s COOK|a|4|2|large-skillet,burner,spatula|spinach,cherry-tomato,rice-white-cooked|Add the spinach, the tomatoes and the cooked rice (leftover rice should have been refrigerated within two hours of cooking) and stir until the spinach wilts and the rice is steaming hot.
+s SERVE|a|2|3|plate|feta,lemon|Top with the feta and the lemon juice and serve. Refrigerate any leftovers within two hours.

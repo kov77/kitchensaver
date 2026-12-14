@@ -1,0 +1,270 @@
+{
+  "slug": "black-bean-sweet-potato-chili",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Black Bean and Sweet Potato Chili"
+  },
+  "summary": {
+    "en": "Black beans, sweet potato, corn and peppers simmered in a cumin, paprika and tomato base and finished with lime and cilantro."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "STEW",
+    "flavorBase": "cumin-paprika-tomato",
+    "culinaryFamily": "bean-chili"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "corn",
+      "food": {
+        "key": "food:corn",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "chili-flakes",
+      "food": {
+        "key": "food:chili-flakes",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": false
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "colander"],
+      "ingredients": [
+        "black-beans",
+        "sweet-potato",
+        "onion",
+        "bell-pepper",
+        "garlic",
+        "lime"
+      ],
+      "text": {
+        "en": "Drain and rinse the beans. Cut the sweet potato into small cubes of about 1.5 centimeters, chop the onion and the pepper, mince the garlic and squeeze the lime."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["soup-pot", "burner", "spatula"],
+      "ingredients": [
+        "veg-oil",
+        "onion",
+        "bell-pepper",
+        "garlic",
+        "cumin",
+        "paprika",
+        "oregano",
+        "chili-flakes"
+      ],
+      "text": {
+        "en": "Heat the oil in a pot over medium heat, cook the onion and the pepper until soft and stir in the garlic and the spices, with the chili flakes if you are using them, for one minute."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s2"],
+      "uses": ["soup-pot", "burner"],
+      "ingredients": ["tomatoes-canned", "black-beans", "sweet-potato", "corn"],
+      "text": {
+        "en": "Add the tomatoes with their liquid, the beans, the sweet potato, the corn and one cup (250 ml) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the sweet potato is tender."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3"],
+      "uses": ["soup-pot", "plate"],
+      "ingredients": ["lime", "cilantro"],
+      "text": {
+        "en": "Stir in the lime juice, chop the cilantro over the chili and serve. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

@@ -1,0 +1,196 @@
+{
+  "slug": "chicken-feta-spinach-rice-skillet",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken, Spinach and Feta Rice Skillet"
+  },
+  "summary": {
+    "en": "Diced chicken cooked with oregano, then tossed with spinach, cherry tomatoes and warm rice and topped with crumbled feta and lemon."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Greek",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "RICE_DISH",
+    "flavorBase": "oregano-lemon-feta",
+    "culinaryFamily": "chicken-feta-rice"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-breast",
+      "food": {
+        "key": "food:chicken-breast",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "COOKED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "feta",
+      "food": {
+        "key": "food:feta",
+        "revision": 1
+      },
+      "grams": 70,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["chicken-breast", "cherry-tomato", "feta", "lemon"],
+      "text": {
+        "en": "Cut the chicken into small pieces and wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw chicken. Halve the cherry tomatoes, crumble the feta and squeeze the lemon."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["large-skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["olive-oil", "chicken-breast", "oregano"],
+      "text": {
+        "en": "Heat the oil in a large skillet over medium-high heat and cook the chicken with the oregano until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": ["large-skillet", "burner", "spatula"],
+      "ingredients": ["spinach", "cherry-tomato", "rice-white-cooked"],
+      "text": {
+        "en": "Add the spinach, the tomatoes and the cooked rice (leftover rice should have been refrigerated within two hours of cooking) and stir until the spinach wilts and the rice is steaming hot."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3"],
+      "uses": ["plate"],
+      "ingredients": ["feta", "lemon"],
+      "text": {
+        "en": "Top with the feta and the lemon juice and serve. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-breast",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "slug": "seared-cod-quinoa-garlic-spinach",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Seared Cod with Quinoa, Garlic Spinach and Lemon"
+  },
+  "summary": {
+    "en": "Pan-seared cod over quinoa with spinach and cherry tomatoes cooked with garlic and finished with lemon and parsley."
+  },
+  "mealType": "DINNER",
+  "cuisine": "Mediterranean",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "PLATE",
+    "flavorBase": "lemon-garlic",
+    "culinaryFamily": "cod-quinoa-plate"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cod",
+      "food": {
+        "key": "food:cod",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "quinoa",
+      "food": {
+        "key": "food:quinoa",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 2,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 25,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["quinoa"],
+      "text": {
+        "en": "Rinse the quinoa in a strainer. Put it in a pot with one and a quarter cups (300 ml) of water and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover the pot, lower the heat and simmer until the water is absorbed, then take it off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["cherry-tomato", "garlic", "lemon", "parsley"],
+      "text": {
+        "en": "Halve the cherry tomatoes, mince the garlic, squeeze the lemon and chop the parsley."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["cod", "olive-oil"],
+      "text": {
+        "en": "Pat the cod dry, heat half of the oil in a skillet over medium-high heat and sear the fish for about four minutes per side, until a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Move it to a plate. Wash your hands and anything that touched the raw fish afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s4"],
+      "uses": ["skillet", "burner", "spatula"],
+      "ingredients": ["olive-oil", "cherry-tomato", "garlic", "spinach"],
+      "text": {
+        "en": "Add the rest of the oil to the skillet and cook the tomatoes and the garlic for one minute, then add the spinach and cook until it wilts."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s5"],
+      "uses": ["plate"],
+      "ingredients": [
+        "quinoa",
+        "cod",
+        "spinach",
+        "cherry-tomato",
+        "lemon",
+        "parsley"
+      ],
+      "text": {
+        "en": "Spoon the quinoa onto plates, top with the spinach and the tomatoes and the cod, squeeze the lemon over it and sprinkle with the parsley. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "cod",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 145,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}
