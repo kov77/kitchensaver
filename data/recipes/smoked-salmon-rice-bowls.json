@@ -1,0 +1,184 @@
+{
+  "slug": "smoked-salmon-rice-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Smoked Salmon Rice Bowls with Cucumber and Avocado"
+  },
+  "summary": {
+    "en": "Warm rice topped with smoked salmon, cucumber, avocado and carrot, seasoned with rice vinegar and nori."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Japanese",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "BOWL",
+    "flavorBase": "rice-vinegar-nori",
+    "culinaryFamily": "salmon-rice-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "salmon-smoked",
+      "food": {
+        "key": "food:salmon-smoked",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "nori",
+      "food": {
+        "key": "food:nori",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "vinegar-rice",
+      "food": {
+        "key": "food:vinegar-rice",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["cutting-board", "knife", "grater", "small-bowl"],
+      "ingredients": [
+        "cucumber",
+        "avocado",
+        "carrot",
+        "ginger",
+        "vinegar-rice"
+      ],
+      "text": {
+        "en": "Slice the cucumber and the avocado, cut the carrot into thin strips and grate the ginger into the rice vinegar in a small bowl."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": ["bowl", "microwave"],
+      "ingredients": ["rice-white-cooked", "vinegar-rice", "ginger"],
+      "text": {
+        "en": "Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking, then stir in the vinegar mixture."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1", "s2"],
+      "uses": ["plate"],
+      "ingredients": [
+        "rice-white-cooked",
+        "salmon-smoked",
+        "cucumber",
+        "avocado",
+        "carrot",
+        "nori"
+      ],
+      "text": {
+        "en": "Spoon the rice into bowls, top it with the salmon and the vegetables and crumble the nori over it. Keep the salmon refrigerated until serving and refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

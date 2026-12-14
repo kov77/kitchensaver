@@ -1,0 +1,211 @@
+{
+  "slug": "green-lentil-feta-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Green Lentil and Feta Salad"
+  },
+  "summary": {
+    "en": "Warm green lentils tossed with feta, cucumber, tomato, red onion, parsley and a lemon, olive oil and oregano dressing."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mediterranean",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "SALAD",
+    "flavorBase": "lemon-oregano",
+    "culinaryFamily": "lentil-feta-salad"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "lentils-green",
+      "food": {
+        "key": "food:lentils-green",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "feta",
+      "food": {
+        "key": "food:feta",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "red-onion",
+      "food": {
+        "key": "food:red-onion",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 25,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["lentils-green"],
+      "text": {
+        "en": "Rinse the lentils. Put them in a pot with three cups (700 ml) of water and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 22,
+      "after": ["s1"],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": [],
+      "text": {
+        "en": "Lower the heat and simmer the lentils, stirring now and then, until they are tender but still hold their shape, then drain them."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "large-bowl", "whisk"],
+      "ingredients": [
+        "cucumber",
+        "tomato",
+        "red-onion",
+        "parsley",
+        "lemon",
+        "olive-oil",
+        "oregano",
+        "feta"
+      ],
+      "text": {
+        "en": "Dice the cucumber, the tomato and the red onion, chop the parsley and crumble the feta. In a large bowl whisk the lemon juice, the olive oil and the oregano."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s3"],
+      "uses": ["large-bowl"],
+      "ingredients": [
+        "lentils-green",
+        "feta",
+        "cucumber",
+        "tomato",
+        "red-onion",
+        "parsley"
+      ],
+      "text": {
+        "en": "Add the warm lentils, the vegetables, the feta and the parsley to the bowl and toss. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

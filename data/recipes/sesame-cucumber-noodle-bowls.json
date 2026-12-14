@@ -1,0 +1,246 @@
+{
+  "slug": "sesame-cucumber-noodle-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cold Sesame Noodle Bowls with Cucumber and Chickpeas"
+  },
+  "summary": {
+    "en": "Rice noodles with cucumber, carrot and chickpeas in a tahini, sesame oil, ginger and rice vinegar dressing."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Chinese",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "NOODLE_DISH",
+    "flavorBase": "sesame-ginger",
+    "culinaryFamily": "sesame-noodle-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-noodles",
+      "food": {
+        "key": "food:rice-noodles",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tahini",
+      "food": {
+        "key": "food:tahini",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "vinegar-rice",
+      "food": {
+        "key": "food:vinegar-rice",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "chili-flakes",
+      "food": {
+        "key": "food:chili-flakes",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": false
+    },
+    {
+      "id": "sesame-seeds",
+      "food": {
+        "key": "food:sesame-seeds",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["pasta-pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring a large pot of water to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "grater", "whisk", "large-bowl"],
+      "ingredients": [
+        "chickpeas",
+        "cucumber",
+        "carrot",
+        "green-onion",
+        "tahini",
+        "sesame-oil",
+        "vinegar-rice",
+        "maple-syrup",
+        "ginger",
+        "chili-flakes"
+      ],
+      "text": {
+        "en": "Drain and rinse the chickpeas. Cut the cucumber and the carrot into thin strips and slice the green onion. In a large bowl whisk the tahini, the sesame oil, the rice vinegar, the maple syrup, the grated ginger and the chili flakes if you are using them with two tablespoons of warm water."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["pasta-pot", "burner", "colander"],
+      "ingredients": ["rice-noodles"],
+      "text": {
+        "en": "Take the pot off the heat, add the noodles and let them soak until tender, then drain them and rinse them with cold water."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s3"],
+      "uses": ["large-bowl"],
+      "ingredients": [
+        "rice-noodles",
+        "chickpeas",
+        "cucumber",
+        "carrot",
+        "green-onion",
+        "sesame-seeds"
+      ],
+      "text": {
+        "en": "Toss the noodles, the chickpeas and the vegetables with the dressing and sprinkle with the sesame seeds. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

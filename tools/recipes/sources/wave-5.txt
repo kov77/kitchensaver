@@ -175,3 +175,162 @@ s PREP|a|4|-|cutting-board,knife,grater,small-bowl|chicken-breast,carrot,cucumbe
 s COOK|a|2|-|bowl,microwave|rice-white-cooked|Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking.
 s COOK|a|6|1|skillet,burner,spatula,food-thermometer|veg-oil,chicken-breast,lime,honey,ginger,chili-flakes|Heat the oil in a skillet over medium-high heat and cook the chicken until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again, then pour in the sauce and toss for one minute. Wash your hands afterwards.
 s SERVE|a|2|2,3|plate|romaine,carrot,cucumber,green-onion,cilantro,rice-white-cooked|Fill the romaine leaves with the chicken, the carrot and the cucumber, top with the green onion and the cilantro and serve the rice on the side. Refrigerate any leftovers within two hours.
+@korean-style-pork-rice-bowls|Korean-Style Ground Pork Rice Bowls|Ground pork cooked with ginger, garlic, rice vinegar and honey over rice with carrot and spinach.|2|-|2|pork-rice-bowl|-
+m Lunch|Korean|2|Skillet|Bowl|ginger-garlic-honey|n
+i rice-white-raw 110 M
+i pork-ground 220 M
+i carrot 100 S
+i spinach 120 S
+i green-onion 30 G
+i ginger 10 E
+i garlic 9 E d:3:clove
+i vinegar-rice 15 C
+i honey 10 C
+i ?chili-flakes 1 E
+i veg-oil 10 F
+s PREP|a|3|-|pot,burner,colander|rice-white-raw|Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat.
+s PREP|a|8|-|cutting-board,knife,grater,small-bowl|carrot,green-onion,ginger,garlic,vinegar-rice,honey,chili-flakes|Cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey and the chili flakes if you are using them in a small bowl.
+s COOK|a|8|3|skillet,burner,spatula,food-thermometer|veg-oil,pork-ground,ginger,garlic|Heat the oil in a skillet over medium-high heat, add the pork, the ginger and the garlic and break the pork up as it cooks, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s COOK|a|4|3,4|skillet,burner,spatula|carrot,spinach,vinegar-rice,honey,chili-flakes|Add the carrot and the spinach and the vinegar and honey mixture and cook until the spinach wilts and the carrot is just tender.
+s SERVE|a|3|2,5|plate|rice-white-raw,pork-ground,green-onion|Spoon the rice into bowls, top it with the pork and the vegetables and sprinkle with the green onion. Refrigerate any leftovers within two hours.
+@white-bean-tomato-spinach-soup|White Bean, Tomato and Spinach Soup|White beans, potato and carrot simmered in a tomato and oregano broth with spinach and basil stirred in at the end.|2|-|1|white-bean-soup|-
+m Lunch|Italian|1|Simmer|Soup|tomato-basil|y
+i white-beans 300 M
+i tomatoes-canned 400 C
+i potato 150 S
+i carrot 100 S
+i onion 100 S
+i spinach 100 S
+i garlic 9 E d:3:clove
+i oregano 2 E
+i basil 6 G
+i olive-oil 20 F
+s PREP|a|8|-|cutting-board,knife,colander|white-beans,potato,carrot,onion,garlic|Drain and rinse the beans. Chop the onion, mince the garlic and dice the carrot and the potato.
+s COOK|a|6|1|soup-pot,burner,spatula|olive-oil,onion,garlic,carrot|Heat the oil in a pot over medium heat and cook the onion and the carrot until the onion is soft, then add the garlic for one minute.
+s COOK|u|18|2|soup-pot,burner|tomatoes-canned,white-beans,potato,oregano|Add the tomatoes with their liquid, the beans, the potato, the oregano and two cups (500 ml) of water, bring to a boil, then lower the heat and simmer until the potato is tender.
+s SERVE|a|3|3|soup-pot,burner,plate|spinach,basil|Stir in the spinach until it wilts, tear in the basil and serve. Refrigerate any leftovers within two hours.
+@chicken-grape-avocado-salad|Chicken, Grape and Avocado Salad in Lettuce Leaves|Cooked chicken, grapes, celery and avocado mashed with lemon and olive oil in place of mayonnaise, served in romaine leaves. Nothing to cook.|2|-|0|chicken-avocado-salad|-
+m Lunch|American|1|No cook|Salad|lemon-avocado|y
+i chicken-cooked 250 M
+i avocado 150 M
+i grapes 120 S
+i celery 80 S
+i romaine 100 S
+i parsley 10 G
+i lemon 40 C
+i olive-oil 10 F
+s PREP|a|5|-|cutting-board,knife,bowl,fork|chicken-cooked,avocado,lemon,olive-oil|Dice the cooked chicken into a bowl, using chicken that was cooked and refrigerated within two hours. Mash the avocado with the lemon juice and the olive oil and stir it in.
+s PREP|a|4|1|cutting-board,knife,bowl|grapes,celery,parsley|Halve the grapes, dice the celery and chop the parsley and fold them into the bowl with the chicken.
+s SERVE|a|2|1,2|plate|romaine|Spoon the salad into the romaine leaves. Refrigerate any leftovers within two hours.
+@turkey-tomato-polenta|Turkey and Tomato Ragu over Polenta|A ground turkey, pepper and tomato ragu with oregano and basil spooned over soft cornmeal polenta.|2|-|2|polenta-ragu|-
+m Lunch|Italian|2|Simmer|Plate|tomato-oregano|y
+i cornmeal 120 M
+i turkey-ground 250 M
+i tomatoes-canned 300 C
+i bell-pepper 120 S
+i onion 80 S
+i garlic 9 E d:3:clove
+i oregano 2 E
+i basil 4 G
+i olive-oil 20 F
+s PREP|a|8|-|cutting-board,knife|bell-pepper,onion,garlic|Chop the pepper and the onion and mince the garlic.
+s COOK|a|5|1|skillet,burner,spatula|olive-oil,bell-pepper,onion,garlic|Heat the oil in a skillet over medium heat and cook the pepper and the onion until soft, then add the garlic for one minute.
+s COOK|a|8|2|skillet,burner,spatula,food-thermometer|turkey-ground|Add the turkey and break it up as it cooks, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s COOK|u|10|3|skillet,burner|tomatoes-canned,oregano|Add the tomatoes with their liquid and the oregano and simmer until the sauce thickens.
+s COOK|a|5|-|polenta-pot,burner,whisk|-|Bring three cups (700 ml) of water to a boil in a pot.
+s COOK|a|12|5|polenta-pot,burner,whisk|cornmeal|Whisk in the fine or quick-cooking cornmeal in a thin stream, lower the heat and cook, stirring often, until the polenta is thick and soft.
+s SERVE|a|2|4,6|plate|cornmeal,turkey-ground,basil|Spoon the polenta into bowls, top with the ragu and tear the basil over it. Refrigerate any leftovers within two hours.
+@beef-sweet-potato-taco-bowls|Beef and Sweet Potato Taco Bowls|Cumin and paprika ground beef over roasted sweet potato and corn with tomato, avocado, romaine, lime and cilantro.|2|-|1|taco-bowl|-
+m Lunch|Mexican|2|Roast|Bowl|cumin-paprika-lime|y
+i beef-ground 220 M
+i sweet-potato 300 M
+i corn 100 S
+i tomato 150 S
+i avocado 100 S
+i romaine 80 S
+i lime 30 C
+i cilantro 8 G
+i cumin 4 E
+i paprika 3 E
+i veg-oil 15 F
+s PREP|a|6|-|cutting-board,knife,bowl,oven|sweet-potato,tomato,avocado,romaine,lime,cilantro|Heat the oven to 425°F (220°C). Cut the sweet potato into small cubes. Dice the tomato and the avocado, shred the romaine, chop the cilantro and toss the tomato and the avocado with the lime juice.
+s COOK|u|25|1|oven,sheet-pan|veg-oil,sweet-potato,corn|Toss the sweet potato and the corn with half of the oil on a sheet pan and roast, turning once, until the sweet potato is tender and browned.
+s COOK|a|9|1|skillet,burner,spatula,food-thermometer|beef-ground,cumin,paprika,veg-oil|Heat the rest of the oil in a skillet over medium-high heat, add the beef and the spices and break the beef up as it cooks, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|3|2,3|plate|sweet-potato,corn,beef-ground,tomato,avocado,romaine|Fill bowls with the romaine, the roasted sweet potato and corn, the beef and the tomato and avocado mixture. Refrigerate any leftovers within two hours.
+@smoked-salmon-rice-bowls|Smoked Salmon Rice Bowls with Cucumber and Avocado|Warm rice topped with smoked salmon, cucumber, avocado and carrot, seasoned with rice vinegar and nori.|2|-|0|salmon-rice-bowl|-
+m Lunch|Japanese|1|No cook|Bowl|rice-vinegar-nori|n
+i rice-white-cooked 350 M
+i salmon-smoked 120 M
+i cucumber 150 S
+i avocado 100 S
+i carrot 60 S
+i nori 3 G
+i vinegar-rice 15 C
+i ginger 4 E
+s PREP|a|5|-|cutting-board,knife,grater,small-bowl|cucumber,avocado,carrot,ginger,vinegar-rice|Slice the cucumber and the avocado, cut the carrot into thin strips and grate the ginger into the rice vinegar in a small bowl.
+s COOK|a|2|1|bowl,microwave|rice-white-cooked,vinegar-rice,ginger|Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking, then stir in the vinegar mixture.
+s SERVE|a|3|1,2|plate|rice-white-cooked,salmon-smoked,cucumber,avocado,carrot,nori|Spoon the rice into bowls, top it with the salmon and the vegetables and crumble the nori over it. Keep the salmon refrigerated until serving and refrigerate any leftovers within two hours.
+@chili-lime-shrimp-corn-bowls|Chili-Lime Shrimp and Corn Rice Bowls|Quick-seared shrimp with paprika and chili, corn, tomato and avocado over warm rice with lime and cilantro.|2|-|1|shrimp-rice-bowl|-
+m Lunch|Latin|2|Skillet|Bowl|chili-lime|n
+i shrimp 250 M
+i rice-white-cooked 300 M
+i corn 150 S
+i avocado 100 S
+i tomato 100 S
+i lime 40 C
+i cilantro 8 G
+i paprika 3 E
+i chili-flakes 1 E
+i veg-oil 14 F
+s PREP|a|5|-|cutting-board,knife,bowl|avocado,tomato,lime,cilantro,paprika,chili-flakes|Dice the avocado and the tomato, chop the cilantro and toss them with the lime juice. Keep the paprika and the chili flakes for the shrimp.
+s COOK|a|2|-|bowl,microwave|rice-white-cooked|Heat the cooked rice in a bowl in the microwave until it is steaming hot, using rice that was refrigerated within two hours of cooking.
+s COOK|a|6|1|skillet,burner,spatula,food-thermometer|veg-oil,shrimp,corn,paprika,chili-flakes|Heat the oil in a skillet over medium-high heat, add the thawed, peeled and deveined shrimp, the corn, the paprika and the chili flakes and cook until the shrimp are pink and firm and a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|2|2,3|plate|rice-white-cooked,shrimp,corn,avocado,tomato|Spoon the rice into bowls and top it with the shrimp and corn and the avocado and tomato mixture. Refrigerate any leftovers within two hours.
+@sesame-cucumber-noodle-bowls|Cold Sesame Noodle Bowls with Cucumber and Chickpeas|Rice noodles with cucumber, carrot and chickpeas in a tahini, sesame oil, ginger and rice vinegar dressing.|2|-|1|sesame-noodle-bowl|-
+m Lunch|Chinese|1|Boil|Noodle dish|sesame-ginger|y
+i rice-noodles 120 M
+i chickpeas 150 M
+i cucumber 150 S
+i carrot 100 S
+i green-onion 30 S
+i tahini 30 C
+i sesame-oil 10 C
+i vinegar-rice 20 C
+i maple-syrup 15 C
+i ginger 8 C
+i ?chili-flakes 1 E
+i sesame-seeds 8 G
+s COOK|u|8|-|pasta-pot,burner|-|Bring a large pot of water to a boil.
+s PREP|a|6|-|cutting-board,knife,grater,whisk,large-bowl|chickpeas,cucumber,carrot,green-onion,tahini,sesame-oil,vinegar-rice,maple-syrup,ginger,chili-flakes|Drain and rinse the chickpeas. Cut the cucumber and the carrot into thin strips and slice the green onion. In a large bowl whisk the tahini, the sesame oil, the rice vinegar, the maple syrup, the grated ginger and the chili flakes if you are using them with two tablespoons of warm water.
+s COOK|u|5|1|pasta-pot,burner,colander|rice-noodles|Take the pot off the heat, add the noodles and let them soak until tender, then drain them and rinse them with cold water.
+s SERVE|a|3|2,3|large-bowl|rice-noodles,chickpeas,cucumber,carrot,green-onion,sesame-seeds|Toss the noodles, the chickpeas and the vegetables with the dressing and sprinkle with the sesame seeds. Refrigerate any leftovers within two hours.
+@egg-pea-fried-rice|Egg and Pea Fried Rice with Ginger|Cooked rice stir-fried with scrambled eggs, peas, carrot, green onion and ginger.|2|-|1|egg-fried-rice|-
+m Lunch|Chinese|1|Stir fry|Rice dish|ginger-green-onion|y
+i rice-white-cooked 350 M
+i egg 150 M d:3:large
+i peas 100 S
+i carrot 80 S
+i green-onion 30 S
+i ginger 6 E
+i ?chili-flakes 1 E
+i veg-oil 15 F
+s PREP|a|4|-|cutting-board,knife,grater,bowl,whisk|egg,carrot,green-onion,ginger|Beat the eggs in a bowl. Dice the carrot, slice the green onion and grate the ginger. Wash your hands afterwards.
+s COOK|a|3|1|skillet,burner,spatula,food-thermometer|veg-oil,egg|Heat half of the oil in a large skillet over medium heat and scramble the eggs until firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Move them to a plate.
+s COOK|a|6|2|skillet,burner,spatula|veg-oil,carrot,peas,ginger,rice-white-cooked,chili-flakes|Heat the rest of the oil, cook the carrot and the peas for three minutes, add the ginger, the cooked rice (refrigerated within two hours of cooking) and the chili flakes if you are using them, and stir until the rice is steaming hot.
+s SERVE|a|2|3|plate|egg,green-onion|Return the eggs to the skillet, mix everything together, top with the green onion and serve. Refrigerate any leftovers within two hours.
+@green-lentil-feta-salad|Green Lentil and Feta Salad|Warm green lentils tossed with feta, cucumber, tomato, red onion, parsley and a lemon, olive oil and oregano dressing.|2|-|1|lentil-feta-salad|-
+m Lunch|Mediterranean|1|Boil|Salad|lemon-oregano|y
+i lentils-green 130 M
+i feta 60 M
+i cucumber 150 S
+i tomato 150 S
+i red-onion 40 S
+i parsley 15 G
+i lemon 40 C
+i olive-oil 25 F
+i oregano 2 E
+s PREP|a|3|-|pot,burner,colander|lentils-green|Rinse the lentils. Put them in a pot with three cups (700 ml) of water and bring it to a boil.
+s COOK|u|22|1|pot,burner,colander|-|Lower the heat and simmer the lentils, stirring now and then, until they are tender but still hold their shape, then drain them.
+s PREP|a|8|-|cutting-board,knife,large-bowl,whisk|cucumber,tomato,red-onion,parsley,lemon,olive-oil,oregano,feta|Dice the cucumber, the tomato and the red onion, chop the parsley and crumble the feta. In a large bowl whisk the lemon juice, the olive oil and the oregano.
+s SERVE|a|3|2,3|large-bowl|lentils-green,feta,cucumber,tomato,red-onion,parsley|Add the warm lentils, the vegetables, the feta and the parsley to the bowl and toss. Refrigerate any leftovers within two hours.

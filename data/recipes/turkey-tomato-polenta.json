@@ -1,0 +1,250 @@
+{
+  "slug": "turkey-tomato-polenta",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Turkey and Tomato Ragu over Polenta"
+  },
+  "summary": {
+    "en": "A ground turkey, pepper and tomato ragu with oregano and basil spooned over soft cornmeal polenta."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Italian",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PLATE",
+    "flavorBase": "tomato-oregano",
+    "culinaryFamily": "polenta-ragu"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cornmeal",
+      "food": {
+        "key": "food:cornmeal",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "turkey-ground",
+      "food": {
+        "key": "food:turkey-ground",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "bell-pepper",
+      "food": {
+        "key": "food:bell-pepper",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "basil",
+      "food": {
+        "key": "food:basil",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["bell-pepper", "onion", "garlic"],
+      "text": {
+        "en": "Chop the pepper and the onion and mince the garlic."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "spatula"],
+      "ingredients": ["olive-oil", "bell-pepper", "onion", "garlic"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium heat and cook the pepper and the onion until soft, then add the garlic for one minute."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["turkey-ground"],
+      "text": {
+        "en": "Add the turkey and break it up as it cooks, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 10,
+      "after": ["s3"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["tomatoes-canned", "oregano"],
+      "text": {
+        "en": "Add the tomatoes with their liquid and the oregano and simmer until the sauce thickens."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["polenta-pot", "burner", "whisk"],
+      "ingredients": [],
+      "text": {
+        "en": "Bring three cups (700 ml) of water to a boil in a pot."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": ["s5"],
+      "uses": ["polenta-pot", "burner", "whisk"],
+      "ingredients": ["cornmeal"],
+      "text": {
+        "en": "Whisk in the fine or quick-cooking cornmeal in a thin stream, lower the heat and cook, stirring often, until the polenta is thick and soft."
+      }
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4", "s6"],
+      "uses": ["plate"],
+      "ingredients": ["cornmeal", "turkey-ground", "basil"],
+      "text": {
+        "en": "Spoon the polenta into bowls, top with the ragu and tear the basil over it. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "turkey-ground",
+      "productClass": "GROUND_POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

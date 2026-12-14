@@ -1,0 +1,275 @@
+{
+  "slug": "korean-style-pork-rice-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Korean-Style Ground Pork Rice Bowls"
+  },
+  "summary": {
+    "en": "Ground pork cooked with ginger, garlic, rice vinegar and honey over rice with carrot and spinach."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Korean",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "BOWL",
+    "flavorBase": "ginger-garlic-honey",
+    "culinaryFamily": "pork-rice-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 110,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true,
+      "yieldFactor": 2.808,
+      "yieldBasis": "Raw energy per 100 g divided by cooked energy per 100 g of the same rice (FDC 168877 and 168878): water uptake changes mass, not energy"
+    },
+    {
+      "id": "pork-ground",
+      "food": {
+        "key": "food:pork-ground",
+        "revision": 1
+      },
+      "grams": 220,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 9,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true,
+      "display": {
+        "amount": 3,
+        "unit": "clove"
+      }
+    },
+    {
+      "id": "vinegar-rice",
+      "food": {
+        "key": "food:vinegar-rice",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "chili-flakes",
+      "food": {
+        "key": "food:chili-flakes",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": false
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["rice-white-raw"],
+      "text": {
+        "en": "Rinse the rice under cold water. Put it in a pot with the amount of water the package directs and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover the pot, lower the heat and let the rice simmer until the water is absorbed, then leave it covered off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["cutting-board", "knife", "grater", "small-bowl"],
+      "ingredients": [
+        "carrot",
+        "green-onion",
+        "ginger",
+        "garlic",
+        "vinegar-rice",
+        "honey",
+        "chili-flakes"
+      ],
+      "text": {
+        "en": "Cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey and the chili flakes if you are using them in a small bowl."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s3"],
+      "uses": ["skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["veg-oil", "pork-ground", "ginger", "garlic"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium-high heat, add the pork, the ginger and the garlic and break the pork up as it cooks, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s3", "s4"],
+      "uses": ["skillet", "burner", "spatula"],
+      "ingredients": [
+        "carrot",
+        "spinach",
+        "vinegar-rice",
+        "honey",
+        "chili-flakes"
+      ],
+      "text": {
+        "en": "Add the carrot and the spinach and the vinegar and honey mixture and cook until the spinach wilts and the carrot is just tender."
+      }
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s5"],
+      "uses": ["plate"],
+      "ingredients": ["rice-white-raw", "pork-ground", "green-onion"],
+      "text": {
+        "en": "Spoon the rice into bowls, top it with the pork and the vegetables and sprinkle with the green onion. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}
