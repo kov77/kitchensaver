@@ -334,3 +334,145 @@ s PREP|a|3|-|pot,burner,colander|lentils-green|Rinse the lentils. Put them in a 
 s COOK|u|22|1|pot,burner,colander|-|Lower the heat and simmer the lentils, stirring now and then, until they are tender but still hold their shape, then drain them.
 s PREP|a|8|-|cutting-board,knife,large-bowl,whisk|cucumber,tomato,red-onion,parsley,lemon,olive-oil,oregano,feta|Dice the cucumber, the tomato and the red onion, chop the parsley and crumble the feta. In a large bowl whisk the lemon juice, the olive oil and the oregano.
 s SERVE|a|3|2,3|large-bowl|lentils-green,feta,cucumber,tomato,red-onion,parsley|Add the warm lentils, the vegetables, the feta and the parsley to the bowl and toss. Refrigerate any leftovers within two hours.
+@banana-berry-oatmeal|Banana and Blueberry Oatmeal with Chia|Oats simmered in water until thick and topped with banana, blueberries, chia, cinnamon and maple syrup.|2|-|1|fruit-oatmeal|-
+m Breakfast|American|1|Simmer|Pudding or oats|cinnamon-banana|y
+i oats 100 M
+i banana 150 S
+i blueberries 100 S
+i chia 15 G
+i cinnamon 3 E
+i maple-syrup 20 C
+s PREP|a|3|-|cutting-board,knife,bowl|banana,blueberries|Slice the banana and rinse the blueberries.
+s COOK|a|8|-|small-pot,burner,spoon|oats,cinnamon|Bring two cups (500 ml) of water to a boil, stir in the oats and the cinnamon and simmer for about five minutes, stirring, until thick.
+s SERVE|a|2|1,2|plate|banana,blueberries,chia,maple-syrup|Spoon the oatmeal into bowls and top with the banana, the blueberries, the chia and the maple syrup. Refrigerate any leftovers within two hours.
+@eggless-banana-oat-pancakes|Eggless Banana Oat Pancakes with Blueberries|Pancakes of blended oats, banana and cinnamon cooked in a skillet and served with blueberries and maple syrup.|2|-|1|eggless-pancakes|-
+m Breakfast|American|2|Skillet|Batter|banana-cinnamon|y
+i oats 100 M
+i banana 250 M
+i cinnamon 3 E
+i veg-oil 12 F
+i blueberries 100 S
+i maple-syrup 20 C
+s PREP|a|4|-|blender,spatula|oats,banana,cinnamon|Blend the oats, the banana and the cinnamon with a splash of water until you have a thick batter.
+s COOK|a|12|1|skillet,burner,spatula|veg-oil|Heat the oil in a nonstick skillet over medium heat and cook the batter in small scoops for about three minutes per side, until golden and set.
+s SERVE|a|2|2|plate|blueberries,maple-syrup|Rinse the blueberries and serve the pancakes with them and the maple syrup. Refrigerate any leftovers within two hours.
+@sage-turkey-breakfast-patties|Sage Turkey Breakfast Patties with Orange|Ground turkey seasoned with sage, thyme and paprika, shaped into patties and pan-cooked, served with sliced orange.|2|-|1|turkey-patties|-
+m Breakfast|American|2|Pan sear|Patty|sage-thyme|y
+i turkey-ground 250 M
+i sage 3 E
+i thyme 1 E
+i paprika 2 E
+i veg-oil 15 F
+i orange 300 S
+s PREP|a|6|-|cutting-board,knife,bowl|turkey-ground,sage,thyme,paprika|Chop the sage, mix it with the thyme, the paprika and the turkey in a bowl and shape the mixture into four small patties. Wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw turkey.
+s COOK|a|10|1|skillet,burner,spatula,food-thermometer|veg-oil,turkey-ground|Heat the oil in a skillet over medium heat and cook the patties for about five minutes per side, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s SERVE|a|3|2|plate,knife,cutting-board|orange|Peel and slice the oranges and serve them with the patties. Refrigerate any leftovers within two hours.
+@mango-banana-chia-pudding|Mango and Banana Chia Pudding with Strawberries|Frozen mango and banana blended with maple syrup and cinnamon, thickened with chia and topped with strawberries.|2|-|0|chia-pudding|-
+m Breakfast|American|1|Blend|Pudding or oats|mango-banana|y
+i mango 250 M
+i banana 150 M
+i chia 50 M
+i maple-syrup 20 C
+i cinnamon 1 E
+i strawberries 100 S
+s PREP|a|4|-|blender,bowl,spoon|mango,banana,maple-syrup,cinnamon,chia|Blend the frozen mango, the banana, the maple syrup, the cinnamon and one and a half cups (350 ml) of water until smooth, pour into a bowl and stir in the chia.
+s REST|u|15|1|bowl|-|Stir after five minutes and let the pudding thicken for about fifteen minutes; it can also be refrigerated overnight.
+s SERVE|a|3|2|cutting-board,knife,bowl|strawberries|Rinse and slice the strawberries and spoon the pudding into bowls topped with the strawberries. Refrigerate any leftovers within two hours.
+@cinnamon-quinoa-breakfast-bowls|Cinnamon Quinoa Breakfast Bowls with Fruit|Quinoa simmered with cinnamon and topped with banana, strawberries and maple syrup.|2|-|1|quinoa-breakfast-bowl|-
+m Breakfast|American|1|Boil|Bowl|cinnamon-fruit|y
+i quinoa 110 M
+i banana 150 S
+i strawberries 150 S
+i cinnamon 3 E
+i maple-syrup 20 C
+s PREP|a|5|-|pot,burner,colander|quinoa,cinnamon|Rinse the quinoa in a strainer. Put it in a pot with one and a quarter cups (300 ml) of water and the cinnamon and bring it to a boil.
+s COOK|u|15|1|pot,burner|-|Cover the pot, lower the heat and simmer until the water is absorbed, then take it off the heat.
+s PREP|a|4|-|cutting-board,knife|banana,strawberries|Rinse and slice the strawberries and slice the banana.
+s SERVE|a|2|2,3|plate|quinoa,banana,strawberries,maple-syrup|Spoon the quinoa into bowls and top with the fruit and the maple syrup. Refrigerate any leftovers within two hours.
+@sweet-potato-black-bean-breakfast-bowls|Roasted Sweet Potato and Black Bean Breakfast Bowls|Roasted cumin sweet potato with warm black beans, tomato, avocado, lime and cilantro.|2|-|0|sweet-potato-bean-bowl|-
+m Breakfast|Mexican|2|Roast|Bowl|cumin-lime|y
+i sweet-potato 300 M
+i black-beans 200 M
+i avocado 100 S
+i tomato 100 S
+i lime 30 C
+i cilantro 8 G
+i cumin 3 E
+i paprika 2 E
+i veg-oil 12 F
+s PREP|a|6|-|oven,cutting-board,knife,sheet-pan|sweet-potato,veg-oil,cumin,paprika|Heat the oven to 425°F (220°C). Scrub the sweet potato, cut it into small cubes of about one centimeter and toss them on a sheet pan with the oil, the cumin and the paprika.
+s COOK|u|20|1|oven,sheet-pan|-|Roast the sweet potato, turning once, until it is tender and browned.
+s PREP|a|6|-|cutting-board,knife,bowl,colander|black-beans,tomato,avocado,lime,cilantro|Drain and rinse the beans. Dice the tomato and the avocado, chop the cilantro and toss the tomato and the avocado with the lime juice.
+s COOK|a|2|3|bowl,microwave|black-beans|Heat the beans in a bowl in the microwave until hot.
+s SERVE|a|3|2,4|plate|sweet-potato,black-beans,tomato,avocado,cilantro|Spoon the sweet potato and the beans into bowls and top with the tomato and avocado mixture and the cilantro. Refrigerate any leftovers within two hours.
+@cornmeal-berry-porridge|Cornmeal Porridge with Banana and Blueberries|Fine cornmeal cooked in water with cinnamon until creamy and topped with banana, blueberries, chia and maple syrup.|2|-|1|cornmeal-porridge|-
+m Breakfast|American|1|Simmer|Porridge|cinnamon-berry|y
+i cornmeal 80 M
+i banana 120 S
+i blueberries 100 S
+i chia 10 G
+i cinnamon 2 E
+i maple-syrup 25 C
+s COOK|u|4|-|polenta-pot,burner|cinnamon|Bring two and a half cups (600 ml) of water and the cinnamon to a boil in a pot.
+s PREP|a|3|-|cutting-board,knife|banana,blueberries|Slice the banana and rinse the blueberries.
+s COOK|a|8|1|polenta-pot,burner,whisk|cornmeal|Whisk in the fine or quick-cooking cornmeal in a thin stream, lower the heat and cook, stirring often, until the porridge is thick and creamy.
+s SERVE|a|2|2,3|plate|banana,blueberries,chia,maple-syrup|Spoon the porridge into bowls and top with the banana, the blueberries, the chia and the maple syrup. Refrigerate any leftovers within two hours.
+@pork-ginger-rice-congee|Ground Pork and Ginger Rice Congee|Cooked rice simmered in water until creamy with ground pork, ginger, carrot and spinach, topped with green onion.|2|-|1|rice-congee|-
+m Breakfast|Chinese|2|Simmer|Porridge|ginger-green-onion|n
+i rice-white-cooked 250 M
+i pork-ground 120 M
+i carrot 80 S
+i spinach 80 S
+i green-onion 30 G
+i ginger 10 E
+i veg-oil 8 F
+s PREP|a|6|-|cutting-board,knife,grater|carrot,spinach,green-onion,ginger|Dice the carrot finely, chop the spinach, slice the green onion and grate the ginger.
+s COOK|a|6|1|soup-pot,burner,spatula,food-thermometer|veg-oil,pork-ground,ginger|Heat the oil in a pot over medium-high heat, add the pork and the ginger and break the pork up as it cooks, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards.
+s COOK|u|18|2|soup-pot,burner|rice-white-cooked,carrot|Add the cooked rice (leftover rice should have been refrigerated within two hours of cooking), the carrot and four cups (one liter) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the congee is thick and creamy.
+s COOK|a|2|3|soup-pot,burner,spatula|spinach|Stir in the spinach until it wilts.
+s SERVE|a|2|4|plate|green-onion|Ladle the congee into bowls and top with the green onion. Refrigerate any leftovers within two hours.
+@mango-banana-oat-smoothie-bowls|Mango, Banana and Oat Smoothie Bowls|Frozen mango, banana, orange juice and oats blended thick and topped with blueberries, strawberries and chia.|2|-|0|smoothie-bowl|-
+m Breakfast|American|1|Blend|Bowl|mango-orange|y
+i mango 200 M
+i banana 150 M
+i oats 40 M
+i orange 150 S
+i blueberries 60 S
+i strawberries 60 S
+i chia 15 G
+s PREP|a|4|-|blender,cutting-board,knife|mango,banana,oats,orange|Squeeze the juice of the orange and blend it with the frozen mango, the banana, the oats and about 100 ml (a scant half cup) of water until thick and smooth.
+s SERVE|a|3|1|cutting-board,knife,bowl|blueberries,strawberries,chia|Rinse the blueberries and the strawberries and slice the strawberries. Pour the smoothie into bowls and top with the blueberries, the strawberries and the chia. Refrigerate any leftovers within two hours.
+@salmon-potato-breakfast-hash|Salmon and Potato Breakfast Hash|Diced potato and pepper browned in one skillet with flaked canned salmon, paprika, lemon and green onion.|2|-|1|salmon-hash|-
+m Breakfast|American|2|Skillet|One pan|lemon-paprika|n
+i potato 350 M
+i salmon-canned 150 M
+i bell-pepper 100 S
+i green-onion 30 G
+i lemon 30 C
+i paprika 3 E
+i veg-oil 20 F
+s PREP|a|8|-|cutting-board,knife,colander|potato,salmon-canned,bell-pepper,green-onion,lemon|Cut the potato into small cubes of about one centimeter and chop the pepper, slice the green onion and squeeze the lemon. Drain the salmon, flake it and remove any large bones.
+s COOK|a|12|1|large-skillet,burner,spatula|veg-oil,potato|Heat the oil in a large skillet over medium heat, add the potato and cook covered for the first eight minutes, then uncover and cook, stirring every few minutes, until it is tender and browned in places.
+s COOK|a|4|2|large-skillet,burner,spatula|bell-pepper,paprika|Add the pepper and the paprika and cook until the pepper softens.
+s SERVE|a|3|3|large-skillet,burner,plate|salmon-canned,lemon,green-onion|Stir in the salmon and heat it through for two minutes, then add the lemon juice and the green onion and serve from the skillet. Refrigerate any leftovers within two hours.
+@tomato-basil-scrambled-eggs-avocado|Tomato and Basil Scrambled Eggs with Avocado|Eggs scrambled with tomato, served with sliced avocado and torn basil.|2|-|1|tomato-scrambled-eggs|-
+m Breakfast|Mediterranean|1|Skillet|Egg dish|tomato-basil|y
+i egg 200 M d:4:large
+i tomato 150 S
+i avocado 150 S
+i basil 6 G
+i veg-oil 12 F
+s PREP|a|4|-|cutting-board,knife,bowl,whisk|egg,tomato,avocado,basil|Dice the tomato, slice the avocado and tear the basil, then beat the eggs in a bowl. Wash your hands afterwards.
+s COOK|a|5|1|skillet,burner,spatula,food-thermometer|veg-oil,tomato,egg|Heat the oil in a skillet over medium heat, cook the tomato for one minute, pour in the eggs and stir gently until firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again.
+s SERVE|a|1|2|plate|avocado,basil|Serve the eggs with the avocado and the basil. Refrigerate any leftovers within two hours.
+@yogurt-berry-chia-bowls|Greek Yogurt Bowls with Berries, Banana and Chia|Thick Greek yogurt topped with blueberries, strawberries, banana, chia, cinnamon and maple syrup. Nothing to cook.|2|-|0|yogurt-bowl|-
+m Breakfast|American|1|No cook|Bowl|berry-cinnamon|y
+i yogurt-greek 300 M
+i blueberries 100 S
+i strawberries 100 S
+i banana 120 S
+i chia 15 G
+i cinnamon 1 E
+i maple-syrup 20 C
+s PREP|a|3|-|cutting-board,knife|banana,strawberries,blueberries|Rinse the blueberries and the strawberries and slice the strawberries and the banana.
+s SERVE|a|2|1|bowl,spoon|yogurt-greek,blueberries,strawberries,banana,chia,cinnamon,maple-syrup|Spoon the yogurt into bowls and top with the blueberries, the strawberries, the banana, the chia, the cinnamon and the maple syrup. Refrigerate any leftovers within two hours.

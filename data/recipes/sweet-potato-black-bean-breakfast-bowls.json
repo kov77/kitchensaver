@@ -1,0 +1,214 @@
+{
+  "slug": "sweet-potato-black-bean-breakfast-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Roasted Sweet Potato and Black Bean Breakfast Bowls"
+  },
+  "summary": {
+    "en": "Roasted cumin sweet potato with warm black beans, tomato, avocado, lime and cilantro."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Mexican",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "ROAST",
+    "structure": "BOWL",
+    "flavorBase": "cumin-lime",
+    "culinaryFamily": "sweet-potato-bean-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "black-beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cilantro",
+      "food": {
+        "key": "food:cilantro",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["oven", "cutting-board", "knife", "sheet-pan"],
+      "ingredients": ["sweet-potato", "veg-oil", "cumin", "paprika"],
+      "text": {
+        "en": "Heat the oven to 425°F (220°C). Scrub the sweet potato, cut it into small cubes of about one centimeter and toss them on a sheet pan with the oil, the cumin and the paprika."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 20,
+      "after": ["s1"],
+      "uses": ["oven", "sheet-pan"],
+      "ingredients": [],
+      "text": {
+        "en": "Roast the sweet potato, turning once, until it is tender and browned."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "bowl", "colander"],
+      "ingredients": ["black-beans", "tomato", "avocado", "lime", "cilantro"],
+      "text": {
+        "en": "Drain and rinse the beans. Dice the tomato and the avocado, chop the cilantro and toss the tomato and the avocado with the lime juice."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3"],
+      "uses": ["bowl", "microwave"],
+      "ingredients": ["black-beans"],
+      "text": {
+        "en": "Heat the beans in a bowl in the microwave until hot."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2", "s4"],
+      "uses": ["plate"],
+      "ingredients": [
+        "sweet-potato",
+        "black-beans",
+        "tomato",
+        "avocado",
+        "cilantro"
+      ],
+      "text": {
+        "en": "Spoon the sweet potato and the beans into bowls and top with the tomato and avocado mixture and the cilantro. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

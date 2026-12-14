@@ -1,0 +1,149 @@
+{
+  "slug": "mango-banana-chia-pudding",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mango and Banana Chia Pudding with Strawberries"
+  },
+  "summary": {
+    "en": "Frozen mango and banana blended with maple syrup and cinnamon, thickened with chia and topped with strawberries."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BLEND",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "mango-banana",
+    "culinaryFamily": "chia-pudding"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "strawberries",
+      "food": {
+        "key": "food:strawberries",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["blender", "bowl", "spoon"],
+      "ingredients": ["mango", "banana", "maple-syrup", "cinnamon", "chia"],
+      "text": {
+        "en": "Blend the frozen mango, the banana, the maple syrup, the cinnamon and one and a half cups (350 ml) of water until smooth, pour into a bowl and stir in the chia."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": [],
+      "text": {
+        "en": "Stir after five minutes and let the pudding thicken for about fifteen minutes; it can also be refrigerated overnight."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["strawberries"],
+      "text": {
+        "en": "Rinse and slice the strawberries and spoon the pudding into bowls topped with the strawberries. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}
