@@ -1,0 +1,161 @@
+{
+  "slug": "sage-turkey-breakfast-patties",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sage Turkey Breakfast Patties with Orange"
+  },
+  "summary": {
+    "en": "Ground turkey seasoned with sage, thyme and paprika, shaped into patties and pan-cooked, served with sliced orange."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "PATTY",
+    "flavorBase": "sage-thyme",
+    "culinaryFamily": "turkey-patties"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "turkey-ground",
+      "food": {
+        "key": "food:turkey-ground",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "sage",
+      "food": {
+        "key": "food:sage",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "thyme",
+      "food": {
+        "key": "food:thyme",
+        "revision": 1
+      },
+      "grams": 1,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "orange",
+      "food": {
+        "key": "food:orange",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["turkey-ground", "sage", "thyme", "paprika"],
+      "text": {
+        "en": "Chop the sage, mix it with the thyme, the paprika and the turkey in a bowl and shape the mixture into four small patties. Wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw turkey."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["skillet", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["veg-oil", "turkey-ground"],
+      "text": {
+        "en": "Heat the oil in a skillet over medium heat and cook the patties for about five minutes per side, until no pink is left and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": ["plate", "knife", "cutting-board"],
+      "ingredients": ["orange"],
+      "text": {
+        "en": "Peel and slice the oranges and serve them with the patties. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "turkey-ground",
+      "productClass": "GROUND_POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

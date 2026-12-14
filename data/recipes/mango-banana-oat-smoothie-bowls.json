@@ -1,0 +1,147 @@
+{
+  "slug": "mango-banana-oat-smoothie-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mango, Banana and Oat Smoothie Bowls"
+  },
+  "summary": {
+    "en": "Frozen mango, banana, orange juice and oats blended thick and topped with blueberries, strawberries and chia."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BLEND",
+    "structure": "BOWL",
+    "flavorBase": "mango-orange",
+    "culinaryFamily": "smoothie-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "orange",
+      "food": {
+        "key": "food:orange",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "blueberries",
+      "food": {
+        "key": "food:blueberries",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "strawberries",
+      "food": {
+        "key": "food:strawberries",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["blender", "cutting-board", "knife"],
+      "ingredients": ["mango", "banana", "oats", "orange"],
+      "text": {
+        "en": "Squeeze the juice of the orange and blend it with the frozen mango, the banana, the oats and about 100 ml (a scant half cup) of water until thick and smooth."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["blueberries", "strawberries", "chia"],
+      "text": {
+        "en": "Rinse the blueberries and the strawberries and slice the strawberries. Pour the smoothie into bowls and top with the blueberries, the strawberries and the chia. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

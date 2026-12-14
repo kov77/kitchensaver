@@ -1,0 +1,162 @@
+{
+  "slug": "cornmeal-berry-porridge",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cornmeal Porridge with Banana and Blueberries"
+  },
+  "summary": {
+    "en": "Fine cornmeal cooked in water with cinnamon until creamy and topped with banana, blueberries, chia and maple syrup."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PORRIDGE",
+    "flavorBase": "cinnamon-berry",
+    "culinaryFamily": "cornmeal-porridge"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cornmeal",
+      "food": {
+        "key": "food:cornmeal",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "blueberries",
+      "food": {
+        "key": "food:blueberries",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 25,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["polenta-pot", "burner"],
+      "ingredients": ["cinnamon"],
+      "text": {
+        "en": "Bring two and a half cups (600 ml) of water and the cinnamon to a boil in a pot."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["banana", "blueberries"],
+      "text": {
+        "en": "Slice the banana and rinse the blueberries."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["polenta-pot", "burner", "whisk"],
+      "ingredients": ["cornmeal"],
+      "text": {
+        "en": "Whisk in the fine or quick-cooking cornmeal in a thin stream, lower the heat and cook, stirring often, until the porridge is thick and creamy."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s3"],
+      "uses": ["plate"],
+      "ingredients": ["banana", "blueberries", "chia", "maple-syrup"],
+      "text": {
+        "en": "Spoon the porridge into bowls and top with the banana, the blueberries, the chia and the maple syrup. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

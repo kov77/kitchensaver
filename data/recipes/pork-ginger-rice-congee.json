@@ -1,0 +1,198 @@
+{
+  "slug": "pork-ginger-rice-congee",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Ground Pork and Ginger Rice Congee"
+  },
+  "summary": {
+    "en": "Cooked rice simmered in water until creamy with ground pork, ginger, carrot and spinach, topped with green onion."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "Chinese",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PORRIDGE",
+    "flavorBase": "ginger-green-onion",
+    "culinaryFamily": "rice-congee"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pork-ground",
+      "food": {
+        "key": "food:pork-ground",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": ["cutting-board", "knife", "grater"],
+      "ingredients": ["carrot", "spinach", "green-onion", "ginger"],
+      "text": {
+        "en": "Dice the carrot finely, chop the spinach, slice the green onion and grate the ginger."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["soup-pot", "burner", "spatula", "food-thermometer"],
+      "ingredients": ["veg-oil", "pork-ground", "ginger"],
+      "text": {
+        "en": "Heat the oil in a pot over medium-high heat, add the pork and the ginger and break the pork up as it cooks, until no pink is left and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 18,
+      "after": ["s2"],
+      "uses": ["soup-pot", "burner"],
+      "ingredients": ["rice-white-cooked", "carrot"],
+      "text": {
+        "en": "Add the cooked rice (leftover rice should have been refrigerated within two hours of cooking), the carrot and four cups (one liter) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the congee is thick and creamy."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s3"],
+      "uses": ["soup-pot", "burner", "spatula"],
+      "ingredients": ["spinach"],
+      "text": {
+        "en": "Stir in the spinach until it wilts."
+      }
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s4"],
+      "uses": ["plate"],
+      "ingredients": ["green-onion"],
+      "text": {
+        "en": "Ladle the congee into bowls and top with the green onion. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
+        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
+        "retrievedOn": "2026-11-28"
+      }
+    }
+  ]
+}

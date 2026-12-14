@@ -1,0 +1,151 @@
+{
+  "slug": "cinnamon-quinoa-breakfast-bowls",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cinnamon Quinoa Breakfast Bowls with Fruit"
+  },
+  "summary": {
+    "en": "Quinoa simmered with cinnamon and topped with banana, strawberries and maple syrup."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "BOWL",
+    "flavorBase": "cinnamon-fruit",
+    "culinaryFamily": "quinoa-breakfast-bowl"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "quinoa",
+      "food": {
+        "key": "food:quinoa",
+        "revision": 1
+      },
+      "grams": 110,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "strawberries",
+      "food": {
+        "key": "food:strawberries",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["pot", "burner", "colander"],
+      "ingredients": ["quinoa", "cinnamon"],
+      "text": {
+        "en": "Rinse the quinoa in a strainer. Put it in a pot with one and a quarter cups (300 ml) of water and the cinnamon and bring it to a boil."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": false,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["pot", "burner"],
+      "ingredients": [],
+      "text": {
+        "en": "Cover the pot, lower the heat and simmer until the water is absorbed, then take it off the heat."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["cutting-board", "knife"],
+      "ingredients": ["banana", "strawberries"],
+      "text": {
+        "en": "Rinse and slice the strawberries and slice the banana."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2", "s3"],
+      "uses": ["plate"],
+      "ingredients": ["quinoa", "banana", "strawberries", "maple-syrup"],
+      "text": {
+        "en": "Spoon the quinoa into bowls and top with the fruit and the maple syrup. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}

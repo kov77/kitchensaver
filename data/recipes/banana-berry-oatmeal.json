@@ -1,0 +1,149 @@
+{
+  "slug": "banana-berry-oatmeal",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Banana and Blueberry Oatmeal with Chia"
+  },
+  "summary": {
+    "en": "Oats simmered in water until thick and topped with banana, blueberries, chia, cinnamon and maple syrup."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "cinnamon-banana",
+    "culinaryFamily": "fruit-oatmeal"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "blueberries",
+      "food": {
+        "key": "food:blueberries",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 15,
+      "form": "READY",
+      "role": "GARNISH",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 3,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": ["cutting-board", "knife", "bowl"],
+      "ingredients": ["banana", "blueberries"],
+      "text": {
+        "en": "Slice the banana and rinse the blueberries."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": ["small-pot", "burner", "spoon"],
+      "ingredients": ["oats", "cinnamon"],
+      "text": {
+        "en": "Bring two cups (500 ml) of water to a boil, stir in the oats and the cinnamon and simmer for about five minutes, stirring, until thick."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1", "s2"],
+      "uses": ["plate"],
+      "ingredients": ["banana", "blueberries", "chia", "maple-syrup"],
+      "text": {
+        "en": "Spoon the oatmeal into bowls and top with the banana, the blueberries, the chia and the maple syrup. Refrigerate any leftovers within two hours."
+      }
+    }
+  ],
+  "safety": []
+}
