@@ -13,6 +13,7 @@ import { OnboardingModule } from './onboarding/onboarding.module.js'
 import { PeopleModule } from './people/people.module.js'
 import { PlansModule } from './plans/plans.module.js'
 import { PrismaModule } from './prisma/prisma.module.js'
+import { ProductConfirmationsModule } from './product-confirmations/product-confirmations.module.js'
 import { RateLimitModule } from './rate-limit/rate-limit.module.js'
 import { RecipeMarksModule } from './recipe-marks/recipe-marks.module.js'
 import { RestrictionsModule } from './restrictions/restrictions.module.js'
@@ -34,6 +35,7 @@ import { RestrictionsModule } from './restrictions/restrictions.module.js'
     RestrictionsModule,
     PlansModule,
     RecipeMarksModule,
+    ProductConfirmationsModule,
     OnboardingModule,
   ],
   controllers: [HealthController],

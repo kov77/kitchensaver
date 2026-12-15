@@ -3,6 +3,7 @@ import * as zod from 'zod'
 
 import {
   CLASSIFICATION_SCHEMA_VERSION,
+  FOOD_KEY_PATTERN,
   LEFTOVER_CATEGORIES,
   LEFTOVERS_SCHEMA_VERSION,
   RECIPE_STRUCTURES,
@@ -20,7 +21,7 @@ const localId = zod.string().regex(/^[a-z0-9][a-z0-9_-]*$/)
 
 const foodReference = zod
   .object({
-    key: zod.string().regex(/^food:[a-z0-9]+(-[a-z0-9]+)*$/),
+    key: zod.string().regex(FOOD_KEY_PATTERN),
     revision: zod.number().int().min(1),
   })
   .strict()

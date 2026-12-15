@@ -1,0 +1,106 @@
+import { hasLetterOrDigit } from '@kitchensaver/nutrition'
+import { ApiProperty } from '@nestjs/swagger'
+import * as zod from 'zod'
+
+import { FOOD_KEY_PATTERN } from '../catalog/constants.js'
+import { AllergenCode } from '../generated/prisma/client.js'
+import {
+  BARCODE_PATTERN,
+  DECLARATION_STATUSES,
+  FOOD_KEY_MAX_LENGTH,
+  INGREDIENTS_TEXT_MAX_LENGTH,
+  PRODUCT_NAME_MAX_LENGTH,
+} from './constants.js'
+
+const ALLERGEN_COUNT = Object.values(AllergenCode).length
+
+function boundedText(maxLength: number) {
+  return zod
+    .string()
+    .trim()
+    .min(1)
+    .max(maxLength)
+    .refine((value) => !value.includes('\0'), {
+      message: 'Must not contain a NUL character',
+    })
+}
+
+const labelTextSchema = boundedText(INGREDIENTS_TEXT_MAX_LENGTH).refine(
+  hasLetterOrDigit,
+  { message: 'Must contain a letter or a digit' },
+)
+
+const declarationSchema = zod.strictObject({
+  allergen: zod.enum(AllergenCode),
+  status: zod.enum(DECLARATION_STATUSES),
+})
+
+export const confirmProductSchema = zod.strictObject({
+  foodKey: zod.string().max(FOOD_KEY_MAX_LENGTH).regex(FOOD_KEY_PATTERN),
+  productName: boundedText(PRODUCT_NAME_MAX_LENGTH),
+  barcode: zod.string().regex(BARCODE_PATTERN).nullable().default(null),
+  ingredientsText: labelTextSchema,
+  declarations: zod
+    .array(declarationSchema)
+    .length(ALLERGEN_COUNT)
+    .refine(
+      (declarations) =>
+        new Set(declarations.map(({ allergen }) => allergen)).size ===
+        ALLERGEN_COUNT,
+      { message: 'Every allergen needs exactly one answer' },
+    ),
+})
+
+export type ConfirmProductRequest = zod.infer<typeof confirmProductSchema>
+
+export class DeclarationDto {
+  @ApiProperty({ enum: AllergenCode }) allergen: AllergenCode
+  @ApiProperty({ enum: DECLARATION_STATUSES }) status: string
+}
+
+export class ConfirmProductDto {
+  @ApiProperty({ example: 'food:bread' }) foodKey: string
+  @ApiProperty({ maxLength: PRODUCT_NAME_MAX_LENGTH }) productName: string
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    required: false,
+    description: '8 to 14 digits',
+  })
+  barcode?: string | null
+  @ApiProperty({
+    maxLength: INGREDIENTS_TEXT_MAX_LENGTH,
+    description:
+      'The complete ingredient list of the label; never-include items and custom allergies are searched in it',
+  })
+  ingredientsText: string
+  @ApiProperty({
+    type: DeclarationDto,
+    isArray: true,
+    description:
+      'One answer for every allergen code; OTHER means the label lists an allergen that has no code',
+  })
+  declarations: DeclarationDto[]
+}
+
+export class ProductConfirmationDto {
+  @ApiProperty() foodKey: string
+  @ApiProperty() foodRevision: number
+  @ApiProperty() productName: string
+  @ApiProperty({ type: String, nullable: true }) barcode: string | null
+  @ApiProperty({ enum: AllergenCode, isArray: true }) allergens: AllergenCode[]
+  @ApiProperty({ enum: AllergenCode, isArray: true })
+  mayContain: AllergenCode[]
+  @ApiProperty() ingredientsText: string
+  @ApiProperty({ format: 'date-time' }) confirmedAt: string
+  @ApiProperty({
+    format: 'date-time',
+    description: 'From this moment the confirmation no longer counts',
+  })
+  expiresAt: string
+}
+
+export class ProductConfirmationListDto {
+  @ApiProperty({ type: ProductConfirmationDto, isArray: true })
+  items: ProductConfirmationDto[]
+}
