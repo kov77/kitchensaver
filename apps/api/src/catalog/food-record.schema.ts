@@ -6,7 +6,7 @@ import {
 } from '@kitchensaver/nutrition'
 import * as zod from 'zod'
 
-import { SAFETY_CLASS_NAMES } from './constants.js'
+import { FOOD_KEY_PATTERN, SAFETY_CLASS_NAMES } from './constants.js'
 
 const nutrientSchema = zod
   .object({
@@ -110,7 +110,7 @@ const foodTableSourceSchema = zod
 
 export const foodRecordSchema = zod
   .object({
-    key: zod.string().regex(/^food:[a-z0-9]+(-[a-z0-9]+)*$/),
+    key: zod.string().regex(FOOD_KEY_PATTERN),
     revision: zod.number().int().min(1),
     status: zod.literal('DRAFT'),
     c0Key: zod.string().min(1),

@@ -124,6 +124,8 @@ describe('applyProductConfirmations', () => {
     ['another food', { foodKey: 'food:buns' }],
     ['another revision of the food', { foodRevision: 2 }],
     ['an empty ingredient text', { ingredientsText: '  \n ' }],
+    ['an ingredient text without letters', { ingredientsText: ' - . ' }],
+    ['an invisible ingredient text', { ingredientsText: '\u200b\u00ad' }],
     ['an unreadable allergen code', { allergens: unreadableCodes }],
     ['a future date', { confirmedAt: new Date(NOW.getTime() + 1) }],
     ['an invalid date', { confirmedAt: new Date(Number.NaN) }],

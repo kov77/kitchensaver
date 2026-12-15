@@ -3,7 +3,7 @@ import {
   MILLISECONDS_PER_DAY,
   PRODUCT_CONFIRMATION_VALID_DAYS,
 } from './constants.js'
-import { normalizeName } from './normalize-name.js'
+import { hasLetterOrDigit } from './normalize-name.js'
 import type { CheckedIngredient, ProductConfirmation } from './types.js'
 
 function isExpired({ confirmedAt }: ProductConfirmation, now: Date) {
@@ -19,7 +19,7 @@ function isUsable(
 ) {
   return (
     confirmedAt.getTime() <= now.getTime() &&
-    normalizeName(ingredientsText) !== '' &&
+    hasLetterOrDigit(ingredientsText) &&
     isAllergenCodeList(allergens) &&
     isAllergenCodeList(mayContain)
   )

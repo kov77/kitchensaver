@@ -219,3 +219,5 @@ export const MEAL_RECIPE_ARGS = {
     },
   },
 } satisfies Prisma.RecipeVersionDefaultArgs
+
+export const FOOD_KEY_PATTERN = /^food:[a-z0-9]+(-[a-z0-9]+)*$/

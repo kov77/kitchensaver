@@ -1,0 +1,79 @@
+import { Injectable } from '@nestjs/common'
+
+import { PeopleService } from '../people/people.service.js'
+import { PrismaService } from '../prisma/prisma.service.js'
+import { USABLE_FOOD_STATUSES } from './constants.js'
+import type { ConfirmProductRequest } from './product-confirmations.dto.js'
+import {
+  foodNotConfirmable,
+  foodNotFound,
+} from './product-confirmations.errors.js'
+import { allergensWith } from './declarations.js'
+import { toProductConfirmation } from './product-confirmations.presenter.js'
+
+@Injectable()
+export class ProductConfirmationsService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly people: PeopleService,
+  ) {}
+
+  async list(accountId: string) {
+    const rows = await this.prisma.productConfirmation.findMany({
+      where: { accountId },
+      orderBy: { foodKey: 'asc' },
+    })
+    return { items: rows.map(toProductConfirmation) }
+  }
+
+  confirm(
+    accountId: string,
+    {
+      foodKey,
+      productName,
+      barcode,
+      ingredientsText,
+      declarations,
+    }: ConfirmProductRequest,
+  ) {
+    return this.people.withAccountLock(accountId, async (tx) => {
+      const food = await tx.foodItem.findFirst({
+        where: { foodKey, status: { in: USABLE_FOOD_STATUSES } },
+        orderBy: { revision: 'desc' },
+        select: {
+          revision: true,
+          allergenKnowledge: true,
+          unknownReason: true,
+        },
+      })
+      if (!food) throw foodNotFound()
+      if (
+        food.allergenKnowledge !== 'UNKNOWN' ||
+        food.unknownReason !== 'BRAND_DEPENDENT'
+      ) {
+        throw foodNotConfirmable()
+      }
+      const values = {
+        foodRevision: food.revision,
+        confirmedAt: new Date(),
+        productName,
+        barcode,
+        allergens: allergensWith(declarations, 'CONTAINS'),
+        mayContain: allergensWith(declarations, 'MAY_CONTAIN'),
+        ingredientsText,
+      }
+      const row = await tx.productConfirmation.upsert({
+        where: { accountId_foodKey: { accountId, foodKey } },
+        create: { accountId, foodKey, ...values },
+        update: values,
+      })
+      return toProductConfirmation(row)
+    })
+  }
+
+  async remove(accountId: string, foodKey: string) {
+    await this.people.withAccountLock(accountId, ({ productConfirmation }) =>
+      productConfirmation.deleteMany({ where: { accountId, foodKey } }),
+    )
+  }
+}

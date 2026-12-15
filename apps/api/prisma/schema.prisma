@@ -19,6 +19,7 @@ model Account {
   plans               MealPlan[]
   favoriteRecipes     FavoriteRecipe[]
   dislikedRecipes     DislikedRecipe[]
+  confirmations       ProductConfirmation[]
 
   @@map("account")
 }
@@ -363,6 +364,7 @@ model FoodItem {
   unitWeights         FoodUnitWeight[]
   ingredients         RecipeIngredient[]
   swapTargets         RecipeSwap[]
+  confirmations       ProductConfirmation[]
 
   @@id([foodKey, revision])
   @@map("food_item")
@@ -726,4 +728,23 @@ model DislikedRecipe {
 
   @@unique([accountId, recipeId])
   @@map("disliked_recipe")
+}
+
+model ProductConfirmation {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  accountId       String         @db.Uuid
+  foodKey         String
+  foodRevision    Int
+  productName     String
+  barcode         String?
+  allergens       AllergenCode[] @default([])
+  mayContain      AllergenCode[] @default([])
+  ingredientsText String
+  confirmedAt     DateTime       @default(now()) @db.Timestamptz(3)
+  account         Account        @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  foodItem        FoodItem       @relation(fields: [foodKey, foodRevision], references: [foodKey, revision], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([accountId, foodKey])
+  @@index([foodKey, foodRevision])
+  @@map("product_confirmation")
 }
