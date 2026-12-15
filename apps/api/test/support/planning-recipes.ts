@@ -16,6 +16,7 @@ import { createFoodItem, createRecipeVersion, reviewFood } from './catalog.js'
 
 export interface IngredientSpec {
   name: string
+  food?: { foodKey: string; revision: number }
   allergens?: AllergenCode[]
   mayContain?: AllergenCode[]
   possibleAllergens?: AllergenCode[]
@@ -66,8 +67,15 @@ function computedFor(kcalPerServing: number | null) {
 
 async function createIngredientFood(
   prisma: PrismaClient,
-  { name, allergens = [], mayContain = [], possibleAllergens }: IngredientSpec,
+  {
+    name,
+    food: existing,
+    allergens = [],
+    mayContain = [],
+    possibleAllergens,
+  }: IngredientSpec,
 ) {
+  if (existing) return existing
   const food = await createFoodItem(
     prisma,
     possibleAllergens

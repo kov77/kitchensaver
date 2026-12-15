@@ -4,7 +4,9 @@ import { Injectable } from '@nestjs/common'
 import type { Prisma } from '../generated/prisma/client.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { PLANNING_LANGUAGE } from '../catalog/constants.js'
 import { USABLE_FOOD_STATUSES } from './constants.js'
+import { toConfirmableFoods } from './confirmable-foods.js'
 import type { ConfirmProductRequest } from './product-confirmations.dto.js'
 import {
   foodNotConfirmable,
@@ -26,6 +28,47 @@ export class ProductConfirmationsService {
       orderBy: { foodKey: 'asc' },
     })
     return { items: rows.map(toProductConfirmation) }
+  }
+
+  async listConfirmableFoods() {
+    const lines = await this.prisma.recipeIngredient.findMany({
+      where: {
+        recipeVersion: { status: 'PUBLISHED', recipe: { kind: 'DISH' } },
+        foodItem: {
+          allergenKnowledge: 'UNKNOWN',
+          unknownReason: 'BRAND_DEPENDENT',
+        },
+      },
+      select: { recipeVersionId: true, foodKey: true, foodRevision: true },
+    })
+    const latestRevisions = await this.prisma.foodItem.findMany({
+      where: {
+        foodKey: { in: [...new Set(lines.map(({ foodKey }) => foodKey))] },
+        status: { in: USABLE_FOOD_STATUSES },
+      },
+      orderBy: [{ foodKey: 'asc' }, { revision: 'desc' }],
+      distinct: ['foodKey'],
+      select: {
+        foodKey: true,
+        revision: true,
+        food: {
+          select: {
+            aliases: {
+              where: { language: PLANNING_LANGUAGE },
+              orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+              take: 1,
+              select: { term: true },
+            },
+          },
+        },
+      },
+    })
+    const confirmable = latestRevisions.map(({ foodKey, revision, food }) => ({
+      foodKey,
+      revision,
+      name: food.aliases[0]?.term ?? foodKey,
+    }))
+    return { items: toConfirmableFoods(lines, confirmable) }
   }
 
   async findAll(

@@ -2808,6 +2808,38 @@
         ]
       }
     },
+    "/api/v1/product-confirmations/foods": {
+      "get": {
+        "operationId": "ProductConfirmationsController_listFoods",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The foods that POST accepts and that at least one published dish uses at the revision POST would bind, most used first; the same for every account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfirmableFoodListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-confirmations"
+        ]
+      }
+    },
     "/api/v1/product-confirmations": {
       "get": {
         "operationId": "ProductConfirmationsController_list",
@@ -6192,6 +6224,50 @@
         "required": [
           "revision",
           "meals",
+          "items"
+        ]
+      },
+      "ConfirmableFoodDto": {
+        "type": "object",
+        "properties": {
+          "foodKey": {
+            "type": "string",
+            "example": "food:bread"
+          },
+          "foodRevision": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "recipeCount": {
+            "type": "number",
+            "description": "Published dishes that use this food"
+          },
+          "onlyUnverifiedCount": {
+            "type": "number",
+            "description": "Published dishes in which this is the only food whose allergen status depends on the brand"
+          }
+        },
+        "required": [
+          "foodKey",
+          "foodRevision",
+          "name",
+          "recipeCount",
+          "onlyUnverifiedCount"
+        ]
+      },
+      "ConfirmableFoodListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfirmableFoodDto"
+            }
+          }
+        },
+        "required": [
           "items"
         ]
       },

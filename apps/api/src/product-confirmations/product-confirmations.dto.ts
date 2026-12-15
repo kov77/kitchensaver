@@ -104,3 +104,23 @@ export class ProductConfirmationListDto {
   @ApiProperty({ type: ProductConfirmationDto, isArray: true })
   items: ProductConfirmationDto[]
 }
+
+export class ConfirmableFoodDto {
+  @ApiProperty({ example: 'food:bread' }) foodKey: string
+  @ApiProperty() foodRevision: number
+  @ApiProperty() name: string
+  @ApiProperty({
+    description: 'Published dishes that use this food',
+  })
+  recipeCount: number
+  @ApiProperty({
+    description:
+      'Published dishes in which this is the only food whose allergen status depends on the brand',
+  })
+  onlyUnverifiedCount: number
+}
+
+export class ConfirmableFoodListDto {
+  @ApiProperty({ type: ConfirmableFoodDto, isArray: true })
+  items: ConfirmableFoodDto[]
+}

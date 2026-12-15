@@ -40,6 +40,7 @@ export function createProductConfirmationsClient(
       .set('Authorization', authorization)
   return {
     list: () => send('get'),
+    foods: () => send('get', '/foods'),
     confirm: (body: unknown) => send('post').send(body as object),
     remove: (foodKey: string) => send('delete', `/${foodKey}`),
   }
