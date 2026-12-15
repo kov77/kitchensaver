@@ -86,6 +86,18 @@ export interface CheckedIngredient {
   id: string
   names: readonly string[]
   allergenMetadata: AllergenMetadata
+  foodKey?: string
+  foodRevision?: number
+  labelText?: string
+}
+
+export interface ProductConfirmation {
+  foodKey: string
+  foodRevision: number
+  allergens: readonly AllergenCode[]
+  mayContain: readonly AllergenCode[]
+  ingredientsText: string
+  confirmedAt: Date
 }
 
 export interface PersonRestrictions {
