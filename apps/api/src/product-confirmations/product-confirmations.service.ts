@@ -1,5 +1,7 @@
+import type { ProductConfirmation } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
+import type { Prisma } from '../generated/prisma/client.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { USABLE_FOOD_STATUSES } from './constants.js'
@@ -24,6 +26,30 @@ export class ProductConfirmationsService {
       orderBy: { foodKey: 'asc' },
     })
     return { items: rows.map(toProductConfirmation) }
+  }
+
+  async findAll(
+    { productConfirmation }: Prisma.TransactionClient,
+    accountId: string,
+  ): Promise<ProductConfirmation[]> {
+    const rows = await productConfirmation.findMany({ where: { accountId } })
+    return rows.map(
+      ({
+        foodKey,
+        foodRevision,
+        allergens,
+        mayContain,
+        ingredientsText,
+        confirmedAt,
+      }) => ({
+        foodKey,
+        foodRevision,
+        allergens,
+        mayContain,
+        ingredientsText,
+        confirmedAt,
+      }),
+    )
   }
 
   confirm(

@@ -7,10 +7,15 @@ import {
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
+import {
+  confirmPlanningRecipe,
+  confirmPlanningRecipes,
+} from '../catalog/confirmed-recipes.js'
 import type { PlanningRecipe } from '../catalog/planning-recipes.js'
 import type { Prisma } from '../generated/prisma/client.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { ProductConfirmationsService } from '../product-confirmations/product-confirmations.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
 import { toPlanCandidates } from './plan-candidate-presenter.js'
 import type {
@@ -40,6 +45,7 @@ export class PlanCandidatesService {
     private readonly people: PeopleService,
     private readonly catalog: CatalogService,
     private readonly plans: PlansService,
+    private readonly productConfirmations: ProductConfirmationsService,
   ) {}
 
   async list(
@@ -54,7 +60,11 @@ export class PlanCandidatesService {
     if (!plan) throw planNotFound()
     if (plan.status === 'ARCHIVED') throw planArchived()
     assertSlotInPlan(plan, mealDate, mealType)
-    const planningRecipes = await this.catalog.findPlanningRecipes(mealType)
+    const planningRecipes = confirmPlanningRecipes(
+      await this.catalog.findPlanningRecipes(mealType),
+      await this.productConfirmations.findAll(this.prisma, accountId),
+      new Date(),
+    )
     const { request, names } = await this.buildRequest(
       this.prisma,
       accountId,
@@ -76,7 +86,7 @@ export class PlanCandidatesService {
     planId: string,
     { revision, mealDate, mealType, candidateId }: SelectCandidateRequest,
   ) {
-    const planningRecipe = await this.catalog.findPlanningRecipe(
+    const foundRecipe = await this.catalog.findPlanningRecipe(
       candidateId,
       mealType,
     )
@@ -87,7 +97,12 @@ export class PlanCandidatesService {
         throw planRevisionConflict(plan.currentRevision)
       }
       assertSlotInPlan(plan, mealDate, mealType)
-      if (!planningRecipe) throw candidateNotAvailable()
+      if (!foundRecipe) throw candidateNotAvailable()
+      const planningRecipe = confirmPlanningRecipe(
+        foundRecipe,
+        await this.productConfirmations.findAll(tx, accountId),
+        new Date(),
+      )
 
       const { request } = await this.buildRequest(
         tx,

@@ -8,5 +8,6 @@ import { ProductConfirmationsService } from './product-confirmations.service.js'
   imports: [PeopleModule],
   controllers: [ProductConfirmationsController],
   providers: [ProductConfirmationsService],
+  exports: [ProductConfirmationsService],
 })
 export class ProductConfirmationsModule {}

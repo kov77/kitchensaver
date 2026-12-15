@@ -50,6 +50,7 @@ const possibleAllergensSchema = zod.array(
 
 export interface PlanningIngredientInput {
   localId: string
+  foodRevision: number
   foodItem: {
     foodKey: string
     allergenKnowledge: AllergenKnowledge
@@ -120,6 +121,8 @@ function toCheckedIngredient(row: IngredientRow): CheckedIngredient {
   return {
     id: row.localId,
     names: row.foodItem.food.aliases.map(({ term }) => term),
+    foodKey: row.foodItem.foodKey,
+    foodRevision: row.foodRevision,
     allergenMetadata: allergenMetadataOf(row),
   }
 }

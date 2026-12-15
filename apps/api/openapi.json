@@ -2808,6 +2808,192 @@
         ]
       }
     },
+    "/api/v1/product-confirmations": {
+      "get": {
+        "operationId": "ProductConfirmationsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductConfirmationListDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-confirmations"
+        ]
+      },
+      "post": {
+        "operationId": "ProductConfirmationsController_confirm",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "foodKey": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "pattern": "^food:[a-z0-9]+(-[a-z0-9]+)*$"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "barcode": {
+                    "default": null,
+                    "nullable": true,
+                    "type": "string",
+                    "pattern": "^[0-9]{8,14}$"
+                  },
+                  "ingredientsText": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "declarations": {
+                    "minItems": 13,
+                    "maxItems": 13,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "allergen": {
+                          "type": "string",
+                          "enum": [
+                            "MILK",
+                            "EGG",
+                            "FISH",
+                            "CRUSTACEAN_SHELLFISH",
+                            "MOLLUSC",
+                            "TREE_NUT",
+                            "PEANUT",
+                            "WHEAT",
+                            "SOY",
+                            "SESAME",
+                            "MUSTARD",
+                            "SULPHITES",
+                            "OTHER"
+                          ]
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "CONTAINS",
+                            "MAY_CONTAIN",
+                            "ABSENT"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "allergen",
+                        "status"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "foodKey",
+                  "productName",
+                  "ingredientsText",
+                  "declarations"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Records the label of one product for the food, for this account only; it replaces an earlier confirmation of the same food and starts the validity period again",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductConfirmationDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "FOOD_NOT_FOUND"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED, or FOOD_NOT_CONFIRMABLE when the allergen status of the food does not depend on the brand"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-confirmations"
+        ]
+      }
+    },
+    "/api/v1/product-confirmations/{foodKey}": {
+      "delete": {
+        "operationId": "ProductConfirmationsController_remove",
+        "parameters": [
+          {
+            "name": "foodKey",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Also when the food had no confirmation"
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "FOOD_NOT_FOUND for a malformed key"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "product-confirmations"
+        ]
+      }
+    },
     "/api/v1/favorites": {
       "get": {
         "operationId": "FavoritesController_list",
@@ -3093,192 +3279,6 @@
         ],
         "tags": [
           "disliked-recipes"
-        ]
-      }
-    },
-    "/api/v1/product-confirmations": {
-      "get": {
-        "operationId": "ProductConfirmationsController_list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProductConfirmationListDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid access token"
-          },
-          "403": {
-            "description": "CONSENT_REQUIRED"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "product-confirmations"
-        ]
-      },
-      "post": {
-        "operationId": "ProductConfirmationsController_confirm",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "foodKey": {
-                    "type": "string",
-                    "maxLength": 100,
-                    "pattern": "^food:[a-z0-9]+(-[a-z0-9]+)*$"
-                  },
-                  "productName": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 120
-                  },
-                  "barcode": {
-                    "default": null,
-                    "nullable": true,
-                    "type": "string",
-                    "pattern": "^[0-9]{8,14}$"
-                  },
-                  "ingredientsText": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 2000
-                  },
-                  "declarations": {
-                    "minItems": 13,
-                    "maxItems": 13,
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "allergen": {
-                          "type": "string",
-                          "enum": [
-                            "MILK",
-                            "EGG",
-                            "FISH",
-                            "CRUSTACEAN_SHELLFISH",
-                            "MOLLUSC",
-                            "TREE_NUT",
-                            "PEANUT",
-                            "WHEAT",
-                            "SOY",
-                            "SESAME",
-                            "MUSTARD",
-                            "SULPHITES",
-                            "OTHER"
-                          ]
-                        },
-                        "status": {
-                          "type": "string",
-                          "enum": [
-                            "CONTAINS",
-                            "MAY_CONTAIN",
-                            "ABSENT"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "allergen",
-                        "status"
-                      ],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": [
-                  "foodKey",
-                  "productName",
-                  "ingredientsText",
-                  "declarations"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Records the label of one product for the food, for this account only; it replaces an earlier confirmation of the same food and starts the validity period again",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProductConfirmationDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid access token"
-          },
-          "403": {
-            "description": "CONSENT_REQUIRED"
-          },
-          "404": {
-            "description": "FOOD_NOT_FOUND"
-          },
-          "422": {
-            "description": "VALIDATION_FAILED, or FOOD_NOT_CONFIRMABLE when the allergen status of the food does not depend on the brand"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "product-confirmations"
-        ]
-      }
-    },
-    "/api/v1/product-confirmations/{foodKey}": {
-      "delete": {
-        "operationId": "ProductConfirmationsController_remove",
-        "parameters": [
-          {
-            "name": "foodKey",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Also when the food had no confirmation"
-          },
-          "401": {
-            "description": "Missing or invalid access token"
-          },
-          "403": {
-            "description": "CONSENT_REQUIRED"
-          },
-          "404": {
-            "description": "FOOD_NOT_FOUND for a malformed key"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "product-confirmations"
         ]
       }
     },
@@ -6195,94 +6195,6 @@
           "items"
         ]
       },
-      "RecipeMarkDto": {
-        "type": "object",
-        "properties": {
-          "recipeId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "recipeVersionId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "slug": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "mealType": {
-            "type": "string",
-            "enum": [
-              "BREAKFAST",
-              "LUNCH",
-              "DINNER",
-              "SNACK"
-            ]
-          },
-          "cuisine": {
-            "type": "string"
-          },
-          "difficulty": {
-            "type": "number"
-          },
-          "totalMinutes": {
-            "type": "number"
-          },
-          "activeMinutes": {
-            "type": "number"
-          },
-          "isVegetarian": {
-            "type": "boolean"
-          },
-          "isVegan": {
-            "type": "boolean"
-          },
-          "markedAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "recipeId",
-          "recipeVersionId",
-          "slug",
-          "title",
-          "summary",
-          "mealType",
-          "cuisine",
-          "difficulty",
-          "totalMinutes",
-          "activeMinutes",
-          "isVegetarian",
-          "isVegan",
-          "markedAt"
-        ]
-      },
-      "RecipeMarkListDto": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RecipeMarkDto"
-            }
-          },
-          "nextCursor": {
-            "type": "string",
-            "nullable": true,
-            "description": "Pass as cursor to get the next page; null on the last page"
-          }
-        },
-        "required": [
-          "items",
-          "nextCursor"
-        ]
-      },
       "ProductConfirmationDto": {
         "type": "object",
         "properties": {
@@ -6378,6 +6290,94 @@
         },
         "required": [
           "items"
+        ]
+      },
+      "RecipeMarkDto": {
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recipeVersionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "mealType": {
+            "type": "string",
+            "enum": [
+              "BREAKFAST",
+              "LUNCH",
+              "DINNER",
+              "SNACK"
+            ]
+          },
+          "cuisine": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "number"
+          },
+          "totalMinutes": {
+            "type": "number"
+          },
+          "activeMinutes": {
+            "type": "number"
+          },
+          "isVegetarian": {
+            "type": "boolean"
+          },
+          "isVegan": {
+            "type": "boolean"
+          },
+          "markedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "recipeId",
+          "recipeVersionId",
+          "slug",
+          "title",
+          "summary",
+          "mealType",
+          "cuisine",
+          "difficulty",
+          "totalMinutes",
+          "activeMinutes",
+          "isVegetarian",
+          "isVegan",
+          "markedAt"
+        ]
+      },
+      "RecipeMarkListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeMarkDto"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true,
+            "description": "Pass as cursor to get the next page; null on the last page"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
         ]
       },
       "OnboardingDto": {
