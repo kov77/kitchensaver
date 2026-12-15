@@ -107,6 +107,10 @@ const PRODUCT_CONFIRMATIONS = tenant(
   'db/product-confirmations.db.test.ts',
   'keeps the confirmations of accounts apart',
 )
+const CONFIRMABLE_FOODS: RouteAccess = {
+  access: 'stateless',
+  reason: 'lists the shared catalog, the same for every account',
+}
 const ONBOARDING = tenant(
   'db/onboarding.db.test.ts',
   'another account with the same key gets its own profile',
@@ -161,6 +165,7 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'POST /api/v1/disliked-recipes': RECIPE_MARKS,
   'DELETE /api/v1/disliked-recipes/{recipeId}': RECIPE_MARKS,
   'GET /api/v1/product-confirmations': PRODUCT_CONFIRMATIONS,
+  'GET /api/v1/product-confirmations/foods': CONFIRMABLE_FOODS,
   'POST /api/v1/product-confirmations': PRODUCT_CONFIRMATIONS,
   'DELETE /api/v1/product-confirmations/{foodKey}': PRODUCT_CONFIRMATIONS,
 }

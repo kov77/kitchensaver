@@ -14,6 +14,7 @@ import {
 import { CurrentAccount } from '../auth/current-account.decorator.js'
 import { FoodKey } from './food-key.param.js'
 import {
+  ConfirmableFoodListDto,
   ConfirmProductDto,
   type ConfirmProductRequest,
   confirmProductSchema,
@@ -29,6 +30,16 @@ import { ProductConfirmationsService } from './product-confirmations.service.js'
 @Controller('product-confirmations')
 export class ProductConfirmationsController {
   constructor(private readonly confirmations: ProductConfirmationsService) {}
+
+  @Get('foods')
+  @ApiOkResponse({
+    type: ConfirmableFoodListDto,
+    description:
+      'The foods that POST accepts and that at least one published dish uses at the revision POST would bind, most used first; the same for every account',
+  })
+  listFoods() {
+    return this.confirmations.listConfirmableFoods()
+  }
 
   @Get()
   @ApiOkResponse({ type: ProductConfirmationListDto })
