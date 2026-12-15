@@ -2,9 +2,11 @@ import { planMenus } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
+import { confirmPlanningRecipes } from '../catalog/confirmed-recipes.js'
 import { toIsoDate } from '../common/dates.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { ProductConfirmationsService } from '../product-confirmations/product-confirmations.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
 import { storedPlanConfigSchema } from './plan-config.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
@@ -31,6 +33,7 @@ export class PlanMenusService {
     private readonly people: PeopleService,
     private readonly catalog: CatalogService,
     private readonly plans: PlansService,
+    private readonly productConfirmations: ProductConfirmationsService,
   ) {}
 
   async list(
@@ -45,11 +48,17 @@ export class PlanMenusService {
     if (!plan) throw planNotFound()
     if (plan.status === 'ARCHIVED') throw planArchived()
     const { mealTypes } = storedPlanConfigSchema.parse(plan.config)
-    const planningRecipes = (
-      await Promise.all(
-        mealTypes.map((mealType) => this.catalog.findPlanningRecipes(mealType)),
-      )
-    ).flat()
+    const planningRecipes = confirmPlanningRecipes(
+      (
+        await Promise.all(
+          mealTypes.map((mealType) =>
+            this.catalog.findPlanningRecipes(mealType),
+          ),
+        )
+      ).flat(),
+      await this.productConfirmations.findAll(this.prisma, accountId),
+      new Date(),
+    )
     const { participants, names, maxMinutes } = await loadPlanParticipants(
       this.people,
       this.prisma,
@@ -85,7 +94,7 @@ export class PlanMenusService {
     planId: string,
     { revision, meals }: SelectMenuRequest,
   ) {
-    const planningRecipes = await this.catalog.findPlanningRecipesByIds(
+    const foundRecipes = await this.catalog.findPlanningRecipesByIds(
       meals.map(({ candidateId }) => candidateId),
     )
     const stored = await this.people.withAccountLock(accountId, async (tx) => {
@@ -98,6 +107,11 @@ export class PlanMenusService {
         assertSlotInPlan(plan, mealDate, mealType)
       }
 
+      const planningRecipes = confirmPlanningRecipes(
+        foundRecipes,
+        await this.productConfirmations.findAll(tx, accountId),
+        new Date(),
+      )
       const { participants, maxMinutes } = await loadPlanParticipants(
         this.people,
         tx,

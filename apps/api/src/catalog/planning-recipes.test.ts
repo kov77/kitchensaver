@@ -13,6 +13,7 @@ function ingredientWith(
 ): PlanningIngredientInput {
   return {
     localId,
+    foodRevision: 1,
     foodItem: {
       foodKey: 'rice',
       allergenKnowledge: 'KNOWN',
@@ -86,6 +87,8 @@ describe('toPlanningRecipe', () => {
         {
           id: 'ingredient-0',
           names: ['rice', 'arroz'],
+          foodKey: 'rice',
+          foodRevision: 1,
           allergenMetadata: {
             status: 'KNOWN',
             evidence: 'INHERENT',

@@ -2,8 +2,10 @@ import { buildShoppingList, sumServings } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
+import { confirmMealRecipe } from '../catalog/confirmed-recipes.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { ProductConfirmationsService } from '../product-confirmations/product-confirmations.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
 import { reviewMeal } from './plan-meal-detail.js'
 import { checkMeal, loadCheckableParticipants } from './plan-meal-review.js'
@@ -20,6 +22,7 @@ export class PlanShoppingService {
     private readonly prisma: PrismaService,
     private readonly people: PeopleService,
     private readonly catalog: CatalogService,
+    private readonly productConfirmations: ProductConfirmationsService,
   ) {}
 
   async get(accountId: string, planId: string): Promise<PlanShoppingListDto> {
@@ -43,7 +46,12 @@ export class PlanShoppingService {
       accountId,
       plan,
     )
-    const checkedAt = plan.status === 'ARCHIVED' ? null : new Date()
+    const confirmations = await this.productConfirmations.findAll(
+      this.prisma,
+      accountId,
+    )
+    const now = new Date()
+    const checkedAt = plan.status === 'ARCHIVED' ? null : now
     const participantIds = plan.participants.map(({ personId }) => personId)
 
     const cookings = plan.meals.flatMap((meal) => {
@@ -52,8 +60,11 @@ export class PlanShoppingService {
         plan.extraPortions,
       )
       if (servingsNeeded === 0) return []
-      const recipe = recipes.get(meal.recipeVersionId)
-      if (!recipe) throw new Error('A plan meal points to an unknown recipe')
+      const storedRecipe = recipes.get(meal.recipeVersionId)
+      if (!storedRecipe) {
+        throw new Error('A plan meal points to an unknown recipe')
+      }
+      const recipe = confirmMealRecipe(storedRecipe, confirmations, now)
       const review = reviewMeal({
         planStatus: plan.status,
         recipe,

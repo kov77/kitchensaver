@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
+import { confirmMealRecipe } from '../catalog/confirmed-recipes.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { ProductConfirmationsService } from '../product-confirmations/product-confirmations.service.js'
 import { RecipeMarksService } from '../recipe-marks/recipe-marks.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
 import { reviewMeal } from './plan-meal-detail.js'
@@ -17,6 +19,7 @@ export class PlanMealsService {
     private readonly people: PeopleService,
     private readonly catalog: CatalogService,
     private readonly recipeMarks: RecipeMarksService,
+    private readonly productConfirmations: ProductConfirmationsService,
   ) {}
 
   async get(accountId: string, planId: string, mealId: string) {
@@ -35,8 +38,16 @@ export class PlanMealsService {
       include: { portions: { orderBy: { personId: 'asc' } } },
     })
     if (!meal) throw planMealNotFound()
-    const recipe = await this.catalog.findMealRecipe(meal.recipeVersionId)
-    if (!recipe) throw new Error('A plan meal points to an unknown recipe')
+    const storedRecipe = await this.catalog.findMealRecipe(meal.recipeVersionId)
+    if (!storedRecipe) {
+      throw new Error('A plan meal points to an unknown recipe')
+    }
+    const confirmations = await this.productConfirmations.findAll(
+      this.prisma,
+      accountId,
+    )
+    const now = new Date()
+    const recipe = confirmMealRecipe(storedRecipe, confirmations, now)
 
     const recipeMark = await this.recipeMarks.markOf(accountId, recipe.recipeId)
     const isArchived = plan.status === 'ARCHIVED'
@@ -72,7 +83,7 @@ export class PlanMealsService {
       ),
       checks,
       review,
-      checkedAt: isArchived ? null : new Date(),
+      checkedAt: isArchived ? null : now,
     })
   }
 }
