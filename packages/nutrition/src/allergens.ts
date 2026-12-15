@@ -1,6 +1,10 @@
 import { ALLERGEN_CODES, ALLERGY_STATUSES } from './constants.js'
 import { NutritionInputError } from './errors.js'
-import { normalizeName } from './normalize-name.js'
+import {
+  labelSearchForms,
+  normalizeLabelText,
+  normalizeName,
+} from './normalize-name.js'
 import type {
   AllergenBadge,
   AllergenCode,
@@ -18,7 +22,7 @@ function isAllergenCode(value: string) {
   return ALLERGEN_CODES.some((code) => code === value)
 }
 
-function isAllergenCodeList(value: readonly string[]) {
+export function isAllergenCodeList(value: readonly string[]) {
   return Array.isArray(value) && value.every(isAllergenCode)
 }
 
@@ -85,6 +89,14 @@ function checkIngredient(
 ): CheckReason[] {
   const { id: ingredientId, allergenMetadata } = ingredient
   const names = namesOf(ingredient)
+  const labelText =
+    ingredient.labelText === undefined
+      ? null
+      : normalizeLabelText(ingredient.labelText)
+  const isListed = (phrase: string) =>
+    names.has(phrase) ||
+    (labelText !== null &&
+      labelSearchForms(phrase).some((form) => labelText.includes(form)))
   const isReadable = isReadableMetadata(allergenMetadata)
   const otherLabels = new Set(
     isReadable && allergenMetadata.status === 'KNOWN'
@@ -98,7 +110,7 @@ function checkIngredient(
 
   for (const exclusion of exclusions) {
     const normalized = normalizeName(exclusion)
-    if (normalized !== '' && names.has(normalized)) {
+    if (normalized !== '' && isListed(normalized)) {
       reasons.push({ code: 'EXCLUDED_INGREDIENT', ingredientId })
     }
   }
@@ -106,7 +118,7 @@ function checkIngredient(
   for (const { allergenCode, label } of otherAllergies) {
     const normalized = normalizeName(label)
     if (normalized === '') continue
-    if (names.has(normalized) || otherLabels.has(normalized)) {
+    if (isListed(normalized) || otherLabels.has(normalized)) {
       reasons.push({ code: 'ALLERGEN_PRESENT', ingredientId, allergenCode })
     }
   }
