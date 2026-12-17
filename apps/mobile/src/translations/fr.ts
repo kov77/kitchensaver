@@ -11,6 +11,7 @@ import onboarding from './locales/fr/onboarding.json'
 import people from './locales/fr/people.json'
 import person from './locales/fr/person.json'
 import plan from './locales/fr/plan.json'
+import products from './locales/fr/products.json'
 import profile from './locales/fr/profile.json'
 
 export const fr = {
@@ -25,6 +26,7 @@ export const fr = {
   food,
   goal,
   profile,
+  products,
   people,
   person,
   plan,

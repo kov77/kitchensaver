@@ -120,6 +120,8 @@ export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['PERSON_IN_ACTIVE_PLANS', 'common:errors-codes-PERSON_IN_ACTIVE_PLANS'],
   ['PERSON_NOT_READY', 'common:errors-codes-PERSON_NOT_READY'],
   ['PERSON_ARCHIVED', 'common:errors-codes-PERSON_ARCHIVED'],
+  ['FOOD_NOT_FOUND', 'common:errors-codes-FOOD_NOT_FOUND'],
+  ['FOOD_NOT_CONFIRMABLE', 'common:errors-codes-FOOD_NOT_CONFIRMABLE'],
   ['PLAN_REVISION_CONFLICT', 'common:errors-codes-PLAN_REVISION_CONFLICT'],
   ['PLAN_ARCHIVED', 'common:errors-codes-PLAN_ARCHIVED'],
   [
