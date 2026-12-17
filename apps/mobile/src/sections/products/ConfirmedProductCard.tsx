@@ -1,0 +1,92 @@
+import { View } from 'react-native'
+import { useTranslation } from 'react-i18next'
+
+import type { ProductConfirmation } from '@/api/types'
+import { Button } from '@/components/atoms/Button'
+import { Text } from '@/components/atoms/Text'
+import { describeAllergens } from '@/core/allergens'
+import { formatDisplayDate } from '@/utils/dates'
+
+import { styles } from './ProductCard.styles'
+import type { ConfirmationValidity } from './types'
+
+type ConfirmedProductCardProps = {
+  confirmation: ProductConfirmation
+  foodName: string | undefined
+  validity: ConfirmationValidity
+  isRemoving: boolean
+  isDisabled: boolean
+  onUpdate: (() => void) | undefined
+  onRemove: () => void
+}
+
+export function ConfirmedProductCard({
+  confirmation,
+  foodName,
+  validity,
+  isRemoving,
+  isDisabled,
+  onUpdate,
+  onRemove,
+}: ConfirmedProductCardProps) {
+  const { t } = useTranslation(['products', 'common'])
+  const { productName, allergens, mayContain, ingredientsText, expiresAt } =
+    confirmation
+  const title = foodName ?? productName
+  const date = formatDisplayDate(new Date(expiresAt))
+
+  return (
+    <View style={styles.card}>
+      <Text variant="button">{productName}</Text>
+      {foodName ? (
+        <Text variant="subtitle" color="textMuted">
+          {foodName}
+        </Text>
+      ) : null}
+      <Text
+        variant="subtitle"
+        color={validity === 'VALID' ? 'textMuted' : 'warning'}
+      >
+        {validity === 'VALID' ? t('products:valid-until', { date }) : null}
+        {validity === 'EXPIRED' ? t('products:expired', { date }) : null}
+        {validity === 'STALE' ? t('products:stale') : null}
+      </Text>
+      {allergens.length > 0 ? (
+        <Text variant="subtitle" color="warning">
+          {t('common:allergens-contains', {
+            list: describeAllergens(allergens),
+          })}
+        </Text>
+      ) : null}
+      {mayContain.length > 0 ? (
+        <Text variant="subtitle" color="warning">
+          {t('common:allergens-may-contain', {
+            list: describeAllergens(mayContain),
+          })}
+        </Text>
+      ) : null}
+      <Text variant="subtitle" color="textMuted">
+        {t('products:ingredients-printed', { text: ingredientsText })}
+      </Text>
+      <View style={styles.actions}>
+        {onUpdate ? (
+          <Button
+            title={t('products:update')}
+            accessibilityLabel={t('products:update-label', { title })}
+            variant="secondary"
+            isDisabled={isDisabled}
+            onPress={onUpdate}
+          />
+        ) : null}
+        <Button
+          title={t('products:remove')}
+          accessibilityLabel={t('products:remove-label', { title })}
+          variant="secondary"
+          isDisabled={isDisabled}
+          isLoading={isRemoving}
+          onPress={onRemove}
+        />
+      </View>
+    </View>
+  )
+}

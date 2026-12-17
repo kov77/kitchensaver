@@ -74,6 +74,11 @@ export function PeopleScreen() {
             variant="secondary"
             onPress={() => router.push('/add-person')}
           />
+          <Button
+            title={t('my-products')}
+            variant="secondary"
+            onPress={() => router.push('/my-products')}
+          />
         </>
       ) : null}
       <Button

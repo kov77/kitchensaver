@@ -118,6 +118,17 @@ describe('PeopleScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/create-plan')
   })
 
+  it('opens the products the person confirmed from the main screen', async () => {
+    respondWith(200, [READY_PERSON])
+    await renderPeople()
+
+    await userEvent
+      .setup()
+      .press(await screen.findByRole('button', { name: 'My products' }))
+
+    expect(mockPush).toHaveBeenCalledWith('/my-products')
+  })
+
   it('reads the readiness hint aloud with the card', async () => {
     respondWith(200, [NEW_PERSON])
 

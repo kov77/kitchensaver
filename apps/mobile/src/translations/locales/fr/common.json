@@ -75,5 +75,7 @@
   "tabs-plans": "Plans",
   "tabs-favorites": "Favoris",
   "errors-codes-PLAN_MEAL_NOT_FOUND": "Ce repas ne fait plus partie du plan.",
-  "errors-codes-RECIPE_NOT_FOUND": "Cette recette n’est plus disponible."
+  "errors-codes-RECIPE_NOT_FOUND": "Cette recette n’est plus disponible.",
+  "errors-codes-FOOD_NOT_FOUND": "Cet aliment n'est plus disponible.",
+  "errors-codes-FOOD_NOT_CONFIRMABLE": "Cet aliment n'a pas besoin de confirmation de produit."
 }

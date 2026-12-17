@@ -100,3 +100,14 @@ export type MealStep = PlanMealDetail['steps'][number]
 export type RecipeMarkValue = NonNullable<PlanMealDetail['recipeMark']>
 
 export type RecipeMarkCard = Schemas['RecipeMarkDto']
+
+export type ConfirmableFood = Schemas['ConfirmableFoodDto']
+
+export type ProductConfirmation = Schemas['ProductConfirmationDto']
+
+export type ConfirmProductBody =
+  paths['/api/v1/product-confirmations']['post']['requestBody']['content']['application/json']
+
+export type AllergenDeclaration = ConfirmProductBody['declarations'][number]
+
+export type DeclarationStatus = AllergenDeclaration['status']
