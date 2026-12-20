@@ -1,68 +1,59 @@
-import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
 import { ChoiceField } from '@/components/molecules/ChoiceField'
-import { FormTextField } from '@/components/molecules/FormTextField'
-import type { EstimatedGoalType, GoalEstimate, GoalPace } from '@/core/types'
+import { FormMessage } from '@/components/molecules/FormMessage'
+import { TextField } from '@/components/molecules/TextField'
+import { GOAL_TYPE_LABEL_KEYS } from '@/core/constants'
+import type { EstimatedGoalType } from '@/core/types'
 import { parseDecimal } from '@/utils/numbers'
 import { toOptions } from '@/utils/options'
 
+import { ESTIMATED_GOAL_TYPES } from './constants'
 import { styles } from './EstimateReview.styles'
-import { targetSchema, type TargetValues } from './schemas'
-import { PACE_LABEL_KEYS } from './constants'
+import { kcalFieldSchema } from './schemas'
+import type { EstimateDraft } from './types'
 import { formatSignedKcal, getAssumptionKey } from './utils'
 
 type EstimateReviewProps = {
-  estimate: GoalEstimate
-  goalType: EstimatedGoalType
+  estimate: EstimateDraft
+  isUpdating: boolean
+  errorMessage: string | null
   submitLabel: string
   isSaving: boolean
+  onGoalTypeChange: (goalType: EstimatedGoalType) => void
+  onTargetChange: (targetKcal: string) => void
   onSubmit: (dailyKcal: number) => void
-  onChangeDetails: () => void
 }
 
 export function EstimateReview({
-  estimate,
-  goalType,
+  estimate: { maintenance, goalType, suggestion, targetKcal, isOwnTarget },
+  isUpdating,
+  errorMessage,
   submitLabel,
   isSaving,
+  onGoalTypeChange,
+  onTargetChange,
   onSubmit,
-  onChangeDetails,
 }: EstimateReviewProps) {
-  const { t } = useTranslation('goal')
-  const {
-    estimatedMaintenanceKcal,
-    methodology,
-    assumptions,
-    kcalSuggestions,
-  } = estimate
-  const [pace, setPace] = useState<GoalPace | null>(null)
-  const suggestions = goalType === 'MAINTAIN' ? [] : kcalSuggestions
-  const selectedSuggestion = suggestions.find(
-    (suggestion) => suggestion.pace === pace,
-  )
-  const { control, handleSubmit, setValue } = useForm<TargetValues>({
-    resolver: zodResolver(targetSchema),
-    defaultValues: {
-      dailyKcal:
-        goalType === 'MAINTAIN' ? String(estimatedMaintenanceKcal) : '',
-    },
-  })
+  const { t } = useTranslation(['goal', 'common'])
+  const [targetError, setTargetError] = useState<string>()
+  const { estimatedMaintenanceKcal, methodology, assumptions } = maintenance
+  const hasNoSuggestion =
+    goalType !== 'MAINTAIN' && suggestion === null && !isUpdating
 
-  const submit = handleSubmit(({ dailyKcal }) => {
-    const kcal = parseDecimal(dailyKcal)
-    if (kcal !== null) onSubmit(kcal)
-  })
-
-  const choosePace = (nextPace: GoalPace) => {
-    setPace(nextPace)
-    const chosen = suggestions.find(({ pace: option }) => option === nextPace)
-    if (chosen) setValue('dailyKcal', String(chosen.suggestedKcal))
+  const submit = () => {
+    const result = kcalFieldSchema.safeParse({ dailyKcal: targetKcal })
+    const kcal = parseDecimal(targetKcal)
+    if (!result.success || kcal === null) {
+      setTargetError(result.error?.issues[0]?.message)
+      return
+    }
+    setTargetError(undefined)
+    onSubmit(kcal)
   }
 
   return (
@@ -89,52 +80,48 @@ export function EstimateReview({
           </Text>
         ))}
       </View>
-      {suggestions.length > 0 ? (
-        <>
-          <Text variant="subtitle" color="textMuted">
-            {t('editor-pace-hint')}
-          </Text>
-          <ChoiceField
-            label={t('editor-pace-label')}
-            options={toOptions(
-              suggestions.map(({ pace: option }) => option),
-              (option) => t(PACE_LABEL_KEYS[option]),
-            )}
-            value={pace}
-            onChange={choosePace}
-          />
-        </>
-      ) : null}
-      {suggestions.length === 0 && goalType !== 'MAINTAIN' ? (
+      <ChoiceField
+        label={t('editor-goal-type-label')}
+        options={toOptions(ESTIMATED_GOAL_TYPES, (option) =>
+          t(GOAL_TYPE_LABEL_KEYS[option]),
+        )}
+        value={goalType}
+        onChange={onGoalTypeChange}
+      />
+      {errorMessage ? <FormMessage message={errorMessage} /> : null}
+      {hasNoSuggestion ? (
         <Text variant="subtitle" color="textMuted">
-          {t('editor-target-hint')}
+          {t('editor-no-suggestion')}
         </Text>
       ) : null}
-      {selectedSuggestion ? (
+      {suggestion && !isOwnTarget ? (
         <Text variant="subtitle" color="textMuted">
           {t('editor-pace-calculation', {
             maintenance: estimatedMaintenanceKcal.toLocaleString('en-US'),
-            adjustment: formatSignedKcal(selectedSuggestion.adjustmentKcal),
-            result: selectedSuggestion.suggestedKcal.toLocaleString('en-US'),
+            adjustment: formatSignedKcal(suggestion.adjustmentKcal),
+            result: suggestion.suggestedKcal.toLocaleString('en-US'),
           })}
-          {selectedSuggestion.isLimited ? ` ${t('editor-pace-limited')}` : ''}
+          {suggestion.isLimited ? ` ${t('editor-pace-limited')}` : ''}
         </Text>
       ) : null}
-      <FormTextField
-        control={control}
-        name="dailyKcal"
+      {isOwnTarget ? (
+        <Text variant="subtitle" color="textMuted">
+          {t('editor-target-own')}
+        </Text>
+      ) : null}
+      <TextField
         label={t('editor-target-label')}
         keyboardType="number-pad"
+        value={targetKcal}
+        errorMessage={targetError}
+        editable={!isUpdating}
+        onChangeText={onTargetChange}
       />
       <Button
         title={submitLabel}
         isLoading={isSaving}
-        onPress={() => void submit()}
-      />
-      <Button
-        title={t('editor-change-details')}
-        variant="secondary"
-        onPress={onChangeDetails}
+        isDisabled={isUpdating}
+        onPress={submit}
       />
     </>
   )

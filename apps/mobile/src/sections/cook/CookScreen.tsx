@@ -28,14 +28,14 @@ export function CookScreen() {
   }>()
   const mealQuery = usePlanMeal({ planId, mealId })
   useRefetchOnForeground(mealQuery.refetch)
-  const leave = useLeaveScreen({
+  const { goBack, leave } = useLeaveScreen({
     pathname: '/plan/[planId]',
     params: { planId },
   })
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={leave} />
+      <BackHeader label={t('back')} onBack={goBack} />
       <QueryContent
         query={mealQuery}
         failureMessage={t('failure')}

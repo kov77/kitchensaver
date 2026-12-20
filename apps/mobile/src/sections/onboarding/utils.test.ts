@@ -1,6 +1,9 @@
 import { ALLERGY_ANSWER } from '@/components/organisms/allergy/constants'
 import type { AllergyAnswerValues } from '@/components/organisms/allergy/schemas'
+import type { GoalEditorDraft } from '@/components/organisms/goal/types'
 
+import { INITIAL_FLOW_STATE } from './constants'
+import type { FlowState } from './types'
 import { buildOnboardingBody, onboardingFlowReducer } from './utils'
 
 const PROFILE = { name: 'Alex', dateOfBirth: new Date(1990, 4, 15) }
@@ -91,33 +94,52 @@ describe('buildOnboardingBody', () => {
 
 describe('onboardingFlowReducer', () => {
   const GOAL = { mode: 'MANUAL', goalType: 'CUSTOM', dailyKcal: 2000 } as const
-  const START = { step: 'profile', profile: null } as const
+  const START = INITIAL_FLOW_STATE
+  const REVIEWED_DRAFT: GoalEditorDraft = {
+    ...START.goalDraft,
+    mode: 'ESTIMATED',
+    isReviewing: true,
+    estimate: {
+      parameters: {
+        heightCm: 170,
+        weightKg: 70,
+        activityLevel: 'ACTIVE',
+        formulaSex: 'FEMALE',
+      },
+      maintenance: {
+        estimatedMaintenanceKcal: 2300,
+        methodology: 'DRI',
+        assumptions: [],
+        kcalSuggestions: [],
+      },
+      goalType: 'LOSE',
+      suggestion: null,
+      targetKcal: '1900',
+      isOwnTarget: true,
+    },
+  }
+
+  function atGoal(goalDraft = START.goalDraft): FlowState {
+    return onboardingFlowReducer(
+      { ...START, goalDraft },
+      { type: 'profileSubmitted', profile: PROFILE },
+    )
+  }
 
   it('moves from the profile to the goal step with the profile', () => {
-    expect(
-      onboardingFlowReducer(START, {
-        type: 'profileSubmitted',
-        profile: PROFILE,
-      }),
-    ).toEqual({ step: 'goal', profile: PROFILE })
+    expect(atGoal()).toEqual({ ...START, step: 'goal', profile: PROFILE })
   })
 
   it('moves from the goal to the allergy step with the chosen goal', () => {
     expect(
-      onboardingFlowReducer(
-        { step: 'goal', profile: PROFILE },
-        { type: 'goalChosen', goal: GOAL },
-      ),
-    ).toEqual({ step: 'allergies', profile: PROFILE, goal: GOAL })
+      onboardingFlowReducer(atGoal(), { type: 'goalChosen', goal: GOAL }),
+    ).toMatchObject({ step: 'allergies', profile: PROFILE, goal: GOAL })
   })
 
   it('keeps no goal when the step was skipped', () => {
     expect(
-      onboardingFlowReducer(
-        { step: 'goal', profile: PROFILE },
-        { type: 'goalChosen', goal: null },
-      ),
-    ).toEqual({ step: 'allergies', profile: PROFILE, goal: null })
+      onboardingFlowReducer(atGoal(), { type: 'goalChosen', goal: null }),
+    ).toMatchObject({ step: 'allergies', goal: null })
   })
 
   it('ignores a goal that arrives outside the goal step', () => {
@@ -126,18 +148,72 @@ describe('onboardingFlowReducer', () => {
     ).toBe(START)
   })
 
-  it('goes back one step at a time and keeps the profile', () => {
-    const allergies = {
-      step: 'allergies',
-      profile: PROFILE,
-      goal: GOAL,
-    } as const
+  it('applies a goal draft change given as a value or as an update', () => {
+    const changed = onboardingFlowReducer(atGoal(), {
+      type: 'goalDraftChanged',
+      update: { ...START.goalDraft, manualKcal: '2100' },
+    })
+    const updated = onboardingFlowReducer(changed, {
+      type: 'goalDraftChanged',
+      update: (draft) => ({ ...draft, mode: 'MANUAL' }),
+    })
 
-    const goal = onboardingFlowReducer(allergies, { type: 'back' })
-    const profile = onboardingFlowReducer(goal, { type: 'back' })
+    expect(updated.goalDraft).toMatchObject({
+      manualKcal: '2100',
+      mode: 'MANUAL',
+    })
+  })
 
-    expect(goal).toEqual({ step: 'goal', profile: PROFILE })
-    expect(profile).toEqual({ step: 'profile', profile: PROFILE })
+  it('returns from the allergies to the last goal view with everything kept', () => {
+    const answers = allergies({
+      answer: ALLERGY_ANSWER.YES,
+      allergens: ['MILK'],
+    })
+    const allergiesStep = onboardingFlowReducer(
+      onboardingFlowReducer(atGoal(REVIEWED_DRAFT), {
+        type: 'goalChosen',
+        goal: GOAL,
+      }),
+      { type: 'allergiesChanged', allergies: answers },
+    )
+
+    const back = onboardingFlowReducer(allergiesStep, { type: 'back' })
+
+    expect(back.step).toBe('goal')
+    expect(back.goalDraft).toBe(REVIEWED_DRAFT)
+    expect(back.allergies).toEqual(answers)
+  })
+
+  it('leaves the review for the inputs before leaving the goal step', () => {
+    const fromReview = onboardingFlowReducer(atGoal(REVIEWED_DRAFT), {
+      type: 'back',
+    })
+    const fromInputs = onboardingFlowReducer(fromReview, { type: 'back' })
+
+    expect(fromReview.step).toBe('goal')
+    expect(fromReview.goalDraft.isReviewing).toBe(false)
+    expect(fromReview.goalDraft.estimate?.targetKcal).toBe('1900')
+    expect(fromInputs).toMatchObject({ step: 'profile', profile: PROFILE })
+  })
+
+  it('drops the estimate when the date of birth changes, keeping the inputs', () => {
+    const profileAgain = onboardingFlowReducer(
+      onboardingFlowReducer(atGoal(REVIEWED_DRAFT), { type: 'back' }),
+      { type: 'back' },
+    )
+
+    const sameDate = onboardingFlowReducer(profileAgain, {
+      type: 'profileSubmitted',
+      profile: { ...PROFILE, name: 'Other name' },
+    })
+    const newDate = onboardingFlowReducer(profileAgain, {
+      type: 'profileSubmitted',
+      profile: { ...PROFILE, dateOfBirth: new Date(1980, 0, 1) },
+    })
+
+    expect(sameDate.goalDraft.estimate).not.toBeNull()
+    expect(newDate.goalDraft.estimate).toBeNull()
+    expect(newDate.goalDraft.mode).toBe('ESTIMATED')
   })
 
   it('stays on the first step when going back from it', () => {

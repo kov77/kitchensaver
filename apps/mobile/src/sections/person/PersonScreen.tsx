@@ -30,13 +30,13 @@ export function PersonScreen() {
     refetch,
   } = usePerson({ personId, enabled: !isDeleted })
 
-  const leave = useLeaveScreen('/', { isBlocked: isDeleting })
+  const { goBack, leave } = useLeaveScreen('/', { isBlocked: isDeleting })
 
   if (isDeleted) return null
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} isDisabled={isDeleting} onBack={leave} />
+      <BackHeader label={t('back')} isDisabled={isDeleting} onBack={goBack} />
       {isPending && !error ? <Spinner /> : null}
       {error && !person ? (
         <>

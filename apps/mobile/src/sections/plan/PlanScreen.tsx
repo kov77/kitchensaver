@@ -25,11 +25,11 @@ export function PlanScreen() {
   const router = useRouter()
   const planQuery = usePlan(planId)
   useRefetchOnForeground(planQuery.refetch)
-  const leave = useLeaveScreen('/plans')
+  const { goBack } = useLeaveScreen('/plans')
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={leave} />
+      <BackHeader label={t('back')} onBack={goBack} />
       <QueryContent
         query={planQuery}
         failureMessage={t('detail-failure')}

@@ -2,6 +2,8 @@ import type { ParseKeys } from 'i18next'
 
 import type { AllergenCode, AnswerableAllergyStatus } from '@/core/types'
 
+import type { AllergyAnswerValues } from './schemas'
+
 export const ALLERGY_ANSWER = {
   YES: 'yes',
   NO: 'no',
@@ -9,6 +11,12 @@ export const ALLERGY_ANSWER = {
 } as const
 
 export const OTHER_ALLERGEN_CODE = 'OTHER'
+
+export const EMPTY_ALLERGY_ANSWER: AllergyAnswerValues = {
+  answer: null,
+  allergens: [],
+  otherLabel: '',
+}
 
 export const ALLERGEN_CODES: readonly AllergenCode[] = [
   'MILK',

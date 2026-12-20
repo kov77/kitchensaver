@@ -1,13 +1,15 @@
-import { useReducer } from 'react'
+import { type Dispatch, type SetStateAction, useReducer } from 'react'
 
 import { useCreateOnboarding } from '@/api/queries/useCreateOnboarding'
 import type { OnboardingBody } from '@/api/types'
 import type { AllergyAnswerValues } from '@/components/organisms/allergy/schemas'
+import type { GoalEditorDraft } from '@/components/organisms/goal/types'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { EMPTY_PROFILE } from '@/components/organisms/profile/constants'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useAttemptKey } from '@/core/useAttemptKey'
 import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
+import { useHardwareBack } from '@/utils/useHardwareBack'
 
 import { AllergyStep } from './AllergyStep'
 import { INITIAL_FLOW_STATE } from './constants'
@@ -19,6 +21,7 @@ type PersonSetupFlowProps = {
   title: string
   exitLabel: string
   onExit: () => void
+  onBackFromStart?: () => void
   onCreated?: () => void
 }
 
@@ -26,6 +29,7 @@ export function PersonSetupFlow({
   title,
   exitLabel,
   onExit,
+  onBackFromStart,
   onCreated,
 }: PersonSetupFlowProps) {
   const {
@@ -57,6 +61,25 @@ export function PersonSetupFlow({
 
   const isKcalConfirmationNeeded = isKcalWarningError(error)
 
+  const changeGoalDraft: Dispatch<SetStateAction<GoalEditorDraft>> = (update) =>
+    dispatch({ type: 'goalDraftChanged', update })
+
+  const goBack = () => {
+    if (isPending) return
+    resetAttempt()
+    dispatch({ type: 'back' })
+  }
+
+  useHardwareBack(() => {
+    if (flow.step !== 'profile') {
+      goBack()
+      return true
+    }
+    if (!onBackFromStart) return false
+    onBackFromStart()
+    return true
+  })
+
   return (
     <AppScreen>
       {flow.step === 'profile' ? (
@@ -71,17 +94,23 @@ export function PersonSetupFlow({
       {flow.step === 'goal' ? (
         <GoalStep
           dateOfBirth={flow.profile.dateOfBirth}
+          draft={flow.goalDraft}
+          onDraftChange={changeGoalDraft}
           onNext={(goal) => dispatch({ type: 'goalChosen', goal })}
-          onBack={() => dispatch({ type: 'back' })}
+          onBack={goBack}
         />
       ) : null}
       {flow.step === 'allergies' ? (
         <AllergyStep
+          initialValues={flow.allergies}
           errorMessage={
             error && !isKcalConfirmationNeeded ? getErrorMessage(error) : null
           }
           isSubmitting={isPending}
-          onBack={() => dispatch({ type: 'back' })}
+          onChange={(allergies) =>
+            dispatch({ type: 'allergiesChanged', allergies })
+          }
+          onBack={goBack}
           onSubmit={submit}
         />
       ) : null}

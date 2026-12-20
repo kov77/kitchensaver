@@ -14,6 +14,7 @@ export function AddPersonScreen() {
       title={t('add-person-title')}
       exitLabel={t('cancel')}
       onExit={leave}
+      onBackFromStart={leave}
       onCreated={leave}
     />
   )

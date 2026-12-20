@@ -4,11 +4,12 @@ import { useHardwareBack } from '@/utils/useHardwareBack'
 
 type LeaveScreenOptions = {
   isBlocked?: boolean
+  stepBack?: () => boolean
 }
 
 export function useLeaveScreen(
   fallback: Href,
-  { isBlocked = false }: LeaveScreenOptions = {},
+  { isBlocked = false, stepBack }: LeaveScreenOptions = {},
 ) {
   const router = useRouter()
 
@@ -20,10 +21,16 @@ export function useLeaveScreen(
     router.replace(fallback)
   }
 
+  const goBack = () => {
+    if (isBlocked) return
+    if (stepBack?.()) return
+    leave()
+  }
+
   useHardwareBack(() => {
-    if (!isBlocked) leave()
+    goBack()
     return true
   })
 
-  return leave
+  return { goBack, leave }
 }

@@ -1,48 +1,55 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect, useEffectEvent } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
-import { FormChoiceField } from '@/components/molecules/FormChoiceField'
 import { FormMessage } from '@/components/molecules/FormMessage'
-import { GOAL_TYPE_LABEL_KEYS } from '@/core/constants'
-import type { BodyParameters, EstimateInput } from '@/core/types'
-import { toOptions } from '@/utils/options'
+import type { BodyParameters } from '@/core/types'
 
 import { BodyParametersFields } from '../body/BodyParametersFields'
-import { toBodyParameters, toBodyParametersValues } from '../body/utils'
-import { ESTIMATED_GOAL_TYPES } from './constants'
-import { estimateInputsSchema, type EstimateInputsValues } from './schemas'
+import {
+  bodyParametersSchema,
+  type BodyParametersValues,
+} from '../body/schemas'
+import { toBodyParameters } from '../body/utils'
 
 type EstimateInputsFormProps = {
-  initialInput: EstimateInput | null
-  savedParameters: BodyParameters | null
+  values: BodyParametersValues
   errorMessage: string | null
   isEstimating: boolean
-  onSubmit: (input: EstimateInput) => void
+  onChange: (values: BodyParametersValues) => void
+  onSubmit: (parameters: BodyParameters) => void
 }
 
 export function EstimateInputsForm({
-  initialInput,
-  savedParameters,
+  values,
   errorMessage,
   isEstimating,
+  onChange,
   onSubmit,
 }: EstimateInputsFormProps) {
-  const { t } = useTranslation(['goal', 'common'])
-  const form = useForm<EstimateInputsValues>({
-    resolver: zodResolver(estimateInputsSchema),
-    defaultValues: {
-      goalType: initialInput?.goalType ?? null,
-      ...toBodyParametersValues(initialInput ?? savedParameters),
-    },
+  const { t } = useTranslation('goal')
+  const form = useForm<BodyParametersValues>({
+    resolver: zodResolver(bodyParametersSchema),
+    defaultValues: values,
   })
+  const { subscribe } = form
+  const report = useEffectEvent(onChange)
 
-  const submit = form.handleSubmit((values) => {
-    const bodyParameters = toBodyParameters(values)
-    if (bodyParameters === null || values.goalType === null) return
-    onSubmit({ goalType: values.goalType, ...bodyParameters })
+  useEffect(
+    () =>
+      subscribe({
+        formState: { values: true },
+        callback: ({ values: changed }) => report(changed),
+      }),
+    [subscribe],
+  )
+
+  const submit = form.handleSubmit((submitted) => {
+    const parameters = toBodyParameters(submitted)
+    if (parameters) onSubmit(parameters)
   })
 
   return (
@@ -50,14 +57,6 @@ export function EstimateInputsForm({
       <Text variant="body" color="textMuted">
         {t('editor-body-intro')}
       </Text>
-      <FormChoiceField
-        control={form.control}
-        name="goalType"
-        label={t('editor-goal-type-label')}
-        options={toOptions(ESTIMATED_GOAL_TYPES, (goalType) =>
-          t(GOAL_TYPE_LABEL_KEYS[goalType]),
-        )}
-      />
       <BodyParametersFields />
       {errorMessage ? <FormMessage message={errorMessage} /> : null}
       <Button

@@ -22,7 +22,7 @@ export function ConfirmProductScreen() {
   const confirmations = useProductConfirmations()
   const confirmProduct = useConfirmProduct()
 
-  const leave = useLeaveScreen('/my-products', {
+  const { goBack, leave } = useLeaveScreen('/my-products', {
     isBlocked: confirmProduct.isPending,
   })
 
@@ -31,7 +31,7 @@ export function ConfirmProductScreen() {
       <BackHeader
         label={t('back')}
         isDisabled={confirmProduct.isPending}
-        onBack={leave}
+        onBack={goBack}
       />
       <QueryContent
         query={foods}

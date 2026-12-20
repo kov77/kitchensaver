@@ -12,8 +12,8 @@
   "editor-disclaimer": "Il s’agit d’une estimation à titre indicatif. Ce n’est pas un avis médical.",
   "editor-assumptions-label": "Comment le calcul a été fait",
   "editor-target-label": "Votre objectif calorique quotidien (kcal)",
-  "editor-target-hint": "L’estimation sert à maintenir votre poids. Saisissez l’objectif que vous souhaitez.",
-  "editor-change-details": "Modifier les données",
+  "editor-no-suggestion": "Aucune suggestion pour cet objectif. Saisissez les calories quotidiennes souhaitées.",
+  "editor-target-own": "Votre propre nombre.",
   "assumptions-AGE_IN_COMPLETED_YEARS": "L’âge est compté en années révolues, à partir de la date de naissance.",
   "assumptions-MAINTENANCE_ENERGY_NOT_A_TARGET": "Il s’agit de l’énergie pour maintenir votre poids, pas d’un objectif de perte ou de prise de poids.",
   "assumptions-LARGE_INDIVIDUAL_VARIATION": "Les besoins individuels varient beaucoup, votre valeur réelle peut donc différer sensiblement.",
@@ -25,14 +25,11 @@
   "screen-save": "Enregistrer l’objectif",
   "screen-cancel": "Annuler",
   "screen-parameters-unavailable": "Les mesures enregistrées n’ont pas pu être chargées, le formulaire est donc vide.",
-  "editor-pace-hint": "Choisissez un rythme pour remplir un objectif suggéré, ou saisissez le vôtre. Les deux ne sont que des repères.",
-  "editor-pace-label": "Rythme",
-  "editor-pace-MILD": "Doux",
-  "editor-pace-MODERATE": "Modéré",
   "editor-pace-calculation": "{{maintenance}} kcal pour garder votre poids {{adjustment}} kcal = {{result}} kcal par jour.",
   "editor-pace-limited": "La suggestion s’arrête à la limite que l’appli recommande.",
   "kcal-warning-title": "En dehors de la plage habituelle",
   "kcal-warning-message": "Cette quantité est en dehors de la plage généralement recommandée. Nous vous conseillons d’en parler avec votre diététicien avant de l’utiliser. Vous pouvez quand même l’enregistrer.",
   "kcal-warning-confirm": "Enregistrer quand même",
-  "kcal-warning-cancel": "La modifier"
+  "kcal-warning-cancel": "La modifier",
+  "back": "Retour"
 }
