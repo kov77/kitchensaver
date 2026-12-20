@@ -55,6 +55,10 @@ const GOAL_PREVIEW: RouteAccess = {
   access: 'stateless',
   reason: 'computes an estimate from the request body, no stored data is read',
 }
+const ALLERGY_BATCH = tenant(
+  'db/restrictions.db.test.ts',
+  'answers 404 for a person of another account and 401 without a token',
+)
 const RESTRICTION = tenant(
   'db/restrictions.db.test.ts',
   'another account gets 404 for the profile on every route',
@@ -138,6 +142,7 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'PUT /api/v1/people/{id}/allergy-status': ALLERGY_STATUS,
   'GET /api/v1/people/{id}/allergies': RESTRICTION,
   'POST /api/v1/people/{id}/allergies': RESTRICTION,
+  'POST /api/v1/people/{id}/allergies/batch': ALLERGY_BATCH,
   'PATCH /api/v1/people/{id}/allergies/{allergyId}': RESTRICTION,
   'DELETE /api/v1/people/{id}/allergies/{allergyId}': RESTRICTION,
   'GET /api/v1/people/{id}/exclusions': RESTRICTION,
