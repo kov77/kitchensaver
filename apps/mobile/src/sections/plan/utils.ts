@@ -308,10 +308,34 @@ export function applySwaps(
   variant: MenuVariant,
   swaps: Readonly<Record<string, MenuSwap>>,
 ): MenuVariant {
-  return {
-    ...variant,
-    slots: variant.slots.map((slot) => swaps[toSlotKey(slot)]?.slot ?? slot),
-  }
+  if (Object.keys(swaps).length === 0) return variant
+  const slots = variant.slots.map(
+    (slot) => swaps[toSlotKey(slot)]?.slot ?? slot,
+  )
+  return { ...variant, slots, warnings: findRepeatedRecipes(slots) }
+}
+
+function findRepeatedRecipes(
+  slots: MenuVariant['slots'],
+): MenuVariant['warnings'] {
+  const slotsByRecipe = Object.groupBy(
+    slots.filter((slot) => slot.status === 'FILLED'),
+    ({ candidateId }) => candidateId,
+  )
+  return Object.entries(slotsByRecipe).flatMap(([recipeId, repeated = []]) =>
+    repeated.length > 1
+      ? [
+          {
+            code: 'REPEATED_RECIPE' as const,
+            recipeId,
+            slots: repeated.map(({ mealDate, mealType }) => ({
+              mealDate,
+              mealType,
+            })),
+          },
+        ]
+      : [],
+  )
 }
 
 export function toSwap(

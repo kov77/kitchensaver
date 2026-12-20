@@ -86,9 +86,6 @@ export function PlanMenuStep({
   const selectedVariant = baseVariant
     ? applySwaps(baseVariant, swaps)
     : undefined
-  const swapKey = JSON.stringify(
-    Object.entries(swaps).map(([key, { slot }]) => [key, slot.candidateId]),
-  )
   const hasBlockedMeal =
     selectedVariant !== undefined &&
     (hasStoredMealThatNoLongerFits(selectedVariant) ||
@@ -107,10 +104,9 @@ export function PlanMenuStep({
   const save = () => {
     if (!selectedVariant || !menusQuery.data) return
     savePlan.reset()
-    if (
-      storedMenu?.emphasis === selectedVariant.emphasis &&
-      storedMenu.swapKey === swapKey
-    ) {
+    const meals = buildMenuSelection(selectedVariant)
+    const selectionKey = JSON.stringify(meals)
+    if (storedMenu?.selectionKey === selectionKey) {
       savePlan.mutate(
         { planId, revision: storedMenu.revision },
         { onSuccess: onSaved },
@@ -122,7 +118,7 @@ export function PlanMenuStep({
         planId,
         body: {
           revision: storedMenu?.revision ?? menusQuery.data.revision,
-          meals: buildMenuSelection(selectedVariant),
+          meals,
         },
       },
       {
@@ -130,11 +126,7 @@ export function PlanMenuStep({
           onChoiceChange({
             ...choice,
             emphasis: selectedVariant.emphasis,
-            stored: {
-              emphasis: selectedVariant.emphasis,
-              revision: selectedRevision,
-              swapKey,
-            },
+            stored: { revision: selectedRevision, selectionKey },
           })
           savePlan.mutate(
             { planId, revision: selectedRevision },
@@ -211,7 +203,11 @@ export function PlanMenuStep({
                     role="radio"
                     isSelected={emphasis === shown.emphasis}
                     onPress={() => {
-                      if (!isBusy && !storedMenu) {
+                      if (
+                        !isBusy &&
+                        !storedMenu &&
+                        emphasis !== shown.emphasis
+                      ) {
                         onChoiceChange({ ...choice, emphasis, swaps: {} })
                       }
                     }}

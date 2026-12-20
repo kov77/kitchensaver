@@ -769,7 +769,9 @@ describe('CreatePlanScreen options', () => {
     await user.press(
       screen.getByRole('button', { name: 'Other dishes for Dinner' }),
     )
-    await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
+    const stew = await screen.findByRole('button', { name: /^Bean stew/ })
+    expect(screen.getAllByText('Contains: Milk')).toHaveLength(2)
+    await user.press(stew)
 
     expect(screen.getByText('Bean stew')).toBeTruthy()
     expect(screen.queryByText('Lemon chicken')).toBeNull()

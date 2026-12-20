@@ -635,7 +635,40 @@ describe('menu variant helpers', () => {
       expect(
         getFilledSlots(swapped).map(({ candidateId }) => candidateId),
       ).toEqual(['recipe-9', 'recipe-9', 'recipe-2'])
+      expect(swapped.warnings).toEqual([
+        {
+          code: 'REPEATED_RECIPE',
+          recipeId: 'recipe-9',
+          slots: [lunch, dinner],
+        },
+      ])
       expect(VARIANT.slots[0]).toMatchObject({ candidateId: 'recipe-1' })
+    })
+
+    it('drops a repeat warning that a swap removed', () => {
+      const repeated: MenuVariant = {
+        emphasis: 'REUSE',
+        slots: [
+          filled('2026-12-07', 'LUNCH', 'recipe-1'),
+          filled('2026-12-08', 'LUNCH', 'recipe-1'),
+        ],
+        warnings: [
+          {
+            code: 'REPEATED_RECIPE',
+            recipeId: 'recipe-1',
+            slots: [
+              { mealDate: '2026-12-07', mealType: 'LUNCH' },
+              { mealDate: '2026-12-08', mealType: 'LUNCH' },
+            ],
+          },
+        ],
+      }
+      const lunch = { mealDate: '2026-12-08', mealType: 'LUNCH' } as const
+
+      expect(
+        applySwaps(repeated, { [toSlotKey(lunch)]: toSwap(lunch, CANDIDATE) })
+          .warnings,
+      ).toEqual([])
     })
 
     it('keeps the variant as it is without swaps', () => {

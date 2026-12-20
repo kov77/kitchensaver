@@ -10,6 +10,7 @@ import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { getErrorMessage } from '@/utils/errors'
 
 import { styles } from './AlternativesSheet.styles'
+import { CandidateWarnings } from './CandidateWarnings'
 import { MEAL_LABEL_KEYS } from './constants'
 
 type AlternativesSheetProps = {
@@ -56,7 +57,7 @@ export function AlternativesSheet({
       {options && options.length > 0 ? (
         <ScrollView contentContainerStyle={styles.list}>
           {options.map((candidate) => {
-            const { candidateId, recipe } = candidate
+            const { candidateId, recipe, portions, warnings } = candidate
             const meta = t('candidate-meta', {
               cuisine: recipe.cuisine,
               minutes: recipe.totalMinutes,
@@ -65,7 +66,6 @@ export function AlternativesSheet({
               <Pressable
                 key={candidateId}
                 accessibilityRole="button"
-                accessibilityLabel={`${recipe.title}. ${meta}`}
                 onPress={() => onChoose(candidate)}
                 style={styles.option}
               >
@@ -73,6 +73,7 @@ export function AlternativesSheet({
                 <Text variant="subtitle" color="textMuted">
                   {meta}
                 </Text>
+                <CandidateWarnings portions={portions} warnings={warnings} />
               </Pressable>
             )
           })}

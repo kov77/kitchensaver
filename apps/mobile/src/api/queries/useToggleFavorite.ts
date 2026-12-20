@@ -12,7 +12,6 @@ type ToggleFavoriteVariables = {
 export function useToggleFavorite() {
   const queryClient = useQueryClient()
   return useMutation({
-    meta: { skipGlobalError: true },
     mutationFn: async ({ recipeId, isFavorite }: ToggleFavoriteVariables) =>
       assertResponseOk(
         isFavorite

@@ -47,9 +47,8 @@ export type DraftPlan = { id: string }
 type MenuEmphasis = MenuVariant['emphasis']
 
 type StoredMenu = {
-  emphasis: MenuEmphasis
   revision: number
-  swapKey: string
+  selectionKey: string
 }
 
 export type MenuSwap = {

@@ -4,14 +4,10 @@ import { useTranslation } from 'react-i18next'
 import type { MenuRecipe, MenuSlot } from '@/api/types'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
-import { AllergenLines } from '@/components/organisms/AllergenLines'
 import { useOpen } from '@/utils/useOpen'
 
-import {
-  CANDIDATE_WARNING_KEYS,
-  MEAL_LABEL_KEYS,
-  UNFILLED_REASON_LABEL_KEYS,
-} from './constants'
+import { CandidateWarnings } from './CandidateWarnings'
+import { MEAL_LABEL_KEYS, UNFILLED_REASON_LABEL_KEYS } from './constants'
 import { MealSummary } from './MealSummary'
 import { styles } from './MenuMealCard.styles'
 
@@ -61,19 +57,7 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         onPress={toggle}
         onSwap={onSwap}
       />
-      <AllergenLines badges={portions.map(({ badge }) => badge)} />
-      {warnings.map(({ code, personId }) => (
-        <Text
-          key={`${code}-${personId ?? ''}`}
-          variant="subtitle"
-          color="warning"
-        >
-          {t(CANDIDATE_WARNING_KEYS[code], {
-            name: portions.find((portion) => portion.personId === personId)
-              ?.name,
-          })}
-        </Text>
-      ))}
+      <CandidateWarnings portions={portions} warnings={warnings} />
       {isOpen ? (
         <View style={styles.details}>
           {portions.map(({ personId, name, factor, kcal }) => (
