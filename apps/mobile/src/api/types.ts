@@ -4,8 +4,6 @@ type Schemas = components['schemas']
 
 export type Me = Schemas['MeResponseDto']
 
-export type OnboardingStatus = Schemas['OnboardingStatusDto']
-
 export type RecordConsentsBody =
   paths['/api/v1/me/consents']['post']['requestBody']['content']['application/json']
 
@@ -41,10 +39,6 @@ export type MealType = CreatePlanBody['mealTypes'][number]
 export type PlanModes = NonNullable<CreatePlanBody['modes']>
 
 export type QuickMinutes = NonNullable<PlanModes['maxCookingMinutes']>
-
-export type BudgetTier = NonNullable<PlanModes['budgetTier']>
-
-export type PantryMode = NonNullable<PlanModes['pantryMode']>
 
 export type PlanSummary = Schemas['PlanSummaryDto']
 
@@ -86,8 +80,6 @@ export type SelectMenuBody =
   paths['/api/v1/plans/{id}/select-menu']['post']['requestBody']['content']['application/json']
 
 export type PlanMealDetail = Schemas['PlanMealDetailDto']
-
-export type MealReviewReason = PlanMealDetail['review']['reasons'][number]
 
 export type MealWarningCode = PlanMealDetail['review']['warnings'][number]
 

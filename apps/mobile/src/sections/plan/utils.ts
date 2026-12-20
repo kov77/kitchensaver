@@ -107,7 +107,7 @@ export function getSelectedPersonIds(participants: ParticipantDrafts) {
     .map(([personId]) => personId)
 }
 
-export function getDeviceTimezone() {
+function getDeviceTimezone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone
 }
 

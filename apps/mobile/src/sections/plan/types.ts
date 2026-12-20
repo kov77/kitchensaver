@@ -9,13 +9,13 @@ import type {
 
 export type PlanStep = (typeof PLAN_STEPS)[number]
 
-export type FlowStep = PlanStep | typeof PLAN_STEP.OPTIONS
+type FlowStep = PlanStep | typeof PLAN_STEP.OPTIONS
 
-export type PlanDays = (typeof PLAN_DAYS)[number]
+type PlanDays = (typeof PLAN_DAYS)[number]
 
 export type CookingTime = (typeof COOKING_TIMES)[number]
 
-export type ParticipantDraft = { isSelected: boolean; kcal: string }
+type ParticipantDraft = { isSelected: boolean; kcal: string }
 
 export type ParticipantDrafts = Record<string, ParticipantDraft>
 
@@ -39,9 +39,9 @@ export type PlanDraft = {
 
 export type DraftPlan = { id: string }
 
-export type MenuEmphasis = MenuVariant['emphasis']
+type MenuEmphasis = MenuVariant['emphasis']
 
-export type StoredMenu = {
+type StoredMenu = {
   emphasis: MenuEmphasis
   revision: number
 }
@@ -51,7 +51,7 @@ export type MenuChoice = {
   stored: StoredMenu | null
 }
 
-export type PlanResult = {
+type PlanResult = {
   plan: DraftPlan
   submittedDraft: PlanDraft
   choice: MenuChoice
