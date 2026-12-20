@@ -10,3 +10,4 @@ export const PRODUCT_CONFIRMATIONS_QUERY_KEY = [
   'product-confirmations',
 ] as const
 export const PLAN_WRITE_MUTATION_KEY = ['plan-write'] as const
+export const CLIENT_REQUEST_ID_HEADER = 'X-Client-Request-Id'

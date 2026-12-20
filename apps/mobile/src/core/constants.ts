@@ -26,6 +26,10 @@ export const SKIP_GLOBAL_ERROR_META_KEY = 'skipGlobalError'
 export const TOAST_DURATION_MS = 5000
 
 export const MAX_TIMER_DELAY_MS = 2_147_483_647
+
+export const MAX_TIMING_SAMPLES = 500
+
+export const TIMING_SUMMARY_EVERY = 20
 export const MAX_VISIBLE_TOASTS = 3
 
 export const NETWORK_ERROR_PATTERN = /network request failed|failed to fetch/i

@@ -1,4 +1,4 @@
-import { isNumberInRange, parseDecimal } from './numbers'
+import { isNumberInRange, parseDecimal, percentile } from './numbers'
 
 describe('parseDecimal', () => {
   it.each([
@@ -40,5 +40,30 @@ describe('isNumberInRange', () => {
     expect(isNumberInRange('2000.5', range, { mustBeInteger: true })).toBe(
       false,
     )
+  })
+})
+
+describe('percentile', () => {
+  const twenty = Array.from({ length: 20 }, (_value, index) => 20 - index)
+
+  it('takes the 19th of 20 sorted values as the 95th percentile', () => {
+    expect(percentile(twenty, 0.95)).toBe(19)
+  })
+
+  it('takes the 10th of 20 sorted values as the median', () => {
+    expect(percentile(twenty, 0.5)).toBe(10)
+  })
+
+  it('gives the only value of one sample and zero without samples', () => {
+    expect(percentile([42], 0.95)).toBe(42)
+    expect(percentile([], 0.95)).toBe(0)
+  })
+
+  it('leaves the input unsorted', () => {
+    const values = [3, 1, 2]
+
+    percentile(values, 0.5)
+
+    expect(values).toEqual([3, 1, 2])
   })
 })
