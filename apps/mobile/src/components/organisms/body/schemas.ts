@@ -7,7 +7,7 @@ import { choice, requiredText } from '@/utils/schemas'
 
 import { ACTIVITY_LEVELS, FORMULA_SEXES } from './constants'
 
-export const bodyFields = {
+const bodyFields = {
   heightCm: requiredText.refine(
     (text) => text === '' || isNumberInRange(text, GOAL_LIMITS.heightCm),
     lazyMessage('body:errors-height'),
