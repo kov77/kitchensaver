@@ -57,7 +57,7 @@ function renderPeopleStep(
   const rendered = renderWithQuery(
     <PeopleStep
       initialPeople={initialPeople}
-      exitLabel="Cancel"
+      exitLabel="Back"
       onNext={onNext}
       onExit={onExit}
     />,
@@ -255,11 +255,11 @@ describe('PeopleStep', () => {
     expect(screen.queryByRole('button', { name: 'Next' })).toBeNull()
   })
 
-  it('leaves the step with the exit button and with hardware Back', async () => {
+  it('leaves the step with the chevron and with hardware Back', async () => {
     const backSpy = jest.spyOn(BackHandler, 'addEventListener')
     const { onExit, user } = await renderStep([READY])
 
-    await user.press(await screen.findByRole('button', { name: 'Cancel' }))
+    await user.press(await screen.findByRole('button', { name: 'Back' }))
     let handled = false
     await act(async () => {
       handled =

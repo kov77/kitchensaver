@@ -3,11 +3,12 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { useShoppingList } from '@/api/queries/useShoppingList'
-import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { ShoppingItemRow } from './ShoppingItemRow'
@@ -21,10 +22,14 @@ export function ShoppingListScreen() {
   const router = useRouter()
   const listQuery = useShoppingList(planId)
   useRefetchOnForeground(listQuery.refetch)
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'))
+  const leave = useLeaveScreen({
+    pathname: '/plan/[planId]',
+    params: { planId },
+  })
 
   return (
     <AppScreen>
+      <BackHeader label={t('back')} onBack={leave} />
       <ScreenHeader
         title={t('shopping-title')}
         subtitle={t('shopping-subtitle')}
@@ -68,7 +73,6 @@ export function ShoppingListScreen() {
           )
         }}
       </QueryContent>
-      <Button title={t('back')} variant="secondary" onPress={leave} />
     </AppScreen>
   )
 }

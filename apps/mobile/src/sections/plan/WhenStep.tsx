@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormChoiceField } from '@/components/molecules/FormChoiceField'
 import { FormDateField } from '@/components/molecules/FormDateField'
 import { FormMessage } from '@/components/molecules/FormMessage'
@@ -64,6 +65,7 @@ export function WhenStep({
 
   return (
     <>
+      <BackHeader label={t('back')} isDisabled={isGenerating} onBack={goBack} />
       <StepHeader
         step={PLAN_STEP.WHEN}
         title={t('when-title')}
@@ -100,12 +102,6 @@ export function WhenStep({
         title={t('generate-options')}
         isLoading={isGenerating}
         onPress={() => void generate()}
-      />
-      <Button
-        title={t('back')}
-        variant="secondary"
-        isDisabled={isGenerating}
-        onPress={goBack}
       />
     </>
   )

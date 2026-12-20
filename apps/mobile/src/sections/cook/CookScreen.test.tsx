@@ -417,7 +417,7 @@ describe('CookScreen', () => {
     jest.mocked(apiClient.GET).mockReturnValue(new Promise(() => undefined))
     await renderWithQuery(<CookScreen />)
 
-    await user.press(screen.getByText('Done'))
+    await user.press(screen.getByRole('button', { name: 'Back' }))
 
     expect(mockBack).toHaveBeenCalledTimes(1)
   })
@@ -541,7 +541,7 @@ describe('CookScreen', () => {
     await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
   })
 
-  it('goes to the start when there is nothing to go back to', async () => {
+  it('goes to its plan when there is nothing to go back to', async () => {
     const user = userEvent.setup()
     mockCanGoBack.mockReturnValue(false)
     await renderWithQuery(<CookScreen />)
@@ -549,6 +549,9 @@ describe('CookScreen', () => {
 
     await user.press(screen.getByText('Done'))
 
-    expect(mockReplace).toHaveBeenCalledWith('/')
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/plan/[planId]',
+      params: { planId: 'plan-1' },
+    })
   })
 })

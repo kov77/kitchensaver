@@ -2,7 +2,6 @@
   "step": "Step {{current}} of {{total}}",
   "next": "Next",
   "back": "Back",
-  "cancel": "Cancel",
   "people-title": "Who is eating?",
   "people-subtitle": "Pick the people to plan for. Add extra portions for guests if needed.",
   "people-empty": "There are no active profiles yet. Add a profile in People to plan meals.",

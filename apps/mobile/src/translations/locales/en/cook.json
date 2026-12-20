@@ -40,5 +40,6 @@
   "favorite-add": "Add to favorites",
   "favorite-remove": "Remove from favorites",
   "not-for-me-add": "Not for me",
-  "not-for-me-remove": "Undo not for me"
+  "not-for-me-remove": "Undo not for me",
+  "back": "Back"
 }

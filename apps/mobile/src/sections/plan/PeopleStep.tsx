@@ -8,6 +8,7 @@ import type { PersonListItem } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormCheckbox } from '@/components/molecules/FormCheckbox'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { FormStepperField } from '@/components/molecules/FormStepperField'
@@ -135,6 +136,7 @@ export function PeopleStep({
 
   return (
     <>
+      <BackHeader label={exitLabel} onBack={onExit} />
       <StepHeader
         step={PLAN_STEP.PEOPLE}
         title={t('people-title')}
@@ -160,7 +162,6 @@ export function PeopleStep({
           onNext={onNext}
         />
       ) : null}
-      <Button title={exitLabel} variant="secondary" onPress={onExit} />
     </>
   )
 }

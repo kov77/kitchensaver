@@ -1,13 +1,15 @@
-import { useLocalSearchParams, useRouter } from 'expo-router'
+import { useLocalSearchParams } from 'expo-router'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanMeal } from '@/api/queries/usePlanMeal'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { styles } from './CookScreen.styles'
@@ -24,13 +26,16 @@ export function CookScreen() {
     planId: string
     mealId: string
   }>()
-  const router = useRouter()
   const mealQuery = usePlanMeal({ planId, mealId })
   useRefetchOnForeground(mealQuery.refetch)
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'))
+  const leave = useLeaveScreen({
+    pathname: '/plan/[planId]',
+    params: { planId },
+  })
 
   return (
     <AppScreen>
+      <BackHeader label={t('back')} onBack={leave} />
       <QueryContent
         query={mealQuery}
         failureMessage={t('failure')}
@@ -82,9 +87,6 @@ export function CookScreen() {
           </>
         )}
       </QueryContent>
-      {mealQuery.data ? null : (
-        <Button title={t('done')} variant="secondary" onPress={leave} />
-      )}
     </AppScreen>
   )
 }

@@ -78,7 +78,7 @@ export function CreatePlanScreen() {
       {step === PLAN_STEP.PEOPLE ? (
         <PeopleStep
           initialPeople={draft.people}
-          exitLabel={result ? t('back-to-menu') : t('cancel')}
+          exitLabel={result ? t('back-to-menu') : t('back')}
           onNext={(people) => dispatch({ type: 'peopleSubmitted', people })}
           onExit={() =>
             result ? dispatch({ type: 'settingsClosed' }) : leave()

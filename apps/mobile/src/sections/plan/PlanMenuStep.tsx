@@ -6,6 +6,7 @@ import { useSavePlan } from '@/api/queries/useSavePlan'
 import { useSelectMenu } from '@/api/queries/useSelectMenu'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
@@ -134,6 +135,11 @@ export function PlanMenuStep({
 
   return (
     <>
+      <BackHeader
+        label={t('change-settings')}
+        isDisabled={isBusy}
+        onBack={onChangeSettings}
+      />
       <ScreenHeader
         title={t('options-title')}
         subtitle={t('options-subtitle')}
@@ -207,12 +213,6 @@ export function PlanMenuStep({
         isDisabled={!canSave}
         isLoading={selectMenu.isPending || savePlan.isPending}
         onPress={save}
-      />
-      <Button
-        title={t('change-settings')}
-        variant="secondary"
-        isDisabled={isBusy}
-        onPress={onChangeSettings}
       />
       <Button
         title={t('close-menu')}
