@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/atoms/Button'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { ProfileForm } from '@/components/organisms/ProfileForm'
-import type { ProfileValues } from '@/components/organisms/profile/schemas'
+import type { ProfileDraft } from '@/components/organisms/profile/types'
 
 type ProfileStepProps = {
   title: string
-  initialValues: ProfileValues
+  initialValues: ProfileDraft
   exitLabel: string
   onNext: (values: { name: string; dateOfBirth: Date }) => void
   onExit: () => void

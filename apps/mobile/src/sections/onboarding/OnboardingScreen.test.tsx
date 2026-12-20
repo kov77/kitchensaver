@@ -1,10 +1,5 @@
 import { QueryClient } from '@tanstack/react-query'
-import {
-  fireEvent,
-  screen,
-  userEvent,
-  waitFor,
-} from '@testing-library/react-native'
+import { screen, userEvent, waitFor } from '@testing-library/react-native'
 import { randomUUID } from 'expo-crypto'
 
 import { getPeopleListKey } from '@/api/queryKeys'
@@ -41,14 +36,6 @@ jest.mock('@/core/auth/SessionProvider', () => ({
 
 jest.mock('expo-crypto', () => ({ randomUUID: jest.fn() }))
 
-jest.mock('@react-native-community/datetimepicker', () => {
-  const { View: MockView } = jest.requireActual('react-native')
-  return {
-    __esModule: true,
-    default: (props: object) => <MockView testID="date-picker" {...props} />,
-  }
-})
-
 const PERSON = { id: 'person-1', name: 'Alex' }
 
 let queryClient: QueryClient
@@ -72,17 +59,9 @@ async function renderOnboarding() {
 async function fillProfile(name = 'Alex') {
   const user = userEvent.setup()
   await user.type(screen.getByLabelText('Name'), name)
-  await user.press(
-    screen.getByRole('button', {
-      name: new RegExp('Date of birth'),
-    }),
-  )
-  await fireEvent(
-    screen.getByTestId('date-picker'),
-    'onChange',
-    { type: 'set' },
-    new Date(1990, 4, 15),
-  )
+  await user.type(screen.getByLabelText('Date of birth, Month'), '5')
+  await user.type(screen.getByLabelText('Date of birth, Day'), '15')
+  await user.type(screen.getByLabelText('Date of birth, Year'), '1990')
   await user.press(screen.getByRole('button', { name: 'Continue' }))
 }
 

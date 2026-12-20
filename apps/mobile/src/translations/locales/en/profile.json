@@ -2,7 +2,10 @@
   "name-label": "Name",
   "name-placeholder": "Your first name",
   "date-of-birth-label": "Date of birth",
-  "date-of-birth-placeholder": "Select date",
+  "date-part-day": "Day",
+  "date-part-month": "Month",
+  "date-part-year": "Year",
   "errors-name-too-long": "Use at most {{max}} characters.",
-  "errors-date-out-of-range": "The age must be between {{min}} and {{max}}."
+  "errors-date-out-of-range": "The age must be between {{min}} and {{max}}.",
+  "errors-date-invalid": "Enter a real date."
 }
