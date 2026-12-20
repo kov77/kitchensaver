@@ -46,7 +46,7 @@ export function PersonSetupFlow({
   const { t } = useTranslation('onboarding')
   const [flow, dispatch] = useReducer(onboardingFlowReducer, INITIAL_FLOW_STATE)
   const [hasProfileInput, setHasProfileInput] = useState(false)
-  const [isLeaving, { open: askToLeave, close: stayInFlow }] = useOpen()
+  const [isLeaving, { open: askToLeave, close: closeLeaveDialog }] = useOpen()
   const hasUnsavedInput = hasProfileInput || flow.profile !== null
 
   const requestExit = (exit: () => void) => {
@@ -138,10 +138,10 @@ export function PersonSetupFlow({
           cancelLabel={t('leave-cancel')}
           confirmVariant="danger"
           onConfirm={() => {
-            stayInFlow()
+            closeLeaveDialog()
             onExit()
           }}
-          onCancel={stayInFlow}
+          onCancel={closeLeaveDialog}
         />
       ) : null}
       {isKcalConfirmationNeeded ? (

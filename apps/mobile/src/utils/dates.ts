@@ -77,13 +77,13 @@ export function hasEmptyDatePart(parts: DateParts) {
 }
 
 export function fromDateParts({ day, month, year }: DateParts) {
-  const [dayText, monthText, yearText] = [day, month, year].map((part) =>
-    part.trim(),
-  )
+  const dayText = day.trim()
+  const monthText = month.trim()
+  const yearText = year.trim()
   if (
-    !DAY_OR_MONTH_PATTERN.test(dayText ?? '') ||
-    !DAY_OR_MONTH_PATTERN.test(monthText ?? '') ||
-    !YEAR_PATTERN.test(yearText ?? '')
+    !DAY_OR_MONTH_PATTERN.test(dayText) ||
+    !DAY_OR_MONTH_PATTERN.test(monthText) ||
+    !YEAR_PATTERN.test(yearText)
   ) {
     return null
   }

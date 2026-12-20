@@ -1,7 +1,8 @@
+import type { SetStateAction } from 'react'
+
 import type { AllergyAnswerValues } from '@/components/organisms/allergy/schemas'
 import type { GoalEditorDraft } from '@/components/organisms/goal/types'
 import type { GoalDraft } from '@/core/types'
-import type { SetStateAction } from 'react'
 
 export type Profile = { name: string; dateOfBirth: Date }
 
