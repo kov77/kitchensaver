@@ -46,6 +46,8 @@
   "options-empty-slow": "Certains repas demandent plus de temps que votre limite de cuisine. Une limite plus longue peut aider.",
   "change-settings": "Modifier les réglages",
   "back-to-menu": "Retour au menu",
+  "close-menu": "Fermer",
+  "draft-kept": "Le brouillon reste dans vos plans.",
   "previous-draft-kept": "Le brouillon précédent n’a pas pu être archivé. Il reste dans vos plans.",
   "reload-options": "Recharger les options",
   "save-plan": "Enregistrer le plan",
