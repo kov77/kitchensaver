@@ -112,3 +112,5 @@ export type RequestTiming = {
   tokenMs: number
   clientRequestId: string
 }
+
+export type PlanCandidate = Schemas['CandidateDto']
