@@ -138,7 +138,9 @@ describe('AllergyCard answering the question', () => {
     await press('button', 'Change answer')
     await press('button', 'Save')
 
-    expect(await screen.findByText('This field is required.')).toBeTruthy()
+    expect(
+      await screen.findByText("Choose Yes, No or I don't know."),
+    ).toBeTruthy()
     expect(apiClient.PUT).not.toHaveBeenCalled()
   })
 
