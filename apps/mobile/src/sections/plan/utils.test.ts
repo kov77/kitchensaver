@@ -9,8 +9,14 @@ import type {
 } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
-import { DEFAULT_MODES } from './constants'
-import type { DraftPlan, PlanDraft } from './types'
+import { NEUTRAL_MODES } from './constants'
+import type {
+  DraftPlan,
+  PeopleDraft,
+  PlanDraft,
+  PlanFlowState,
+  WhenDraft,
+} from './types'
 import {
   buildCreatePlanBody,
   buildMenuSelection,
@@ -33,100 +39,147 @@ import {
 
 const TODAY = new Date(2026, 11, 3)
 
-function draftWith(changes: Partial<PlanDraft> = {}): PlanDraft {
-  return { ...createInitialFlowState(TODAY).draft, ...changes }
+function draftWith({
+  people = {},
+  when = {},
+}: { people?: Partial<PeopleDraft>; when?: Partial<WhenDraft> } = {}) {
+  const { draft } = createInitialFlowState(TODAY)
+  return {
+    people: { ...draft.people, ...people },
+    when: { ...draft.when, ...when },
+  } satisfies PlanDraft
 }
 
 describe('createInitialFlowState', () => {
-  it('starts at the people step with one dinner for today', () => {
-    const { step, draft } = createInitialFlowState(TODAY)
+  it('starts at the people step with one dinner for today and no limit', () => {
+    const { step, draft, result } = createInitialFlowState(TODAY)
 
     expect(step).toBe('people')
-    expect(draft.when).toEqual({
-      startDate: TODAY,
-      days: '1',
-      mealTypes: ['DINNER'],
-      hasExtraPortions: false,
-      extraPortions: 1,
+    expect(draft).toEqual({
+      people: { participants: {}, hasExtraPortions: false, extraPortions: 1 },
+      when: {
+        startDate: TODAY,
+        days: '1',
+        mealTypes: ['DINNER'],
+        cookingTime: 'ANY',
+      },
     })
-    expect(draft.modes).toEqual(DEFAULT_MODES)
-    expect(draft.participants).toEqual({})
+    expect(result).toBeNull()
   })
 })
 
 describe('planFlowReducer', () => {
   const initial = createInitialFlowState(TODAY)
+  const plan: DraftPlan = { id: 'plan-1' }
+  const people: PeopleDraft = {
+    participants: { 'p-1': { isSelected: true, kcal: '' } },
+    hasExtraPortions: true,
+    extraPortions: 2,
+  }
+  const threeDays: WhenDraft = { ...initial.draft.when, days: '3' }
 
-  it('goes forward and keeps what each step submitted', () => {
-    const participants = { 'p-1': { isSelected: true, kcal: '' } }
+  function withMenu(): PlanFlowState {
     const afterPeople = planFlowReducer(initial, {
       type: 'peopleSubmitted',
-      participants,
+      people,
     })
-    const when = { ...initial.draft.when, days: '3' as const }
-    const afterWhen = planFlowReducer(afterPeople, {
-      type: 'whenSubmitted',
-      when,
+    const requested = planFlowReducer(afterPeople, {
+      type: 'generateRequested',
+      when: threeDays,
     })
+    return planFlowReducer(requested, { type: 'planCreated', plan })
+  }
 
-    expect(afterPeople.step).toBe('when')
-    expect(afterWhen.step).toBe('priorities')
-    expect(afterWhen.draft.participants).toEqual(participants)
-    expect(afterWhen.draft.when.days).toBe('3')
+  it('goes forward and keeps what each step submitted', () => {
+    const state = withMenu()
+
+    expect(state.step).toBe('options')
+    expect(state.draft).toEqual({ people, when: threeDays })
+    expect(state.result).toEqual({
+      plan,
+      submittedDraft: { people, when: threeDays },
+      choice: { emphasis: null, stored: null },
+    })
   })
 
-  it('goes back and keeps the values typed on the way', () => {
+  it('goes back from the second step and keeps the values typed there', () => {
     const when = { ...initial.draft.when, mealTypes: ['LUNCH' as const] }
-    const modes = { ...DEFAULT_MODES, variety: true }
 
-    const backFromWhen = planFlowReducer(
+    const state = planFlowReducer(
       { ...initial, step: 'when' },
       { type: 'whenBack', when },
     )
-    const backFromPriorities = planFlowReducer(
-      { ...initial, step: 'priorities' },
-      { type: 'prioritiesBack', modes },
-    )
 
-    expect(backFromWhen.step).toBe('people')
-    expect(backFromWhen.draft.when.mealTypes).toEqual(['LUNCH'])
-    expect(backFromPriorities.step).toBe('when')
-    expect(backFromPriorities.draft.modes.variety).toBe(true)
+    expect(state.step).toBe('people')
+    expect(state.draft.when.mealTypes).toEqual(['LUNCH'])
   })
 
-  it('opens the options with the created plan and keeps the draft', () => {
-    const plan: DraftPlan = {
-      id: 'plan-1',
-    }
+  it('opens the settings over the menu without dropping it', () => {
+    const menu = withMenu()
 
-    const state = planFlowReducer(
-      { ...initial, step: 'priorities' },
-      { type: 'planCreated', plan },
+    const state = planFlowReducer(menu, { type: 'settingsOpened' })
+
+    expect(state.step).toBe('people')
+    expect(state.result).toBe(menu.result)
+  })
+
+  it('closes the settings back to the same menu and the settings it was made with', () => {
+    const menu = planFlowReducer(withMenu(), {
+      type: 'menuChosen',
+      choice: { emphasis: 'VARIETY', stored: null },
+    })
+    const edited = planFlowReducer(
+      planFlowReducer(menu, { type: 'settingsOpened' }),
+      { type: 'peopleSubmitted', people: { ...people, extraPortions: 5 } },
     )
+
+    const state = planFlowReducer(edited, { type: 'settingsClosed' })
 
     expect(state.step).toBe('options')
-    expect(state.plan).toEqual(plan)
-    expect(state.draft).toBe(initial.draft)
+    expect(state.draft).toEqual({ people, when: threeDays })
+    expect(state.result?.choice).toEqual({ emphasis: 'VARIETY', stored: null })
+    expect(state.result?.plan).toBe(plan)
   })
 
-  it('closes the options back to the last step and forgets the plan', () => {
-    const plan: DraftPlan = {
-      id: 'plan-1',
-    }
+  it('keeps the menu while a new one is only requested', () => {
+    const menu = planFlowReducer(withMenu(), { type: 'settingsOpened' })
 
-    const state = planFlowReducer(
-      { ...initial, step: 'options', plan },
-      { type: 'optionsClosed' },
+    const state = planFlowReducer(menu, {
+      type: 'generateRequested',
+      when: { ...threeDays, cookingTime: '15' },
+    })
+
+    expect(state.result).toBe(menu.result)
+    expect(state.draft.when.cookingTime).toBe('15')
+  })
+
+  it('replaces the menu once the new plan is created', () => {
+    const requested = planFlowReducer(
+      planFlowReducer(withMenu(), { type: 'settingsOpened' }),
+      { type: 'generateRequested', when: { ...threeDays, cookingTime: '15' } },
     )
 
-    expect(state.step).toBe('priorities')
-    expect(state.plan).toBeNull()
+    const state = planFlowReducer(requested, {
+      type: 'planCreated',
+      plan: { id: 'plan-2' },
+    })
+
+    expect(state.result?.plan).toEqual({ id: 'plan-2' })
+    expect(state.result?.submittedDraft.when.cookingTime).toBe('15')
+    expect(state.result?.choice).toEqual({ emphasis: null, stored: null })
   })
 
-  it('steps back from the options to the priorities', () => {
-    expect(
-      planFlowReducer({ ...initial, step: 'options' }, { type: 'back' }).step,
-    ).toBe('priorities')
+  it('ignores opening or closing the settings while there is no menu', () => {
+    expect(planFlowReducer(initial, { type: 'settingsOpened' })).toBe(initial)
+    expect(planFlowReducer(initial, { type: 'settingsClosed' })).toBe(initial)
+  })
+
+  it('forgets a plan that is gone and returns to the second step', () => {
+    const state = planFlowReducer(withMenu(), { type: 'planGone' })
+
+    expect(state.step).toBe('when')
+    expect(state.result).toBeNull()
+    expect(state.draft.when).toEqual(threeDays)
   })
 })
 
@@ -173,12 +226,14 @@ describe('getSelectedPersonIds', () => {
 })
 
 describe('buildCreatePlanBody', () => {
-  it('builds a request for one dinner for the selected people', () => {
+  it('builds a request for one dinner for the selected people with neutral modes', () => {
     const body = buildCreatePlanBody(
       draftWith({
-        participants: {
-          a: { isSelected: true, kcal: '' },
-          b: { isSelected: false, kcal: '' },
+        people: {
+          participants: {
+            a: { isSelected: true, kcal: '' },
+            b: { isSelected: false, kcal: '' },
+          },
         },
       }),
     )
@@ -190,7 +245,7 @@ describe('buildCreatePlanBody', () => {
       days: 1,
       timezone: expect.any(String),
       mealTypes: ['DINNER'],
-      modes: DEFAULT_MODES,
+      modes: NEUTRAL_MODES,
       extraPortions: 0,
     })
   })
@@ -198,10 +253,12 @@ describe('buildCreatePlanBody', () => {
   it('sends an override only for a selected person with a value', () => {
     const body = buildCreatePlanBody(
       draftWith({
-        participants: {
-          a: { isSelected: true, kcal: ' 1800 ' },
-          b: { isSelected: true, kcal: '' },
-          c: { isSelected: false, kcal: '1500' },
+        people: {
+          participants: {
+            a: { isSelected: true, kcal: ' 1800 ' },
+            b: { isSelected: true, kcal: '' },
+            c: { isSelected: false, kcal: '1500' },
+          },
         },
       }),
     )
@@ -210,38 +267,31 @@ describe('buildCreatePlanBody', () => {
   })
 
   it('sends extra portions only when the toggle is on', () => {
-    const when = {
-      ...createInitialFlowState(TODAY).draft.when,
-      extraPortions: 4,
-    }
-
     expect(
       buildCreatePlanBody(
-        draftWith({ when: { ...when, hasExtraPortions: false } }),
+        draftWith({ people: { hasExtraPortions: false, extraPortions: 4 } }),
       ).extraPortions,
     ).toBe(0)
     expect(
       buildCreatePlanBody(
-        draftWith({ when: { ...when, hasExtraPortions: true } }),
+        draftWith({ people: { hasExtraPortions: true, extraPortions: 4 } }),
       ).extraPortions,
     ).toBe(4)
   })
 
-  it('turns macro fit off when nobody is selected', () => {
-    const modes = { ...DEFAULT_MODES, macroFit: true }
-
-    expect(buildCreatePlanBody(draftWith({ modes })).modes?.macroFit).toBe(
-      false,
-    )
-    expect(
-      buildCreatePlanBody(
-        draftWith({
-          modes,
-          participants: { a: { isSelected: true, kcal: '' } },
-        }),
-      ).modes?.macroFit,
-    ).toBe(true)
-  })
+  it.each([
+    ['ANY', null],
+    ['15', 15],
+    ['30', 30],
+    ['45', 45],
+  ] as const)(
+    'sends the cooking time %s as a limit of %s minutes and nothing else',
+    (cookingTime, maxCookingMinutes) => {
+      expect(
+        buildCreatePlanBody(draftWith({ when: { cookingTime } })).modes,
+      ).toEqual({ ...NEUTRAL_MODES, maxCookingMinutes })
+    },
+  )
 
   it('sends the zone of the device', () => {
     expect(buildCreatePlanBody(draftWith()).timezone).toBe(

@@ -1,18 +1,17 @@
 import type { ParseKeys } from 'i18next'
 
 import type {
-  BudgetTier,
   CandidateWarningCode,
+  CreatePlanBody,
   FoodForm,
   MealType,
   MenuVariant,
-  PantryMode,
   PlanStatus,
   QuickMinutes,
   UnfilledMenuSlot,
 } from '@/api/types'
 
-import type { FlowStep, PlanModesDraft } from './types'
+import type { CookingTime } from './types'
 
 type PlanKey = ParseKeys<'plan'>
 
@@ -25,11 +24,16 @@ export const MEAL_TYPES: readonly MealType[] = [
 
 export const PLAN_DAYS = ['1', '3', '7'] as const
 
-export const QUICK_MINUTES: readonly QuickMinutes[] = [15, 30, 45]
+export const COOKING_TIMES = ['ANY', '15', '30', '45'] as const
 
-export const BUDGET_TIERS: readonly BudgetTier[] = ['LOW', 'MEDIUM']
+export const DEFAULT_COOKING_TIME: CookingTime = 'ANY'
 
-export const PANTRY_MODES: readonly PantryMode[] = ['STRICT', 'FLEXIBLE']
+export const COOKING_TIME_MINUTES: Record<CookingTime, QuickMinutes | null> = {
+  ANY: null,
+  '15': 15,
+  '30': 30,
+  '45': 45,
+}
 
 export const MAX_EXTRA_PORTIONS = 20
 
@@ -40,22 +44,10 @@ export const START_DATE_YEARS_AHEAD = 1
 export const PLAN_STEP = {
   PEOPLE: 'people',
   WHEN: 'when',
-  PRIORITIES: 'priorities',
   OPTIONS: 'options',
 } as const
 
-export const PLAN_STEPS = [
-  PLAN_STEP.PEOPLE,
-  PLAN_STEP.WHEN,
-  PLAN_STEP.PRIORITIES,
-] as const
-
-export const PREVIOUS_STEP: Record<FlowStep, FlowStep> = {
-  [PLAN_STEP.PEOPLE]: PLAN_STEP.PEOPLE,
-  [PLAN_STEP.WHEN]: PLAN_STEP.PEOPLE,
-  [PLAN_STEP.PRIORITIES]: PLAN_STEP.WHEN,
-  [PLAN_STEP.OPTIONS]: PLAN_STEP.PRIORITIES,
-}
+export const PLAN_STEPS = [PLAN_STEP.PEOPLE, PLAN_STEP.WHEN] as const
 
 export const CANDIDATE_WARNING_KEYS = {
   PORTION_BOUNDED: 'warning-PORTION_BOUNDED',
@@ -65,7 +57,7 @@ export const CANDIDATE_WARNING_KEYS = {
 
 export const DEFAULT_MEAL_TYPES: readonly MealType[] = ['DINNER']
 
-export const DEFAULT_MODES: PlanModesDraft = {
+export const NEUTRAL_MODES: NonNullable<CreatePlanBody['modes']> = {
   maxCookingMinutes: null,
   budgetTier: null,
   pantryMode: null,
@@ -121,18 +113,9 @@ export const UNFILLED_REASON_LABEL_KEYS: Record<
   LOCKED_RECIPE_NOT_ELIGIBLE: 'menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE',
 }
 
-export const QUICK_LABEL_KEYS: Record<QuickMinutes, PlanKey> = {
-  15: 'quick-15',
-  30: 'quick-30',
-  45: 'quick-45',
-}
-
-export const BUDGET_LABEL_KEYS: Record<BudgetTier, PlanKey> = {
-  LOW: 'budget-LOW',
-  MEDIUM: 'budget-MEDIUM',
-}
-
-export const PANTRY_LABEL_KEYS: Record<PantryMode, PlanKey> = {
-  STRICT: 'pantry-STRICT',
-  FLEXIBLE: 'pantry-FLEXIBLE',
+export const COOKING_TIME_LABEL_KEYS: Record<CookingTime, PlanKey> = {
+  ANY: 'cooking-time-ANY',
+  '15': 'cooking-time-15',
+  '30': 'cooking-time-30',
+  '45': 'cooking-time-45',
 }

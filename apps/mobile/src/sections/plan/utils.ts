@@ -19,37 +19,44 @@ import {
 import { parseDecimal } from '@/utils/numbers'
 
 import {
+  COOKING_TIME_MINUTES,
+  DEFAULT_COOKING_TIME,
   DEFAULT_EXTRA_PORTIONS,
   DEFAULT_MEAL_TYPES,
-  DEFAULT_MODES,
   MEAL_TYPES,
+  NEUTRAL_MODES,
   PLAN_STEP,
-  PREVIOUS_STEP,
 } from './constants'
-import type { WhenValues } from './schemas'
+import type { PeopleValues, WhenValues } from './schemas'
 import type {
+  MenuChoice,
   ParticipantDrafts,
+  PeopleDraft,
   PlanDraft,
   PlanFlowAction,
   PlanFlowState,
   WhenDraft,
 } from './types'
 
+const NO_CHOICE: MenuChoice = { emphasis: null, stored: null }
+
 export function createInitialFlowState(today = new Date()): PlanFlowState {
   return {
     step: PLAN_STEP.PEOPLE,
     draft: {
-      participants: {},
+      people: {
+        participants: {},
+        hasExtraPortions: false,
+        extraPortions: DEFAULT_EXTRA_PORTIONS,
+      },
       when: {
         startDate: today,
         days: '1',
         mealTypes: [...DEFAULT_MEAL_TYPES],
-        hasExtraPortions: false,
-        extraPortions: DEFAULT_EXTRA_PORTIONS,
+        cookingTime: DEFAULT_COOKING_TIME,
       },
-      modes: DEFAULT_MODES,
     },
-    plan: null,
+    result: null,
   }
 }
 
@@ -57,19 +64,13 @@ export function planFlowReducer(
   state: PlanFlowState,
   action: PlanFlowAction,
 ): PlanFlowState {
-  const { step, draft } = state
+  const { draft, result } = state
   switch (action.type) {
     case 'peopleSubmitted':
       return {
         ...state,
         step: PLAN_STEP.WHEN,
-        draft: { ...draft, participants: action.participants },
-      }
-    case 'whenSubmitted':
-      return {
-        ...state,
-        step: PLAN_STEP.PRIORITIES,
-        draft: { ...draft, when: action.when },
+        draft: { ...draft, people: action.people },
       }
     case 'whenBack':
       return {
@@ -77,18 +78,26 @@ export function planFlowReducer(
         step: PLAN_STEP.PEOPLE,
         draft: { ...draft, when: action.when },
       }
-    case 'prioritiesBack':
+    case 'generateRequested':
+      return { ...state, draft: { ...draft, when: action.when } }
+    case 'planCreated':
       return {
         ...state,
-        step: PLAN_STEP.WHEN,
-        draft: { ...draft, modes: action.modes },
+        step: PLAN_STEP.OPTIONS,
+        result: { plan: action.plan, submittedDraft: draft, choice: NO_CHOICE },
       }
-    case 'planCreated':
-      return { ...state, step: PLAN_STEP.OPTIONS, plan: action.plan }
-    case 'optionsClosed':
-      return { ...state, step: PLAN_STEP.PRIORITIES, plan: null }
-    case 'back':
-      return { ...state, step: PREVIOUS_STEP[step] }
+    case 'settingsOpened':
+      return result ? { ...state, step: PLAN_STEP.PEOPLE } : state
+    case 'settingsClosed':
+      return result
+        ? { ...state, step: PLAN_STEP.OPTIONS, draft: result.submittedDraft }
+        : state
+    case 'menuChosen':
+      return result
+        ? { ...state, result: { ...result, choice: action.choice } }
+        : state
+    case 'planGone':
+      return { ...state, step: PLAN_STEP.WHEN, result: null }
   }
 }
 
@@ -103,9 +112,8 @@ export function getDeviceTimezone() {
 }
 
 export function buildCreatePlanBody({
-  participants,
-  when,
-  modes,
+  people: { participants, hasExtraPortions, extraPortions },
+  when: { startDate, days, mealTypes, cookingTime },
 }: PlanDraft): CreatePlanBody {
   const participantIds = getSelectedPersonIds(participants)
   const kcalOverrides = participantIds.flatMap((personId) => {
@@ -115,12 +123,15 @@ export function buildCreatePlanBody({
   return {
     participantIds,
     kcalOverrides,
-    periodStart: toIsoDate(when.startDate),
-    days: Number(when.days),
+    periodStart: toIsoDate(startDate),
+    days: Number(days),
     timezone: getDeviceTimezone(),
-    mealTypes: when.mealTypes,
-    modes: { ...modes, macroFit: modes.macroFit && participantIds.length > 0 },
-    extraPortions: when.hasExtraPortions ? when.extraPortions : 0,
+    mealTypes,
+    modes: {
+      ...NEUTRAL_MODES,
+      maxCookingMinutes: COOKING_TIME_MINUTES[cookingTime],
+    },
+    extraPortions: hasExtraPortions ? extraPortions : 0,
   }
 }
 
@@ -138,15 +149,31 @@ export function confirmKcalWarning(
   }
 }
 
+export function toPeopleDraft({
+  people,
+  hasExtraPortions,
+  extraPortions,
+}: PeopleValues): PeopleDraft {
+  return {
+    participants: Object.fromEntries(
+      people.map(({ personId, isSelected, kcal }) => [
+        personId,
+        { isSelected, kcal },
+      ]),
+    ),
+    hasExtraPortions,
+    extraPortions,
+  }
+}
+
 export function toWhenDraft({
   startDate,
   days,
   mealTypes,
-  hasExtraPortions,
-  extraPortions,
+  cookingTime,
 }: WhenValues): WhenDraft | null {
-  if (startDate === null || days === null) return null
-  return { startDate, days, mealTypes, hasExtraPortions, extraPortions }
+  if (startDate === null || days === null || cookingTime === null) return null
+  return { startDate, days, mealTypes, cookingTime }
 }
 
 export function listPlanDays(periodStart: string, days: number) {

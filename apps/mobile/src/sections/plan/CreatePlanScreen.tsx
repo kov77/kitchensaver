@@ -1,10 +1,7 @@
-import { useIsMutating } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import { useCallback, useEffect, useReducer } from 'react'
-import { BackHandler } from 'react-native'
+import { useCallback, useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { PLAN_WRITE_MUTATION_KEY } from '@/api/constants'
 import { useCreatePlan } from '@/api/queries/useCreatePlan'
 import { useDiscardDraftPlan } from '@/api/queries/useDiscardDraftPlan'
 import type { CreatePlanBody } from '@/api/types'
@@ -17,20 +14,18 @@ import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 import { PLAN_STEP } from './constants'
 import { PeopleStep } from './PeopleStep'
 import { PlanMenuStep } from './PlanMenuStep'
-import { PrioritiesStep } from './PrioritiesStep'
 import { WhenStep } from './WhenStep'
 import {
   buildCreatePlanBody,
   confirmKcalWarning,
   createInitialFlowState,
-  getSelectedPersonIds,
   planFlowReducer,
 } from './utils'
 
 export function CreatePlanScreen() {
   const { t } = useTranslation('plan')
   const router = useRouter()
-  const [{ step, draft, plan }, dispatch] = useReducer(
+  const [{ step, draft, result }, dispatch] = useReducer(
     planFlowReducer,
     undefined,
     () => createInitialFlowState(),
@@ -43,16 +38,18 @@ export function CreatePlanScreen() {
     reset: resetAttempt,
   } = useCreatePlan()
   const { getAttemptKey, clearAttemptKey } = useAttemptKey()
-  const discardDraft = useDiscardDraftPlan()
-  const { mutate: discard, isPending: isArchiving } = discardDraft
-  const isSavingPlan =
-    useIsMutating({ mutationKey: PLAN_WRITE_MUTATION_KEY }) > 0
-  const participantCount = getSelectedPersonIds(draft.participants).length
+  const { mutate: discard } = useDiscardDraftPlan()
+  const previousPlanId = result?.plan.id
 
   const leave = useCallback(
     () => (router.canGoBack() ? router.back() : router.replace('/')),
     [router],
   )
+
+  const discardPrevious = (planId: string) =>
+    discard(planId, {
+      onError: () => showToast({ message: t('previous-draft-kept') }),
+    })
 
   const send = (body: CreatePlanBody) => {
     createPlan(
@@ -61,101 +58,61 @@ export function CreatePlanScreen() {
         onSuccess: ({ id }) => {
           clearAttemptKey()
           dispatch({ type: 'planCreated', plan: { id } })
+          if (previousPlanId && previousPlanId !== id) {
+            discardPrevious(previousPlanId)
+          }
         },
       },
     )
   }
 
-  const openPlan = useCallback(() => {
-    if (!plan) return
+  const openPlan = (planId: string) => {
     showToast({ message: t('saved') })
-    router.replace({
-      pathname: '/plan/[planId]',
-      params: { planId: plan.id },
-    })
-  }, [plan, t, router])
-
-  const closeOptions = useCallback(() => {
-    if (!plan) return
-    discard(plan.id, {
-      onSuccess: ({ status, isDiscarded }) => {
-        if (status === 'SAVED' || status === 'ACTIVE') {
-          openPlan()
-          return
-        }
-        if (isDiscarded || status === 'ARCHIVED') {
-          resetAttempt()
-          dispatch({ type: 'optionsClosed' })
-        }
-      },
-    })
-  }, [plan, discard, resetAttempt, openPlan])
+    router.replace({ pathname: '/plan/[planId]', params: { planId } })
+  }
 
   const warnedPersonId = isKcalWarningError(error) ? error.personId : undefined
-
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        if (isPending || isArchiving || isSavingPlan) return true
-        if (step === PLAN_STEP.OPTIONS) {
-          closeOptions()
-          return true
-        }
-        if (step === PLAN_STEP.PEOPLE) return false
-        resetAttempt()
-        dispatch({ type: 'back' })
-        return true
-      },
-    )
-    return () => subscription.remove()
-  }, [step, isPending, isArchiving, isSavingPlan, resetAttempt, closeOptions])
 
   return (
     <AppScreen>
       {step === PLAN_STEP.PEOPLE ? (
         <PeopleStep
-          initialParticipants={draft.participants}
-          onNext={(participants) =>
-            dispatch({ type: 'peopleSubmitted', participants })
+          initialPeople={draft.people}
+          exitLabel={result ? t('back-to-menu') : t('cancel')}
+          onNext={(people) => dispatch({ type: 'peopleSubmitted', people })}
+          onExit={() =>
+            result ? dispatch({ type: 'settingsClosed' }) : leave()
           }
-          onExit={leave}
         />
       ) : null}
       {step === PLAN_STEP.WHEN ? (
         <WhenStep
-          participantCount={participantCount}
           initialWhen={draft.when}
-          onNext={(when) => dispatch({ type: 'whenSubmitted', when })}
-          onBack={(when) => dispatch({ type: 'whenBack', when })}
-        />
-      ) : null}
-      {step === PLAN_STEP.PRIORITIES ? (
-        <PrioritiesStep
-          participantCount={participantCount}
-          initialModes={draft.modes}
           isGenerating={isPending}
           errorMessage={
             error && warnedPersonId === undefined
               ? getErrorMessage(error)
               : null
           }
-          onGenerate={(modes) => send(buildCreatePlanBody({ ...draft, modes }))}
-          onBack={(modes) => {
-            if (isPending) return
+          onGenerate={(when) => {
+            dispatch({ type: 'generateRequested', when })
+            send(buildCreatePlanBody({ ...draft, when }))
+          }}
+          onBack={(when) => {
             resetAttempt()
-            dispatch({ type: 'prioritiesBack', modes })
+            dispatch({ type: 'whenBack', when })
           }}
         />
       ) : null}
-      {step === PLAN_STEP.OPTIONS && plan ? (
+      {step === PLAN_STEP.OPTIONS && result ? (
         <PlanMenuStep
-          plan={plan}
-          isLeaving={isArchiving}
-          leaveError={discardDraft.error}
-          onSaved={openPlan}
-          onActionStart={discardDraft.reset}
-          onChangeSettings={closeOptions}
+          key={result.plan.id}
+          plan={result.plan}
+          choice={result.choice}
+          onChoiceChange={(choice) => dispatch({ type: 'menuChosen', choice })}
+          onSaved={() => openPlan(result.plan.id)}
+          onChangeSettings={() => dispatch({ type: 'settingsOpened' })}
+          onPlanGone={() => dispatch({ type: 'planGone' })}
         />
       ) : null}
       {warnedPersonId !== undefined && attempt ? (

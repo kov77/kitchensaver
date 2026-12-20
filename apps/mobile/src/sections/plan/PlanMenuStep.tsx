@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanMenus } from '@/api/queries/usePlanMenus'
@@ -10,11 +9,12 @@ import { Text } from '@/components/atoms/Text'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
-import type { MenuRecipe, MenuVariant } from '@/api/types'
+import type { MenuRecipe } from '@/api/types'
 import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
+import { useHardwareBack } from '@/utils/useHardwareBack'
 
 import { MenuVariantCard } from './MenuVariantCard'
-import type { DraftPlan } from './types'
+import type { DraftPlan, MenuChoice } from './types'
 import {
   buildMenuSelection,
   countExcluded,
@@ -23,46 +23,33 @@ import {
   hasUnknownRecipe,
 } from './utils'
 
-type StoredMenu = {
-  emphasis: MenuVariant['emphasis']
-  revision: number
-}
-
 type PlanMenuStepProps = {
   plan: DraftPlan
-  isLeaving: boolean
-  leaveError: unknown
+  choice: MenuChoice
+  onChoiceChange: (choice: MenuChoice) => void
   onSaved: () => void
-  onActionStart: () => void
   onChangeSettings: () => void
+  onPlanGone: () => void
 }
 
 export function PlanMenuStep({
-  plan,
-  isLeaving,
-  leaveError,
+  plan: { id: planId },
+  choice,
+  onChoiceChange,
   onSaved,
-  onActionStart,
   onChangeSettings,
+  onPlanGone,
 }: PlanMenuStepProps) {
   const { t } = useTranslation('plan')
-  const { id: planId } = plan
-  const [selectedEmphasis, setSelectedEmphasis] = useState<
-    MenuVariant['emphasis'] | null
-  >(null)
-  const [storedMenu, setStoredMenu] = useState<StoredMenu | null>(null)
+  const { emphasis: selectedEmphasis, stored: storedMenu } = choice
   const menusQuery = usePlanMenus(planId)
   const selectMenu = useSelectMenu()
   const savePlan = useSavePlan()
   const reloadPlan = useReloadPlan()
 
   const isBusy =
-    selectMenu.isPending ||
-    savePlan.isPending ||
-    reloadPlan.isPending ||
-    isLeaving
-  const actionError =
-    selectMenu.error ?? savePlan.error ?? reloadPlan.error ?? leaveError
+    selectMenu.isPending || savePlan.isPending || reloadPlan.isPending
+  const actionError = selectMenu.error ?? savePlan.error ?? reloadPlan.error
   const canReload = isRevisionConflictError(actionError)
   const recipesById = new Map<string, MenuRecipe>(
     (menusQuery.data?.recipes ?? []).map((recipe) => [
@@ -83,9 +70,13 @@ export function PlanMenuStep({
     !hasBlockedMeal &&
     !canReload
 
+  useHardwareBack(() => {
+    if (!isBusy) onChangeSettings()
+    return true
+  })
+
   const save = () => {
     if (!selectedVariant || !menusQuery.data) return
-    onActionStart()
     savePlan.reset()
     if (storedMenu?.emphasis === selectedVariant.emphasis) {
       savePlan.mutate(
@@ -104,9 +95,12 @@ export function PlanMenuStep({
       },
       {
         onSuccess: ({ revision: selectedRevision }) => {
-          setStoredMenu({
+          onChoiceChange({
             emphasis: selectedVariant.emphasis,
-            revision: selectedRevision,
+            stored: {
+              emphasis: selectedVariant.emphasis,
+              revision: selectedRevision,
+            },
           })
           savePlan.mutate(
             { planId, revision: selectedRevision },
@@ -118,7 +112,6 @@ export function PlanMenuStep({
   }
 
   const reload = () => {
-    onActionStart()
     reloadPlan.mutate(planId, {
       onSuccess: ({ status }) => {
         if (status === 'SAVED' || status === 'ACTIVE') {
@@ -126,11 +119,10 @@ export function PlanMenuStep({
           return
         }
         if (status === 'ARCHIVED') {
-          onChangeSettings()
+          onPlanGone()
           return
         }
-        setSelectedEmphasis(null)
-        setStoredMenu(null)
+        onChoiceChange({ emphasis: null, stored: null })
         selectMenu.reset()
         savePlan.reset()
         void menusQuery.refetch()
@@ -175,7 +167,10 @@ export function PlanMenuStep({
                   isSelected={selectedEmphasis === variant.emphasis}
                   onPress={() => {
                     if (!isBusy && !storedMenu) {
-                      setSelectedEmphasis(variant.emphasis)
+                      onChoiceChange({
+                        emphasis: variant.emphasis,
+                        stored: null,
+                      })
                     }
                   }}
                 />
@@ -214,8 +209,7 @@ export function PlanMenuStep({
       <Button
         title={t('change-settings')}
         variant="secondary"
-        isDisabled={isBusy && !isLeaving}
-        isLoading={isLeaving}
+        isDisabled={isBusy}
         onPress={onChangeSettings}
       />
     </>
