@@ -1034,6 +1034,31 @@ describe('CreatePlanScreen options', () => {
     expect(postedPaths()).toEqual(['/api/v1/plans'])
   })
 
+  it('leaves the screen from the menu with Close and keeps the draft', async () => {
+    const user = await reachOptions()
+
+    await user.press(screen.getByRole('button', { name: 'Close' }))
+
+    expect(mockBack).toHaveBeenCalledTimes(1)
+    expect(showToast).toHaveBeenCalledWith({
+      message: 'The draft stays in your plans.',
+    })
+    expect(postedPaths()).toEqual(['/api/v1/plans'])
+    expect(getPlan).not.toHaveBeenCalled()
+  })
+
+  it('leaves the screen from a menu with no meal at all', async () => {
+    const user = await renderScreen()
+    getMenus.mockResolvedValue(menusResult([]))
+    await goToLastStep(user)
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
+    await screen.findByText('No menu fits everyone for this plan.')
+
+    await user.press(screen.getByRole('button', { name: 'Close' }))
+
+    expect(mockBack).toHaveBeenCalledTimes(1)
+  })
+
   it('goes from the menu to the settings and back with hardware Back, writing nothing', async () => {
     const user = await reachOptions()
     await user.press(

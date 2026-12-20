@@ -46,6 +46,8 @@
   "options-empty-slow": "Some meals take longer than your cooking time limit. A longer limit may help.",
   "change-settings": "Change settings",
   "back-to-menu": "Back to the menu",
+  "close-menu": "Close",
+  "draft-kept": "The draft stays in your plans.",
   "previous-draft-kept": "The previous draft could not be archived. It stays in your plans.",
   "reload-options": "Reload options",
   "save-plan": "Save plan",

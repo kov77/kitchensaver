@@ -113,6 +113,10 @@ export function CreatePlanScreen() {
           onSaved={() => openPlan(result.plan.id)}
           onChangeSettings={() => dispatch({ type: 'settingsOpened' })}
           onPlanGone={() => dispatch({ type: 'planGone' })}
+          onClose={() => {
+            showToast({ message: t('draft-kept') })
+            leave()
+          }}
         />
       ) : null}
       {warnedPersonId !== undefined && attempt ? (

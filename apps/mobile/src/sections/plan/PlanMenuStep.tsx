@@ -30,6 +30,7 @@ type PlanMenuStepProps = {
   onSaved: () => void
   onChangeSettings: () => void
   onPlanGone: () => void
+  onClose: () => void
 }
 
 export function PlanMenuStep({
@@ -39,6 +40,7 @@ export function PlanMenuStep({
   onSaved,
   onChangeSettings,
   onPlanGone,
+  onClose,
 }: PlanMenuStepProps) {
   const { t } = useTranslation('plan')
   const { emphasis: selectedEmphasis, stored: storedMenu } = choice
@@ -211,6 +213,12 @@ export function PlanMenuStep({
         variant="secondary"
         isDisabled={isBusy}
         onPress={onChangeSettings}
+      />
+      <Button
+        title={t('close-menu')}
+        variant="secondary"
+        isDisabled={isBusy}
+        onPress={onClose}
       />
     </>
   )

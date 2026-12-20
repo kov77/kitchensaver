@@ -46,6 +46,8 @@
   "options-empty-slow": "Algunas comidas tardan más que tu límite de cocina. Un límite mayor puede ayudar.",
   "change-settings": "Cambiar ajustes",
   "back-to-menu": "Volver al menú",
+  "close-menu": "Cerrar",
+  "draft-kept": "El borrador sigue en tus planes.",
   "previous-draft-kept": "No se pudo archivar el borrador anterior. Sigue en tus planes.",
   "reload-options": "Recargar opciones",
   "save-plan": "Guardar plan",
