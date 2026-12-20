@@ -9,8 +9,6 @@ export function usePersonRemovalPreview(personId: string, enabled: boolean) {
     queryKey: getPersonRemovalKey(personId),
     meta: { skipGlobalError: true },
     enabled,
-    gcTime: 0,
-    staleTime: 0,
     queryFn: async () =>
       unwrapResponse(
         await apiClient.GET('/api/v1/people/{id}/removal-preview', {

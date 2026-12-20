@@ -121,4 +121,34 @@ describe('PersonRow', () => {
     ).toBeTruthy()
     expect(screen.queryByText('Delete “Anna”?')).toBeNull()
   })
+
+  it('asks for the preview again when the trash is pressed after a failure', async () => {
+    jest
+      .mocked(apiClient.GET)
+      .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
+      .mockResolvedValue(apiResult(200, PREVIEW))
+    const user = await renderRow()
+    await user.press(screen.getByRole('button', { name: 'Delete Anna' }))
+    await screen.findByText('The server had a problem. Please try again.')
+
+    await user.press(screen.getByRole('button', { name: 'Delete Anna' }))
+
+    expect(await screen.findByText('Delete “Anna”?')).toBeTruthy()
+    expect(apiClient.GET).toHaveBeenCalledTimes(2)
+    expect(
+      screen.queryByText('The server had a problem. Please try again.'),
+    ).toBeNull()
+  })
+
+  it('asks for a fresh preview each time the dialog opens', async () => {
+    const user = await renderRow()
+    await user.press(screen.getByRole('button', { name: 'Delete Anna' }))
+    await screen.findByText('Delete “Anna”?')
+    await user.press(screen.getByRole('button', { name: 'Cancel' }))
+
+    await user.press(screen.getByRole('button', { name: 'Delete Anna' }))
+
+    expect(await screen.findByText('Delete “Anna”?')).toBeTruthy()
+    expect(apiClient.GET).toHaveBeenCalledTimes(2)
+  })
 })

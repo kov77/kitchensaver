@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Modal, View } from 'react-native'
+import { Modal, ScrollView, View } from 'react-native'
 
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
@@ -35,7 +35,14 @@ export function ConfirmDialog({
             {title}
           </Text>
           <Text variant="body">{message}</Text>
-          {children}
+          {children ? (
+            <ScrollView
+              style={styles.content}
+              contentContainerStyle={styles.contentLines}
+            >
+              {children}
+            </ScrollView>
+          ) : null}
           <Button
             title={confirmLabel}
             variant={confirmVariant}
