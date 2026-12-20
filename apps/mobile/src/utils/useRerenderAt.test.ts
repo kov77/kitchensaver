@@ -1,5 +1,7 @@
 import { act, renderHook } from '@testing-library/react-native'
 
+import { MAX_TIMER_DELAY_MS } from '@/core/constants'
+
 import { useRerenderAt } from './useRerenderAt'
 
 beforeEach(() => {
@@ -40,5 +42,21 @@ describe('useRerenderAt', () => {
     await act(() => jest.advanceTimersByTime(365 * 24 * 60 * 60 * 1000))
 
     expect(getRenders()).toBe(rendersBefore)
+  })
+
+  it('keeps waiting past the longest timer the platform allows', async () => {
+    const remainder = 60_000
+    const { hook, getRenders } = renderCounting(
+      Date.now() + MAX_TIMER_DELAY_MS + remainder,
+    )
+    await hook
+    const rendersBefore = getRenders()
+
+    await act(() => jest.advanceTimersByTime(MAX_TIMER_DELAY_MS))
+    const rendersAfterFirstTimer = getRenders()
+    await act(() => jest.advanceTimersByTime(remainder))
+
+    expect(rendersAfterFirstTimer).toBe(rendersBefore + 1)
+    expect(getRenders()).toBeGreaterThan(rendersAfterFirstTimer)
   })
 })
