@@ -8,9 +8,7 @@ export function usePlanMenus(planId: string) {
   return useQuery({
     queryKey: getPlanMenusKey(planId),
     meta: { skipGlobalError: true },
-    gcTime: 0,
-    staleTime: 0,
-    refetchOnMount: 'always',
+    staleTime: Infinity,
     refetchOnReconnect: false,
     queryFn: async () =>
       unwrapResponse(

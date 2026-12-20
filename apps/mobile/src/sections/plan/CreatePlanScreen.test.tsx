@@ -180,8 +180,18 @@ async function renderScreen(people: PersonListItem[] = [MAX]) {
 async function goToLastStep(user: ReturnType<typeof userEvent.setup>) {
   await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
   await user.press(screen.getByRole('button', { name: 'Next' }))
-  await user.press(await screen.findByRole('button', { name: 'Next' }))
-  await screen.findByText('Step 3 of 3')
+  await screen.findByText('Step 2 of 2')
+}
+
+let backSpy: jest.SpyInstance
+
+async function pressHardwareBack() {
+  const handler = backSpy.mock.calls.at(-1)?.[1]
+  let handled = false
+  await act(async () => {
+    handled = handler?.({ type: 'hardwareBackPress', timeStamp: 0 }) ?? false
+  })
+  return handled
 }
 
 beforeEach(() => {
@@ -192,6 +202,11 @@ beforeEach(() => {
     .mockImplementation(() => `key-${++keyCounter}-0000000000000000`)
   mockCanGoBack.mockReturnValue(true)
   jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, CREATED_PLAN))
+  backSpy = jest.spyOn(BackHandler, 'addEventListener')
+})
+
+afterEach(() => {
+  backSpy.mockRestore()
 })
 
 function createKeys() {
@@ -207,7 +222,7 @@ function createKeys() {
 }
 
 describe('CreatePlanScreen', () => {
-  it('creates the draft from the three steps and shows the options', async () => {
+  it('creates the draft from the two steps and shows the options', async () => {
     const user = await renderScreen()
     await goToLastStep(user)
 
@@ -260,14 +275,27 @@ describe('CreatePlanScreen', () => {
     ).toMatchObject({ checked: true })
   })
 
-  it('plans only extra portions when nobody is selected', async () => {
+  it('does not plan extra portions without a person', async () => {
     const user = await renderScreen([])
     await user.press(await screen.findByRole('button', { name: 'Next' }))
+
+    expect(
+      await screen.findByText(
+        'Pick at least one person. Extra portions are added on top of a person.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Step 1 of 2')).toBeTruthy()
+    expect(apiClient.POST).not.toHaveBeenCalled()
+  })
+
+  it('sends extra portions together with the person and the cooking time', async () => {
+    const user = await renderScreen()
+    await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
     await user.press(
-      await screen.findByRole('checkbox', { name: 'Cook extra portions' }),
+      screen.getByRole('checkbox', { name: 'Add extra portions for guests' }),
     )
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await screen.findByText('Step 3 of 3')
+    await user.press(await screen.findByRole('radio', { name: 'Up to 15 min' }))
 
     await user.press(screen.getByRole('button', { name: 'Generate options' }))
 
@@ -276,8 +304,9 @@ describe('CreatePlanScreen', () => {
       '/api/v1/plans',
       expect.objectContaining({
         body: expect.objectContaining({
-          participantIds: [],
+          participantIds: ['person-1'],
           extraPortions: 1,
+          modes: expect.objectContaining({ maxCookingMinutes: 15 }),
         }),
       }),
     )
@@ -292,7 +321,6 @@ describe('CreatePlanScreen', () => {
     await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
     await user.type(screen.getByLabelText(KCAL_LABEL), '3500')
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await user.press(await screen.findByRole('button', { name: 'Next' }))
     await user.press(
       await screen.findByRole('button', { name: 'Generate options' }),
     )
@@ -321,7 +349,6 @@ describe('CreatePlanScreen', () => {
     await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
     await user.type(screen.getByLabelText(KCAL_LABEL), '3500')
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await user.press(await screen.findByRole('button', { name: 'Next' }))
     await user.press(
       await screen.findByRole('button', { name: 'Generate options' }),
     )
@@ -381,7 +408,6 @@ describe('CreatePlanScreen', () => {
     await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
     await user.type(screen.getByLabelText(KCAL_LABEL), '3500')
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await user.press(await screen.findByRole('button', { name: 'Next' }))
     await user.press(
       await screen.findByRole('button', { name: 'Generate options' }),
     )
@@ -424,7 +450,6 @@ describe('CreatePlanScreen', () => {
     await user.type(maxField as never, '3500')
     await user.type(olgaField as never, '3600')
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await user.press(await screen.findByRole('button', { name: 'Next' }))
     await user.press(
       await screen.findByRole('button', { name: 'Generate options' }),
     )
@@ -458,46 +483,56 @@ describe('CreatePlanScreen', () => {
 })
 
 describe('CreatePlanScreen going back', () => {
-  async function pressHardwareBack() {
-    const handlers = jest
-      .mocked(BackHandler.addEventListener)
-      .mock.calls.map(([, handler]) => handler)
-    const handler = handlers.at(-1)
-    let handled = false
-    await act(async () => {
-      handled = handler?.({ type: 'hardwareBackPress', timeStamp: 0 }) ?? false
-    })
-    return handled
-  }
-
-  let backSpy: jest.SpyInstance
-
-  beforeEach(() => {
-    backSpy = jest.spyOn(BackHandler, 'addEventListener')
-  })
-
-  afterEach(() => {
-    backSpy.mockRestore()
-  })
-
-  it('leaves the flow on the first step', async () => {
+  it('leaves the flow from the first step', async () => {
     await renderScreen()
-    await screen.findByText('Step 1 of 3')
+    await screen.findByText('Step 1 of 2')
 
-    expect(await pressHardwareBack()).toBe(false)
+    expect(await pressHardwareBack()).toBe(true)
+
+    expect(mockBack).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens the plans when there is nowhere to go back to', async () => {
+    mockCanGoBack.mockReturnValue(false)
+    await renderScreen()
+    await screen.findByText('Step 1 of 2')
+
+    await pressHardwareBack()
+
+    expect(mockReplace).toHaveBeenCalledWith('/')
   })
 
   it('goes one step back instead of leaving the flow', async () => {
     const user = await renderScreen()
     await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await screen.findByText('Step 2 of 3')
+    await screen.findByText('Step 2 of 2')
 
     expect(await pressHardwareBack()).toBe(true)
 
-    expect(await screen.findByText('Step 1 of 3')).toBeTruthy()
+    expect(await screen.findByText('Step 1 of 2')).toBeTruthy()
     expect(
       screen.getByRole('checkbox', { name: /^Max, 34/ }).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(mockBack).not.toHaveBeenCalled()
+  })
+
+  it('keeps the days and the cooking time when hardware Back returns to the people', async () => {
+    const user = await renderScreen()
+    await goToLastStep(user)
+    await user.press(screen.getByRole('radio', { name: '3 days' }))
+    await user.press(screen.getByRole('radio', { name: 'Up to 30 min' }))
+
+    await pressHardwareBack()
+    await user.press(await screen.findByRole('button', { name: 'Next' }))
+
+    expect(
+      (await screen.findByRole('radio', { name: '3 days' })).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(
+      screen.getByRole('radio', { name: 'Up to 30 min' }).props
         .accessibilityState,
     ).toMatchObject({ checked: true })
   })
@@ -511,7 +546,7 @@ describe('CreatePlanScreen going back', () => {
     expect(await pressHardwareBack()).toBe(true)
     await user.press(screen.getByRole('button', { name: 'Back' }))
 
-    expect(screen.getByText('Step 3 of 3')).toBeTruthy()
+    expect(screen.getByText('Step 2 of 2')).toBeTruthy()
     expect(apiClient.POST).toHaveBeenCalledTimes(1)
   })
 })
@@ -605,7 +640,7 @@ describe('CreatePlanScreen options', () => {
       },
     ])
 
-    expect(await screen.findByText('Fewer dishes to cook')).toBeTruthy()
+    expect(await screen.findByText('More shared ingredients')).toBeTruthy()
     expect(screen.getByText('2 of 2 meals')).toBeTruthy()
     expect(screen.getAllByText('Lemon chicken')).toHaveLength(2)
     expect(screen.getAllByRole('header')).toHaveLength(3)
@@ -868,20 +903,6 @@ describe('CreatePlanScreen options', () => {
     })
   })
 
-  it('opens the plan instead of archiving it when it was already saved', async () => {
-    const archive = jest.fn()
-    routePost({ [ARCHIVE_PATH]: archive })
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 4, status: 'SAVED' }),
-    )
-    const user = await reachOptions()
-
-    await user.press(screen.getByRole('button', { name: 'Change settings' }))
-
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
-    expect(archive).not.toHaveBeenCalled()
-  })
-
   it('opens the plan after a conflict when the reloaded plan is already saved', async () => {
     routePost({
       [SELECT_PATH]: jest
@@ -990,7 +1011,95 @@ describe('CreatePlanScreen options', () => {
     expect(postedPaths()).toEqual(['/api/v1/plans'])
   })
 
-  it('archives the draft when the settings are changed and creates a new one next time', async () => {
+  async function openSettings(user: ReturnType<typeof userEvent.setup>) {
+    await user.press(screen.getByRole('button', { name: 'Change settings' }))
+    await screen.findByText('Step 1 of 2')
+  }
+
+  it('opens the settings and returns to the same menu without any request', async () => {
+    const user = await reachOptions()
+    await user.press(
+      await screen.findByRole('radio', { name: /^More variety/ }),
+    )
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Back to the menu' }))
+
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
+    expect(
+      screen.getByRole('radio', { name: /^More variety/ }).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(getMenus).toHaveBeenCalledTimes(1)
+    expect(getPlan).not.toHaveBeenCalled()
+    expect(postedPaths()).toEqual(['/api/v1/plans'])
+  })
+
+  it('goes from the menu to the settings and back with hardware Back, writing nothing', async () => {
+    const user = await reachOptions()
+    await user.press(
+      await screen.findByRole('radio', { name: /^More variety/ }),
+    )
+
+    expect(await pressHardwareBack()).toBe(true)
+    expect(await screen.findByText('Step 1 of 2')).toBeTruthy()
+    expect(await pressHardwareBack()).toBe(true)
+
+    expect(await screen.findByText('Choose a menu')).toBeTruthy()
+    expect(
+      screen.getByRole('radio', { name: /^More variety/ }).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(getMenus).toHaveBeenCalledTimes(1)
+    expect(postedPaths()).toEqual(['/api/v1/plans'])
+    expect(mockBack).not.toHaveBeenCalled()
+  })
+
+  it('shows the settings the menu was made with and drops edits that were not applied', async () => {
+    const user = await reachOptions()
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+    await user.press(await screen.findByRole('radio', { name: '7 days' }))
+    await user.press(screen.getByRole('button', { name: 'Back' }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Back to the menu' }),
+    )
+
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+
+    expect(
+      (await screen.findByRole('radio', { name: '1 day' })).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+  })
+
+  it('keeps the previous menu when the new options cannot be generated', async () => {
+    const create = jest
+      .fn()
+      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
+      .mockResolvedValueOnce(apiError(500, 'INTERNAL'))
+    routePost({ '/api/v1/plans': create })
+    const user = await reachOptions()
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
+    )
+
+    expect(
+      await screen.findByText('The server had a problem. Please try again.'),
+    ).toBeTruthy()
+    await user.press(screen.getByRole('button', { name: 'Back' }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Back to the menu' }),
+    )
+
+    expect(await screen.findByText('Lemon chicken')).toBeTruthy()
+    expect(getMenus).toHaveBeenCalledTimes(1)
+    expect(postedPaths()).not.toContain(ARCHIVE_PATH)
+  })
+
+  it('archives the previous draft only after the new one is created', async () => {
     getPlan.mockResolvedValue(
       apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
     )
@@ -1003,95 +1112,92 @@ describe('CreatePlanScreen options', () => {
       .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
     routePost({ '/api/v1/plans': create, [ARCHIVE_PATH]: archive })
     const user = await reachOptions()
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
 
-    await user.press(screen.getByRole('button', { name: 'Change settings' }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
+    )
 
-    expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
-    expect(archive).toHaveBeenCalledTimes(1)
-    expect(apiClient.POST).toHaveBeenCalledWith(ARCHIVE_PATH, {
+    await screen.findByText('Choose a menu')
+    await waitFor(() => expect(archive).toHaveBeenCalledTimes(1))
+    expect(postedPaths()).toEqual([
+      '/api/v1/plans',
+      '/api/v1/plans',
+      ARCHIVE_PATH,
+    ])
+    expect(apiClient.POST).toHaveBeenLastCalledWith(ARCHIVE_PATH, {
       params: { path: { id: 'plan-1' } },
     })
-    await user.press(screen.getByRole('button', { name: 'Generate options' }))
-    await screen.findByText('Choose a menu')
-    expect(create).toHaveBeenCalledTimes(2)
-    expect(apiClient.GET).toHaveBeenLastCalledWith(
+    expect(apiClient.GET).toHaveBeenCalledWith(
       '/api/v1/plans/{id}/menus',
       expect.objectContaining({ params: { path: { id: 'plan-2' } } }),
     )
   })
 
-  it('stays on the options when the draft cannot be archived', async () => {
+  it('does not archive the previous plan when it was saved elsewhere', async () => {
+    getPlan.mockResolvedValue(
+      apiResult(200, { id: 'plan-1', revision: 3, status: 'SAVED' }),
+    )
+    const archive = jest.fn()
+    const create = jest
+      .fn()
+      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
+      .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
+    routePost({ '/api/v1/plans': create, [ARCHIVE_PATH]: archive })
+    const user = await reachOptions()
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
+    )
+
+    await waitFor(() => expect(getPlan).toHaveBeenCalledTimes(1))
+    expect(archive).not.toHaveBeenCalled()
+    expect(showToast).not.toHaveBeenCalled()
+  })
+
+  it('keeps the new menu and says so when the previous draft cannot be archived', async () => {
     getPlan.mockResolvedValue(
       apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
     )
+    const create = jest
+      .fn()
+      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
+      .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
     routePost({
+      '/api/v1/plans': create,
       [ARCHIVE_PATH]: jest.fn().mockResolvedValue(apiError(500, 'INTERNAL')),
     })
     const user = await reachOptions()
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
 
-    await user.press(screen.getByRole('button', { name: 'Change settings' }))
-
-    expect(
-      await screen.findByText('The server had a problem. Please try again.'),
-    ).toBeTruthy()
-    expect(screen.getByText('Choose a menu')).toBeTruthy()
-    expect(screen.queryByText('Step 3 of 3')).toBeNull()
-  })
-
-  it('archives the draft on the hardware Back button of the options', async () => {
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
     )
-    const backSpy = jest.spyOn(BackHandler, 'addEventListener')
-    const archive = jest
-      .fn()
-      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
-    routePost({ [ARCHIVE_PATH]: archive })
-    await reachOptions()
-    const handler = backSpy.mock.calls.at(-1)?.[1]
 
-    await act(async () => {
-      handler?.({ type: 'hardwareBackPress', timeStamp: 0 })
-    })
-
-    expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
-    expect(archive).toHaveBeenCalledTimes(1)
-    backSpy.mockRestore()
+    await waitFor(() =>
+      expect(showToast).toHaveBeenCalledWith({
+        message:
+          'The previous draft could not be archived. It stays in your plans.',
+      }),
+    )
+    expect(screen.getByText('Choose a menu')).toBeTruthy()
   })
 
   it('ignores hardware Back while the menu is being saved', async () => {
-    const backSpy = jest.spyOn(BackHandler, 'addEventListener')
     routePost({ [SELECT_PATH]: jest.fn(() => new Promise(() => undefined)) })
     const user = await reachOptions()
     await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
-    const handler = backSpy.mock.calls.at(-1)?.[1]
-    let handled = false
 
-    await act(async () => {
-      handled = handler?.({ type: 'hardwareBackPress', timeStamp: 0 }) ?? false
-    })
+    expect(await pressHardwareBack()).toBe(true)
 
-    expect(handled).toBe(true)
+    expect(screen.getByText('Choose a menu')).toBeTruthy()
     expect(getPlan).not.toHaveBeenCalled()
     expect(postedPaths()).not.toContain(ARCHIVE_PATH)
-    backSpy.mockRestore()
-  })
-
-  it('goes back to the settings without a saved message when the plan was archived elsewhere', async () => {
-    const archive = jest.fn()
-    routePost({ [ARCHIVE_PATH]: archive })
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 4, status: 'ARCHIVED' }),
-    )
-    const user = await reachOptions()
-
-    await user.press(screen.getByRole('button', { name: 'Change settings' }))
-
-    expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
-    expect(archive).not.toHaveBeenCalled()
-    expect(showToast).not.toHaveBeenCalled()
-    expect(mockReplace).not.toHaveBeenCalled()
   })
 
   it('goes back to the settings after a conflict when the reloaded plan is archived', async () => {
@@ -1110,32 +1216,10 @@ describe('CreatePlanScreen options', () => {
       await screen.findByRole('button', { name: 'Reload options' }),
     )
 
-    expect(await screen.findByText('Step 3 of 3')).toBeTruthy()
+    expect(await screen.findByText('Step 2 of 2')).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()
-  })
-
-  it('clears the leave error when saving starts', async () => {
-    routePost({
-      [ARCHIVE_PATH]: jest.fn().mockResolvedValue(apiError(500, 'INTERNAL')),
-      [SELECT_PATH]: jest
-        .fn()
-        .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 })),
-    })
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
-    )
-    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
-    const user = await reachOptions()
-    await user.press(screen.getByRole('button', { name: 'Change settings' }))
-    await screen.findByText('The server had a problem. Please try again.')
-
-    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
-    await user.press(screen.getByRole('button', { name: 'Save plan' }))
-
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
-    expect(mockBack).not.toHaveBeenCalled()
     expect(
-      screen.queryByText('The server had a problem. Please try again.'),
+      screen.queryByRole('button', { name: 'Back to the menu' }),
     ).toBeNull()
   })
 })

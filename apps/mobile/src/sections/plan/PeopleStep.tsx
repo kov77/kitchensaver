@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
@@ -8,46 +8,59 @@ import type { PersonListItem } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
+import { FormCheckbox } from '@/components/molecules/FormCheckbox'
 import { FormMessage } from '@/components/molecules/FormMessage'
+import { FormStepperField } from '@/components/molecules/FormStepperField'
 import { getErrorMessage } from '@/utils/errors'
+import { useHardwareBack } from '@/utils/useHardwareBack'
 
-import { PLAN_STEP } from './constants'
+import { MAX_EXTRA_PORTIONS, PLAN_STEP } from './constants'
 import { ParticipantCard } from './ParticipantCard'
 import { styles } from './PlanSteps.styles'
 import { StepHeader } from './StepHeader'
 import { peopleSchema, type PeopleValues } from './schemas'
-import type { ParticipantDrafts } from './types'
+import type { PeopleDraft } from './types'
+import { toPeopleDraft } from './utils'
 
 type PeopleFormProps = {
   people: PersonListItem[]
-  initialParticipants: ParticipantDrafts
-  onNext: (participants: ParticipantDrafts) => void
+  initialPeople: PeopleDraft
+  onNext: (people: PeopleDraft) => void
 }
 
-function PeopleForm({ people, initialParticipants, onNext }: PeopleFormProps) {
+function PeopleForm({
+  people,
+  initialPeople: { participants, hasExtraPortions, extraPortions },
+  onNext,
+}: PeopleFormProps) {
   const { t } = useTranslation('plan')
-  const { control, handleSubmit } = useForm<PeopleValues>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<PeopleValues>({
     resolver: zodResolver(peopleSchema),
     defaultValues: {
       people: people.map(({ id, planReadiness }) => ({
         personId: id,
         isSelected:
-          planReadiness.ready && (initialParticipants[id]?.isSelected ?? false),
-        kcal: initialParticipants[id]?.kcal ?? '',
+          planReadiness.ready && (participants[id]?.isSelected ?? false),
+        kcal: participants[id]?.kcal ?? '',
       })),
+      hasExtraPortions,
+      extraPortions,
     },
   })
+  const [isExtraOn, selections] = useWatch({
+    control,
+    name: ['hasExtraPortions', 'people'],
+  })
+  const hasSelection = selections.some(({ isSelected }) => isSelected)
+  const selectionError = hasSelection
+    ? undefined
+    : (errors.people?.root?.message ?? errors.people?.message)
 
-  const submit = handleSubmit(({ people: values }) =>
-    onNext(
-      Object.fromEntries(
-        values.map(({ personId, isSelected, kcal }) => [
-          personId,
-          { isSelected, kcal },
-        ]),
-      ),
-    ),
-  )
+  const submit = handleSubmit((values) => onNext(toPeopleDraft(values)))
 
   return (
     <>
@@ -66,19 +79,43 @@ function PeopleForm({ people, initialParticipants, onNext }: PeopleFormProps) {
           />
         ))}
       </View>
+      {selectionError ? <FormMessage message={selectionError} /> : null}
+      <FormCheckbox
+        control={control}
+        name="hasExtraPortions"
+        label={t('extra-toggle')}
+      />
+      {isExtraOn ? (
+        <>
+          <FormStepperField
+            control={control}
+            name="extraPortions"
+            label={t('extra-label')}
+            min={1}
+            max={MAX_EXTRA_PORTIONS}
+            decreaseLabel={t('extra-decrease')}
+            increaseLabel={t('extra-increase')}
+          />
+          <Text variant="subtitle" color="textMuted">
+            {t('extra-hint')}
+          </Text>
+        </>
+      ) : null}
       <Button title={t('next')} onPress={() => void submit()} />
     </>
   )
 }
 
 type PeopleStepProps = {
-  initialParticipants: ParticipantDrafts
-  onNext: (participants: ParticipantDrafts) => void
+  initialPeople: PeopleDraft
+  exitLabel: string
+  onNext: (people: PeopleDraft) => void
   onExit: () => void
 }
 
 export function PeopleStep({
-  initialParticipants,
+  initialPeople,
+  exitLabel,
   onNext,
   onExit,
 }: PeopleStepProps) {
@@ -90,6 +127,11 @@ export function PeopleStep({
     isPending,
     refetch,
   } = usePeople({ status: 'active' })
+
+  useHardwareBack(() => {
+    onExit()
+    return true
+  })
 
   return (
     <>
@@ -114,11 +156,11 @@ export function PeopleStep({
         <PeopleForm
           key={people.map(({ id }) => id).join()}
           people={people}
-          initialParticipants={initialParticipants}
+          initialPeople={initialPeople}
           onNext={onNext}
         />
       ) : null}
-      <Button title={t('cancel')} variant="secondary" onPress={onExit} />
+      <Button title={exitLabel} variant="secondary" onPress={onExit} />
     </>
   )
 }

@@ -1,4 +1,5 @@
-import { screen, userEvent, waitFor } from '@testing-library/react-native'
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
+import { BackHandler } from 'react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type { PersonListItem } from '@/api/types'
@@ -10,6 +11,7 @@ import {
 } from '@/test-utils/renderWithQuery'
 
 import { PeopleStep } from './PeopleStep'
+import type { ParticipantDrafts, PeopleDraft } from './types'
 
 jest.mock('@/api/apiClient', () => ({
   apiClient: { GET: jest.fn() },
@@ -42,17 +44,32 @@ const SECOND_READY: PersonListItem = {
 
 const KCAL_LABEL = 'Calories for this plan (optional)'
 
-async function renderStep(people: PersonListItem[], initial = {}) {
-  jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, people))
+function peopleDraft(participants: ParticipantDrafts = {}): PeopleDraft {
+  return { participants, hasExtraPortions: false, extraPortions: 1 }
+}
+
+function renderPeopleStep(
+  initialPeople: PeopleDraft,
+  queryClient = createTestQueryClient(),
+) {
   const onNext = jest.fn()
   const onExit = jest.fn()
-  await renderWithQuery(
+  const rendered = renderWithQuery(
     <PeopleStep
-      initialParticipants={initial}
+      initialPeople={initialPeople}
+      exitLabel="Cancel"
       onNext={onNext}
       onExit={onExit}
     />,
+    queryClient,
   )
+  return { rendered, onNext, onExit }
+}
+
+async function renderStep(people: PersonListItem[], initial = peopleDraft()) {
+  jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, people))
+  const { rendered, onNext, onExit } = renderPeopleStep(initial)
+  await rendered
   return { onNext, onExit, user: userEvent.setup() }
 }
 
@@ -65,7 +82,7 @@ describe('PeopleStep', () => {
     await renderStep([READY])
 
     expect(await screen.findByText('Max · 34')).toBeTruthy()
-    expect(screen.getByText('Step 1 of 3')).toBeTruthy()
+    expect(screen.getByText('Step 1 of 2')).toBeTruthy()
     expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/people', {
       params: { query: { status: 'active' } },
     })
@@ -76,7 +93,6 @@ describe('PeopleStep', () => {
 
     const notReady = await screen.findByRole('checkbox', { name: /^Alena, 29/ })
     await user.press(notReady)
-    await user.press(screen.getByRole('button', { name: 'Next' }))
 
     expect(notReady.props.accessibilityState).toMatchObject({
       checked: false,
@@ -85,10 +101,71 @@ describe('PeopleStep', () => {
     expect(
       screen.getByText('Not ready to plan: add a daily calorie goal'),
     ).toBeTruthy()
+    expect(onNext).not.toHaveBeenCalled()
+  })
+
+  it('stays on the step until a person is picked and says so', async () => {
+    const { onNext, user } = await renderStep([READY])
+
+    await user.press(await screen.findByRole('button', { name: 'Next' }))
+
+    expect(
+      await screen.findByText(
+        'Pick at least one person. Extra portions are added on top of a person.',
+      ),
+    ).toBeTruthy()
+    expect(onNext).not.toHaveBeenCalled()
+
+    await user.press(screen.getByRole('checkbox', { name: /^Max, 34/ }))
+
+    await waitFor(() =>
+      expect(
+        screen.queryByText(/Extra portions are added on top of a person/),
+      ).toBeNull(),
+    )
+  })
+
+  it.each([0, 2])(
+    'does not accept %i extra portions without a person',
+    async (extraPortions) => {
+      const { onNext, user } = await renderStep([READY], {
+        participants: {},
+        hasExtraPortions: extraPortions > 0,
+        extraPortions: Math.max(extraPortions, 1),
+      })
+
+      await user.press(await screen.findByRole('button', { name: 'Next' }))
+
+      expect(
+        await screen.findByText(/Extra portions are added on top of a person/),
+      ).toBeTruthy()
+      expect(onNext).not.toHaveBeenCalled()
+    },
+  )
+
+  it('adds extra portions on top of a person and explains they are not checked', async () => {
+    const { onNext, user } = await renderStep([READY])
+    await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
+    expect(screen.queryByText('Extra portions')).toBeNull()
+
+    await user.press(
+      screen.getByRole('checkbox', { name: 'Add extra portions for guests' }),
+    )
+    await user.press(
+      screen.getByRole('button', { name: 'More extra portions' }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+
+    expect(
+      screen.getByText(
+        'Plain portions on top of the people above: no personal calories and no allergy check.',
+      ),
+    ).toBeTruthy()
     await waitFor(() =>
       expect(onNext).toHaveBeenCalledWith({
-        'person-1': { isSelected: false, kcal: '' },
-        'person-2': { isSelected: false, kcal: '' },
+        participants: { 'person-1': { isSelected: true, kcal: '' } },
+        hasExtraPortions: true,
+        extraPortions: 2,
       }),
     )
   })
@@ -119,9 +196,9 @@ describe('PeopleStep', () => {
     await user.press(screen.getByRole('button', { name: 'Next' }))
 
     await waitFor(() =>
-      expect(onNext).toHaveBeenCalledWith({
-        'person-1': { isSelected: true, kcal: '1800' },
-      }),
+      expect(onNext).toHaveBeenCalledWith(
+        peopleDraft({ 'person-1': { isSelected: true, kcal: '1800' } }),
+      ),
     )
   })
 
@@ -145,7 +222,9 @@ describe('PeopleStep', () => {
 
   it('keeps an earlier choice when the step is opened again', async () => {
     await renderStep([READY], {
-      'person-1': { isSelected: true, kcal: '1900' },
+      participants: { 'person-1': { isSelected: true, kcal: '1900' } },
+      hasExtraPortions: true,
+      extraPortions: 3,
     })
 
     expect(await screen.findByDisplayValue('1900')).toBeTruthy()
@@ -153,28 +232,22 @@ describe('PeopleStep', () => {
       screen.getByRole('checkbox', { name: /^Max, 34/ }).props
         .accessibilityState,
     ).toMatchObject({ checked: true })
+    expect(screen.getByText('3')).toBeTruthy()
   })
 
-  it('explains that extra portions still work with no profile', async () => {
+  it('says a profile is needed when there is none', async () => {
     await renderStep([])
 
     expect(
       await screen.findByText(
-        'There are no active profiles yet. You can still plan extra portions.',
+        'There are no active profiles yet. Add a profile in People to plan meals.',
       ),
     ).toBeTruthy()
   })
 
   it('offers a retry when the people cannot be loaded', async () => {
     jest.mocked(apiClient.GET).mockResolvedValue(apiResult(500))
-    const onNext = jest.fn()
-    await renderWithQuery(
-      <PeopleStep
-        initialParticipants={{}}
-        onNext={onNext}
-        onExit={jest.fn()}
-      />,
-    )
+    await renderPeopleStep(peopleDraft()).rendered
 
     expect(
       await screen.findByRole('button', { name: 'Try again' }),
@@ -182,27 +255,31 @@ describe('PeopleStep', () => {
     expect(screen.queryByRole('button', { name: 'Next' })).toBeNull()
   })
 
-  it('leaves the flow on cancel', async () => {
+  it('leaves the step with the exit button and with hardware Back', async () => {
+    const backSpy = jest.spyOn(BackHandler, 'addEventListener')
     const { onExit, user } = await renderStep([READY])
 
     await user.press(await screen.findByRole('button', { name: 'Cancel' }))
+    let handled = false
+    await act(async () => {
+      handled =
+        backSpy.mock.calls.at(-1)?.[1]?.({
+          type: 'hardwareBackPress',
+          timeStamp: 0,
+        }) ?? false
+    })
 
-    expect(onExit).toHaveBeenCalledTimes(1)
+    expect(handled).toBe(true)
+    expect(onExit).toHaveBeenCalledTimes(2)
+    backSpy.mockRestore()
   })
 
   it('follows the people when the list changes after the first render', async () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(getPeopleListKey('active'), [READY, SECOND_READY])
     jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, [SECOND_READY]))
-    const onNext = jest.fn()
-    await renderWithQuery(
-      <PeopleStep
-        initialParticipants={{}}
-        onNext={onNext}
-        onExit={jest.fn()}
-      />,
-      queryClient,
-    )
+    const { rendered, onNext } = renderPeopleStep(peopleDraft(), queryClient)
+    await rendered
     const user = userEvent.setup()
 
     await waitFor(() => expect(screen.queryByText('Max · 34')).toBeNull())
@@ -210,39 +287,44 @@ describe('PeopleStep', () => {
     await user.press(screen.getByRole('button', { name: 'Next' }))
 
     await waitFor(() =>
-      expect(onNext).toHaveBeenCalledWith({
-        'person-3': { isSelected: true, kcal: '' },
-      }),
+      expect(onNext).toHaveBeenCalledWith(
+        peopleDraft({ 'person-3': { isSelected: true, kcal: '' } }),
+      ),
     )
   })
 
   it('does not keep a selection of a person who is not ready any more', async () => {
-    const { onNext, user } = await renderStep([READY, NOT_READY], {
-      'person-1': { isSelected: true, kcal: '' },
-      'person-2': { isSelected: true, kcal: '1800' },
-    })
+    const { onNext, user } = await renderStep(
+      [READY, NOT_READY],
+      peopleDraft({
+        'person-1': { isSelected: true, kcal: '' },
+        'person-2': { isSelected: true, kcal: '1800' },
+      }),
+    )
 
     await user.press(await screen.findByRole('button', { name: 'Next' }))
 
     await waitFor(() =>
-      expect(onNext).toHaveBeenCalledWith({
-        'person-1': { isSelected: true, kcal: '' },
-        'person-2': { isSelected: false, kcal: '1800' },
-      }),
+      expect(onNext).toHaveBeenCalledWith(
+        peopleDraft({
+          'person-1': { isSelected: true, kcal: '' },
+          'person-2': { isSelected: false, kcal: '1800' },
+        }),
+      ),
     )
   })
 
   it('drops a remembered person who is not in the list any more', async () => {
-    const { onNext, user } = await renderStep([READY], {
-      'person-9': { isSelected: true, kcal: '' },
-    })
+    const { onNext, user } = await renderStep(
+      [READY],
+      peopleDraft({ 'person-9': { isSelected: true, kcal: '' } }),
+    )
 
     await user.press(await screen.findByRole('button', { name: 'Next' }))
 
-    await waitFor(() =>
-      expect(onNext).toHaveBeenCalledWith({
-        'person-1': { isSelected: false, kcal: '' },
-      }),
-    )
+    expect(
+      await screen.findByText(/Extra portions are added on top of a person/),
+    ).toBeTruthy()
+    expect(onNext).not.toHaveBeenCalled()
   })
 })
