@@ -356,18 +356,25 @@ describe('GET /plans/:id/candidates', () => {
     expect(candidateIds(forAllergic.body, [recipe])).toEqual([])
   })
 
-  test('applies the quick limit of the plan', async () => {
+  test('applies the cooking time limit of the plan up to the minute', async () => {
     const { peopleApi, plansApi, dish } = await world()
-    const quick = await dish({ totalMinutes: 5 })
-    const slow = await dish({ totalMinutes: 20 })
+    const atLimit = await dish({ totalMinutes: 15 })
+    const overLimit = await dish({ totalMinutes: 16 })
     const personId = await createReadyPerson(peopleApi)
-    const plan = await createPlan(plansApi, [personId], {
+    const limited = await createPlan(plansApi, [personId], {
       modes: { maxCookingMinutes: 15 },
     })
+    const unlimited = await createPlan(plansApi, [personId])
 
-    const response = await plansApi.candidates(plan.id, SLOT_QUERY)
+    const withLimit = await plansApi.candidates(limited.id, SLOT_QUERY)
+    const withoutLimit = await plansApi.candidates(unlimited.id, SLOT_QUERY)
 
-    expect(candidateIds(response.body, [quick, slow])).toEqual([quick.id])
+    expect(candidateIds(withLimit.body, [atLimit, overLimit])).toEqual([
+      atLimit.id,
+    ])
+    expect(
+      candidateIds(withoutLimit.body, [atLimit, overLimit]).sort(),
+    ).toEqual([atLimit.id, overLimit.id].sort())
   })
 
   test('says that nobody was checked when only extra portions are planned', async () => {
