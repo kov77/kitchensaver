@@ -1,16 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 import { BackHandler } from 'react-native'
 
 export function useHardwareBack(onBack: () => boolean) {
-  const latestOnBack = useRef(onBack)
-
-  useEffect(() => {
-    latestOnBack.current = onBack
-  })
+  const handleBack = useEffectEvent(onBack)
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () =>
-      latestOnBack.current(),
+      handleBack(),
     )
     return () => subscription.remove()
   }, [])

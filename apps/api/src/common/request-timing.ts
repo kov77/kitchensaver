@@ -5,7 +5,7 @@ import type { NextFunction, Request, Response } from 'express'
 
 export const REQUEST_ID_HEADER = 'X-Request-Id'
 
-export const CLIENT_REQUEST_ID_HEADER = 'X-Client-Request-Id'
+const CLIENT_REQUEST_ID_HEADER = 'X-Client-Request-Id'
 
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/
 

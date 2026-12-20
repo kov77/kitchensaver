@@ -57,23 +57,10 @@ describe('TextField', () => {
     expect(screen.queryByText(/Enter/)).toBeNull()
   })
 
-  it('does not offer a show button for a normal field', async () => {
+  it('has no button of its own', async () => {
     await render(<TextField label="Email" />)
 
     expect(screen.queryByRole('button')).toBeNull()
-  })
-
-  it('hides a password until asked, then hides it again', async () => {
-    await render(<TextField label="Password" isPassword />)
-    const user = userEvent.setup()
-
-    expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true)
-
-    await user.press(screen.getByRole('button', { name: 'Show password' }))
-    expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(false)
-
-    await user.press(screen.getByRole('button', { name: 'Hide password' }))
-    expect(screen.getByLabelText('Password').props.secureTextEntry).toBe(true)
   })
 
   it('passes input props through', async () => {

@@ -86,10 +86,3 @@ export function applySuggestion(
     isOwnTarget: false,
   }
 }
-
-export function toEstimateKey(
-  parameters: BodyParameters,
-  goalType: EstimatedGoalType,
-) {
-  return JSON.stringify({ ...parameters, goalType })
-}

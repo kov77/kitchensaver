@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router'
-import { useCallback, useReducer } from 'react'
+import { useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useCreatePlan } from '@/api/queries/useCreatePlan'
@@ -9,6 +9,7 @@ import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog
 import { AppScreen } from '@/components/templates/AppScreen'
 import { showToast } from '@/core/toast/toastStore'
 import { useAttemptKey } from '@/core/useAttemptKey'
+import { useLeave } from '@/core/useLeave'
 import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 
 import { PLAN_STEP } from './constants'
@@ -41,10 +42,7 @@ export function CreatePlanScreen() {
   const { mutate: discard } = useDiscardDraftPlan()
   const previousPlanId = result?.plan.id
 
-  const leave = useCallback(
-    () => (router.canGoBack() ? router.back() : router.replace('/')),
-    [router],
-  )
+  const leave = useLeave('/plans')
 
   const discardPrevious = (planId: string) =>
     discard(planId, {
