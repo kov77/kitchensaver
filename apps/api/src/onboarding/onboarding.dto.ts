@@ -9,29 +9,23 @@ import {
   saveGoalSchema,
 } from '../nutrition-goals/nutrition-goals.dto.js'
 import { createPersonSchema, PersonDetailDto } from '../people/people.dto.js'
+import { hasUniqueValues } from '../common/collections.js'
 import {
-  MAX_ALLERGIES,
   MAX_EXCLUSIONS,
   MAX_PREFERENCES,
-  MIN_ALLERGIES_WHEN_LISTED,
 } from '../restrictions/restriction-limits.js'
 import {
-  allergyRow,
   exclusionRow,
   preferenceRow,
 } from '../restrictions/restriction-rows.js'
 import {
-  addAllergySchema,
   addExclusionSchema,
   addPreferenceSchema,
   AllergyDto,
+  allergyListSchema,
   ExclusionDto,
   PreferenceDto,
 } from '../restrictions/restrictions.dto.js'
-
-function hasUniqueValues(values: string[]) {
-  return new Set(values).size === values.length
-}
 
 export const onboardingSchema = createPersonSchema.extend({
   bodyParameters: bodyParametersSchema.optional(),
@@ -39,20 +33,7 @@ export const onboardingSchema = createPersonSchema.extend({
   allergies: zod.discriminatedUnion('status', [
     zod.strictObject({
       status: zod.literal(AllergyStatus.HAS_ALLERGIES),
-      items: zod
-        .array(addAllergySchema)
-        .min(MIN_ALLERGIES_WHEN_LISTED)
-        .max(MAX_ALLERGIES)
-        .refine((items) =>
-          hasUniqueValues(
-            items
-              .map(allergyRow)
-              .map(
-                ({ allergenCode, normalizedLabel }) =>
-                  `${allergenCode}:${normalizedLabel}`,
-              ),
-          ),
-        ),
+      items: allergyListSchema,
     }),
     zod.strictObject({
       status: zod.enum(AllergyStatus).exclude([AllergyStatus.HAS_ALLERGIES]),

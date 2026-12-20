@@ -1,9 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger'
 import * as zod from 'zod'
 
+import { hasUniqueValues } from '../common/collections.js'
 import { nameSchema } from '../common/name.schema.js'
 import { AllergenCode, AllergyStatus } from '../generated/prisma/client.js'
-import { MAX_RATING, MIN_RATING } from './restriction-limits.js'
+import {
+  MAX_ALLERGIES,
+  MAX_RATING,
+  MIN_ALLERGIES_WHEN_LISTED,
+  MIN_RATING,
+} from './restriction-limits.js'
+import { allergyRow } from './restriction-rows.js'
 
 const ratingSchema = zod.number().int().min(MIN_RATING).max(MAX_RATING)
 
@@ -16,6 +23,27 @@ export const addAllergySchema = zod.discriminatedUnion('allergenCode', [
     allergenCode: zod.enum(AllergenCode).exclude([AllergenCode.OTHER]),
   }),
 ])
+
+export const allergyListSchema = zod
+  .array(addAllergySchema)
+  .min(MIN_ALLERGIES_WHEN_LISTED)
+  .max(MAX_ALLERGIES)
+  .refine(
+    (items) =>
+      hasUniqueValues(
+        items
+          .map(allergyRow)
+          .map(
+            ({ allergenCode, normalizedLabel }) =>
+              `${allergenCode}:${normalizedLabel}`,
+          ),
+      ),
+    { message: 'Allergies must be unique' },
+  )
+
+export const addAllergiesSchema = zod.strictObject({
+  items: allergyListSchema,
+})
 
 export const setAllergyStatusSchema = zod.strictObject({
   status: zod.enum(AllergyStatus).exclude([AllergyStatus.HAS_ALLERGIES]),
@@ -40,6 +68,7 @@ export const updatePreferenceSchema = zod.strictObject({
 })
 
 export type AddAllergyRequest = zod.infer<typeof addAllergySchema>
+export type AddAllergiesRequest = zod.infer<typeof addAllergiesSchema>
 export type SetAllergyStatusRequest = zod.infer<typeof setAllergyStatusSchema>
 export type UpdateAllergyRequest = zod.infer<typeof updateAllergySchema>
 export type AddExclusionRequest = zod.infer<typeof addExclusionSchema>

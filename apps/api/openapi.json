@@ -1213,6 +1213,131 @@
         ]
       }
     },
+    "/api/v1/people/{id}/allergies/batch": {
+      "post": {
+        "operationId": "AllergiesController_addMany",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "allergenCode": {
+                              "type": "string",
+                              "enum": [
+                                "OTHER"
+                              ]
+                            },
+                            "customLabel": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            }
+                          },
+                          "required": [
+                            "allergenCode",
+                            "customLabel"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "allergenCode": {
+                              "type": "string",
+                              "enum": [
+                                "MILK",
+                                "EGG",
+                                "FISH",
+                                "CRUSTACEAN_SHELLFISH",
+                                "MOLLUSC",
+                                "TREE_NUT",
+                                "PEANUT",
+                                "WHEAT",
+                                "SOY",
+                                "SESAME",
+                                "MUSTARD",
+                                "SULPHITES"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "allergenCode"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AllergyDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PERSON_NOT_FOUND"
+          },
+          "409": {
+            "description": "ALLERGY_ALREADY_EXISTS or RESTRICTION_LIMIT_REACHED; nothing is stored"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "restrictions"
+        ]
+      }
+    },
     "/api/v1/people/{id}/allergies/{allergyId}": {
       "patch": {
         "operationId": "AllergiesController_updateLabel",

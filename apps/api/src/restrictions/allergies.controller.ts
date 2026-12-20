@@ -24,6 +24,8 @@ import { CurrentAccount } from '../auth/current-account.decorator.js'
 import { PersonId } from '../people/person-id.param.js'
 import { AllergiesService } from './allergies.service.js'
 import {
+  type AddAllergiesRequest,
+  addAllergiesSchema,
   type AddAllergyRequest,
   addAllergySchema,
   AllergyDto,
@@ -59,6 +61,22 @@ export class AllergiesController {
     @Body({ schema: addAllergySchema }) body: AddAllergyRequest,
   ) {
     return this.allergies.add(accountId, id, body)
+  }
+
+  @Post(':id/allergies/batch')
+  @ApiCreatedResponse({ type: AllergyDto, isArray: true })
+  @ApiNotFoundResponse({ description: 'PERSON_NOT_FOUND' })
+  @ApiConflictResponse({
+    description:
+      'ALLERGY_ALREADY_EXISTS or RESTRICTION_LIMIT_REACHED; nothing is stored',
+  })
+  @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
+  addMany(
+    @CurrentAccount() accountId: string,
+    @PersonId() id: string,
+    @Body({ schema: addAllergiesSchema }) body: AddAllergiesRequest,
+  ) {
+    return this.allergies.addMany(accountId, id, body)
   }
 
   @Patch(':id/allergies/:allergyId')

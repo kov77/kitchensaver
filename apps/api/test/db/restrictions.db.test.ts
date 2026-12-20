@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import * as zod from 'zod'
 
 import { PrismaService } from '../../src/prisma/prisma.service.js'
+import { MAX_ALLERGIES } from '../../src/restrictions/restriction-limits.js'
 import { createConsentedActor } from '../support/factories.js'
 import {
   createPeopleClient,
@@ -269,6 +270,131 @@ describe('allergies', () => {
     const listed = await allergies.list(personId)
 
     expect(listed.body).toHaveLength(codes.length)
+  })
+})
+
+describe('several allergies at once', () => {
+  async function countAllergies(prisma: PrismaService, personId: string) {
+    return prisma.personAllergy.count({ where: { personProfileId: personId } })
+  }
+
+  test('stores every allergy of the request and marks the person', async () => {
+    const { asUser, prisma } = await setup()
+    const personId = await createPerson(asUser)
+
+    const response = await asUser.addAllergies(personId, {
+      items: [
+        { allergenCode: 'PEANUT' },
+        { allergenCode: 'OTHER', customLabel: 'Kiwi' },
+      ],
+    })
+    const detail = await asUser.get(personId)
+
+    expect(response.status).toBe(201)
+    expect(response.body).toEqual([
+      expect.objectContaining({ allergenCode: 'PEANUT', resolved: true }),
+      expect.objectContaining({
+        allergenCode: 'OTHER',
+        customLabel: 'Kiwi',
+        resolved: false,
+      }),
+    ])
+    expect(await countAllergies(prisma, personId)).toBe(2)
+    expect(detail.body.allergyStatus).toBe('HAS_ALLERGIES')
+  })
+
+  test('stores nothing when one allergy is already listed', async () => {
+    const { asUser, allergies, prisma } = await setup()
+    const personId = await createPerson(asUser)
+    await allergies.add(personId, { allergenCode: 'MILK' })
+
+    const response = await asUser.addAllergies(personId, {
+      items: [{ allergenCode: 'PEANUT' }, { allergenCode: 'MILK' }],
+    })
+
+    expect(response.status).toBe(409)
+    expect(response.body.code).toBe('ALLERGY_ALREADY_EXISTS')
+    expect(await countAllergies(prisma, personId)).toBe(1)
+  })
+
+  test('stores nothing when the request would pass the limit', async () => {
+    const { asUser, allergies, prisma } = await setup()
+    const personId = await createPerson(asUser)
+    for (let index = 1; index < MAX_ALLERGIES; index += 1) {
+      await allergies.add(personId, {
+        allergenCode: 'OTHER',
+        customLabel: `Fruit ${index}`,
+      })
+    }
+    const before = await countAllergies(prisma, personId)
+    expect(before).toBe(MAX_ALLERGIES - 1)
+
+    const response = await asUser.addAllergies(personId, {
+      items: [
+        { allergenCode: 'OTHER', customLabel: 'Mango' },
+        { allergenCode: 'OTHER', customLabel: 'Papaya' },
+      ],
+    })
+
+    expect(response.status).toBe(409)
+    expect(response.body.code).toBe('RESTRICTION_LIMIT_REACHED')
+    expect(await countAllergies(prisma, personId)).toBe(before)
+  })
+
+  test.each([
+    ['an empty list', { items: [] }],
+    [
+      'the same allergen twice',
+      { items: [{ allergenCode: 'EGG' }, { allergenCode: 'EGG' }] },
+    ],
+    [
+      'two OTHER labels that normalize equally',
+      {
+        items: [
+          { allergenCode: 'OTHER', customLabel: 'Kiwi' },
+          { allergenCode: 'OTHER', customLabel: ' kiwi ' },
+        ],
+      },
+    ],
+    [
+      'one invalid item among valid ones',
+      { items: [{ allergenCode: 'EGG' }, { allergenCode: 'GLUTEN' }] },
+    ],
+    [
+      'more items than a person may have',
+      {
+        items: Array.from({ length: MAX_ALLERGIES + 1 }, (_, index) => ({
+          allergenCode: 'OTHER',
+          customLabel: `Fruit ${index}`,
+        })),
+      },
+    ],
+    ['an extra field', { items: [{ allergenCode: 'EGG' }], note: 'x' }],
+  ])('rejects %s and stores nothing', async (_name, body) => {
+    const { asUser, prisma } = await setup()
+    const personId = await createPerson(asUser)
+
+    const response = await asUser.addAllergies(personId, body)
+
+    expect(response.status).toBe(422)
+    expect(response.body.code).toBe('VALIDATION_FAILED')
+    expect(await countAllergies(prisma, personId)).toBe(0)
+  })
+
+  test('answers 404 for a person of another account and 401 without a token', async () => {
+    const { asUser, asOtherUser, prisma, server } = await setup()
+    const personId = await createPerson(asUser)
+    const body = { items: [{ allergenCode: 'EGG' }] }
+
+    const foreign = await asOtherUser.addAllergies(personId, body)
+    const anonymous = await request(server)
+      .post(`/api/v1/people/${personId}/allergies/batch`)
+      .send(body)
+
+    expect(foreign.status).toBe(404)
+    expect(foreign.body.code).toBe('PERSON_NOT_FOUND')
+    expect(anonymous.status).toBe(401)
+    expect(await countAllergies(prisma, personId)).toBe(0)
   })
 })
 

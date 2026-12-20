@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service.js'
 import { markAsHavingAllergies, resetAllergyStatus } from './allergy-status.js'
 import { allergyRow } from './restriction-rows.js'
 import type {
+  AddAllergiesRequest,
   AddAllergyRequest,
   AllergyDto,
   UpdateAllergyRequest,
@@ -81,6 +82,41 @@ export class AllergiesService {
         },
       )
       return withResolved(allergy)
+    } catch (error) {
+      if (hasPrismaCode(error, 'P2002')) throw allergyAlreadyExists()
+      if (hasPrismaCode(error, 'P2003')) throw personNotFound()
+      throw error
+    }
+  }
+
+  async addMany(
+    accountId: string,
+    personId: string,
+    { items }: AddAllergiesRequest,
+  ): Promise<AllergyDto[]> {
+    await this.people.assertExists(accountId, personId)
+    try {
+      const allergies = await this.people.withAccountLock(
+        accountId,
+        async ({ personAllergy, personProfile }) => {
+          const count = await personAllergy.count({
+            where: { personProfileId: personId },
+          })
+          if (count + items.length > MAX_ALLERGIES) {
+            throw restrictionLimitReached(MAX_ALLERGIES)
+          }
+          const created = await personAllergy.createManyAndReturn({
+            data: items.map((item) => ({
+              personProfileId: personId,
+              ...allergyRow(item),
+            })),
+            select: allergySelect,
+          })
+          await markAsHavingAllergies(personProfile, accountId, personId)
+          return created
+        },
+      )
+      return allergies.map(withResolved)
     } catch (error) {
       if (hasPrismaCode(error, 'P2002')) throw allergyAlreadyExists()
       if (hasPrismaCode(error, 'P2003')) throw personNotFound()
