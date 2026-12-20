@@ -20,9 +20,11 @@ export function AppTabs() {
         tabBarInactiveTintColor: styles.inactive.color,
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t('tabs-people') }} />
-      <Tabs.Screen name="plans" options={{ title: t('tabs-plans') }} />
+      <Tabs.Screen name="index" options={{ title: t('tabs-plans') }} />
+      <Tabs.Screen name="shopping" options={{ title: t('tabs-shopping') }} />
       <Tabs.Screen name="favorites" options={{ title: t('tabs-favorites') }} />
+      <Tabs.Screen name="people" options={{ title: t('tabs-people') }} />
+      <Tabs.Screen name="plans" options={{ href: null }} />
     </Tabs>
   )
 }

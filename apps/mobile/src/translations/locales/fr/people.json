@@ -6,6 +6,9 @@
   "empty": "Il n’y a pas encore de profil actif.",
   "card-hint": "Ouvre le profil",
   "add-person": "Ajouter une personne",
-  "create-plan": "Créer un plan",
-  "my-products": "Mes produits"
+  "my-products": "Mes produits",
+  "account-title": "Compte",
+  "account-prompt": "Les étiquettes et la déconnexion sont dans",
+  "account-link": "Compte",
+  "back": "Retour"
 }

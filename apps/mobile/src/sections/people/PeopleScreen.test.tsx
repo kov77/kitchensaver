@@ -11,7 +11,6 @@ import {
 
 import { PeopleScreen } from './PeopleScreen'
 
-const mockSignOut = jest.fn()
 const mockPush = jest.fn()
 
 jest.mock('@/api/apiClient', () => ({
@@ -20,10 +19,7 @@ jest.mock('@/api/apiClient', () => ({
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush }),
-}))
-
-jest.mock('@/core/auth/SessionProvider', () => ({
-  useSession: () => ({ signOut: mockSignOut }),
+  Link: ({ children }: { children: unknown }) => children,
 }))
 
 const READY_PERSON: PersonListItem = {
@@ -107,26 +103,18 @@ describe('PeopleScreen', () => {
     })
   })
 
-  it('starts creating a plan from the main button', async () => {
+  it('keeps only the profiles and points to the account for the rest', async () => {
     respondWith(200, [READY_PERSON])
     await renderPeople()
 
-    await userEvent
-      .setup()
-      .press(await screen.findByRole('button', { name: 'Create plan' }))
-
-    expect(mockPush).toHaveBeenCalledWith('/create-plan')
-  })
-
-  it('opens the products the person confirmed from the main screen', async () => {
-    respondWith(200, [READY_PERSON])
-    await renderPeople()
-
-    await userEvent
-      .setup()
-      .press(await screen.findByRole('button', { name: 'My products' }))
-
-    expect(mockPush).toHaveBeenCalledWith('/my-products')
+    expect(
+      await screen.findByRole('link', {
+        name: 'Labels and sign-out are in Account',
+      }),
+    ).toBeTruthy()
+    for (const name of ['Create plan', 'My products', 'Log out']) {
+      expect(screen.queryByRole('button', { name })).toBeNull()
+    }
   })
 
   it('reads the readiness hint aloud with the card', async () => {
@@ -196,16 +184,5 @@ describe('PeopleScreen', () => {
     await screen.findByText('You do not have access to this.')
 
     expect(screen.queryByRole('button', { name: 'Add person' })).toBeNull()
-  })
-
-  it('lets the user log out', async () => {
-    respondWith(200, [READY_PERSON])
-    await renderPeople()
-
-    await userEvent
-      .setup()
-      .press(screen.getByRole('button', { name: 'Log out' }))
-
-    expect(mockSignOut).toHaveBeenCalledTimes(1)
   })
 })

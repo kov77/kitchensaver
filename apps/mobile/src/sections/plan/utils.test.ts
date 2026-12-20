@@ -1,5 +1,6 @@
 import type {
   FilledMenuSlot,
+  PlanSummary,
   MenuPool,
   MenuRecipe,
   MenuVariant,
@@ -23,16 +24,17 @@ import {
   confirmKcalWarning,
   countExcluded,
   createInitialFlowState,
+  findCurrentPlan,
   findItemReviewMeals,
   findMealsToReview,
   formatPlanPeriod,
   getFilledSlots,
   getMealsOfDay,
+  getSelectedPersonIds,
   groupSlotsByDay,
   hasEmptyMeal,
   hasStoredMealThatNoLongerFits,
   hasUnknownRecipe,
-  getSelectedPersonIds,
   listPlanDays,
   planFlowReducer,
 } from './utils'
@@ -575,5 +577,60 @@ describe('menu variant helpers', () => {
     expect(hasUnknownRecipe(variantWith(LOCKED_MISMATCH), new Map())).toBe(
       false,
     )
+  })
+})
+
+describe('findCurrentPlan', () => {
+  const TODAY_OF_PLANS = new Date(2026, 11, 8)
+  function planWith(changes: Partial<PlanSummary> = {}): PlanSummary {
+    return {
+      id: 'plan-1',
+      label: null,
+      status: 'SAVED',
+      periodStart: '2026-12-07',
+      days: 3,
+      timezone: 'Europe/Kyiv',
+      participantCount: 2,
+      mealCount: 3,
+      extraPortions: 0,
+      revision: 4,
+      archivedAt: null,
+      createdAt: '2026-12-06T10:00:00.000Z',
+      updatedAt: '2026-12-06T10:00:00.000Z',
+      ...changes,
+    }
+  }
+
+  it('takes the saved plan whose days include today', () => {
+    const current = planWith({ id: 'now', periodStart: '2026-12-07' })
+    const later = planWith({ id: 'later', periodStart: '2026-12-14' })
+
+    expect(findCurrentPlan([later, current], TODAY_OF_PLANS)).toBe(current)
+  })
+
+  it('takes the nearest plan ahead when none covers today', () => {
+    const soon = planWith({ id: 'soon', periodStart: '2026-12-10' })
+    const later = planWith({ id: 'later', periodStart: '2026-12-20' })
+
+    expect(findCurrentPlan([later, soon], TODAY_OF_PLANS)).toBe(soon)
+  })
+
+  it('counts the last day of a plan as current', () => {
+    const endsToday = planWith({ periodStart: '2026-12-06', days: 3 })
+
+    expect(findCurrentPlan([endsToday], TODAY_OF_PLANS)).toBe(endsToday)
+  })
+
+  it('skips drafts, archived and past plans', () => {
+    expect(
+      findCurrentPlan(
+        [
+          planWith({ status: 'DRAFT', periodStart: '2026-12-08' }),
+          planWith({ status: 'ARCHIVED', periodStart: '2026-12-08' }),
+          planWith({ periodStart: '2026-12-01', days: 3 }),
+        ],
+        TODAY_OF_PLANS,
+      ),
+    ).toBeUndefined()
   })
 })

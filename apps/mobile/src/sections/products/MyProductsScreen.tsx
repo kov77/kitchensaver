@@ -22,7 +22,7 @@ export function MyProductsScreen() {
   useRefetchOnForeground(foods.refetch)
   useRefetchOnForeground(confirmations.refetch)
 
-  const { goBack } = useLeaveScreen('/')
+  const { goBack } = useLeaveScreen('/account')
 
   const openForm = (foodKey: string) =>
     router.push({ pathname: '/confirm-product/[foodKey]', params: { foodKey } })

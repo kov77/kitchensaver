@@ -203,7 +203,7 @@ describe('PersonScreen', () => {
 
     await userEvent.setup().press(screen.getByRole('button', { name: 'Back' }))
 
-    expect(mockReplace).toHaveBeenCalledWith('/')
+    expect(mockReplace).toHaveBeenCalledWith('/people')
     expect(mockBack).not.toHaveBeenCalled()
   })
 
@@ -442,7 +442,7 @@ describe('PersonScreen deleting the person', () => {
 
     await user.press(screen.getByRole('button', { name: 'Delete permanently' }))
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/'))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/people'))
     expect(mockBack).not.toHaveBeenCalled()
   })
 

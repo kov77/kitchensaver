@@ -11,21 +11,27 @@ jest.mock('expo-router', () => {
     options,
   }: {
     name: string
-    options: { title: string }
+    options: { title?: string; href?: null }
   }) => (
     <MockText>
-      {name}:{options.title}
+      {name}:{options.href === null ? 'hidden' : options.title}
     </MockText>
   )
   return { Tabs }
 })
 
 describe('AppTabs', () => {
-  it('has the root screens, People first', async () => {
+  it('opens on Plans and keeps the old plans address out of the bar', async () => {
     await render(<AppTabs />)
 
     expect(
       screen.getAllByText(/:/).map((node) => node.props.children.join('')),
-    ).toEqual(['index:People', 'plans:Plans', 'favorites:Favorites'])
+    ).toEqual([
+      'index:Plans',
+      'shopping:Shopping',
+      'favorites:Favorites',
+      'people:People',
+      'plans:hidden',
+    ])
   })
 })

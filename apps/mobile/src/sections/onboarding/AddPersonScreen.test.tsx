@@ -110,7 +110,7 @@ describe('AddPersonScreen', () => {
 
     await press('button', 'Cancel')
 
-    expect(mockReplace).toHaveBeenCalledWith('/')
+    expect(mockReplace).toHaveBeenCalledWith('/people')
     expect(mockBack).not.toHaveBeenCalled()
   })
 

@@ -77,5 +77,6 @@
   "errors-codes-PLAN_MEAL_NOT_FOUND": "Esta comida ya no está en el plan.",
   "errors-codes-RECIPE_NOT_FOUND": "Esta receta ya no está disponible.",
   "errors-codes-FOOD_NOT_FOUND": "Este alimento ya no está disponible.",
-  "errors-codes-FOOD_NOT_CONFIRMABLE": "Este alimento no necesita confirmar un producto."
+  "errors-codes-FOOD_NOT_CONFIRMABLE": "Este alimento no necesita confirmar un producto.",
+  "tabs-shopping": "Compras"
 }

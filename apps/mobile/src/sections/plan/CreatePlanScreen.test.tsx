@@ -499,7 +499,7 @@ describe('CreatePlanScreen going back', () => {
 
     await pressHardwareBack()
 
-    expect(mockReplace).toHaveBeenCalledWith('/plans')
+    expect(mockReplace).toHaveBeenCalledWith('/')
   })
 
   it('goes one step back instead of leaving the flow', async () => {
