@@ -1,6 +1,7 @@
 import { ApiException } from '../common/api-exception.js'
+import type { PersonRemovalPreviewDto } from './person-removal.dto.js'
 
-export function personRemovalChanged(preview: object) {
+export function personRemovalChanged(preview: PersonRemovalPreviewDto) {
   return new ApiException(
     409,
     'PERSON_REMOVAL_CHANGED',

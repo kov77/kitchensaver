@@ -10,6 +10,7 @@ import type {
   PersonRemovalPreviewDto,
   RemovePersonRequest,
 } from './person-removal.dto.js'
+import { storedPlanConfigSchema } from './plan-config.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
 import { personRemovalChanged } from './plans.errors.js'
 
@@ -21,6 +22,7 @@ type AffectedPlan = {
   status: PersonRemovalPlanDto['status']
   currentRevision: number
   extraPortions: number
+  config: Prisma.JsonValue
   _count: { participants: number; meals: number }
 }
 
@@ -32,9 +34,12 @@ function toRemovalPlan({
   status,
   currentRevision,
   extraPortions,
+  config,
   _count: { participants, meals },
 }: AffectedPlan): PersonRemovalPlanDto {
-  const hasOtherPortions = participants > 1 || extraPortions > 0
+  const { macroFit } = storedPlanConfigSchema.parse(config).modes
+  const hasOtherParticipants = participants > 1
+  const keepsMeals = hasOtherParticipants || (extraPortions > 0 && !macroFit)
   return {
     planId: id,
     label,
@@ -43,7 +48,7 @@ function toRemovalPlan({
     status,
     revision: currentRevision,
     mealCount: meals,
-    outcome: hasOtherPortions ? 'KEEPS_MEALS' : 'ARCHIVES_PLAN',
+    outcome: keepsMeals ? 'KEEPS_MEALS' : 'ARCHIVES_PLAN',
   }
 }
 
@@ -82,6 +87,7 @@ async function loadPreview(
               status: true,
               currentRevision: true,
               extraPortions: true,
+              config: true,
               _count: { select: { participants: true, meals: true } },
             },
           },

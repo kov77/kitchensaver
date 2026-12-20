@@ -34,7 +34,7 @@ export class PersonRemovalPlanDto {
   @ApiProperty({
     enum: REMOVAL_OUTCOMES,
     description:
-      'KEEPS_MEALS: others or extra portions remain, the meals stay; ARCHIVES_PLAN: nobody would remain, the plan moves to the archive with its meals',
+      'KEEPS_MEALS: others remain, or extra portions remain in a plan without macro fit, and the meals stay; ARCHIVES_PLAN: otherwise the plan moves to the archive with its meals',
   })
   outcome: RemovalOutcome
 }

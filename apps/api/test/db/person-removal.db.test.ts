@@ -164,6 +164,39 @@ describe('removing a person who is in plans', () => {
     expect(plan.body.meals).toHaveLength(1)
   })
 
+  test('archives a macro fit plan even when extra portions remain', async () => {
+    const context = await world()
+    const { peopleApi, plansApi, anna } = context
+    const macroPlan = await planWithMeal(context, [anna], {
+      extraPortions: 2,
+      modes: { macroFit: true },
+    })
+
+    const preview = await peopleApi.removalPreview(anna)
+    await peopleApi.removePerson(anna, {
+      plans: await previewPlans(context, anna),
+    })
+
+    expect(preview.body.plans[0].outcome).toBe('ARCHIVES_PLAN')
+    expect((await plansApi.get(macroPlan.id)).body.status).toBe('ARCHIVED')
+  })
+
+  test('still opens the meal and the shopping list of a plan archived by the removal', async () => {
+    const context = await world()
+    const { peopleApi, plansApi, anna } = context
+    const alone = await planWithMeal(context, [anna])
+
+    await peopleApi.removePerson(anna, {
+      plans: await previewPlans(context, anna),
+    })
+
+    const meal = await plansApi.meal(alone.id, alone.mealIds[0] ?? '')
+    const shopping = await plansApi.shoppingList(alone.id)
+    expect(meal.status).toBe(200)
+    expect(meal.body.portions).toEqual([])
+    expect(shopping.status).toBe(200)
+  })
+
   test('changes nothing when a plan changed after the preview', async () => {
     const context = await world()
     const { peopleApi, plansApi, anna, ben } = context
