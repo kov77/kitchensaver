@@ -76,12 +76,14 @@ const CREATED_PLAN = { id: 'plan-1', revision: 1 }
 const MENU_DATE = toIsoDate(new Date())
 
 const LEMON_CHICKEN: MenuRecipe = {
+  recipeId: 'recipe-1',
   recipeVersionId: 'recipe-version-1',
   slug: 'lemon-chicken',
   version: 1,
   title: 'Lemon chicken',
   cuisine: 'Mediterranean',
   totalMinutes: 30,
+  kcalPerServing: 500,
 }
 
 const BEAN_STEW: MenuRecipe = {

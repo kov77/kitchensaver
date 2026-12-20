@@ -1,11 +1,19 @@
+import type Ionicons from '@expo/vector-icons/Ionicons'
+import type { ComponentProps } from 'react'
+
 export const CHECK_MARK = '✓'
 
 export const INACTIVE_OPACITY = 0.7
 
-export const ICON_SYMBOLS = {
-  remove: '✕',
-  edit: '✎',
-  close: '✕',
-  previous: '❮',
-  next: '❯',
-} as const
+export const REMOVE_SYMBOL = '✕'
+
+export const ICON_NAMES = {
+  remove: 'close',
+  edit: 'create-outline',
+  close: 'close',
+  previous: 'chevron-back',
+  next: 'chevron-forward',
+  favorite: 'heart-outline',
+  favoriteOn: 'heart',
+  swap: 'swap-horizontal',
+} as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
