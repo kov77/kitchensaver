@@ -31,5 +31,7 @@
   "kcal-warning-message": "This amount is outside the range usually recommended. We suggest talking to your dietitian before using it. You can still save it.",
   "kcal-warning-confirm": "Save anyway",
   "kcal-warning-cancel": "Change it",
-  "back": "Back"
+  "back": "Back",
+  "screen-goal-unavailable": "The saved goal could not be loaded, so it cannot be changed right now.",
+  "screen-retry": "Try again"
 }

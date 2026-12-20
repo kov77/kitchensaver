@@ -2,6 +2,7 @@ import {
   createGoalEditorDraft,
   getAssumptionKey,
   pickSuggestion,
+  stepBackGoalDraft,
 } from './utils'
 
 describe('getAssumptionKey', () => {
@@ -81,5 +82,25 @@ describe('pickSuggestion', () => {
       })?.suggestedKcal,
     ).toBe(1500)
     expect(pickSuggestion({ ...estimate, kcalSuggestions: [] })).toBeNull()
+  })
+})
+
+describe('stepBackGoalDraft', () => {
+  const reviewing = {
+    ...createGoalEditorDraft(null, null),
+    mode: 'ESTIMATED' as const,
+    isReviewing: true,
+  }
+
+  it('leaves the estimate review for the measurements', () => {
+    expect(stepBackGoalDraft(reviewing)?.isReviewing).toBe(false)
+  })
+
+  it('has nothing to undo once the manual way is shown, even after a review', () => {
+    expect(stepBackGoalDraft({ ...reviewing, mode: 'MANUAL' })).toBeNull()
+  })
+
+  it('has nothing to undo on the measurements', () => {
+    expect(stepBackGoalDraft({ ...reviewing, isReviewing: false })).toBeNull()
   })
 })

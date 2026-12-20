@@ -345,6 +345,48 @@ describe('GoalEditor estimate mode', () => {
     expect(previous?.estimate?.isOwnTarget).toBe(true)
   })
 
+  it('keeps the previous goal and number when asking for a new goal fails', async () => {
+    onEstimate.mockImplementation(async ({ goalType }) => {
+      if (goalType === 'GAIN') throw new ApiRequestError(503)
+      return ANSWERS[goalType]
+    })
+    await renderEditor()
+    await calculate()
+    await press('radio', 'Lose weight')
+    await waitFor(() => expect(targetField().props.value).toBe('1975'))
+
+    await press('radio', 'Gain weight')
+
+    expect(
+      await screen.findByText('The server had a problem. Please try again.'),
+    ).toBeTruthy()
+    expect(screen.getByRole('radio', { name: 'Lose weight' })).toBeChecked()
+    expect(targetField().props.value).toBe('1975')
+    expect(screen.queryByText(/There is no suggestion/)).toBeNull()
+    await press('button', 'Save goal')
+    expect(onSave).toHaveBeenCalledWith(
+      expect.objectContaining({ goalType: 'LOSE', dailyKcal: 1975 }),
+    )
+  })
+
+  it('clears a number error as soon as the number is changed', async () => {
+    await renderEditor()
+    await calculate()
+    await screen.findByText(/2,275/)
+    await userEvent.setup().clear(targetField())
+    await userEvent.setup().type(targetField(), '400')
+    await press('button', 'Save goal')
+    expect(
+      await screen.findByText('Enter whole calories between 500 and 10,000.'),
+    ).toBeTruthy()
+
+    await userEvent.setup().type(targetField(), '0')
+
+    expect(
+      screen.queryByText('Enter whole calories between 500 and 10,000.'),
+    ).toBeNull()
+  })
+
   it('shows a plain message and stays on the form when the estimate fails', async () => {
     onEstimate.mockRejectedValue(new ApiRequestError(503))
     await renderEditor()

@@ -2,7 +2,11 @@ import { onlineManager, QueryClient } from '@tanstack/react-query'
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
 import { BackHandler } from 'react-native'
 
-import { getBodyParametersKey, getPeopleListKey } from '@/api/queryKeys'
+import {
+  getBodyParametersKey,
+  getPeopleListKey,
+  getPersonKey,
+} from '@/api/queryKeys'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
 import {
@@ -70,6 +74,10 @@ afterEach(() => {
 beforeEach(() => {
   jest.clearAllMocks()
   queryClient = createTestQueryClient()
+  queryClient.setQueryData(getPersonKey('person-7'), {
+    id: 'person-7',
+    goal: null,
+  })
   mockGet.mockResolvedValue(apiError(404, 'BODY_PARAMETERS_NOT_FOUND'))
 })
 
@@ -221,7 +229,24 @@ describe('GoalScreen', () => {
     )
   })
 
+  it('does not offer to change the goal while the saved one is unknown', async () => {
+    queryClient = createTestQueryClient()
+    mockGet.mockResolvedValue(apiResult(500))
+    await renderWithQuery(<GoalScreen />, queryClient)
+
+    expect(
+      await screen.findByText(
+        'The saved goal could not be loaded, so it cannot be changed right now.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+    expect(
+      screen.queryByRole('radio', { name: 'I already know my daily calories' }),
+    ).toBeNull()
+  })
+
   it('opens with the saved goal of the person and keeps its meaning', async () => {
+    queryClient = createTestQueryClient()
     mockGet.mockImplementation(async (path: string) =>
       path === '/api/v1/people/{id}'
         ? apiResult(200, {
