@@ -555,7 +555,9 @@ describe('menu variant helpers', () => {
 
   it('finds a filled slot whose recipe is not in the list of recipes', () => {
     const recipe: MenuRecipe = {
+      recipeId: 'recipe-rice',
       recipeVersionId: 'recipe-1',
+      kcalPerServing: 400,
       slug: 'rice',
       version: 1,
       title: 'Rice',
