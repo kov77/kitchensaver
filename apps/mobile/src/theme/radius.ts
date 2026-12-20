@@ -4,4 +4,5 @@ export const radius = {
   dialog: 24,
   card: 20,
   avatar: 20,
+  thumbnail: 10,
 } as const
