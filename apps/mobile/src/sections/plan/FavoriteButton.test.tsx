@@ -23,12 +23,12 @@ describe('FavoriteButton', () => {
     answerFavorites([])
     jest.mocked(apiClient.POST).mockResolvedValue(apiResult(200, {}))
     await renderWithQuery(<FavoriteButton recipeId="recipe-1" title="Soup" />)
+    const button = screen.getByRole('button', {
+      name: 'Add Soup to favorites',
+    })
+    await waitFor(() => expect(button).toBeEnabled())
 
-    await userEvent
-      .setup()
-      .press(
-        await screen.findByRole('button', { name: 'Add Soup to favorites' }),
-      )
+    await userEvent.setup().press(button)
 
     expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/favorites', {
       body: { recipeId: 'recipe-1' },
