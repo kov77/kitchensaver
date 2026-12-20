@@ -6,6 +6,7 @@
   "goal-title": "Objectif calorique quotidien",
   "goal-subtitle": "Cette étape est facultative. Vous pourrez définir l’objectif plus tard.",
   "skip": "Passer pour l’instant",
+  "skip-hint": "Sans objectif calorique quotidien, cette personne ne peut pas encore rejoindre un plan. Vous pourrez le définir plus tard.",
   "allergy-title": "Allergies alimentaires",
   "finish": "Terminer",
   "back": "Retour",

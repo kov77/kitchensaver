@@ -1,51 +1,55 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect, useEffectEvent } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
-import { FormChoiceField } from '@/components/molecules/FormChoiceField'
 import { FormTextField } from '@/components/molecules/FormTextField'
-import { GOAL_TYPE_LABEL_KEYS } from '@/core/constants'
-import type { GoalDraft } from '@/core/types'
-import { toOptions } from '@/utils/options'
+import type { GoalDraft, GoalType } from '@/core/types'
 import { parseDecimal } from '@/utils/numbers'
 
-import { GOAL_TYPES } from './constants'
-import { manualGoalSchema, type ManualGoalValues } from './schemas'
+import { kcalFieldSchema, type KcalFieldValues } from './schemas'
 
 type ManualGoalFormProps = {
+  dailyKcal: string
+  goalType: GoalType
   submitLabel: string
   isSaving: boolean
+  onChange: (dailyKcal: string) => void
   onSubmit: (goal: GoalDraft) => void
 }
 
 export function ManualGoalForm({
+  dailyKcal,
+  goalType,
   submitLabel,
   isSaving,
+  onChange,
   onSubmit,
 }: ManualGoalFormProps) {
-  const { t } = useTranslation(['goal', 'common'])
-  const { control, handleSubmit } = useForm<ManualGoalValues>({
-    resolver: zodResolver(manualGoalSchema),
-    defaultValues: { goalType: null, dailyKcal: '' },
+  const { t } = useTranslation('goal')
+  const { control, handleSubmit, subscribe } = useForm<KcalFieldValues>({
+    resolver: zodResolver(kcalFieldSchema),
+    defaultValues: { dailyKcal },
   })
+  const report = useEffectEvent(onChange)
 
-  const submit = handleSubmit(({ goalType, dailyKcal }) => {
-    const kcal = parseDecimal(dailyKcal)
-    if (goalType === null || kcal === null) return
-    onSubmit({ mode: 'MANUAL', goalType, dailyKcal: kcal })
+  useEffect(
+    () =>
+      subscribe({
+        formState: { values: true },
+        callback: ({ values }) => report(values.dailyKcal ?? ''),
+      }),
+    [subscribe],
+  )
+
+  const submit = handleSubmit(({ dailyKcal: text }) => {
+    const kcal = parseDecimal(text)
+    if (kcal !== null) onSubmit({ mode: 'MANUAL', goalType, dailyKcal: kcal })
   })
 
   return (
     <>
-      <FormChoiceField
-        control={control}
-        name="goalType"
-        label={t('editor-goal-type-label')}
-        options={toOptions(GOAL_TYPES, (goalType) =>
-          t(GOAL_TYPE_LABEL_KEYS[goalType]),
-        )}
-      />
       <FormTextField
         control={control}
         name="dailyKcal"

@@ -6,6 +6,7 @@
   "goal-title": "Daily calorie goal",
   "goal-subtitle": "This step is optional. You can set the goal later.",
   "skip": "Skip for now",
+  "skip-hint": "Without a daily calorie goal this person cannot join a plan yet. You can set the goal later.",
   "allergy-title": "Food allergies",
   "finish": "Finish",
   "back": "Back",

@@ -170,7 +170,6 @@ describe('OnboardingScreen goal step', () => {
     await user.press(
       screen.getByRole('radio', { name: 'I already know my daily calories' }),
     )
-    await user.press(screen.getByRole('radio', { name: 'Maintain weight' }))
     await user.type(screen.getByLabelText('Daily calories (kcal)'), '2200')
     await user.press(screen.getByRole('button', { name: 'Continue' }))
     await answer("I don't know")
@@ -182,7 +181,7 @@ describe('OnboardingScreen goal step', () => {
     )
 
     expect(onboardingBody()).toMatchObject({
-      goal: { mode: 'MANUAL', goalType: 'MAINTAIN', dailyKcal: 2200 },
+      goal: { mode: 'MANUAL', goalType: 'CUSTOM', dailyKcal: 2200 },
     })
   })
 
@@ -194,7 +193,6 @@ describe('OnboardingScreen goal step', () => {
     await user.press(
       screen.getByRole('radio', { name: 'I already know my daily calories' }),
     )
-    await user.press(screen.getByRole('radio', { name: 'Maintain weight' }))
     await user.type(screen.getByLabelText('Daily calories (kcal)'), '1100')
     await user.press(screen.getByRole('button', { name: 'Continue' }))
     await answer("I don't know")
@@ -227,7 +225,6 @@ describe('OnboardingScreen goal step', () => {
     )
     const user = userEvent.setup()
     await user.press(screen.getByRole('radio', { name: 'Help me estimate' }))
-    await user.press(screen.getByRole('radio', { name: 'Maintain weight' }))
     await user.type(screen.getByLabelText('Height (cm)'), '165')
     await user.type(screen.getByLabelText('Weight (kg)'), '63')
     await user.press(screen.getByRole('radio', { name: 'Low active' }))
@@ -254,6 +251,73 @@ describe('OnboardingScreen goal step', () => {
 
     expect((await screen.findByLabelText('Name')).props.value).toBe('Alex')
   })
+
+  it('keeps typed calories after the allergies and back', async () => {
+    const user = userEvent.setup()
+    await user.press(
+      screen.getByRole('radio', { name: 'I already know my daily calories' }),
+    )
+    await user.type(screen.getByLabelText('Daily calories (kcal)'), '1975')
+    await user.press(screen.getByRole('button', { name: 'Continue' }))
+    await screen.findByText('Do you have any food allergies?')
+
+    await user.press(screen.getByRole('button', { name: 'Back' }))
+
+    expect(
+      (await screen.findByLabelText('Daily calories (kcal)')).props.value,
+    ).toBe('1975')
+  })
+
+  it('keeps a corrected estimate after the allergies and back, then the measurements', async () => {
+    mockPost.mockImplementation(async (_path, { body }) => {
+      const isLose =
+        typeof body === 'object' &&
+        body !== null &&
+        'goalType' in body &&
+        body.goalType === 'LOSE'
+      return apiResult(200, {
+        estimatedMaintenanceKcal: 2275,
+        methodology: 'DRI',
+        assumptions: [],
+        kcalSuggestions: isLose
+          ? [
+              {
+                pace: 'MILD',
+                suggestedKcal: 1975,
+                adjustmentKcal: -300,
+                isLimited: false,
+              },
+            ]
+          : [],
+      })
+    })
+    const user = userEvent.setup()
+    await user.press(screen.getByRole('radio', { name: 'Help me estimate' }))
+    await user.type(screen.getByLabelText('Height (cm)'), '172')
+    await user.type(screen.getByLabelText('Weight (kg)'), '63')
+    await user.press(screen.getByRole('radio', { name: 'Low active' }))
+    await user.press(screen.getByRole('radio', { name: 'Female' }))
+    await user.press(screen.getByRole('button', { name: 'Calculate estimate' }))
+    await user.press(await screen.findByRole('radio', { name: 'Lose weight' }))
+    const target = () => screen.getByLabelText('Your daily calorie goal (kcal)')
+    await waitFor(() => expect(target().props.value).toBe('1975'))
+    await user.clear(target())
+    await user.type(target(), '1900')
+    await user.press(screen.getByRole('button', { name: 'Continue' }))
+    await screen.findByText('Do you have any food allergies?')
+
+    await user.press(screen.getByRole('button', { name: 'Back' }))
+
+    expect(
+      (await screen.findByLabelText('Your daily calorie goal (kcal)')).props
+        .value,
+    ).toBe('1900')
+    expect(screen.getByText('Your own number.')).toBeTruthy()
+    await user.press(screen.getByRole('button', { name: 'Back' }))
+    expect((await screen.findByLabelText('Height (cm)')).props.value).toBe(
+      '172',
+    )
+  })
 })
 
 describe('OnboardingScreen allergy step', () => {
@@ -262,6 +326,23 @@ describe('OnboardingScreen allergy step', () => {
     await fillProfile()
     await skipGoal()
     await screen.findByText('Do you have any food allergies?')
+  })
+
+  it('keeps the allergy answers after going back to the goal', async () => {
+    const user = userEvent.setup()
+    await answer('Yes')
+    await user.press(screen.getByRole('checkbox', { name: 'Milk' }))
+
+    await user.press(screen.getByRole('button', { name: 'Back' }))
+    await skipGoal()
+
+    expect(
+      (await screen.findByRole('radio', { name: 'Yes' })).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(
+      screen.getByRole('checkbox', { name: 'Milk' }).props.accessibilityState,
+    ).toMatchObject({ checked: true })
   })
 
   it('does not save until the allergy question is answered', async () => {

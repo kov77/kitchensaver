@@ -8,11 +8,13 @@ import {
   buildAllergyItems,
   hasWarning,
 } from '@/components/organisms/allergy/utils'
+import type { GoalEditorDraft } from '@/components/organisms/goal/types'
+import { stepBackGoalDraft } from '@/components/organisms/goal/utils'
 import type { GoalDraft } from '@/core/types'
 import { toIsoDate } from '@/utils/dates'
 import { toSaveGoalBody } from '@/utils/goal'
 
-import type { FlowAction, FlowState } from './types'
+import type { FlowAction, FlowState, Profile } from './types'
 
 type ProfileSubmission = { name: string; dateOfBirth: Date }
 
@@ -47,22 +49,64 @@ export function buildOnboardingBody(
   }
 }
 
+function isSameDay(first: Date, second: Date) {
+  return toIsoDate(first) === toIsoDate(second)
+}
+
+function keepGoalDraftFor(
+  { goalDraft, profile }: FlowState,
+  nextProfile: Profile,
+): GoalEditorDraft {
+  if (!profile || isSameDay(profile.dateOfBirth, nextProfile.dateOfBirth)) {
+    return goalDraft
+  }
+  return { ...goalDraft, estimate: null, isReviewing: false }
+}
+
 export function onboardingFlowReducer(
   state: FlowState,
   action: FlowAction,
 ): FlowState {
-  if (action.type === 'profileSubmitted') {
-    return { step: 'goal', profile: action.profile }
+  const { goalDraft, allergies } = state
+  switch (action.type) {
+    case 'profileSubmitted':
+      return {
+        step: 'goal',
+        profile: action.profile,
+        goalDraft: keepGoalDraftFor(state, action.profile),
+        allergies,
+      }
+    case 'goalDraftChanged':
+      return {
+        ...state,
+        goalDraft:
+          typeof action.update === 'function'
+            ? action.update(goalDraft)
+            : action.update,
+      }
+    case 'goalChosen':
+      if (state.step !== 'goal') return state
+      return {
+        step: 'allergies',
+        profile: state.profile,
+        goal: action.goal,
+        goalDraft,
+        allergies,
+      }
+    case 'allergiesChanged':
+      return { ...state, allergies: action.allergies }
+    case 'back':
+      return goBackInFlow(state)
   }
-  if (action.type === 'goalChosen') {
-    if (state.step !== 'goal') return state
-    return { step: 'allergies', profile: state.profile, goal: action.goal }
-  }
+}
+
+function goBackInFlow(state: FlowState): FlowState {
+  const { goalDraft, allergies } = state
   if (state.step === 'allergies') {
-    return { step: 'goal', profile: state.profile }
+    return { step: 'goal', profile: state.profile, goalDraft, allergies }
   }
-  if (state.step === 'goal') {
-    return { step: 'profile', profile: state.profile }
-  }
-  return state
+  if (state.step !== 'goal') return state
+  const previousGoalDraft = stepBackGoalDraft(goalDraft)
+  if (previousGoalDraft) return { ...state, goalDraft: previousGoalDraft }
+  return { step: 'profile', profile: state.profile, goalDraft, allergies }
 }

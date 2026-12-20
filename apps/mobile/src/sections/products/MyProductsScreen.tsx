@@ -22,14 +22,14 @@ export function MyProductsScreen() {
   useRefetchOnForeground(foods.refetch)
   useRefetchOnForeground(confirmations.refetch)
 
-  const leave = useLeaveScreen('/')
+  const { goBack } = useLeaveScreen('/')
 
   const openForm = (foodKey: string) =>
     router.push({ pathname: '/confirm-product/[foodKey]', params: { foodKey } })
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={leave} />
+      <BackHeader label={t('back')} onBack={goBack} />
       <ScreenHeader title={t('title')} subtitle={t('subtitle')} />
       <Text variant="body" color="textMuted">
         {t('notice')}

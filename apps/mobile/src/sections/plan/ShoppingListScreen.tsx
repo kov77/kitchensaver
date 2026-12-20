@@ -22,14 +22,14 @@ export function ShoppingListScreen() {
   const router = useRouter()
   const listQuery = useShoppingList(planId)
   useRefetchOnForeground(listQuery.refetch)
-  const leave = useLeaveScreen({
+  const { goBack } = useLeaveScreen({
     pathname: '/plan/[planId]',
     params: { planId },
   })
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={leave} />
+      <BackHeader label={t('back')} onBack={goBack} />
       <ScreenHeader
         title={t('shopping-title')}
         subtitle={t('shopping-subtitle')}

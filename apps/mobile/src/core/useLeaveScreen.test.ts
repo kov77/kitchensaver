@@ -43,7 +43,7 @@ describe('useLeaveScreen', () => {
   it('goes back on the screen button and on hardware Back alike', async () => {
     const { result } = await renderHook(() => useLeaveScreen('/plans'))
 
-    await act(async () => result.current())
+    await act(async () => result.current.goBack())
     const handled = await pressHardwareBack()
 
     expect(handled).toBe(true)
@@ -69,5 +69,31 @@ describe('useLeaveScreen', () => {
     expect(handled).toBe(true)
     expect(mockBack).not.toHaveBeenCalled()
     expect(mockReplace).not.toHaveBeenCalled()
+  })
+
+  it('undoes a local step first and leaves only when there is none', async () => {
+    let localSteps = 1
+    const stepBack = () => {
+      if (localSteps === 0) return false
+      localSteps -= 1
+      return true
+    }
+    await renderHook(() => useLeaveScreen('/plans', { stepBack }))
+
+    await pressHardwareBack()
+    expect(mockBack).not.toHaveBeenCalled()
+    await pressHardwareBack()
+
+    expect(mockBack).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves at once when asked to, even with a local step', async () => {
+    const { result } = await renderHook(() =>
+      useLeaveScreen('/plans', { stepBack: () => true }),
+    )
+
+    await act(async () => result.current.leave())
+
+    expect(mockBack).toHaveBeenCalledTimes(1)
   })
 })

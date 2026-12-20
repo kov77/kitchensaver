@@ -1,5 +1,6 @@
 import { onlineManager, QueryClient } from '@tanstack/react-query'
-import { screen, userEvent, waitFor } from '@testing-library/react-native'
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
+import { BackHandler } from 'react-native'
 
 import { getBodyParametersKey, getPeopleListKey } from '@/api/queryKeys'
 import { apiError } from '@/test-utils/apiError'
@@ -26,7 +27,11 @@ jest.mock('@/api/apiClient', () => ({
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ personId: 'person-7' }),
-  useRouter: () => ({ back: mockBack }),
+  useRouter: () => ({
+    back: mockBack,
+    replace: jest.fn(),
+    canGoBack: () => true,
+  }),
 }))
 
 let queryClient: QueryClient
@@ -49,7 +54,6 @@ async function fillManualGoal() {
   await user.press(
     screen.getByRole('radio', { name: 'I already know my daily calories' }),
   )
-  await user.press(screen.getByRole('radio', { name: 'Maintain weight' }))
   await user.type(screen.getByLabelText('Daily calories (kcal)'), '2200')
 }
 
@@ -79,7 +83,7 @@ describe('GoalScreen', () => {
 
     expect(mockPut).toHaveBeenCalledWith('/api/v1/people/{id}/goal', {
       params: { path: { id: 'person-7' } },
-      body: { mode: 'MANUAL', goalType: 'MAINTAIN', dailyKcal: 2200 },
+      body: { mode: 'MANUAL', goalType: 'CUSTOM', dailyKcal: 2200 },
     })
     await screen.findByRole('button', { name: 'Save goal' })
     expect(mockBack).toHaveBeenCalledTimes(1)
@@ -104,7 +108,7 @@ describe('GoalScreen', () => {
       params: { path: { id: 'person-7' } },
       body: {
         mode: 'MANUAL',
-        goalType: 'MAINTAIN',
+        goalType: 'CUSTOM',
         dailyKcal: 2200,
         confirmKcalWarning: true,
       },
@@ -190,7 +194,6 @@ describe('GoalScreen', () => {
     const user = userEvent.setup()
     await renderGoal()
     await user.press(screen.getByRole('radio', { name: 'Help me estimate' }))
-    await user.press(screen.getByRole('radio', { name: 'Maintain weight' }))
     await user.type(screen.getByLabelText('Height (cm)'), '165')
     await user.type(screen.getByLabelText('Weight (kg)'), '63')
     await user.press(screen.getByRole('radio', { name: 'Low active' }))
@@ -216,6 +219,65 @@ describe('GoalScreen', () => {
         },
       },
     )
+  })
+
+  it('opens with the saved goal of the person and keeps its meaning', async () => {
+    mockGet.mockImplementation(async (path: string) =>
+      path === '/api/v1/people/{id}'
+        ? apiResult(200, {
+            id: 'person-7',
+            goal: { mode: 'MANUAL', goalType: 'LOSE', dailyKcal: 1800 },
+          })
+        : apiError(404, 'BODY_PARAMETERS_NOT_FOUND'),
+    )
+    mockPut.mockResolvedValue(apiResult(200, { dailyKcal: 1800 }))
+    await renderGoal()
+
+    expect(screen.getByLabelText('Daily calories (kcal)').props.value).toBe(
+      '1800',
+    )
+    await pressSave()
+
+    expect(mockPut).toHaveBeenCalledWith('/api/v1/people/{id}/goal', {
+      params: { path: { id: 'person-7' } },
+      body: { mode: 'MANUAL', goalType: 'LOSE', dailyKcal: 1800 },
+    })
+  })
+
+  it('goes from the estimate back to the measurements before leaving', async () => {
+    const backSpy = jest.spyOn(BackHandler, 'addEventListener')
+    mockPost.mockResolvedValue(
+      apiResult(200, {
+        estimatedMaintenanceKcal: 2275,
+        methodology: 'DRI',
+        assumptions: [],
+        kcalSuggestions: [],
+      }),
+    )
+    const user = userEvent.setup()
+    await renderGoal()
+    await user.press(screen.getByRole('radio', { name: 'Help me estimate' }))
+    await user.type(screen.getByLabelText('Height (cm)'), '165')
+    await user.type(screen.getByLabelText('Weight (kg)'), '63')
+    await user.press(screen.getByRole('radio', { name: 'Low active' }))
+    await user.press(screen.getByRole('radio', { name: 'Female' }))
+    await user.press(screen.getByRole('button', { name: 'Calculate estimate' }))
+    await screen.findByText('Your estimate')
+    const pressBack = () =>
+      act(async () => {
+        backSpy.mock.calls.at(-1)?.[1]?.({
+          type: 'hardwareBackPress',
+          timeStamp: 0,
+        })
+      })
+
+    await pressBack()
+
+    expect(screen.getByLabelText('Height (cm)').props.value).toBe('165')
+    expect(mockBack).not.toHaveBeenCalled()
+    await pressBack()
+    expect(mockBack).toHaveBeenCalledTimes(1)
+    backSpy.mockRestore()
   })
 
   it('goes back without saving when cancelled', async () => {
@@ -267,16 +329,6 @@ describe('GoalScreen saved measurements', () => {
     expect(
       screen.getByRole('radio', { name: 'Female' }).props.accessibilityState,
     ).toMatchObject({ checked: true })
-  })
-
-  it('does not choose the goal for the person', async () => {
-    mockGet.mockResolvedValue(apiResult(200, SAVED_PARAMETERS))
-    await openEstimate()
-
-    expect(
-      screen.getByRole('radio', { name: 'Maintain weight' }).props
-        .accessibilityState,
-    ).toMatchObject({ checked: false })
   })
 
   it('leaves the form empty when nothing is saved', async () => {
@@ -360,7 +412,6 @@ describe('GoalScreen saved measurements', () => {
 
     await user.clear(screen.getByLabelText('Weight (kg)'))
     await user.type(screen.getByLabelText('Weight (kg)'), '60')
-    await user.press(screen.getByRole('radio', { name: 'Maintain weight' }))
     await user.press(screen.getByRole('button', { name: 'Calculate estimate' }))
 
     await screen.findByText('Your estimate')

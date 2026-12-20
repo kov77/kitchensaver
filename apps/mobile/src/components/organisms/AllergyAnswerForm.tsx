@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useEffect, useEffectEvent } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -10,7 +11,11 @@ import { useOpenValue } from '@/utils/useOpen'
 
 import { AllergenFields } from './allergy/AllergenFields'
 import { AllergyWarningDialog } from './allergy/AllergyWarningDialog'
-import { ALLERGY_ANSWER, ALLERGY_ANSWER_LABEL_KEYS } from './allergy/constants'
+import {
+  ALLERGY_ANSWER,
+  ALLERGY_ANSWER_LABEL_KEYS,
+  EMPTY_ALLERGY_ANSWER,
+} from './allergy/constants'
 import {
   allergyAnswerSchema,
   type AllergyAnswerValues,
@@ -18,16 +23,20 @@ import {
 import { hasWarning } from './allergy/utils'
 
 type AllergyAnswerFormProps = {
+  initialValues?: AllergyAnswerValues
   submitLabel: string
   isSubmitting: boolean
   errorMessage: string | null
+  onChange?: (values: AllergyAnswerValues) => void
   onSubmit: (values: AllergyAnswerValues) => void
 }
 
 export function AllergyAnswerForm({
+  initialValues = EMPTY_ALLERGY_ANSWER,
   submitLabel,
   isSubmitting,
   errorMessage,
+  onChange,
   onSubmit,
 }: AllergyAnswerFormProps) {
   const { t } = useTranslation('allergy')
@@ -35,9 +44,22 @@ export function AllergyAnswerForm({
     useOpenValue<AllergyAnswerValues>()
   const form = useForm<AllergyAnswerValues>({
     resolver: zodResolver(allergyAnswerSchema),
-    defaultValues: { answer: null, allergens: [], otherLabel: '' },
+    defaultValues: initialValues,
   })
+  const { subscribe } = form
   const answer = useWatch({ control: form.control, name: 'answer' })
+  const report = useEffectEvent((values: AllergyAnswerValues) =>
+    onChange?.(values),
+  )
+
+  useEffect(
+    () =>
+      subscribe({
+        formState: { values: true },
+        callback: ({ values }) => report(values),
+      }),
+    [subscribe],
+  )
 
   const submit = form.handleSubmit((values) => {
     if (hasWarning(values.answer)) {
