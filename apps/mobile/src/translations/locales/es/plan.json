@@ -109,5 +109,7 @@
   "menu-locked-blocked": "Una comida guardada en este plan ya no encaja. Cambia los ajustes para empezar el plan de nuevo.",
   "shopping-tab-plan": "Para el plan del {{period}}.",
   "shopping-tab-empty": "No hay un plan guardado para hoy ni para los próximos días. Guarda un plan para ver qué comprar.",
-  "shopping-tab-open-plans": "Abrir planes"
+  "shopping-tab-open-plans": "Abrir planes",
+  "favorite-add": "Añadir {{title}} a favoritos",
+  "favorite-remove": "Quitar {{title}} de favoritos"
 }

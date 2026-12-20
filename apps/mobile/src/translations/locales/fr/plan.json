@@ -109,5 +109,7 @@
   "menu-locked-blocked": "Un repas enregistré dans ce plan ne convient plus. Modifiez les réglages pour recommencer le plan.",
   "shopping-tab-plan": "Pour le plan du {{period}}.",
   "shopping-tab-empty": "Aucun plan enregistré pour aujourd’hui ou les jours à venir. Enregistrez un plan pour voir quoi acheter.",
-  "shopping-tab-open-plans": "Ouvrir les plans"
+  "shopping-tab-open-plans": "Ouvrir les plans",
+  "favorite-add": "Ajouter {{title}} aux favoris",
+  "favorite-remove": "Retirer {{title}} des favoris"
 }

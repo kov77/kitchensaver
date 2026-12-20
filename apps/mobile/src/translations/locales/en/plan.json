@@ -109,5 +109,7 @@
   "menu-locked-blocked": "A meal stored in this plan no longer fits. Change settings to start the plan again.",
   "shopping-tab-plan": "For the plan of {{period}}.",
   "shopping-tab-empty": "There is no saved plan for today or the days ahead. Save a plan to see what to buy.",
-  "shopping-tab-open-plans": "Open plans"
+  "shopping-tab-open-plans": "Open plans",
+  "favorite-add": "Add {{title}} to favorites",
+  "favorite-remove": "Remove {{title}} from favorites"
 }

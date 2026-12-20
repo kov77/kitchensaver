@@ -47,6 +47,10 @@ export function getPlanMealKey(planId: string, mealId: string) {
   return [...getPlanKey(planId), 'meal', mealId] as const
 }
 
+export function getFavoriteIdsKey() {
+  return [...RECIPE_MARKS_QUERY_KEY, 'favorite-ids'] as const
+}
+
 export function getRecipeMarksKey(mark: RecipeMarkValue) {
   return [...RECIPE_MARKS_QUERY_KEY, mark] as const
 }
