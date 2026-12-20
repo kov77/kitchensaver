@@ -21,7 +21,9 @@ function selectionErrors(values: object) {
 
 describe('allergy answer schema', () => {
   it('asks for an answer', () => {
-    expect(answerErrors({ answer: null })).toEqual(['This field is required.'])
+    expect(answerErrors({ answer: null })).toEqual([
+      "Choose Yes, No or I don't know.",
+    ])
   })
 
   it.each(['no', 'unknown'])(
@@ -32,7 +34,9 @@ describe('allergy answer schema', () => {
   )
 
   it('asks for at least one allergen when the answer is yes', () => {
-    expect(answerErrors({ answer: 'yes' })).toEqual(['This field is required.'])
+    expect(answerErrors({ answer: 'yes' })).toEqual([
+      'Select at least one allergen.',
+    ])
   })
 
   it('does not ask for a label of the other allergen unless it is chosen', () => {
@@ -41,13 +45,13 @@ describe('allergy answer schema', () => {
 
   it('asks for the label when the other allergen is chosen', () => {
     expect(answerErrors({ allergens: ['OTHER'] })).toEqual([
-      'This field is required.',
+      'Enter the allergy name.',
     ])
   })
 
   it('treats a label of spaces as empty', () => {
     expect(answerErrors({ allergens: ['OTHER'], otherLabel: '   ' })).toEqual([
-      'This field is required.',
+      'Enter the allergy name.',
     ])
   })
 
@@ -85,12 +89,12 @@ describe('allergy answer schema', () => {
 
 describe('allergen selection schema', () => {
   it('asks for at least one allergen', () => {
-    expect(selectionErrors({})).toEqual(['This field is required.'])
+    expect(selectionErrors({})).toEqual(['Select at least one allergen.'])
   })
 
   it('asks for the label when the other allergen is chosen', () => {
     expect(selectionErrors({ allergens: ['OTHER'] })).toEqual([
-      'This field is required.',
+      'Enter the allergy name.',
     ])
   })
 

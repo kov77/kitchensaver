@@ -3,7 +3,6 @@ import * as zod from 'zod'
 
 import { NAME_MAX_LENGTH } from '@/core/constants'
 import type { AllergenCode } from '@/core/types'
-import { getRequiredMessage } from '@/utils/messages'
 
 import {
   ALLERGEN_CODES,
@@ -32,7 +31,7 @@ function validateAllergenSelection(
     context.addIssue({
       code: 'custom',
       path: ['allergens'],
-      message: getRequiredMessage(),
+      message: i18next.t('allergy:errors-no-allergen'),
     })
     return
   }
@@ -41,7 +40,7 @@ function validateAllergenSelection(
     context.addIssue({
       code: 'custom',
       path: ['otherLabel'],
-      message: getRequiredMessage(),
+      message: i18next.t('allergy:errors-no-other-label'),
     })
     return
   }
@@ -70,7 +69,7 @@ export const allergyAnswerSchema = zod
       context.addIssue({
         code: 'custom',
         path: ['answer'],
-        message: getRequiredMessage(),
+        message: i18next.t('allergy:errors-no-answer'),
       })
       return
     }

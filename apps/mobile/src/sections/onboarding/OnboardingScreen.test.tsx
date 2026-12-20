@@ -348,7 +348,9 @@ describe('OnboardingScreen allergy step', () => {
   it('does not save until the allergy question is answered', async () => {
     await finish()
 
-    expect(await screen.findByText('This field is required.')).toBeTruthy()
+    expect(
+      await screen.findByText("Choose Yes, No or I don't know."),
+    ).toBeTruthy()
     expect(mockPost).not.toHaveBeenCalled()
   })
 
@@ -357,7 +359,9 @@ describe('OnboardingScreen allergy step', () => {
 
     await finish()
 
-    expect(await screen.findByText('This field is required.')).toBeTruthy()
+    expect(
+      await screen.findByText('Select at least one allergen.'),
+    ).toBeTruthy()
     expect(mockPost).not.toHaveBeenCalled()
   })
 
@@ -368,7 +372,7 @@ describe('OnboardingScreen allergy step', () => {
 
     await finish()
 
-    expect(await screen.findByText('This field is required.')).toBeTruthy()
+    expect(await screen.findByText('Enter the allergy name.')).toBeTruthy()
     expect(mockPost).not.toHaveBeenCalled()
   })
 
