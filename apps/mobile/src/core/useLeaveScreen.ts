@@ -1,6 +1,8 @@
-import { type Href, useRouter } from 'expo-router'
+import type { Href } from 'expo-router'
 
 import { useHardwareBack } from '@/utils/useHardwareBack'
+
+import { useLeave } from './useLeave'
 
 type LeaveScreenOptions = {
   isBlocked?: boolean
@@ -11,15 +13,7 @@ export function useLeaveScreen(
   fallback: Href,
   { isBlocked = false, stepBack }: LeaveScreenOptions = {},
 ) {
-  const router = useRouter()
-
-  const leave = () => {
-    if (router.canGoBack()) {
-      router.back()
-      return
-    }
-    router.replace(fallback)
-  }
+  const leave = useLeave(fallback)
 
   const goBack = () => {
     if (isBlocked) return

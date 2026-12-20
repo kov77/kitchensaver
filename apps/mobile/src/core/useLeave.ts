@@ -1,0 +1,13 @@
+import { type Href, useRouter } from 'expo-router'
+
+export function useLeave(fallback: Href) {
+  const router = useRouter()
+
+  return () => {
+    if (router.canGoBack()) {
+      router.back()
+      return
+    }
+    router.replace(fallback)
+  }
+}
