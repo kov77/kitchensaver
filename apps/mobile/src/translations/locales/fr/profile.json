@@ -2,7 +2,10 @@
   "name-label": "Nom",
   "name-placeholder": "Votre prénom",
   "date-of-birth-label": "Date de naissance",
-  "date-of-birth-placeholder": "Sélectionner la date",
+  "date-part-day": "Jour",
+  "date-part-month": "Mois",
+  "date-part-year": "Année",
   "errors-name-too-long": "Utilisez au plus {{max}} caractères.",
-  "errors-date-out-of-range": "L’âge doit être compris entre {{min}} et {{max}}."
+  "errors-date-out-of-range": "L’âge doit être compris entre {{min}} et {{max}}.",
+  "errors-date-invalid": "Saisissez une date qui existe."
 }
