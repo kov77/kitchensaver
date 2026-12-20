@@ -14,6 +14,8 @@ export type RouteTimingSummary = {
 
 const samples: RequestTiming[] = []
 
+let recordedCount = 0
+
 function isFailure({ status }: RequestTiming) {
   return status === null || status >= 400
 }
@@ -63,11 +65,12 @@ function formatSummary({
 }
 
 export function recordRequestTiming(timing: RequestTiming) {
+  if (!__DEV__) return
   samples.push(timing)
   if (samples.length > MAX_TIMING_SAMPLES) samples.shift()
-  if (!__DEV__) return
+  recordedCount += 1
   console.info(formatTiming(timing))
-  if (samples.length % TIMING_SUMMARY_EVERY !== 0) return
+  if (recordedCount % TIMING_SUMMARY_EVERY !== 0) return
   for (const summary of summarizeRequestTimings(samples)) {
     console.info(formatSummary(summary))
   }
