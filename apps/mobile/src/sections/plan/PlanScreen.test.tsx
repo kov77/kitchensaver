@@ -130,7 +130,7 @@ describe('PlanScreen', () => {
     const titles = screen
       .getAllByRole('button')
       .map((button) => button.props.accessibilityLabel as string)
-      .filter(Boolean)
+      .filter((label) => Boolean(label) && label !== 'Back')
     expect(titles[0]).toMatch(/^Breakfast\. Oat porridge/)
     expect(titles[1]).toMatch(/^Dinner\. Lentil soup\. Mediterranean · 35 min/)
     expect(
@@ -233,7 +233,7 @@ describe('PlanScreen', () => {
     expect(await screen.findByText('Lentil soup')).toBeTruthy()
   })
 
-  it('goes back, or home when there is nothing to go back to', async () => {
+  it('goes back, or to the plans when there is nothing to go back to', async () => {
     respondWith(planWith())
     const user = userEvent.setup()
     await renderWithQuery(<PlanScreen />)
@@ -244,7 +244,7 @@ describe('PlanScreen', () => {
     await user.press(screen.getByRole('button', { name: 'Back' }))
 
     expect(mockBack).toHaveBeenCalledTimes(1)
-    expect(mockReplace).toHaveBeenCalledWith('/')
+    expect(mockReplace).toHaveBeenCalledWith('/plans')
   })
 
   it('loads the plan again when the app comes back to the foreground', async () => {

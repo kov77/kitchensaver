@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next'
 
 import { useConfirmableFoods } from '@/api/queries/useConfirmableFoods'
 import { useProductConfirmations } from '@/api/queries/useProductConfirmations'
-import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { ConfirmableFoodsSection } from './ConfirmableFoodsSection'
@@ -21,13 +22,14 @@ export function MyProductsScreen() {
   useRefetchOnForeground(foods.refetch)
   useRefetchOnForeground(confirmations.refetch)
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'))
+  const leave = useLeaveScreen('/')
 
   const openForm = (foodKey: string) =>
     router.push({ pathname: '/confirm-product/[foodKey]', params: { foodKey } })
 
   return (
     <AppScreen>
+      <BackHeader label={t('back')} onBack={leave} />
       <ScreenHeader title={t('title')} subtitle={t('subtitle')} />
       <Text variant="body" color="textMuted">
         {t('notice')}
@@ -52,7 +54,6 @@ export function MyProductsScreen() {
           </>
         )}
       </QueryContent>
-      <Button title={t('back')} variant="secondary" onPress={leave} />
     </AppScreen>
   )
 }

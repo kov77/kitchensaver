@@ -1,12 +1,14 @@
-import { useLocalSearchParams, useRouter } from 'expo-router'
+import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
 import { useDeletePerson } from '@/api/queries/useDeletePerson'
 import { usePerson } from '@/api/queries/usePerson'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { getErrorMessage } from '@/utils/errors'
 
 import { PersonDetails } from './PersonDetails'
@@ -14,7 +16,6 @@ import { PersonDetails } from './PersonDetails'
 export function PersonScreen() {
   const { t } = useTranslation('person')
   const { personId } = useLocalSearchParams<{ personId: string }>()
-  const router = useRouter()
   const {
     mutate: deletePerson,
     error: deleteError,
@@ -29,12 +30,13 @@ export function PersonScreen() {
     refetch,
   } = usePerson({ personId, enabled: !isDeleted })
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'))
+  const leave = useLeaveScreen('/', { isBlocked: isDeleting })
 
   if (isDeleted) return null
 
   return (
     <AppScreen>
+      <BackHeader label={t('back')} isDisabled={isDeleting} onBack={leave} />
       {isPending && !error ? <Spinner /> : null}
       {error && !person ? (
         <>
@@ -55,7 +57,6 @@ export function PersonScreen() {
           onDelete={() => deletePerson(undefined, { onSuccess: leave })}
         />
       ) : null}
-      <Button title={t('back')} variant="secondary" onPress={leave} />
     </AppScreen>
   )
 }

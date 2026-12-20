@@ -276,7 +276,7 @@ describe('ShoppingListScreen', () => {
     expect(await screen.findByText('Rice · raw')).toBeTruthy()
   })
 
-  it('goes back, or home when there is nothing to go back to', async () => {
+  it('goes back, or to its plan when there is nothing to go back to', async () => {
     respondWith({ items: [itemWith()] })
     const user = userEvent.setup()
     await renderWithQuery(<ShoppingListScreen />)
@@ -287,6 +287,9 @@ describe('ShoppingListScreen', () => {
     await user.press(screen.getByRole('button', { name: 'Back' }))
 
     expect(mockBack).toHaveBeenCalledTimes(1)
-    expect(mockReplace).toHaveBeenCalledWith('/')
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/plan/[planId]',
+      params: { planId: 'plan-1' },
+    })
   })
 })

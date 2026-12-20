@@ -2,7 +2,6 @@
   "step": "Étape {{current}} sur {{total}}",
   "next": "Suivant",
   "back": "Retour",
-  "cancel": "Annuler",
   "people-title": "Qui mange ?",
   "people-subtitle": "Choisissez les personnes pour qui planifier. Ajoutez des portions pour des invités si besoin.",
   "people-empty": "Aucun profil actif pour l’instant. Ajoutez un profil dans Personnes pour planifier des repas.",

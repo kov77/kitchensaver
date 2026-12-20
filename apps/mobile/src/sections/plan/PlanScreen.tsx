@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { usePlan } from '@/api/queries/usePlan'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { SectionCard } from '@/components/molecules/SectionCard'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 import { formatDisplayDay, parseIsoDate } from '@/utils/dates'
 
@@ -23,10 +25,11 @@ export function PlanScreen() {
   const router = useRouter()
   const planQuery = usePlan(planId)
   useRefetchOnForeground(planQuery.refetch)
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'))
+  const leave = useLeaveScreen('/plans')
 
   return (
     <AppScreen>
+      <BackHeader label={t('back')} onBack={leave} />
       <QueryContent
         query={planQuery}
         failureMessage={t('detail-failure')}
@@ -96,7 +99,6 @@ export function PlanScreen() {
           }
         />
       ) : null}
-      <Button title={t('back')} variant="secondary" onPress={leave} />
     </AppScreen>
   )
 }

@@ -1,14 +1,15 @@
-import { useLocalSearchParams, useRouter } from 'expo-router'
+import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
 import { useConfirmableFoods } from '@/api/queries/useConfirmableFoods'
 import { useConfirmProduct } from '@/api/queries/useConfirmProduct'
 import { useProductConfirmations } from '@/api/queries/useProductConfirmations'
-import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { getErrorMessage } from '@/utils/errors'
 
 import { ConfirmProductForm } from './ConfirmProductForm'
@@ -16,17 +17,22 @@ import { buildConfirmProductBody, toFormValues } from './utils'
 
 export function ConfirmProductScreen() {
   const { t } = useTranslation('products')
-  const router = useRouter()
   const { foodKey } = useLocalSearchParams<{ foodKey: string }>()
   const foods = useConfirmableFoods()
   const confirmations = useProductConfirmations()
   const confirmProduct = useConfirmProduct()
 
-  const leave = () =>
-    router.canGoBack() ? router.back() : router.replace('/my-products')
+  const leave = useLeaveScreen('/my-products', {
+    isBlocked: confirmProduct.isPending,
+  })
 
   return (
     <AppScreen>
+      <BackHeader
+        label={t('back')}
+        isDisabled={confirmProduct.isPending}
+        onBack={leave}
+      />
       <QueryContent
         query={foods}
         failureMessage={t('failure')}
@@ -79,7 +85,6 @@ export function ConfirmProductScreen() {
           </QueryContent>
         )}
       </QueryContent>
-      <Button title={t('back')} variant="secondary" onPress={leave} />
     </AppScreen>
   )
 }
