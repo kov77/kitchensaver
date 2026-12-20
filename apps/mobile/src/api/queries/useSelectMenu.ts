@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
-import { PLAN_WRITE_MUTATION_KEY, PLANS_LIST_QUERY_KEY } from '../constants'
+import { PLANS_LIST_QUERY_KEY } from '../constants'
 import type { SelectMenuBody } from '../types'
 import { unwrapResponse } from '../unwrapResponse'
 
@@ -14,7 +14,6 @@ export function useSelectMenu() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationKey: PLAN_WRITE_MUTATION_KEY,
     meta: { skipGlobalError: true },
     mutationFn: async ({ planId, body }: SelectMenuVariables) =>
       unwrapResponse(
