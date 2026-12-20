@@ -6,7 +6,7 @@ import { PersonSetupFlow } from './PersonSetupFlow'
 
 export function AddPersonScreen() {
   const { t } = useTranslation('onboarding')
-  const leave = useLeave('/')
+  const leave = useLeave('/people')
 
   return (
     <PersonSetupFlow

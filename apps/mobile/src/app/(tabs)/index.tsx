@@ -1,1 +1,1 @@
-export { PeopleScreen as default } from '@/sections/people/PeopleScreen'
+export { PlansScreen as default } from '@/sections/plan/PlansScreen'

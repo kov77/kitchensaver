@@ -305,6 +305,6 @@ describe('MyProductsScreen', () => {
 
     mockCanGoBack = false
     await user.press(screen.getByRole('button', { name: 'Back' }))
-    expect(mockReplace).toHaveBeenCalledWith('/')
+    expect(mockReplace).toHaveBeenCalledWith('/account')
   })
 })

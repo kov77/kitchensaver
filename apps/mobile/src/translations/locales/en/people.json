@@ -6,6 +6,9 @@
   "empty": "There are no active profiles yet.",
   "card-hint": "Opens the profile",
   "add-person": "Add person",
-  "create-plan": "Create plan",
-  "my-products": "My products"
+  "my-products": "My products",
+  "account-title": "Account",
+  "account-prompt": "Labels and sign-out are in",
+  "account-link": "Account",
+  "back": "Back"
 }

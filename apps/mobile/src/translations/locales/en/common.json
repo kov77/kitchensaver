@@ -77,5 +77,6 @@
   "errors-codes-PLAN_MEAL_NOT_FOUND": "This meal is no longer in the plan.",
   "errors-codes-RECIPE_NOT_FOUND": "This recipe is no longer available.",
   "errors-codes-FOOD_NOT_FOUND": "This food is no longer available.",
-  "errors-codes-FOOD_NOT_CONFIRMABLE": "This food does not need a product confirmation."
+  "errors-codes-FOOD_NOT_CONFIRMABLE": "This food does not need a product confirmation.",
+  "tabs-shopping": "Shopping"
 }

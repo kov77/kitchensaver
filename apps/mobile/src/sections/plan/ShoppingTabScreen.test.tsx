@@ -1,0 +1,92 @@
+import { screen, userEvent } from '@testing-library/react-native'
+
+import { apiClient } from '@/api/apiClient'
+import type { PlanSummary } from '@/api/types'
+import { apiResult } from '@/test-utils/apiResult'
+import { renderWithQuery } from '@/test-utils/renderWithQuery'
+import { toIsoDate } from '@/utils/dates'
+
+import { ShoppingTabScreen } from './ShoppingTabScreen'
+
+const mockNavigate = jest.fn()
+
+jest.mock('@/api/apiClient', () => ({
+  apiClient: { GET: jest.fn() },
+}))
+
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ navigate: mockNavigate, push: jest.fn() }),
+}))
+
+function planWith(changes: Partial<PlanSummary> = {}): PlanSummary {
+  return {
+    id: 'plan-1',
+    label: null,
+    status: 'SAVED',
+    periodStart: '2026-12-07',
+    days: 3,
+    timezone: 'Europe/Kyiv',
+    participantCount: 2,
+    mealCount: 3,
+    extraPortions: 0,
+    revision: 4,
+    archivedAt: null,
+    createdAt: '2026-12-06T10:00:00.000Z',
+    updatedAt: '2026-12-06T10:00:00.000Z',
+    ...changes,
+  }
+}
+
+function answer(plans: PlanSummary[]) {
+  jest.mocked(apiClient.GET).mockImplementation((async (path: string) =>
+    path === '/api/v1/plans'
+      ? apiResult(200, { items: plans, nextCursor: null })
+      : apiResult(200, {
+          revision: 4,
+          meals: [],
+          items: [
+            {
+              foodKey: 'food:rice-white-raw',
+              form: 'RAW',
+              name: 'Rice',
+              requiredG: 250,
+              optionalG: 0,
+              unmeasured: false,
+              mealIds: [],
+              reviewMealIds: [],
+            },
+          ],
+        })) as never)
+}
+
+beforeEach(() => {
+  jest.clearAllMocks()
+})
+
+describe('ShoppingTabScreen', () => {
+  it('shows the shopping list of the plan for today', async () => {
+    answer([planWith({ periodStart: toIsoDate(new Date()) })])
+
+    await renderWithQuery(<ShoppingTabScreen />)
+
+    expect(await screen.findByText('Rice · raw')).toBeTruthy()
+    expect(apiClient.GET).toHaveBeenCalledWith(
+      '/api/v1/plans/{id}/shopping-list',
+      { params: { path: { id: 'plan-1' } } },
+    )
+  })
+
+  it('offers the plans when there is no saved plan ahead', async () => {
+    answer([planWith({ status: 'DRAFT', periodStart: toIsoDate(new Date()) })])
+
+    await renderWithQuery(<ShoppingTabScreen />)
+
+    expect(
+      await screen.findByText(/There is no saved plan for today/),
+    ).toBeTruthy()
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: 'Open plans' }))
+    expect(mockNavigate).toHaveBeenCalledWith('/')
+  })
+})

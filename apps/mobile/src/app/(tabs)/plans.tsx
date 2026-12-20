@@ -1,1 +1,5 @@
-export { PlansScreen as default } from '@/sections/plan/PlansScreen'
+import { Redirect } from 'expo-router'
+
+export default function OldPlansRoute() {
+  return <Redirect href="/" />
+}
