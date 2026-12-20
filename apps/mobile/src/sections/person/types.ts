@@ -1,5 +1,3 @@
-import type { UseMutationResult } from '@tanstack/react-query'
+import type { useAddAllergies } from '@/api/queries/useAddAllergies'
 
-import type { AllergyItem } from '@/core/types'
-
-export type AddAllergies = UseMutationResult<void, Error, AllergyItem[]>
+export type AddAllergies = ReturnType<typeof useAddAllergies>

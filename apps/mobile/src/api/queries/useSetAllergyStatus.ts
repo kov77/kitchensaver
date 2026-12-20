@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { AnswerableAllergyStatus } from '@/core/types'
 
 import { apiClient } from '../apiClient'
-import { PEOPLE_QUERY_KEY } from '../constants'
+import { PEOPLE_QUERY_KEY, PLANS_QUERY_KEY } from '../constants'
 import { unwrapResponse } from '../unwrapResponse'
 
 export function useSetAllergyStatus(personId: string) {
@@ -18,7 +18,9 @@ export function useSetAllergyStatus(personId: string) {
           body: { status, warningAcknowledged: true },
         }),
       ),
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY }),
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
+      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
+    },
   })
 }
