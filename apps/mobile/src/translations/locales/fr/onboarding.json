@@ -11,5 +11,9 @@
   "finish": "Terminer",
   "back": "Retour",
   "add-person-title": "Ajouter une personne",
-  "cancel": "Annuler"
+  "cancel": "Annuler",
+  "leave-title": "Quitter sans enregistrer ?",
+  "leave-message": "Ce que vous avez saisi pour cette personne sera perdu.",
+  "leave-confirm": "Quitter",
+  "leave-cancel": "Continuer la saisie"
 }

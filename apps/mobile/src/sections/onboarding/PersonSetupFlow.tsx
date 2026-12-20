@@ -1,4 +1,5 @@
-import { type Dispatch, type SetStateAction, useReducer } from 'react'
+import { type Dispatch, type SetStateAction, useReducer, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useCreateOnboarding } from '@/api/queries/useCreateOnboarding'
 import type { OnboardingBody } from '@/api/types'
@@ -6,10 +7,12 @@ import type { AllergyAnswerValues } from '@/components/organisms/allergy/schemas
 import type { GoalEditorDraft } from '@/components/organisms/goal/types'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { EMPTY_PROFILE } from '@/components/organisms/profile/constants'
+import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useAttemptKey } from '@/core/useAttemptKey'
 import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 import { useHardwareBack } from '@/utils/useHardwareBack'
+import { useOpen } from '@/utils/useOpen'
 
 import { AllergyStep } from './AllergyStep'
 import { INITIAL_FLOW_STATE } from './constants'
@@ -40,7 +43,19 @@ export function PersonSetupFlow({
     reset: resetAttempt,
   } = useCreateOnboarding()
   const { getAttemptKey } = useAttemptKey()
+  const { t } = useTranslation('onboarding')
   const [flow, dispatch] = useReducer(onboardingFlowReducer, INITIAL_FLOW_STATE)
+  const [hasProfileInput, setHasProfileInput] = useState(false)
+  const [isLeaving, { open: askToLeave, close: stayInFlow }] = useOpen()
+  const hasUnsavedInput = hasProfileInput || flow.profile !== null
+
+  const requestExit = (exit: () => void) => {
+    if (hasUnsavedInput) {
+      askToLeave()
+      return
+    }
+    exit()
+  }
 
   const send = (body: OnboardingBody) =>
     createOnboarding(
@@ -76,7 +91,7 @@ export function PersonSetupFlow({
       return true
     }
     if (!onBackFromStart) return false
-    onBackFromStart()
+    requestExit(onBackFromStart)
     return true
   })
 
@@ -88,7 +103,8 @@ export function PersonSetupFlow({
           initialValues={flow.profile ?? EMPTY_PROFILE}
           exitLabel={exitLabel}
           onNext={(profile) => dispatch({ type: 'profileSubmitted', profile })}
-          onExit={onExit}
+          onDirtyChange={setHasProfileInput}
+          onExit={() => requestExit(onExit)}
         />
       ) : null}
       {flow.step === 'goal' ? (
@@ -112,6 +128,20 @@ export function PersonSetupFlow({
           }
           onBack={goBack}
           onSubmit={submit}
+        />
+      ) : null}
+      {isLeaving ? (
+        <ConfirmDialog
+          title={t('leave-title')}
+          message={t('leave-message')}
+          confirmLabel={t('leave-confirm')}
+          cancelLabel={t('leave-cancel')}
+          confirmVariant="danger"
+          onConfirm={() => {
+            stayInFlow()
+            onExit()
+          }}
+          onCancel={stayInFlow}
         />
       ) : null}
       {isKcalConfirmationNeeded ? (

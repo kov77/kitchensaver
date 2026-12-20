@@ -11,5 +11,9 @@
   "finish": "Finalizar",
   "back": "Atrás",
   "add-person-title": "Añadir una persona",
-  "cancel": "Cancelar"
+  "cancel": "Cancelar",
+  "leave-title": "¿Salir sin guardar?",
+  "leave-message": "Se perderá lo que escribiste para esta persona.",
+  "leave-confirm": "Salir",
+  "leave-cancel": "Seguir editando"
 }
