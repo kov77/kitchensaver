@@ -1,4 +1,5 @@
-import { screen, userEvent, waitFor } from '@testing-library/react-native'
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
+import { BackHandler } from 'react-native'
 import { randomUUID } from 'expo-crypto'
 
 import { getPeopleListKey } from '@/api/queryKeys'
@@ -111,6 +112,42 @@ describe('AddPersonScreen', () => {
 
     expect(mockReplace).toHaveBeenCalledWith('/')
     expect(mockBack).not.toHaveBeenCalled()
+  })
+
+  it('asks before leaving once something is typed, and stays when asked to', async () => {
+    await renderWithQuery(<AddPersonScreen />)
+    await userEvent.setup().type(screen.getByLabelText('Name'), 'Al')
+
+    await press('button', 'Cancel')
+
+    expect(await screen.findByText('Leave without saving?')).toBeTruthy()
+    expect(mockBack).not.toHaveBeenCalled()
+    await press('button', 'Keep editing')
+    expect(screen.queryByText('Leave without saving?')).toBeNull()
+    expect(screen.getByLabelText('Name').props.value).toBe('Al')
+
+    await press('button', 'Cancel')
+    await press('button', 'Leave')
+    expect(mockBack).toHaveBeenCalledTimes(1)
+  })
+
+  it('asks before leaving from a later step with hardware Back on the first one', async () => {
+    const backSpy = jest.spyOn(BackHandler, 'addEventListener')
+    await renderWithQuery(<AddPersonScreen />)
+    await fillProfile()
+    await press('button', 'Back')
+    await screen.findByLabelText('Name')
+
+    await act(async () => {
+      backSpy.mock.calls.at(-1)?.[1]?.({
+        type: 'hardwareBackPress',
+        timeStamp: 0,
+      })
+    })
+
+    expect(await screen.findByText('Leave without saving?')).toBeTruthy()
+    expect(mockBack).not.toHaveBeenCalled()
+    backSpy.mockRestore()
   })
 
   it('creates the person with the same request as the first profile and goes back', async () => {

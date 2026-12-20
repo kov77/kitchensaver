@@ -10,6 +10,7 @@ type ProfileStepProps = {
   initialValues: ProfileDraft
   exitLabel: string
   onNext: (values: { name: string; dateOfBirth: Date }) => void
+  onDirtyChange: (isDirty: boolean) => void
   onExit: () => void
 }
 
@@ -18,6 +19,7 @@ export function ProfileStep({
   initialValues,
   exitLabel,
   onNext,
+  onDirtyChange,
   onExit,
 }: ProfileStepProps) {
   const { t } = useTranslation('onboarding')
@@ -28,6 +30,7 @@ export function ProfileStep({
       <ProfileForm
         initialValues={initialValues}
         submitLabel={t('next')}
+        onDirtyChange={onDirtyChange}
         onSubmit={onNext}
       />
       <Button title={exitLabel} variant="secondary" onPress={onExit} />

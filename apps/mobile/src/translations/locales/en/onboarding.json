@@ -11,5 +11,9 @@
   "finish": "Finish",
   "back": "Back",
   "add-person-title": "Add a person",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "leave-title": "Leave without saving?",
+  "leave-message": "What you entered for this person will be lost.",
+  "leave-confirm": "Leave",
+  "leave-cancel": "Keep editing"
 }
