@@ -1,5 +1,14 @@
 import { ApiException } from '../common/api-exception.js'
 
+export function personRemovalChanged(preview: object) {
+  return new ApiException(
+    409,
+    'PERSON_REMOVAL_CHANGED',
+    'The plans of this person changed; review the new consequences',
+    { preview },
+  )
+}
+
 export function planNotFound() {
   return new ApiException(404, 'PLAN_NOT_FOUND', 'Plan not found')
 }

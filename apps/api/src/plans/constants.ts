@@ -6,6 +6,10 @@ export const MAX_EXTRA_PORTIONS = 20
 
 export const MAX_PLAN_DAYS = 7
 
+export const MAX_REMOVAL_PLANS = 500
+
+export const REMOVAL_OUTCOMES = ['KEEPS_MEALS', 'ARCHIVES_PLAN'] as const
+
 export const MIN_MENU_VARIANTS = 1
 
 export const MAX_TIMEZONE_LENGTH = 64
