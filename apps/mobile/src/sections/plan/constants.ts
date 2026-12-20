@@ -11,7 +11,7 @@ import type {
   UnfilledMenuSlot,
 } from '@/api/types'
 
-import type { CookingTime } from './types'
+import type { CookingTime, MenuChoice } from './types'
 
 type PlanKey = ParseKeys<'plan'>
 
@@ -118,4 +118,11 @@ export const COOKING_TIME_LABEL_KEYS: Record<CookingTime, PlanKey> = {
   '15': 'cooking-time-15',
   '30': 'cooking-time-30',
   '45': 'cooking-time-45',
+}
+
+export const EMPTY_MENU_CHOICE: MenuChoice = {
+  emphasis: null,
+  stored: null,
+  day: null,
+  swaps: {},
 }

@@ -4,13 +4,14 @@ import type {
   MenuPool,
   MenuRecipe,
   MenuVariant,
+  PlanCandidate,
   PlanMeal,
   ShoppingListItem,
   ShoppingListMeal,
 } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
-import { NEUTRAL_MODES } from './constants'
+import { EMPTY_MENU_CHOICE, NEUTRAL_MODES } from './constants'
 import type {
   DraftPlan,
   PeopleDraft,
@@ -19,6 +20,7 @@ import type {
   WhenDraft,
 } from './types'
 import {
+  applySwaps,
   buildCreatePlanBody,
   buildMenuSelection,
   confirmKcalWarning,
@@ -37,6 +39,8 @@ import {
   hasUnknownRecipe,
   listPlanDays,
   planFlowReducer,
+  toSlotKey,
+  toSwap,
 } from './utils'
 
 const TODAY = new Date(2026, 11, 3)
@@ -100,7 +104,7 @@ describe('planFlowReducer', () => {
     expect(state.result).toEqual({
       plan,
       submittedDraft: { people, when: threeDays },
-      choice: { emphasis: null, stored: null },
+      choice: EMPTY_MENU_CHOICE,
     })
   })
 
@@ -128,7 +132,7 @@ describe('planFlowReducer', () => {
   it('closes the settings back to the same menu and the settings it was made with', () => {
     const menu = planFlowReducer(withMenu(), {
       type: 'menuChosen',
-      choice: { emphasis: 'VARIETY', stored: null },
+      choice: { ...EMPTY_MENU_CHOICE, emphasis: 'VARIETY', day: '2026-12-04' },
     })
     const edited = planFlowReducer(
       planFlowReducer(menu, { type: 'settingsOpened' }),
@@ -139,7 +143,11 @@ describe('planFlowReducer', () => {
 
     expect(state.step).toBe('options')
     expect(state.draft).toEqual({ people, when: threeDays })
-    expect(state.result?.choice).toEqual({ emphasis: 'VARIETY', stored: null })
+    expect(state.result?.choice).toEqual({
+      ...EMPTY_MENU_CHOICE,
+      emphasis: 'VARIETY',
+      day: '2026-12-04',
+    })
     expect(state.result?.plan).toBe(plan)
   })
 
@@ -168,7 +176,7 @@ describe('planFlowReducer', () => {
 
     expect(state.result?.plan).toEqual({ id: 'plan-2' })
     expect(state.result?.submittedDraft.when.cookingTime).toBe('15')
-    expect(state.result?.choice).toEqual({ emphasis: null, stored: null })
+    expect(state.result?.choice).toEqual(EMPTY_MENU_CHOICE)
   })
 
   it('ignores opening or closing the settings while there is no menu', () => {
@@ -581,6 +589,58 @@ describe('menu variant helpers', () => {
     expect(hasUnknownRecipe(variantWith(LOCKED_MISMATCH), new Map())).toBe(
       false,
     )
+  })
+
+  describe('swaps', () => {
+    const RECIPE: MenuRecipe = {
+      recipeId: 'recipe-stew',
+      recipeVersionId: 'recipe-9',
+      slug: 'stew',
+      version: 1,
+      title: 'Stew',
+      cuisine: 'Any',
+      totalMinutes: 20,
+      kcalPerServing: 300,
+    }
+    const CANDIDATE: PlanCandidate = {
+      candidateId: 'recipe-9',
+      recipe: RECIPE,
+      servingsNeeded: 3,
+      extraPortions: 1,
+      portions: [],
+      warnings: [],
+    }
+
+    it('builds an unlocked filled slot from a candidate', () => {
+      const slot = { mealDate: '2026-12-07', mealType: 'DINNER' } as const
+
+      expect(toSwap(slot, CANDIDATE)).toEqual({
+        slot: {
+          ...filled('2026-12-07', 'DINNER', 'recipe-9'),
+          servingsNeeded: 3,
+        },
+        recipe: RECIPE,
+      })
+    })
+
+    it('replaces only the swapped slots, an empty one included', () => {
+      const lunch = { mealDate: '2026-12-07', mealType: 'LUNCH' } as const
+      const dinner = { mealDate: '2026-12-07', mealType: 'DINNER' } as const
+
+      const swapped = applySwaps(VARIANT, {
+        [toSlotKey(lunch)]: toSwap(lunch, CANDIDATE),
+        [toSlotKey(dinner)]: toSwap(dinner, CANDIDATE),
+      })
+
+      expect(
+        getFilledSlots(swapped).map(({ candidateId }) => candidateId),
+      ).toEqual(['recipe-9', 'recipe-9', 'recipe-2'])
+      expect(VARIANT.slots[0]).toMatchObject({ candidateId: 'recipe-1' })
+    })
+
+    it('keeps the variant as it is without swaps', () => {
+      expect(applySwaps(VARIANT, {})).toEqual(VARIANT)
+    })
   })
 })
 

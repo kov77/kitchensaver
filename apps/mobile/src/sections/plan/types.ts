@@ -1,4 +1,9 @@
-import type { MealType, MenuVariant } from '@/api/types'
+import type {
+  FilledMenuSlot,
+  MealType,
+  MenuRecipe,
+  MenuVariant,
+} from '@/api/types'
 
 import type {
   COOKING_TIMES,
@@ -44,11 +49,19 @@ type MenuEmphasis = MenuVariant['emphasis']
 type StoredMenu = {
   emphasis: MenuEmphasis
   revision: number
+  swapKey: string
+}
+
+export type MenuSwap = {
+  slot: FilledMenuSlot
+  recipe: MenuRecipe
 }
 
 export type MenuChoice = {
   emphasis: MenuEmphasis | null
   stored: StoredMenu | null
+  day: string | null
+  swaps: Readonly<Record<string, MenuSwap>>
 }
 
 type PlanResult = {

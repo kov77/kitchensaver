@@ -111,5 +111,13 @@
   "shopping-tab-empty": "There is no saved plan for today or the days ahead. Save a plan to see what to buy.",
   "shopping-tab-open-plans": "Open plans",
   "favorite-add": "Add {{title}} to favorites",
-  "favorite-remove": "Remove {{title}} from favorites"
+  "favorite-remove": "Remove {{title}} from favorites",
+  "kcal-per-serving": "{{kcal}} kcal per serving",
+  "swap-label": "Other dishes for {{meal}}",
+  "menu-meal-hint": "Shows the portion of each person",
+  "menu-portion": "{{name}}: {{factor}} × serving, {{kcal}} kcal",
+  "menu-extra-servings": "Extra portions: {{count}}",
+  "swap-title": "Other dishes for {{meal}}",
+  "swap-close": "Close",
+  "swap-empty": "No other dish fits this meal for everyone. The current dish stays."
 }

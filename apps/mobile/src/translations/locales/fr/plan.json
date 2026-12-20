@@ -111,5 +111,13 @@
   "shopping-tab-empty": "Aucun plan enregistré pour aujourd’hui ou les jours à venir. Enregistrez un plan pour voir quoi acheter.",
   "shopping-tab-open-plans": "Ouvrir les plans",
   "favorite-add": "Ajouter {{title}} aux favoris",
-  "favorite-remove": "Retirer {{title}} des favoris"
+  "favorite-remove": "Retirer {{title}} des favoris",
+  "kcal-per-serving": "{{kcal}} kcal par portion",
+  "swap-label": "Autres plats pour {{meal}}",
+  "menu-meal-hint": "Affiche la portion de chaque personne",
+  "menu-portion": "{{name}} : {{factor}} × portion, {{kcal}} kcal",
+  "menu-extra-servings": "Portions supplémentaires : {{count}}",
+  "swap-title": "Autres plats pour {{meal}}",
+  "swap-close": "Fermer",
+  "swap-empty": "Aucun autre plat ne convient à ce repas pour tout le monde. Le plat actuel reste."
 }

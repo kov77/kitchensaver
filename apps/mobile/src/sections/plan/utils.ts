@@ -6,6 +6,7 @@ import type {
   MenuRecipe,
   MenuSlot,
   MenuVariant,
+  PlanCandidate,
   PlanMeal,
   PlanStatus,
   PlanSummary,
@@ -25,13 +26,14 @@ import {
   DEFAULT_COOKING_TIME,
   DEFAULT_EXTRA_PORTIONS,
   DEFAULT_MEAL_TYPES,
+  EMPTY_MENU_CHOICE,
   MEAL_TYPES,
   NEUTRAL_MODES,
   PLAN_STEP,
 } from './constants'
 import type { PeopleValues, WhenValues } from './schemas'
 import type {
-  MenuChoice,
+  MenuSwap,
   ParticipantDrafts,
   PeopleDraft,
   PlanDraft,
@@ -39,8 +41,6 @@ import type {
   PlanFlowState,
   WhenDraft,
 } from './types'
-
-const NO_CHOICE: MenuChoice = { emphasis: null, stored: null }
 
 export function createInitialFlowState(today = new Date()): PlanFlowState {
   return {
@@ -86,7 +86,11 @@ export function planFlowReducer(
       return {
         ...state,
         step: PLAN_STEP.OPTIONS,
-        result: { plan: action.plan, submittedDraft: draft, choice: NO_CHOICE },
+        result: {
+          plan: action.plan,
+          submittedDraft: draft,
+          choice: EMPTY_MENU_CHOICE,
+        },
       }
     case 'settingsOpened':
       return result ? { ...state, step: PLAN_STEP.PEOPLE } : state
@@ -291,4 +295,40 @@ export function findCurrentPlan(plans: readonly PlanSummary[], today: Date) {
       first.plan.periodStart.localeCompare(second.plan.periodStart),
     )
   return shoppable[0]?.plan
+}
+
+export function toSlotKey({
+  mealDate,
+  mealType,
+}: Pick<MenuSlot, 'mealDate' | 'mealType'>) {
+  return `${mealDate}|${mealType}`
+}
+
+export function applySwaps(
+  variant: MenuVariant,
+  swaps: Readonly<Record<string, MenuSwap>>,
+): MenuVariant {
+  return {
+    ...variant,
+    slots: variant.slots.map((slot) => swaps[toSlotKey(slot)]?.slot ?? slot),
+  }
+}
+
+export function toSwap(
+  { mealDate, mealType }: Pick<MenuSlot, 'mealDate' | 'mealType'>,
+  { candidateId, recipe, servingsNeeded, portions, warnings }: PlanCandidate,
+): MenuSwap {
+  return {
+    slot: {
+      mealDate,
+      mealType,
+      status: 'FILLED',
+      locked: false,
+      candidateId,
+      servingsNeeded,
+      portions,
+      warnings,
+    },
+    recipe,
+  }
 }
