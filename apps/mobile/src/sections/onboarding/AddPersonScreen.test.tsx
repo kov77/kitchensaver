@@ -114,9 +114,11 @@ describe('AddPersonScreen', () => {
     expect(mockBack).not.toHaveBeenCalled()
   })
 
-  it('asks before leaving once something is typed, and stays when asked to', async () => {
+  it('asks before leaving once the first step is done, and stays when asked to', async () => {
     await renderWithQuery(<AddPersonScreen />)
-    await userEvent.setup().type(screen.getByLabelText('Name'), 'Al')
+    await fillProfile()
+    await press('button', 'Back')
+    await screen.findByLabelText('Name')
 
     await press('button', 'Cancel')
 
@@ -124,10 +126,20 @@ describe('AddPersonScreen', () => {
     expect(mockBack).not.toHaveBeenCalled()
     await press('button', 'Keep editing')
     expect(screen.queryByText('Leave without saving?')).toBeNull()
-    expect(screen.getByLabelText('Name').props.value).toBe('Al')
+    expect(screen.getByLabelText('Name').props.value).toBe('Alena')
 
     await press('button', 'Cancel')
     await press('button', 'Leave')
+    expect(mockBack).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves the first step at once while nothing was submitted', async () => {
+    await renderWithQuery(<AddPersonScreen />)
+    await userEvent.setup().type(screen.getByLabelText('Name'), 'Al')
+
+    await press('button', 'Cancel')
+
+    expect(screen.queryByText('Leave without saving?')).toBeNull()
     expect(mockBack).toHaveBeenCalledTimes(1)
   })
 
