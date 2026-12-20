@@ -329,6 +329,27 @@ describe('GoalEditor estimate mode', () => {
     expect(screen.getByRole('radio', { name: 'Gain weight' })).toBeChecked()
   })
 
+  it('ignores an answer that arrives after going back to maintain', async () => {
+    let finishLose: (estimate: GoalEstimate) => void = () => undefined
+    onEstimate.mockImplementation(({ goalType }) =>
+      goalType === 'LOSE'
+        ? new Promise((resolve) => {
+            finishLose = resolve
+          })
+        : Promise.resolve(ANSWERS[goalType]),
+    )
+    await renderEditor()
+    await calculate()
+    await screen.findByText(/2,275/)
+
+    await press('radio', 'Lose weight')
+    await press('radio', 'Maintain weight')
+    await act(async () => finishLose(LOSE))
+
+    expect(targetField().props.value).toBe('2275')
+    expect(screen.getByRole('radio', { name: 'Maintain weight' })).toBeChecked()
+  })
+
   it('keeps a corrected number when the review is left and opened again', async () => {
     await renderEditor()
     await calculate()
