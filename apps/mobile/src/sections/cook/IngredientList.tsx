@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import type { MealIngredient } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
+import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
 
 import { styles } from './Card.styles'
 
@@ -25,6 +26,9 @@ export function IngredientList({ ingredients, servings }: IngredientListProps) {
       {ingredients.map(
         ({
           localId,
+          foodKey,
+          foodRevision,
+          form,
           name,
           required,
           totalGrams,
@@ -41,7 +45,12 @@ export function IngredientList({ ingredients, servings }: IngredientListProps) {
                 })
               : t('ingredient-grams', { grams: totalGrams })
           return (
-            <View key={localId}>
+            <FoodWithThumbnail
+              key={localId}
+              foodKey={foodKey}
+              form={form}
+              revision={foodRevision}
+            >
               <Text variant="body">
                 {name}: {amount}
                 {required ? '' : ` (${t('ingredient-optional')})`}
@@ -54,7 +63,7 @@ export function IngredientList({ ingredients, servings }: IngredientListProps) {
                   })}
                 </Text>
               ) : null}
-            </View>
+            </FoodWithThumbnail>
           )
         },
       )}

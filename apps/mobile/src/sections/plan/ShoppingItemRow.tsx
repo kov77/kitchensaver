@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import type { ShoppingListItem, ShoppingListMeal } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
+import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
 
 import { FOOD_FORM_LABEL_KEYS } from './constants'
 import { styles } from './ShoppingList.styles'
@@ -17,7 +18,7 @@ type ShoppingItemRowProps = {
 export function ShoppingItemRow({ item, meals }: ShoppingItemRowProps) {
   const { t } = useTranslation('plan')
   const labelSlot = useSlotLabel()
-  const { name, form, requiredG, optionalG, unmeasured } = item
+  const { foodKey, name, form, requiredG, optionalG, unmeasured } = item
   const reviewMeals = findItemReviewMeals(item, meals)
   const amounts = [
     requiredG > 0 ? t('shopping-amount', { grams: requiredG }) : null,
@@ -47,20 +48,22 @@ export function ShoppingItemRow({ item, meals }: ShoppingItemRowProps) {
         .join('. ')}
       style={[styles.item, check ? styles.itemToCheck : null]}
     >
-      <Text variant="button">{title}</Text>
-      {amounts.length > 0 ? (
-        <Text variant="body">{amounts.join(' + ')}</Text>
-      ) : null}
-      {unmeasured ? (
-        <Text variant="subtitle" color="textMuted">
-          {t('shopping-unmeasured')}
-        </Text>
-      ) : null}
-      {check ? (
-        <Text variant="subtitle" color="warning">
-          {check}
-        </Text>
-      ) : null}
+      <FoodWithThumbnail foodKey={foodKey} form={form}>
+        <Text variant="button">{title}</Text>
+        {amounts.length > 0 ? (
+          <Text variant="body">{amounts.join(' + ')}</Text>
+        ) : null}
+        {unmeasured ? (
+          <Text variant="subtitle" color="textMuted">
+            {t('shopping-unmeasured')}
+          </Text>
+        ) : null}
+        {check ? (
+          <Text variant="subtitle" color="warning">
+            {check}
+          </Text>
+        ) : null}
+      </FoodWithThumbnail>
     </View>
   )
 }
