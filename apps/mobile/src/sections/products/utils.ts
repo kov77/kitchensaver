@@ -9,7 +9,11 @@ import { toggleAllergen } from '@/components/organisms/allergy/utils'
 import type { AllergenCode } from '@/core/types'
 
 import type { ConfirmProductValues } from './schemas'
-import type { ConfirmationValidity, DeclarationGroupName } from './types'
+import type {
+  ConfirmationValidity,
+  DeclarationGroupName,
+  FoodCatalogState,
+} from './types'
 
 function getStatus(
   code: AllergenCode,
@@ -58,15 +62,34 @@ export function toFormValues(
   }
 }
 
+export function findFood(
+  { status, foods }: FoodCatalogState,
+  foodKey: string,
+): ConfirmableFood | undefined {
+  if (status !== 'success') return undefined
+  return foods?.find((food) => food.foodKey === foodKey)
+}
+
 export function getValidity(
-  confirmation: ProductConfirmation,
-  food: ConfirmableFood | undefined,
+  { foodKey, foodRevision, expiresAt }: ProductConfirmation,
+  catalog: FoodCatalogState,
   now: Date,
 ): ConfirmationValidity {
-  if (food && food.foodRevision !== confirmation.foodRevision) return 'STALE'
-  return new Date(confirmation.expiresAt).getTime() <= now.getTime()
-    ? 'EXPIRED'
-    : 'VALID'
+  const food = findFood(catalog, foodKey)
+  if (food && food.foodRevision !== foodRevision) return 'STALE'
+  if (new Date(expiresAt).getTime() <= now.getTime()) return 'EXPIRED'
+  if (catalog.status === 'pending') return 'CHECKING'
+  return food ? 'CURRENT' : 'UNKNOWN'
+}
+
+export function findNextExpiry(
+  confirmations: readonly ProductConfirmation[],
+  now: Date,
+): number | undefined {
+  const upcoming = confirmations
+    .map(({ expiresAt }) => new Date(expiresAt).getTime())
+    .filter((moment) => moment > now.getTime())
+  return upcoming.length > 0 ? Math.min(...upcoming) : undefined
 }
 
 export function toggleDeclaration(

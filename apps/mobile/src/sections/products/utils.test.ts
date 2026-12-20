@@ -5,6 +5,7 @@ import { BREAD } from './fixtures'
 import type { ConfirmProductValues } from './schemas'
 import {
   buildConfirmProductBody,
+  findNextExpiry,
   getValidity,
   toFormValues,
   toggleDeclaration,
@@ -119,31 +120,83 @@ describe('toggleDeclaration', () => {
 
 describe('getValidity', () => {
   const now = new Date('2027-12-01T10:00:00.000Z')
+  const before = new Date(now.getTime() - 1)
   const food = { ...BREAD, foodRevision: CONFIRMATION.foodRevision }
+  const loaded = { status: 'success', foods: [food] } as const
+  const newer = {
+    status: 'success',
+    foods: [{ ...food, foodRevision: CONFIRMATION.foodRevision + 1 }],
+  } as const
 
   it('counts the moment of expiry as expired', () => {
-    expect(getValidity(CONFIRMATION, food, now)).toBe('EXPIRED')
+    expect(getValidity(CONFIRMATION, loaded, now)).toBe('EXPIRED')
   })
 
-  it('keeps a confirmation valid until then', () => {
-    expect(getValidity(CONFIRMATION, food, new Date(now.getTime() - 1))).toBe(
-      'VALID',
-    )
+  it('calls a matching confirmation current until then', () => {
+    expect(getValidity(CONFIRMATION, loaded, before)).toBe('CURRENT')
   })
 
   it('calls a confirmation of an older revision of the food stale', () => {
-    const newer = { ...food, foodRevision: CONFIRMATION.foodRevision + 1 }
-
     expect(getValidity(CONFIRMATION, newer, new Date(0))).toBe('STALE')
   })
 
   it('calls it stale even when it has also expired', () => {
-    const newer = { ...food, foodRevision: CONFIRMATION.foodRevision + 1 }
-
     expect(getValidity(CONFIRMATION, newer, now)).toBe('STALE')
   })
 
-  it('goes by the date alone while the food is not known', () => {
-    expect(getValidity(CONFIRMATION, undefined, new Date(0))).toBe('VALID')
+  it('is still checking while the foods load', () => {
+    expect(
+      getValidity(
+        CONFIRMATION,
+        { status: 'pending', foods: undefined },
+        before,
+      ),
+    ).toBe('CHECKING')
+  })
+
+  it('is unknown when the foods failed to load', () => {
+    expect(
+      getValidity(CONFIRMATION, { status: 'error', foods: undefined }, before),
+    ).toBe('UNKNOWN')
+  })
+
+  it('does not trust foods kept from before a failed reload', () => {
+    expect(
+      getValidity(CONFIRMATION, { status: 'error', foods: [food] }, before),
+    ).toBe('UNKNOWN')
+  })
+
+  it('is unknown when the food is no longer in the catalog', () => {
+    expect(
+      getValidity(CONFIRMATION, { status: 'success', foods: [] }, before),
+    ).toBe('UNKNOWN')
+  })
+
+  it('reports an expiry even before the foods are loaded', () => {
+    expect(
+      getValidity(CONFIRMATION, { status: 'pending', foods: undefined }, now),
+    ).toBe('EXPIRED')
+  })
+})
+
+describe('findNextExpiry', () => {
+  const later = { ...CONFIRMATION, expiresAt: '2028-01-01T10:00:00.000Z' }
+
+  it('picks the soonest expiry that is still ahead', () => {
+    expect(
+      findNextExpiry([later, CONFIRMATION], new Date('2027-01-01T00:00:00Z')),
+    ).toBe(new Date(CONFIRMATION.expiresAt).getTime())
+  })
+
+  it('skips the ones that have already expired', () => {
+    expect(
+      findNextExpiry([later, CONFIRMATION], new Date(CONFIRMATION.expiresAt)),
+    ).toBe(new Date(later.expiresAt).getTime())
+  })
+
+  it('has nothing to wait for when all have expired', () => {
+    expect(findNextExpiry([CONFIRMATION], new Date('2030-01-01'))).toBe(
+      undefined,
+    )
   })
 })

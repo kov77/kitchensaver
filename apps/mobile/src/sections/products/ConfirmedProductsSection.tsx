@@ -2,27 +2,29 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { useRemoveProductConfirmation } from '@/api/queries/useRemoveProductConfirmation'
-import type { ConfirmableFood, ProductConfirmation } from '@/api/types'
+import type { ProductConfirmation } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { getErrorMessage } from '@/utils/errors'
 import { useOpenValue } from '@/utils/useOpen'
+import { useRerenderAt } from '@/utils/useRerenderAt'
 
 import { ConfirmedProductCard } from './ConfirmedProductCard'
 import { styles } from './ProductCard.styles'
-import { getValidity } from './utils'
+import type { FoodCatalogState } from './types'
+import { findFood, findNextExpiry, getValidity } from './utils'
 
 type ConfirmedProductsSectionProps = {
   confirmations: readonly ProductConfirmation[]
-  foods: readonly ConfirmableFood[] | undefined
+  catalog: FoodCatalogState
   onUpdate: (foodKey: string) => void
 }
 
 export function ConfirmedProductsSection({
   confirmations,
-  foods,
+  catalog,
   onUpdate,
 }: ConfirmedProductsSectionProps) {
   const { t } = useTranslation('products')
@@ -32,6 +34,7 @@ export function ConfirmedProductsSection({
     title: string
   }>()
   const now = new Date()
+  useRerenderAt(findNextExpiry(confirmations, now))
 
   const remove = () => {
     if (!removing || removal.isPending) return
@@ -54,13 +57,13 @@ export function ConfirmedProductsSection({
       <View style={styles.list}>
         {confirmations.map((confirmation) => {
           const { foodKey, productName } = confirmation
-          const food = foods?.find((item) => item.foodKey === foodKey)
+          const food = findFood(catalog, foodKey)
           return (
             <ConfirmedProductCard
               key={foodKey}
               confirmation={confirmation}
               foodName={food?.name}
-              validity={getValidity(confirmation, food, now)}
+              validity={getValidity(confirmation, catalog, now)}
               isDisabled={removal.isPending}
               isRemoving={removal.isPending && removal.variables === foodKey}
               onUpdate={food ? () => onUpdate(foodKey) : undefined}

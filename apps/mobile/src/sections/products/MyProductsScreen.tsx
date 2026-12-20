@@ -8,6 +8,7 @@ import { Text } from '@/components/atoms/Text'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { ConfirmableFoodsSection } from './ConfirmableFoodsSection'
 import { ConfirmedProductsSection } from './ConfirmedProductsSection'
@@ -17,6 +18,8 @@ export function MyProductsScreen() {
   const router = useRouter()
   const foods = useConfirmableFoods()
   const confirmations = useProductConfirmations()
+  useRefetchOnForeground(foods.refetch)
+  useRefetchOnForeground(confirmations.refetch)
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'))
 
@@ -38,7 +41,7 @@ export function MyProductsScreen() {
           <>
             <ConfirmedProductsSection
               confirmations={items}
-              foods={foods.data?.items}
+              catalog={{ status: foods.status, foods: foods.data?.items }}
               onUpdate={openForm}
             />
             <ConfirmableFoodsSection

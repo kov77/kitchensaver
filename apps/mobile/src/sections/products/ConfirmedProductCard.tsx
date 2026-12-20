@@ -30,10 +30,25 @@ export function ConfirmedProductCard({
   onRemove,
 }: ConfirmedProductCardProps) {
   const { t } = useTranslation(['products', 'common'])
-  const { productName, allergens, mayContain, ingredientsText, expiresAt } =
-    confirmation
+  const {
+    productName,
+    allergens,
+    mayContain,
+    ingredientsText,
+    confirmedAt,
+    expiresAt,
+  } = confirmation
   const title = foodName ?? productName
   const date = formatDisplayDate(new Date(expiresAt))
+  const checked = formatDisplayDate(new Date(confirmedAt))
+  const validityMessage = {
+    CHECKING: t('products:validity-checking'),
+    UNKNOWN: t('products:validity-unknown'),
+    CURRENT: t('products:validity-current', { checked, date }),
+    EXPIRED: t('products:expired', { date }),
+    STALE: t('products:stale'),
+  }[validity]
+  const isCalm = validity === 'CURRENT' || validity === 'CHECKING'
 
   return (
     <View style={styles.card}>
@@ -43,13 +58,8 @@ export function ConfirmedProductCard({
           {foodName}
         </Text>
       ) : null}
-      <Text
-        variant="subtitle"
-        color={validity === 'VALID' ? 'textMuted' : 'warning'}
-      >
-        {validity === 'VALID' ? t('products:valid-until', { date }) : null}
-        {validity === 'EXPIRED' ? t('products:expired', { date }) : null}
-        {validity === 'STALE' ? t('products:stale') : null}
+      <Text variant="subtitle" color={isCalm ? 'textMuted' : 'warning'}>
+        {validityMessage}
       </Text>
       {allergens.length > 0 ? (
         <Text variant="subtitle" color="warning">
