@@ -62,31 +62,11 @@ export class AllergiesService {
     personId: string,
     request: AddAllergyRequest,
   ): Promise<AllergyDto> {
-    await this.people.assertExists(accountId, personId)
-    try {
-      const allergy = await this.people.withAccountLock(
-        accountId,
-        async ({ personAllergy, personProfile }) => {
-          const count = await personAllergy.count({
-            where: { personProfileId: personId },
-          })
-          if (count >= MAX_ALLERGIES) {
-            throw restrictionLimitReached(MAX_ALLERGIES)
-          }
-          const created = await personAllergy.create({
-            data: { personProfileId: personId, ...allergyRow(request) },
-            select: allergySelect,
-          })
-          await markAsHavingAllergies(personProfile, accountId, personId)
-          return created
-        },
-      )
-      return withResolved(allergy)
-    } catch (error) {
-      if (hasPrismaCode(error, 'P2002')) throw allergyAlreadyExists()
-      if (hasPrismaCode(error, 'P2003')) throw personNotFound()
-      throw error
-    }
+    const [allergy] = await this.addMany(accountId, personId, {
+      items: [request],
+    })
+    if (!allergy) throw new Error('The allergy was not created')
+    return allergy
   }
 
   async addMany(
