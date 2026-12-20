@@ -4843,6 +4843,11 @@
           },
           "totalMinutes": {
             "type": "number"
+          },
+          "kcalPerServing": {
+            "type": "number",
+            "nullable": true,
+            "description": "Energy of one standard serving; null when the recipe has no complete values"
           }
         },
         "required": [
@@ -4851,7 +4856,8 @@
           "version",
           "title",
           "cuisine",
-          "totalMinutes"
+          "totalMinutes",
+          "kcalPerServing"
         ]
       },
       "PlanMealPortionDto": {

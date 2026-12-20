@@ -99,6 +99,9 @@ describe('GET /plans/:id/menus', () => {
       ({ recipeVersionId }: { recipeVersionId: string }) => recipeVersionId,
     )
     expect(new Set(recipeIds).size).toBe(recipeIds.length)
+    expect(response.body.recipes).toContainEqual(
+      expect.objectContaining({ kcalPerServing: 200 }),
+    )
     expect(
       slotsOf(response.body).map(({ candidateId }) => candidateId),
     ).toSatisfy((ids: string[]) => ids.every((id) => recipeIds.includes(id)))

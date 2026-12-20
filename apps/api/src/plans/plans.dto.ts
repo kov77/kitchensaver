@@ -232,6 +232,13 @@ export class PlanMealRecipeDto {
   title: string
   @ApiProperty() cuisine: string
   @ApiProperty() totalMinutes: number
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description:
+      'Energy of one standard serving; null when the recipe has no complete values',
+  })
+  kcalPerServing: number | null
 }
 
 export class PlanMealPortionDto {
