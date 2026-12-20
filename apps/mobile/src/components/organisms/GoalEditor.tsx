@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { type Dispatch, type SetStateAction, useRef } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ChoiceField } from '@/components/molecules/ChoiceField'
@@ -23,7 +23,6 @@ import {
   chooseMaintenance,
   pickSuggestion,
   startEstimate,
-  toEstimateKey,
 } from './goal/utils'
 
 type RequestHandlers = {
@@ -51,7 +50,6 @@ export function GoalEditor({
   onSave,
 }: GoalEditorProps) {
   const { t } = useTranslation('goal')
-  const latestRequestKey = useRef<string | null>(null)
   const {
     mutate: estimate,
     error: estimateError,
@@ -84,18 +82,12 @@ export function GoalEditor({
     goalType: EstimatedGoalType,
     { apply, revert }: RequestHandlers,
   ) => {
-    const key = toEstimateKey(parameters, goalType)
-    latestRequestKey.current = key
     resetEstimate()
     estimate(
       { ...parameters, goalType },
       {
-        onSuccess: (result) => {
-          if (latestRequestKey.current === key) apply(result)
-        },
-        onError: () => {
-          if (latestRequestKey.current === key) revert?.()
-        },
+        onSuccess: apply,
+        onError: () => revert?.(),
       },
     )
   }
@@ -114,7 +106,6 @@ export function GoalEditor({
     const { estimate: previous } = draft
     if (!previous) return
     if (goalType === DEFAULT_ESTIMATED_GOAL_TYPE) {
-      latestRequestKey.current = null
       resetEstimate()
       onDraftChange((current) => ({
         ...current,
