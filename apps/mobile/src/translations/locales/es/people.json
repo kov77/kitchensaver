@@ -7,5 +7,8 @@
   "card-hint": "Abre el perfil",
   "add-person": "Añadir persona",
   "create-plan": "Crear plan",
-  "my-products": "Mis productos"
+  "my-products": "Mis productos",
+  "edit-label": "Editar a {{name}}",
+  "delete-label": "Eliminar a {{name}}",
+  "deleted": "Se eliminó a {{name}}."
 }

@@ -24,7 +24,12 @@ const mockReplace = jest.fn()
 const mockCanGoBack = jest.fn()
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { GET: jest.fn(), PATCH: jest.fn(), DELETE: jest.fn() },
+  apiClient: {
+    GET: jest.fn(),
+    PATCH: jest.fn(),
+    DELETE: jest.fn(),
+    POST: jest.fn(),
+  },
 }))
 
 jest.mock('expo-router', () => ({
@@ -87,16 +92,24 @@ function respondWith({
   exclusions = apiResult(200, []),
   preferences = apiResult(200, []),
   bodyParameters = apiError(404, 'BODY_PARAMETERS_NOT_FOUND'),
+  removalPreview = apiResult(200, {
+    personId: 'person-1',
+    name: 'Max',
+    isLastProfile: false,
+    plans: [],
+  }),
 }: {
   person?: ApiResult
   allergies?: ApiResult
   exclusions?: ApiResult
   preferences?: ApiResult
   bodyParameters?: ApiResult
+  removalPreview?: ApiResult
 } = {}) {
   const lists = { allergies, exclusions, preferences, bodyParameters }
   jest.mocked(apiClient.GET).mockImplementation(async (path: string) => {
     requestedPaths.push(path)
+    if (path === '/api/v1/people/{id}/removal-preview') return removalPreview
     const list = LIST_PATHS[path]
     return list ? lists[list] : person
   })
@@ -362,18 +375,58 @@ describe('PersonScreen deleting the person', () => {
     await user.press(
       await screen.findByRole('button', { name: 'Delete profile' }),
     )
+    await screen.findByText('Delete “Max”?')
     return user
   }
 
-  it('names the person and says that the data is erased for good', async () => {
+  it('names the person, lists what happens to each plan and writes nothing yet', async () => {
+    respondWith({
+      removalPreview: apiResult(200, {
+        personId: 'person-1',
+        name: 'Max',
+        isLastProfile: true,
+        plans: [
+          {
+            planId: 'plan-1',
+            label: null,
+            periodStart: '2026-12-21',
+            days: 7,
+            status: 'SAVED',
+            revision: 3,
+            mealCount: 21,
+            outcome: 'KEEPS_MEALS',
+          },
+          {
+            planId: 'plan-2',
+            label: null,
+            periodStart: '2026-12-28',
+            days: 1,
+            status: 'DRAFT',
+            revision: 1,
+            mealCount: 1,
+            outcome: 'ARCHIVES_PLAN',
+          },
+        ],
+      }),
+    })
     await renderPerson()
     await askToDelete()
 
-    expect(screen.getByText('Delete “Max”?')).toBeTruthy()
     expect(
       screen.getByText(/permanently deletes the profile.*cannot be undone/),
     ).toBeTruthy()
-    expect(apiClient.DELETE).not.toHaveBeenCalled()
+    expect(
+      screen.getByText(
+        '21 December 2026 – 27 December 2026: the portions of Max are removed, the meals stay.',
+      ),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(
+        '28 December 2026: Max is the only person, so the plan moves to the archive with its meals.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText(/This is the last profile/)).toBeTruthy()
+    expect(apiClient.POST).not.toHaveBeenCalled()
   })
 
   it('keeps the person when the confirmation is cancelled', async () => {
@@ -382,12 +435,12 @@ describe('PersonScreen deleting the person', () => {
 
     await user.press(screen.getByRole('button', { name: 'Cancel' }))
 
-    expect(apiClient.DELETE).not.toHaveBeenCalled()
+    expect(apiClient.POST).not.toHaveBeenCalled()
     expect(mockBack).not.toHaveBeenCalled()
   })
 
-  it('deletes the person, forgets the cached profile and goes back', async () => {
-    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+  it('removes the person with the plans of the preview, forgets the profile and goes back', async () => {
+    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(204))
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(getPeopleListKey('active'), [PERSON])
     await renderWithQuery(<PersonScreen />, queryClient)
@@ -396,9 +449,11 @@ describe('PersonScreen deleting the person', () => {
     await user.press(screen.getByRole('button', { name: 'Delete permanently' }))
 
     await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
-    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/people/{id}', {
+    expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/people/{id}/remove', {
       params: { path: { id: 'person-1' } },
+      body: { plans: [] },
     })
+    expect(apiClient.DELETE).not.toHaveBeenCalled()
     expect(queryClient.getQueryData(getPersonKey('person-1'))).toBeUndefined()
     expect(
       queryClient.getQueryData(getBodyParametersKey('person-1')),
@@ -412,15 +467,12 @@ describe('PersonScreen deleting the person', () => {
     expect(
       queryClient.getQueryState(getPeopleListKey('active'))?.isInvalidated,
     ).toBe(true)
-    expect(
-      requestedPaths.filter((path) => path === '/api/v1/people/{id}'),
-    ).toHaveLength(1)
   })
 
-  it('explains that a person in an open plan cannot be deleted', async () => {
+  it('explains when the plans changed after the preview and stays', async () => {
     jest
-      .mocked(apiClient.DELETE)
-      .mockResolvedValue(apiError(409, 'PERSON_IN_ACTIVE_PLANS'))
+      .mocked(apiClient.POST)
+      .mockResolvedValue(apiError(409, 'PERSON_REMOVAL_CHANGED'))
     await renderPerson()
     const user = await askToDelete()
 
@@ -428,15 +480,15 @@ describe('PersonScreen deleting the person', () => {
 
     expect(
       await screen.findByText(
-        'This person is in a plan that is not archived, so the profile cannot be deleted.',
+        'The plans of this person changed. Check what will change and try again.',
       ),
     ).toBeTruthy()
     expect(mockBack).not.toHaveBeenCalled()
   })
 
-  it('opens the people list after deleting when there is no history', async () => {
+  it('opens the start after deleting when there is no history', async () => {
     mockCanGoBack.mockReturnValue(false)
-    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(204))
     await renderPerson()
     const user = await askToDelete()
 
@@ -447,7 +499,7 @@ describe('PersonScreen deleting the person', () => {
   })
 
   it('stays on the screen and explains when the server refuses', async () => {
-    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(500))
+    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(500))
     await renderPerson()
     const user = await askToDelete()
 

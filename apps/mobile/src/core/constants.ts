@@ -133,6 +133,7 @@ export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['PROFILE_TOTAL_LIMIT_REACHED', 'common:errors-codes-PROFILE_LIMIT_REACHED'],
   ['GOAL_KCAL_BELOW_MINIMUM', 'common:errors-codes-GOAL_KCAL_BELOW_MINIMUM'],
   ['PERSON_IN_ACTIVE_PLANS', 'common:errors-codes-PERSON_IN_ACTIVE_PLANS'],
+  ['PERSON_REMOVAL_CHANGED', 'common:errors-codes-PERSON_REMOVAL_CHANGED'],
   ['PERSON_NOT_READY', 'common:errors-codes-PERSON_NOT_READY'],
   ['PERSON_ARCHIVED', 'common:errors-codes-PERSON_ARCHIVED'],
   ['FOOD_NOT_FOUND', 'common:errors-codes-FOOD_NOT_FOUND'],

@@ -25,7 +25,6 @@ import {
   createInitialFlowState,
   findItemReviewMeals,
   findMealsToReview,
-  formatPlanPeriod,
   getFilledSlots,
   getMealsOfDay,
   groupSlotsByDay,
@@ -336,18 +335,6 @@ describe('listPlanDays', () => {
 
   it('lists one day for a one day plan', () => {
     expect(listPlanDays('2026-12-07', 1)).toEqual(['2026-12-07'])
-  })
-})
-
-describe('formatPlanPeriod', () => {
-  it('writes one date for one day', () => {
-    expect(formatPlanPeriod('2026-12-07', 1)).toBe('7 December 2026')
-  })
-
-  it('writes the first and the last day for several days', () => {
-    expect(formatPlanPeriod('2026-12-30', 3)).toBe(
-      '30 December 2026 – 1 January 2027',
-    )
   })
 })
 

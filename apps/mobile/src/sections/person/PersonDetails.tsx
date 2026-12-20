@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router'
 
 import type { PersonDetail } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
+import type { PersonRemoval } from '@/core/usePersonRemoval'
 import { usePersonSummary } from '@/core/usePersonSummary'
 
 import { AllergyCard } from './AllergyCard'
@@ -14,16 +15,14 @@ import { ProfileHeader } from './ProfileHeader'
 
 type PersonDetailsProps = {
   person: PersonDetail
-  isDeleting: boolean
-  deleteError: Error | null
-  onDelete: () => void
+  removal: PersonRemoval
+  onRemoved: () => void
 }
 
 export function PersonDetails({
   person,
-  isDeleting,
-  deleteError,
-  onDelete,
+  removal,
+  onRemoved,
 }: PersonDetailsProps) {
   const { id, name, goal, planReadiness, allergyStatus } = person
   const router = useRouter()
@@ -55,12 +54,7 @@ export function PersonDetails({
       />
       <ExclusionsCard personId={id} personName={name} />
       <PreferencesCard personId={id} personName={name} />
-      <DeletePerson
-        name={name}
-        isDeleting={isDeleting}
-        error={deleteError}
-        onDelete={onDelete}
-      />
+      <DeletePerson removal={removal} onRemoved={onRemoved} />
     </>
   )
 }

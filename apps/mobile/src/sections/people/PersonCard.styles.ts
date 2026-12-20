@@ -9,11 +9,17 @@ export const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
-    minHeight: sizes.touchTargetMin,
+    gap: spacing.sm,
     padding: spacing.lg,
     borderRadius: radius.control,
     backgroundColor: colors.surface,
+  },
+  main: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: sizes.touchTargetMin,
   },
   details: {
     flex: 1,

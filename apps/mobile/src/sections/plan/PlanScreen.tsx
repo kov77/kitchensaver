@@ -12,12 +12,12 @@ import { SectionCard } from '@/components/molecules/SectionCard'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
-import { formatDisplayDay, parseIsoDate } from '@/utils/dates'
+import { formatDisplayDay, formatPlanPeriod, parseIsoDate } from '@/utils/dates'
 
 import { PLAN_STATUS_LABEL_KEYS } from './constants'
 import { PlanMealRow } from './PlanMealRow'
 import { styles } from './PlanScreen.styles'
-import { formatPlanPeriod, getMealsOfDay, listPlanDays } from './utils'
+import { getMealsOfDay, listPlanDays } from './utils'
 
 export function PlanScreen() {
   const { t } = useTranslation('plan')
