@@ -41,7 +41,8 @@ const KIWI: Allergy = {
 const MILK: Allergy = { ...PEANUT, id: 'allergy-3', allergenCode: 'MILK' }
 
 const SERVER_ERROR_TEXT = 'The server had a problem. Please try again.'
-const ADD_FAILED_PATTERN = /The allergies were not saved.*server had a problem/
+const ADD_FAILED_PATTERN =
+  /could not confirm that the allergies were saved.*server had a problem/
 
 async function renderCard(
   allergyStatus: PersonDetail['allergyStatus'],
@@ -324,7 +325,7 @@ describe('AllergyCard with listed allergies', () => {
     )
   })
 
-  it('sends every chosen allergy again after a failure, because nothing was saved', async () => {
+  it('sends every chosen allergy again after a refused attempt', async () => {
     jest
       .mocked(apiClient.POST)
       .mockResolvedValueOnce(apiResult(500))

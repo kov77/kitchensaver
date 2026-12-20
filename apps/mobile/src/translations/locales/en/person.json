@@ -19,7 +19,7 @@
   "allergy-remove-message": "This allergy will no longer be taken into account for {{name}}, and new menus may include this food. Meals already in saved plans stay as they are.",
   "allergy-remove-last-message": "This is the last allergy of {{name}}. It will no longer be taken into account, meal plans may include this food, and the allergy question will need to be answered again.",
   "allergy-remove-confirm": "Remove allergy",
-  "allergy-add-failed": "The allergies were not saved. {{reason}}",
+  "allergy-add-failed": "We could not confirm that the allergies were saved. Check the list. {{reason}}",
   "exclusions-title": "Never include",
   "exclusions-empty": "No foods are excluded.",
   "exclusions-load-failed": "We could not load the excluded foods.",

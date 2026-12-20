@@ -19,7 +19,7 @@
   "allergy-remove-message": "Esta alergia dejará de tenerse en cuenta para {{name}} y los nuevos menús podrán incluir este alimento. Las comidas de los planes ya guardados no cambian.",
   "allergy-remove-last-message": "Esta es la última alergia de {{name}}. Dejará de tenerse en cuenta, los planes de comidas podrán incluir este alimento y habrá que volver a responder la pregunta sobre alergias.",
   "allergy-remove-confirm": "Quitar alergia",
-  "allergy-add-failed": "Las alergias no se guardaron. {{reason}}",
+  "allergy-add-failed": "No pudimos confirmar que las alergias se guardaran. Revisa la lista. {{reason}}",
   "exclusions-title": "Nunca incluir",
   "exclusions-empty": "No hay alimentos excluidos.",
   "exclusions-load-failed": "No pudimos cargar los alimentos excluidos.",
