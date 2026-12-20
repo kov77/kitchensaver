@@ -82,7 +82,11 @@ describe('MyProductsScreen', () => {
     await renderWithQuery(<MyProductsScreen />)
 
     expect(await screen.findByText('Brand loaf')).toBeTruthy()
-    expect(screen.getByText('Valid until 1 December 2099')).toBeTruthy()
+    expect(
+      await screen.findByText(
+        'Label checked on 1 December 2026. Counts in plans until 1 December 2099.',
+      ),
+    ).toBeTruthy()
     expect(screen.getByText('Contains: Wheat')).toBeTruthy()
     expect(screen.getByText('May contain: Sesame')).toBeTruthy()
     expect(
@@ -228,7 +232,7 @@ describe('MyProductsScreen', () => {
         'Outdated: the food changed. Update it to use it in plans.',
       ),
     ).toBeTruthy()
-    expect(screen.queryByText(/Valid until/)).toBeNull()
+    expect(screen.queryByText(/Counts in plans until/)).toBeNull()
     expect(screen.getByRole('button', { name: 'Update Bread' })).toBeTruthy()
   })
 
@@ -248,9 +252,47 @@ describe('MyProductsScreen', () => {
       await screen.findByText('Could not load your products.'),
     ).toBeTruthy()
     expect(
+      screen.getByText(
+        /Could not check whether this confirmation still applies/,
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText(/Counts in plans until/)).toBeNull()
+    expect(
       screen.getByRole('button', { name: 'Remove Brand loaf' }),
     ).toBeTruthy()
     expect(screen.queryByRole('button', { name: /^Update/ })).toBeNull()
+  })
+
+  it('does not call a confirmation current while the foods are still loading', async () => {
+    jest
+      .mocked(apiClient.GET)
+      .mockImplementation(async (path) =>
+        path === '/api/v1/product-confirmations/foods'
+          ? new Promise(() => {})
+          : apiResult(200, { items: [BREAD_CONFIRMATION] }),
+      )
+
+    await renderWithQuery(<MyProductsScreen />)
+
+    expect(
+      await screen.findByText(
+        'Checking whether this confirmation still applies…',
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText(/Counts in plans until/)).toBeNull()
+  })
+
+  it('does not call a confirmation current when its food left the catalog', async () => {
+    answerWith([BREAD_CONFIRMATION], [SOY_SAUCE])
+
+    await renderWithQuery(<MyProductsScreen />)
+
+    expect(
+      await screen.findByText(
+        /Could not check whether this confirmation still applies/,
+      ),
+    ).toBeTruthy()
+    expect(screen.queryByText(/Counts in plans until/)).toBeNull()
   })
 
   it('goes back, or to the start when there is nowhere to go back to', async () => {

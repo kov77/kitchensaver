@@ -75,7 +75,7 @@ describe('ConfirmProductScreen', () => {
     expect(await screen.findByText('Confirm Bread')).toBeTruthy()
     expect(
       screen.getByText(
-        'Copy what is printed on the package of the product you buy. The plan is safe for this food only if you buy exactly this product.',
+        'Copy what is printed on the package of the product you buy. The confirmation counts only for exactly this product.',
       ),
     ).toBeTruthy()
   })
