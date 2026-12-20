@@ -11,8 +11,7 @@ import {
 import type { Response } from 'express'
 
 import { ApiException } from './api-exception.js'
-
-export const REQUEST_ID_HEADER = 'X-Request-Id'
+import { getRequestId, REQUEST_ID_HEADER } from './request-timing.js'
 
 const GENERIC_CODES: Record<number, string> = {
   400: 'BAD_REQUEST',
@@ -32,7 +31,7 @@ export class ApiExceptionFilter implements ExceptionFilter {
 
   catch(exception: unknown, host: ArgumentsHost) {
     const response = host.switchToHttp().getResponse<Response>()
-    const requestId = randomUUID()
+    const requestId = getRequestId(response) ?? randomUUID()
 
     const { status, code, message, details } = this.describe(exception)
     if (status >= 500) {
