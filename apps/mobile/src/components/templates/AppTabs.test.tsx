@@ -11,13 +11,33 @@ jest.mock('expo-router', () => {
     options,
   }: {
     name: string
-    options: { title?: string; href?: null }
+    options: {
+      title?: string
+      href?: null
+      tabBarIcon?: (props: {
+        focused: boolean
+        color: string
+        size: number
+      }) => ReactNode
+    }
   }) => (
-    <MockText>
-      {name}:{options.href === null ? 'hidden' : options.title}
-    </MockText>
+    <>
+      <MockText>
+        {name}:{options.href === null ? 'hidden' : options.title}
+      </MockText>
+      {options.tabBarIcon?.({ focused: true, color: '#000', size: 24 })}
+      {options.tabBarIcon?.({ focused: false, color: '#000', size: 24 })}
+    </>
   )
   return { Tabs }
+})
+
+jest.mock('@expo/vector-icons/Ionicons', () => {
+  const { Text: MockText } = jest.requireActual('react-native')
+  return {
+    __esModule: true,
+    default: ({ name }: { name: string }) => <MockText>icon {name}</MockText>,
+  }
 })
 
 describe('AppTabs', () => {
@@ -32,6 +52,25 @@ describe('AppTabs', () => {
       'favorites:Favorites',
       'people:People',
       'plans:hidden',
+    ])
+  })
+
+  it('gives each tab an outline icon and a filled one when active', async () => {
+    await render(<AppTabs />)
+
+    expect(
+      screen
+        .getAllByText(/^icon /)
+        .map((node) => String(node.props.children.join(''))),
+    ).toEqual([
+      'icon calendar',
+      'icon calendar-outline',
+      'icon cart',
+      'icon cart-outline',
+      'icon heart',
+      'icon heart-outline',
+      'icon people',
+      'icon people-outline',
     ])
   })
 })

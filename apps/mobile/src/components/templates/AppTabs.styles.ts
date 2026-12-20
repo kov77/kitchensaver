@@ -13,9 +13,6 @@ export const styles = StyleSheet.create({
     minHeight: sizes.touchTargetMin,
     justifyContent: 'center',
   },
-  hiddenIcon: {
-    display: 'none',
-  },
   label: {
     ...typography.button,
   },
