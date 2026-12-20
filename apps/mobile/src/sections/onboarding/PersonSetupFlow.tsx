@@ -1,4 +1,4 @@
-import { type Dispatch, type SetStateAction, useReducer, useState } from 'react'
+import { type Dispatch, type SetStateAction, useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useCreateOnboarding } from '@/api/queries/useCreateOnboarding'
@@ -45,9 +45,8 @@ export function PersonSetupFlow({
   const { getAttemptKey } = useAttemptKey()
   const { t } = useTranslation('onboarding')
   const [flow, dispatch] = useReducer(onboardingFlowReducer, INITIAL_FLOW_STATE)
-  const [hasProfileInput, setHasProfileInput] = useState(false)
   const [isLeaving, { open: askToLeave, close: closeLeaveDialog }] = useOpen()
-  const hasUnsavedInput = hasProfileInput || flow.profile !== null
+  const hasUnsavedInput = flow.profile !== null
 
   const requestExit = (exit: () => void) => {
     if (hasUnsavedInput) {
@@ -103,7 +102,6 @@ export function PersonSetupFlow({
           initialValues={flow.profile ?? EMPTY_PROFILE}
           exitLabel={exitLabel}
           onNext={(profile) => dispatch({ type: 'profileSubmitted', profile })}
-          onDirtyChange={setHasProfileInput}
           onExit={() => requestExit(onExit)}
         />
       ) : null}

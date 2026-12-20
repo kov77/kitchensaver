@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useEffectEvent, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -23,7 +23,6 @@ type ProfileFormProps = {
   submitLabel: string
   isSubmitting?: boolean
   errorMessage?: string | null
-  onDirtyChange?: (isDirty: boolean) => void
   onSubmit: (values: { name: string; dateOfBirth: Date }) => void
 }
 
@@ -32,7 +31,6 @@ export function ProfileForm({
   submitLabel,
   isSubmitting = false,
   errorMessage = null,
-  onDirtyChange,
   onSubmit,
 }: ProfileFormProps) {
   const { t, i18n } = useTranslation('profile')
@@ -43,26 +41,13 @@ export function ProfileForm({
       maximumDate: subtractYears(today, MIN_PROFILE_AGE),
     }
   }, [])
-  const { control, handleSubmit, subscribe } = useForm<ProfileValues>({
+  const { control, handleSubmit } = useForm<ProfileValues>({
     resolver: zodResolver(createProfileSchema(bounds)),
     defaultValues: {
       name: initialValues.name,
       dateOfBirth: toDateParts(initialValues.dateOfBirth),
     },
   })
-
-  const reportDirty = useEffectEvent((isDirty: boolean) =>
-    onDirtyChange?.(isDirty),
-  )
-
-  useEffect(
-    () =>
-      subscribe({
-        formState: { isDirty: true },
-        callback: ({ isDirty }) => reportDirty(isDirty ?? false),
-      }),
-    [subscribe],
-  )
 
   const submit = handleSubmit(({ name, dateOfBirth: parts }) => {
     const dateOfBirth = fromDateParts(parts)
