@@ -14,6 +14,6 @@ export const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     gap: spacing.xl,
-    padding: spacing.xxl,
+    padding: spacing.lg,
   },
 })

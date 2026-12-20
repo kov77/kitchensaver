@@ -30,6 +30,7 @@ export function RootNavigator({ access }: RootNavigatorProps) {
         <Stack.Screen name="plan/[planId]" />
         <Stack.Screen name="shopping-list/[planId]" />
         <Stack.Screen name="cook/[planId]/[mealId]" />
+        <Stack.Screen name="account" />
         <Stack.Screen name="my-products" />
         <Stack.Screen name="confirm-product/[foodKey]" />
       </Stack.Protected>

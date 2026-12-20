@@ -25,7 +25,7 @@ export function PlanScreen() {
   const router = useRouter()
   const planQuery = usePlan(planId)
   useRefetchOnForeground(planQuery.refetch)
-  const { goBack } = useLeaveScreen('/plans')
+  const { goBack } = useLeaveScreen('/')
 
   return (
     <AppScreen>

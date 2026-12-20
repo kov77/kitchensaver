@@ -6,10 +6,10 @@ import { usePeople } from '@/api/queries/usePeople'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
+import { FooterLink } from '@/components/molecules/FooterLink'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
-import { useSession } from '@/core/auth/SessionProvider'
 import { getErrorMessage } from '@/utils/errors'
 
 import { styles } from './PeopleScreen.styles'
@@ -17,7 +17,6 @@ import { PersonRow } from './PersonRow'
 
 export function PeopleScreen() {
   const { t } = useTranslation('people')
-  const { signOut } = useSession()
   const router = useRouter()
   const {
     data: people,
@@ -64,27 +63,15 @@ export function PeopleScreen() {
         </View>
       ) : null}
       {people ? (
-        <>
-          <Button
-            title={t('create-plan')}
-            onPress={() => router.push('/create-plan')}
-          />
-          <Button
-            title={t('add-person')}
-            variant="secondary"
-            onPress={() => router.push('/add-person')}
-          />
-          <Button
-            title={t('my-products')}
-            variant="secondary"
-            onPress={() => router.push('/my-products')}
-          />
-        </>
+        <Button
+          title={t('add-person')}
+          onPress={() => router.push('/add-person')}
+        />
       ) : null}
-      <Button
-        title={t('log-out')}
-        variant="secondary"
-        onPress={() => void signOut()}
+      <FooterLink
+        prompt={t('account-prompt')}
+        linkLabel={t('account-link')}
+        href="/account"
       />
     </AppScreen>
   )

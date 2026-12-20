@@ -106,5 +106,8 @@
   "menu-unfilled-NO_ELIGIBLE_RECIPE": "No recipe fits this meal.",
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "The meal already in the plan no longer fits.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} comes up {{count}} times.",
-  "menu-locked-blocked": "A meal stored in this plan no longer fits. Change settings to start the plan again."
+  "menu-locked-blocked": "A meal stored in this plan no longer fits. Change settings to start the plan again.",
+  "shopping-tab-plan": "For the plan of {{period}}.",
+  "shopping-tab-empty": "There is no saved plan for today or the days ahead. Save a plan to see what to buy.",
+  "shopping-tab-open-plans": "Open plans"
 }

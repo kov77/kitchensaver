@@ -26,7 +26,7 @@ export function PersonScreen() {
     refetch,
   } = usePerson({ personId, enabled: !isRemoved })
 
-  const { goBack, leave } = useLeaveScreen('/', { isBlocked: isBusy })
+  const { goBack, leave } = useLeaveScreen('/people', { isBlocked: isBusy })
 
   if (isRemoved) return null
 

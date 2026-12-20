@@ -42,7 +42,7 @@ export function CreatePlanScreen() {
   const { mutate: discard } = useDiscardDraftPlan()
   const previousPlanId = result?.plan.id
 
-  const leave = useLeave('/plans')
+  const leave = useLeave('/')
 
   const discardPrevious = (planId: string) =>
     discard(planId, {

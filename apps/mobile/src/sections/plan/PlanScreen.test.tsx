@@ -244,7 +244,7 @@ describe('PlanScreen', () => {
     await user.press(screen.getByRole('button', { name: 'Back' }))
 
     expect(mockBack).toHaveBeenCalledTimes(1)
-    expect(mockReplace).toHaveBeenCalledWith('/plans')
+    expect(mockReplace).toHaveBeenCalledWith('/')
   })
 
   it('loads the plan again when the app comes back to the foreground', async () => {

@@ -106,5 +106,8 @@
   "menu-unfilled-NO_ELIGIBLE_RECIPE": "Ninguna receta encaja con esta comida.",
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "La comida que ya está en el plan ya no encaja.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} aparece {{count}} veces.",
-  "menu-locked-blocked": "Una comida guardada en este plan ya no encaja. Cambia los ajustes para empezar el plan de nuevo."
+  "menu-locked-blocked": "Una comida guardada en este plan ya no encaja. Cambia los ajustes para empezar el plan de nuevo.",
+  "shopping-tab-plan": "Para el plan del {{period}}.",
+  "shopping-tab-empty": "No hay un plan guardado para hoy ni para los próximos días. Guarda un plan para ver qué comprar.",
+  "shopping-tab-open-plans": "Abrir planes"
 }

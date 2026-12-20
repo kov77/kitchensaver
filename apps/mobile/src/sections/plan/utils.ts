@@ -7,6 +7,8 @@ import type {
   MenuSlot,
   MenuVariant,
   PlanMeal,
+  PlanStatus,
+  PlanSummary,
   ShoppingListItem,
   ShoppingListMeal,
 } from '@/api/types'
@@ -259,4 +261,23 @@ export function hasEmptyMeal({ slots }: MenuVariant) {
     (slot) =>
       slot.status === 'UNFILLED' && slot.reason === 'NO_ELIGIBLE_RECIPE',
   )
+}
+
+const SHOPPABLE_STATUSES: readonly PlanStatus[] = ['SAVED', 'ACTIVE']
+
+export function findCurrentPlan(plans: readonly PlanSummary[], today: Date) {
+  const todayIso = toIsoDate(today)
+  const shoppable = plans
+    .filter(({ status }) => SHOPPABLE_STATUSES.includes(status))
+    .map((plan) => {
+      const lastDay = toIsoDate(
+        addDays(parseIsoDate(plan.periodStart), plan.days - 1),
+      )
+      return { plan, lastDay }
+    })
+    .filter(({ lastDay }) => lastDay >= todayIso)
+    .sort((first, second) =>
+      first.plan.periodStart.localeCompare(second.plan.periodStart),
+    )
+  return shoppable[0]?.plan
 }
