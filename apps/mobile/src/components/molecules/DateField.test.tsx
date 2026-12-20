@@ -92,6 +92,16 @@ describe('DateField', () => {
     expect(picker.props.maximumDate).toBe(MAXIMUM)
   })
 
+  it('draws the picker in the light theme with dark text so it stays readable in dark mode', async () => {
+    await renderField()
+
+    await openPicker()
+
+    const picker = screen.getByTestId('date-picker')
+    expect(picker.props.themeVariant).toBe('light')
+    expect(picker.props.textColor).toBe(colors.text)
+  })
+
   it('reports the date the user picked', async () => {
     const onChange = await renderField()
     await openPicker()
