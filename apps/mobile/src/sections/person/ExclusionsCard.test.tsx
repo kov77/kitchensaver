@@ -254,7 +254,9 @@ describe('ExclusionsCard removing', () => {
 
     expect(await screen.findByText('Stop excluding “Mushrooms”?')).toBeTruthy()
     expect(
-      screen.getByText('Meal plans for Max may include Mushrooms again.'),
+      screen.getByText(
+        'New menus for Max may include Mushrooms again. Meals already in saved plans stay as they are.',
+      ),
     ).toBeTruthy()
     expect(apiClient.DELETE).not.toHaveBeenCalled()
   })

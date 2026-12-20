@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
+import { PLANS_QUERY_KEY } from '../constants'
 import { getExclusionsKey } from '../queryKeys'
 import { unwrapResponse } from '../unwrapResponse'
 
@@ -16,7 +17,11 @@ export function useAddExclusion(personId: string) {
           body: { ingredientName },
         }),
       ),
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: getExclusionsKey(personId) }),
+    onSettled: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: getExclusionsKey(personId),
+      })
+      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
+    },
   })
 }

@@ -41,8 +41,7 @@ const KIWI: Allergy = {
 const MILK: Allergy = { ...PEANUT, id: 'allergy-3', allergenCode: 'MILK' }
 
 const SERVER_ERROR_TEXT = 'The server had a problem. Please try again.'
-const ADD_FAILED_PATTERN =
-  /Some allergies may not have been saved.*server had a problem/
+const ADD_FAILED_PATTERN = /The allergies were not saved.*server had a problem/
 
 async function renderCard(
   allergyStatus: PersonDetail['allergyStatus'],
@@ -142,8 +141,8 @@ describe('AllergyCard answering the question', () => {
     expect(apiClient.PUT).not.toHaveBeenCalled()
   })
 
-  it('adds the chosen allergies with the custom label for the other one', async () => {
-    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, PEANUT))
+  it('adds the chosen allergies with the custom label for the other one in one request', async () => {
+    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, [PEANUT]))
     await renderCard(null)
 
     await press('button', 'Change answer')
@@ -155,21 +154,17 @@ describe('AllergyCard answering the question', () => {
       .type(screen.getByLabelText('Describe the allergy'), 'Kiwi')
     await press('button', 'Save')
 
-    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(2))
-    expect(apiClient.POST).toHaveBeenNthCalledWith(
-      1,
-      '/api/v1/people/{id}/allergies',
+    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(1))
+    expect(apiClient.POST).toHaveBeenCalledWith(
+      '/api/v1/people/{id}/allergies/batch',
       {
         params: { path: { id: 'person-1' } },
-        body: { allergenCode: 'PEANUT' },
-      },
-    )
-    expect(apiClient.POST).toHaveBeenNthCalledWith(
-      2,
-      '/api/v1/people/{id}/allergies',
-      {
-        params: { path: { id: 'person-1' } },
-        body: { allergenCode: 'OTHER', customLabel: 'Kiwi' },
+        body: {
+          items: [
+            { allergenCode: 'PEANUT' },
+            { allergenCode: 'OTHER', customLabel: 'Kiwi' },
+          ],
+        },
       },
     )
   })
@@ -308,7 +303,7 @@ describe('AllergyCard with listed allergies', () => {
   })
 
   it('adds an allergy', async () => {
-    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, MILK))
+    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, [MILK]))
     await renderListed([PEANUT])
 
     await press('button', 'Add allergies')
@@ -317,10 +312,10 @@ describe('AllergyCard with listed allergies', () => {
 
     await waitFor(() =>
       expect(apiClient.POST).toHaveBeenCalledWith(
-        '/api/v1/people/{id}/allergies',
+        '/api/v1/people/{id}/allergies/batch',
         {
           params: { path: { id: 'person-1' } },
-          body: { allergenCode: 'MILK' },
+          body: { items: [{ allergenCode: 'MILK' }] },
         },
       ),
     )
@@ -329,12 +324,38 @@ describe('AllergyCard with listed allergies', () => {
     )
   })
 
-  it('does not post again what a failed attempt already added', async () => {
+  it('sends every chosen allergy again after a failure, because nothing was saved', async () => {
     jest
       .mocked(apiClient.POST)
-      .mockResolvedValueOnce(apiResult(201, MILK))
       .mockResolvedValueOnce(apiResult(500))
-      .mockResolvedValueOnce(apiResult(201, PEANUT))
+      .mockResolvedValueOnce(apiResult(201, [MILK, PEANUT]))
+    await renderListed([KIWI])
+
+    await press('button', 'Add allergies')
+    await press('checkbox', 'Milk')
+    await press('checkbox', 'Peanuts')
+    await press('button', 'Save')
+
+    expect(await screen.findByText(ADD_FAILED_PATTERN)).toBeTruthy()
+
+    await press('button', 'Save')
+
+    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(2))
+    expect(apiClient.POST).toHaveBeenNthCalledWith(
+      2,
+      '/api/v1/people/{id}/allergies/batch',
+      {
+        params: { path: { id: 'person-1' } },
+        body: { items: [{ allergenCode: 'MILK' }, { allergenCode: 'PEANUT' }] },
+      },
+    )
+  })
+
+  it('does not send again an allergy the list already shows after a lost answer', async () => {
+    jest
+      .mocked(apiClient.POST)
+      .mockResolvedValueOnce(apiResult(500))
+      .mockResolvedValueOnce(apiResult(201, [PEANUT]))
     await renderListed([KIWI])
 
     await press('button', 'Add allergies')
@@ -342,50 +363,17 @@ describe('AllergyCard with listed allergies', () => {
     await press('checkbox', 'Peanuts')
     jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, [KIWI, MILK]))
     await press('button', 'Save')
-
     expect(await screen.findByText(ADD_FAILED_PATTERN)).toBeTruthy()
 
     await press('button', 'Save')
 
-    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(3))
+    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(2))
     expect(apiClient.POST).toHaveBeenNthCalledWith(
-      3,
-      '/api/v1/people/{id}/allergies',
+      2,
+      '/api/v1/people/{id}/allergies/batch',
       {
         params: { path: { id: 'person-1' } },
-        body: { allergenCode: 'PEANUT' },
-      },
-    )
-  })
-
-  it('does not post the same other allergy again after a failed attempt', async () => {
-    jest
-      .mocked(apiClient.POST)
-      .mockResolvedValueOnce(apiResult(201, KIWI))
-      .mockResolvedValueOnce(apiResult(500))
-      .mockResolvedValueOnce(apiResult(201, MILK))
-    await renderListed([PEANUT])
-
-    await press('button', 'Add allergies')
-    await press('checkbox', 'Other')
-    await userEvent
-      .setup()
-      .type(screen.getByLabelText('Describe the allergy'), ' kiwi ')
-    await press('checkbox', 'Milk')
-    jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, [PEANUT, KIWI]))
-    await press('button', 'Save')
-
-    expect(await screen.findByText(ADD_FAILED_PATTERN)).toBeTruthy()
-
-    await press('button', 'Save')
-
-    await waitFor(() => expect(apiClient.POST).toHaveBeenCalledTimes(3))
-    expect(apiClient.POST).toHaveBeenNthCalledWith(
-      3,
-      '/api/v1/people/{id}/allergies',
-      {
-        params: { path: { id: 'person-1' } },
-        body: { allergenCode: 'MILK' },
+        body: { items: [{ allergenCode: 'PEANUT' }] },
       },
     )
   })
@@ -398,7 +386,7 @@ describe('AllergyCard with listed allergies', () => {
     expect(await screen.findByText('Remove “Kiwi”?')).toBeTruthy()
     expect(
       screen.getByText(
-        'This allergy will no longer be taken into account for Max, and meal plans may include this food.',
+        'This allergy will no longer be taken into account for Max, and new menus may include this food. Meals already in saved plans stay as they are.',
       ),
     ).toBeTruthy()
     expect(apiClient.DELETE).not.toHaveBeenCalled()
@@ -489,38 +477,6 @@ describe('AllergyCard with listed allergies', () => {
     expect(screen.getByText('Kiwi')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Remove Peanuts' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Remove Kiwi' })).toBeTruthy()
-  })
-})
-
-describe('AllergyCard when the first allergy is saved and the next one fails', () => {
-  it('keeps telling that an allergy may be missing after the card shows the list', async () => {
-    let allergyStatus: PersonDetail['allergyStatus'] = null
-    jest
-      .mocked(apiClient.GET)
-      .mockImplementation(async (path: string) =>
-        path === '/api/v1/people/{id}/allergies'
-          ? apiResult(200, [PEANUT])
-          : apiResult(200, { id: 'person-1', allergyStatus }),
-      )
-    jest.mocked(apiClient.POST).mockImplementation(async () => {
-      if (allergyStatus === null) {
-        allergyStatus = 'HAS_ALLERGIES'
-        return apiResult(201, PEANUT)
-      }
-      return apiResult(500)
-    })
-    await renderWithQuery(<PersonAllergies />)
-    await screen.findByRole('button', { name: 'Change answer' })
-
-    await press('button', 'Change answer')
-    await press('radio', 'Yes')
-    await press('checkbox', 'Peanuts')
-    await press('checkbox', 'Milk')
-    await press('button', 'Save')
-
-    expect(await screen.findByText(ADD_FAILED_PATTERN)).toBeTruthy()
-    expect(await screen.findByText('Peanuts')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Add allergies' })).toBeTruthy()
   })
 })
 
