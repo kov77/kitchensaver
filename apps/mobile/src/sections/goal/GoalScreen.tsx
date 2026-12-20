@@ -10,6 +10,7 @@ import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
 import { BackHeader } from '@/components/molecules/BackHeader'
+import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { GoalEditor } from '@/components/organisms/GoalEditor'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
@@ -38,18 +39,13 @@ export function GoalScreen() {
   const [draft, setDraft] = useState<GoalEditorDraft | null>(null)
   const isLoadingParameters =
     parametersQuery.isPending && parametersQuery.fetchStatus === 'fetching'
-  const isLoadingPerson =
-    personQuery.isPending && personQuery.fetchStatus === 'fetching'
+  const { data: person } = personQuery
+  const hasPersonFailed = personQuery.isError && !person
   const arePrefillUnavailable =
     parametersQuery.data === undefined && !isLoadingParameters
 
-  if (draft === null && !isLoadingParameters && !isLoadingPerson) {
-    setDraft(
-      createGoalEditorDraft(
-        parametersQuery.data ?? null,
-        personQuery.data?.goal ?? null,
-      ),
-    )
+  if (draft === null && !isLoadingParameters && person) {
+    setDraft(createGoalEditorDraft(parametersQuery.data ?? null, person.goal))
   }
 
   const changeDraft: Dispatch<SetStateAction<GoalEditorDraft>> = (update) =>
@@ -83,6 +79,14 @@ export function GoalScreen() {
           {t('screen-parameters-unavailable')}
         </Text>
       ) : null}
+      {hasPersonFailed ? (
+        <LoadFailure
+          message={t('screen-goal-unavailable')}
+          retryLabel={t('screen-retry')}
+          isRetrying={personQuery.isFetching}
+          onRetry={() => void personQuery.refetch()}
+        />
+      ) : null}
       {draft ? (
         <GoalEditor
           draft={draft}
@@ -95,16 +99,20 @@ export function GoalScreen() {
           onEstimate={(input) => requestGoalEstimate(personId, input)}
           onSave={save}
         />
-      ) : (
-        <Spinner />
-      )}
+      ) : null}
+      {!draft && !hasPersonFailed ? <Spinner /> : null}
       {isKcalConfirmationNeeded && attemptedGoal ? (
         <KcalWarningDialog
           onConfirm={() => save({ ...attemptedGoal, confirmKcalWarning: true })}
           onCancel={resetSave}
         />
       ) : null}
-      <Button title={t('screen-cancel')} variant="secondary" onPress={leave} />
+      <Button
+        title={t('screen-cancel')}
+        variant="secondary"
+        isDisabled={isPending}
+        onPress={leave}
+      />
     </AppScreen>
   )
 }

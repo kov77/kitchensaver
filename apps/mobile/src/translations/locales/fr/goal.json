@@ -31,5 +31,7 @@
   "kcal-warning-message": "Cette quantité est en dehors de la plage généralement recommandée. Nous vous conseillons d’en parler avec votre diététicien avant de l’utiliser. Vous pouvez quand même l’enregistrer.",
   "kcal-warning-confirm": "Enregistrer quand même",
   "kcal-warning-cancel": "La modifier",
-  "back": "Retour"
+  "back": "Retour",
+  "screen-goal-unavailable": "L’objectif enregistré n’a pas pu être chargé, il ne peut donc pas être modifié pour le moment.",
+  "screen-retry": "Réessayer"
 }

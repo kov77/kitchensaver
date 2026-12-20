@@ -31,5 +31,7 @@
   "kcal-warning-message": "Esta cantidad está fuera del rango que se suele recomendar. Te sugerimos hablar con tu dietista antes de usarla. Aun así puedes guardarla.",
   "kcal-warning-confirm": "Guardar de todos modos",
   "kcal-warning-cancel": "Cambiarla",
-  "back": "Atrás"
+  "back": "Atrás",
+  "screen-goal-unavailable": "No se pudo cargar el objetivo guardado, así que ahora no se puede cambiar.",
+  "screen-retry": "Reintentar"
 }

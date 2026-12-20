@@ -9,6 +9,7 @@ import { toBodyParametersValues } from '../body/utils'
 import {
   ASSUMPTION_KEYS,
   DEFAULT_ESTIMATED_GOAL_TYPE,
+  GOAL_MODE,
   NEW_MANUAL_GOAL_TYPE,
   PREFERRED_PACE,
   UNKNOWN_ASSUMPTION_KEY,
@@ -41,7 +42,8 @@ export function createGoalEditorDraft(
 export function stepBackGoalDraft(
   draft: GoalEditorDraft,
 ): GoalEditorDraft | null {
-  return draft.isReviewing ? { ...draft, isReviewing: false } : null
+  const isOnReview = draft.mode === GOAL_MODE.ESTIMATED && draft.isReviewing
+  return isOnReview ? { ...draft, isReviewing: false } : null
 }
 
 export function pickSuggestion({ kcalSuggestions }: GoalEstimate) {

@@ -43,7 +43,20 @@ export function EstimateReview({
   const [targetError, setTargetError] = useState<string>()
   const { estimatedMaintenanceKcal, methodology, assumptions } = maintenance
   const hasNoSuggestion =
-    goalType !== 'MAINTAIN' && suggestion === null && !isUpdating
+    goalType !== 'MAINTAIN' &&
+    suggestion === null &&
+    !isUpdating &&
+    errorMessage === null
+
+  const changeTarget = (text: string) => {
+    setTargetError(undefined)
+    onTargetChange(text)
+  }
+
+  const changeGoalType = (nextGoalType: EstimatedGoalType) => {
+    setTargetError(undefined)
+    onGoalTypeChange(nextGoalType)
+  }
 
   const submit = () => {
     const result = kcalFieldSchema.safeParse({ dailyKcal: targetKcal })
@@ -86,7 +99,7 @@ export function EstimateReview({
           t(GOAL_TYPE_LABEL_KEYS[option]),
         )}
         value={goalType}
-        onChange={onGoalTypeChange}
+        onChange={changeGoalType}
       />
       {errorMessage ? <FormMessage message={errorMessage} /> : null}
       {hasNoSuggestion ? (
@@ -115,7 +128,7 @@ export function EstimateReview({
         value={targetKcal}
         errorMessage={targetError}
         editable={!isUpdating}
-        onChangeText={onTargetChange}
+        onChangeText={changeTarget}
       />
       <Button
         title={submitLabel}
