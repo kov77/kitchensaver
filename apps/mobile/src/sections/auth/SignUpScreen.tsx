@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/atoms/Button'
 import { FooterLink } from '@/components/molecules/FooterLink'
 import { FormMessage } from '@/components/molecules/FormMessage'
+import { FormPasswordField } from '@/components/molecules/FormPasswordField'
 import { FormTextField } from '@/components/molecules/FormTextField'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
@@ -57,11 +58,10 @@ export function SignUpScreen() {
         placeholder={t('sign-up-email-placeholder')}
         textContentType="emailAddress"
       />
-      <FormTextField
+      <FormPasswordField
         control={control}
         name="password"
         label={t('sign-up-password-label')}
-        isPassword
         autoCapitalize="none"
         autoComplete="new-password"
         autoCorrect={false}
