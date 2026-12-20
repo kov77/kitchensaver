@@ -118,4 +118,54 @@ describe('errors from the real client', () => {
       expect.objectContaining({ status: 404, code: 'PERSON_NOT_FOUND' }),
     )
   })
+
+  it('sends a new client request id with every request and reports its timing by route template', async () => {
+    const fetchMock = mockFetch(200, ME_RESPONSE)
+    let requestCount = 0
+    let clock = 0
+    const reportTiming = jest.fn()
+    const client = createApiClient({
+      baseUrl: BASE_URL,
+      getAccessToken: async () => {
+        clock += 5
+        return 'access-token'
+      },
+      createRequestId: () => `client-request-${++requestCount}`,
+      reportTiming,
+      now: () => clock,
+    })
+
+    await client.GET('/api/v1/people/{id}', {
+      params: { path: { id: 'person-1' } },
+    })
+
+    expect(lastRequest(fetchMock).headers.get('X-Client-Request-Id')).toBe(
+      'client-request-1',
+    )
+    expect(reportTiming).toHaveBeenCalledWith({
+      method: 'GET',
+      schemaPath: '/api/v1/people/{id}',
+      status: 200,
+      totalMs: 5,
+      tokenMs: 5,
+      clientRequestId: 'client-request-1',
+    })
+  })
+
+  it('reports a request that failed in the network without a status', async () => {
+    jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline'))
+    const reportTiming = jest.fn()
+    const client = createApiClient({
+      baseUrl: BASE_URL,
+      getAccessToken: async () => null,
+      createRequestId: () => 'client-request-1',
+      reportTiming,
+    })
+
+    await expect(client.GET('/api/v1/me')).rejects.toThrow('offline')
+
+    expect(reportTiming).toHaveBeenCalledWith(
+      expect.objectContaining({ schemaPath: '/api/v1/me', status: null }),
+    )
+  })
 })

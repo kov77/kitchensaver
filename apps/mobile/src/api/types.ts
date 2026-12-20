@@ -111,3 +111,12 @@ export type ConfirmProductBody =
 export type AllergenDeclaration = ConfirmProductBody['declarations'][number]
 
 export type DeclarationStatus = AllergenDeclaration['status']
+
+export type RequestTiming = {
+  method: string
+  schemaPath: string
+  status: number | null
+  totalMs: number
+  tokenMs: number
+  clientRequestId: string
+}

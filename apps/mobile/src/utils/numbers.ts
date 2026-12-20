@@ -18,3 +18,9 @@ export function isNumberInRange(
   if (mustBeInteger && !Number.isInteger(value)) return false
   return value >= min && value <= max
 }
+
+export function percentile(values: readonly number[], fraction: number) {
+  const sorted = [...values].sort((first, second) => first - second)
+  const rank = Math.max(Math.ceil(fraction * sorted.length), 1)
+  return sorted[rank - 1] ?? 0
+}
