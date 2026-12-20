@@ -90,7 +90,7 @@ export class CatalogService {
         cuisine: true,
         totalMinutes: true,
         computed: true,
-        recipe: { select: { slug: true } },
+        recipe: { select: { id: true, slug: true } },
         translations: { where: { language: PLANNING_LANGUAGE } },
       },
     })
@@ -107,6 +107,7 @@ export class CatalogService {
         }) => [
           id,
           {
+            recipeId: recipe.id,
             recipeVersionId: id,
             slug: recipe.slug,
             version,

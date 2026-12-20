@@ -225,6 +225,11 @@ export class PlanParticipantDto {
 }
 
 export class PlanMealRecipeDto {
+  @ApiProperty({
+    format: 'uuid',
+    description: 'The stable recipe, as used by favorites and Not For Me',
+  })
+  recipeId: string
   @ApiProperty({ format: 'uuid' }) recipeVersionId: string
   @ApiProperty() slug: string
   @ApiProperty() version: number

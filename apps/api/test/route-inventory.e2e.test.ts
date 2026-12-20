@@ -103,6 +103,10 @@ const PLAN_MEAL = tenant(
   'db/plan-meal-detail.db.test.ts',
   'keeps accounts apart: another account gets 404 for the plan and the meal',
 )
+const FAVORITE_IDS = tenant(
+  'db/recipe-marks.db.test.ts',
+  'lists the favorite recipe ids of the account only, oldest first',
+)
 const RECIPE_MARKS = tenant(
   'db/recipe-marks.db.test.ts',
   'keeps the lists of accounts apart',
@@ -164,6 +168,7 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'GET /api/v1/plans/{id}/shopping-list': PLAN_SHOPPING_LIST,
   'GET /api/v1/plans/{id}/meals/{mealId}': PLAN_MEAL,
   'GET /api/v1/favorites': RECIPE_MARKS,
+  'GET /api/v1/favorites/ids': FAVORITE_IDS,
   'POST /api/v1/favorites': RECIPE_MARKS,
   'DELETE /api/v1/favorites/{recipeId}': RECIPE_MARKS,
   'GET /api/v1/disliked-recipes': RECIPE_MARKS,

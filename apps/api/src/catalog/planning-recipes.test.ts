@@ -287,8 +287,9 @@ describe('toPlanningRecipe', () => {
 })
 
 describe('toRecipeSummary', () => {
-  test('shows the version, the title, the time and the energy of one serving', () => {
+  test('shows the recipe, the version, the title, the time and the energy of one serving', () => {
     expect(toRecipeSummary(toPlanningRecipe(recipeWith()))).toEqual({
+      recipeId: 'recipe-1',
       recipeVersionId: 'version-1',
       slug: 'chicken-fried-rice',
       version: 3,

@@ -18,6 +18,7 @@ import type {
 import { computedSchema } from './catalog-review.js'
 
 export interface RecipeSummary {
+  recipeId: string
   recipeVersionId: string
   slug: string
   version: number
@@ -174,12 +175,14 @@ export function toPlanningRecipe(row: PlanningRecipeInput): PlanningRecipe {
 }
 
 export function toRecipeSummary({
+  recipeId,
   recipe,
   slug,
   title,
   cuisine,
 }: PlanningRecipe): RecipeSummary {
   return {
+    recipeId,
     recipeVersionId: recipe.id,
     slug,
     version: recipe.version,

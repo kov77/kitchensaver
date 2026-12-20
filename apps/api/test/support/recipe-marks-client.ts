@@ -20,5 +20,6 @@ export function createRecipeMarksClient(
     add: (recipeId: string) => send('post', '').send({ recipeId }),
     remove: (recipeId: string) => send('delete', `/${recipeId}`),
     list: (query = '') => send('get', query),
+    ids: () => send('get', '/ids'),
   }
 }
