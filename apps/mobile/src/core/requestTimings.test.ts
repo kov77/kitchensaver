@@ -1,6 +1,7 @@
 import type { RequestTiming } from '@/api/types'
 
-import { summarizeRequestTimings } from './requestTimings'
+import { TIMING_SUMMARY_EVERY } from './constants'
+import { recordRequestTiming, summarizeRequestTimings } from './requestTimings'
 
 function timing(changes: Partial<RequestTiming>): RequestTiming {
   return {
@@ -45,5 +46,22 @@ describe('summarizeRequestTimings', () => {
 
   it('gives nothing for no requests', () => {
     expect(summarizeRequestTimings([])).toEqual([])
+  })
+})
+
+describe('recordRequestTiming', () => {
+  it('logs the summary every few requests, also after the oldest samples are dropped', () => {
+    const info = jest.spyOn(console, 'info').mockImplementation(() => {})
+    const requests = 520
+
+    for (let index = 0; index < requests; index += 1) {
+      recordRequestTiming(timing({}))
+    }
+
+    const summaries = info.mock.calls.filter(([line]) =>
+      String(line).startsWith('[api summary]'),
+    )
+    expect(summaries).toHaveLength(requests / TIMING_SUMMARY_EVERY)
+    info.mockRestore()
   })
 })
