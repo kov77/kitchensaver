@@ -607,7 +607,9 @@ describe('CreatePlanScreen options', () => {
     ).toMatchObject({ checked: true })
     expect(screen.getByText('1 of 1 meals')).toBeTruthy()
     expect(
-      screen.getByText('Mediterranean · 30 min · 500 kcal per serving'),
+      screen.getByText(
+        'Mediterranean · 30 min · 500 kcal per serving · Servings: 1',
+      ),
     ).toBeTruthy()
     expect(screen.getByText('Contains: Milk')).toBeTruthy()
 
@@ -780,14 +782,17 @@ describe('CreatePlanScreen options', () => {
     })
   })
 
-  it('names each meal for a screen reader with its time and energy', async () => {
-    await reachOptions()
+  it('names each meal for a screen reader and shows the portions on a tap', async () => {
+    const user = await reachOptions()
+    const meal = await screen.findByRole('button', {
+      name: 'Dinner. Lemon chicken. Mediterranean · 30 min · 500 kcal per serving · Servings: 1',
+    })
+    expect(screen.queryByText('Max: 1 × serving, 700 kcal')).toBeNull()
 
-    expect(
-      await screen.findByRole('button', {
-        name: 'Dinner. Lemon chicken. Mediterranean · 30 min · 500 kcal per serving',
-      }),
-    ).toBeTruthy()
+    await user.press(meal)
+
+    expect(meal.props.accessibilityState).toMatchObject({ expanded: true })
+    expect(screen.getByText('Max: 1 × serving, 700 kcal')).toBeTruthy()
   })
 
   it('shows the warnings of a meal', async () => {

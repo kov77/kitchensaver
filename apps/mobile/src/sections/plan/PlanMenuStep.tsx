@@ -279,6 +279,9 @@ export function PlanMenuStep({
         <AlternativesSheet
           planId={planId}
           slot={swapSlot}
+          currentCandidateId={
+            swapSlot.status === 'FILLED' ? swapSlot.candidateId : undefined
+          }
           onChoose={(candidate) => {
             onChoiceChange({
               ...choice,

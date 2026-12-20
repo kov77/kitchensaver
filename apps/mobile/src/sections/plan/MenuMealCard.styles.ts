@@ -14,17 +14,12 @@ export const styles = StyleSheet.create({
     borderColor: colors.surfaceMuted,
     backgroundColor: colors.surface,
   },
-  image: {
-    height: sizes.dishImage,
-    borderRadius: radius.control,
-    backgroundColor: colors.surfaceMuted,
-  },
-  header: {
+  unfilled: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
   },
-  title: {
+  unfilledText: {
     flex: 1,
     gap: spacing.xs,
   },

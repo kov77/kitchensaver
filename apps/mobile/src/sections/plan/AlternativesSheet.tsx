@@ -14,7 +14,8 @@ import { MEAL_LABEL_KEYS } from './constants'
 
 type AlternativesSheetProps = {
   planId: string
-  slot: MenuSlot
+  slot: Pick<MenuSlot, 'mealDate' | 'mealType'>
+  currentCandidateId: string | undefined
   onChoose: (candidate: PlanCandidate) => void
   onClose: () => void
 }
@@ -22,14 +23,14 @@ type AlternativesSheetProps = {
 export function AlternativesSheet({
   planId,
   slot,
+  currentCandidateId,
   onChoose,
   onClose,
 }: AlternativesSheetProps) {
   const { t } = useTranslation('plan')
   const { data, error, isFetching, refetch } = usePlanCandidates(planId, slot)
-  const currentId = slot.status === 'FILLED' ? slot.candidateId : undefined
   const options = data?.candidates.filter(
-    ({ candidateId }) => candidateId !== currentId,
+    ({ candidateId }) => candidateId !== currentCandidateId,
   )
 
   return (

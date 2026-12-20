@@ -73,7 +73,6 @@
   "detail-extra": "Porciones extra: {{count}}",
   "detail-archived": "Este plan está archivado. Sus comidas no se comparan con los perfiles.",
   "day-empty": "No hay comida elegida para este día.",
-  "meal-meta": "{{cuisine}} · {{minutes}} min en total",
   "meal-servings": "Raciones: {{count}}",
   "meal-hint": "Abre la receta",
   "shopping-open": "Lista de la compra",
@@ -113,11 +112,10 @@
   "favorite-add": "Añadir {{title}} a favoritos",
   "favorite-remove": "Quitar {{title}} de favoritos",
   "kcal-per-serving": "{{kcal}} kcal por ración",
-  "swap-label": "Otros platos para {{meal}}",
   "menu-meal-hint": "Muestra la porción de cada persona",
   "menu-portion": "{{name}}: {{factor}} × ración, {{kcal}} kcal",
-  "menu-extra-servings": "Porciones extra: {{count}}",
   "swap-title": "Otros platos para {{meal}}",
   "swap-close": "Cerrar",
-  "swap-empty": "Ningún otro plato encaja con esta comida para todos. Se queda el plato actual."
+  "swap-empty": "Ningún otro plato encaja con esta comida para todos. Se queda el plato actual.",
+  "menu-recipe-missing": "La receta de esta comida ya no está disponible."
 }
