@@ -5,6 +5,7 @@ import { Platform, Pressable, View } from 'react-native'
 
 import { styles as inputStyles } from '@/components/atoms/Input.styles'
 import { Text } from '@/components/atoms/Text'
+import { colors } from '@/theme/colors'
 import { formatDisplayDate } from '@/utils/dates'
 import { useOpen } from '@/utils/useOpen'
 
@@ -56,6 +57,8 @@ export function DateField({
         <DateTimePicker
           mode="date"
           display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          themeVariant="light"
+          textColor={colors.text}
           value={value ?? maximumDate}
           minimumDate={minimumDate}
           maximumDate={maximumDate}
