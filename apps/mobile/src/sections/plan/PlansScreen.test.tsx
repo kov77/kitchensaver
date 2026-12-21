@@ -156,7 +156,7 @@ describe('PlansScreen', () => {
     await renderPlans()
 
     await user.press(
-      await screen.findByRole('button', { name: 'Delete Next week' }),
+      await screen.findByRole('button', { name: 'Remove Next week' }),
     )
     expect(
       screen.getByText(
@@ -181,7 +181,7 @@ describe('PlansScreen', () => {
     await renderPlans()
 
     await user.press(
-      await screen.findByRole('button', { name: 'Delete Week 50' }),
+      await screen.findByRole('button', { name: 'Remove Week 50' }),
     )
     expect(
       screen.getByText(
@@ -204,7 +204,7 @@ describe('PlansScreen', () => {
     await renderPlans()
 
     await user.press(
-      await screen.findByRole('button', { name: 'Delete Next week' }),
+      await screen.findByRole('button', { name: 'Remove Next week' }),
     )
     await user.press(screen.getByRole('button', { name: 'Cancel' }))
 
@@ -221,7 +221,7 @@ describe('PlansScreen', () => {
     await renderPlans()
 
     await user.press(
-      await screen.findByRole('button', { name: 'Delete Next week' }),
+      await screen.findByRole('button', { name: 'Remove Next week' }),
     )
     await user.press(screen.getByRole('button', { name: 'Discard' }))
 

@@ -32,7 +32,7 @@ export function PlanSection({ status, title, emptyText }: PlanSectionProps) {
   } = usePlans(status)
   const plans = data?.pages.flatMap(({ items }) => items)
 
-  if (plans?.length === 0 && !emptyText) return null
+  if (!emptyText && !isError && !plans?.length) return null
 
   return (
     <View style={styles.section}>

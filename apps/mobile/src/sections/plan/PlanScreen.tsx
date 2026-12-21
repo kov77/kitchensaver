@@ -21,6 +21,7 @@ import {
   parseIsoDate,
   toIsoDate,
 } from '@/utils/dates'
+import { toggleInSet } from '@/utils/sets'
 import { useOpenValue } from '@/utils/useOpen'
 
 import { AlternativesSheet } from './AlternativesSheet'
@@ -30,7 +31,7 @@ import { MealSummary } from './MealSummary'
 import { styles } from './PlanScreen.styles'
 import { ReplacementsSheet } from './ReplacementsSheet'
 import type { Replacement } from './types'
-import { getMealsOfDay, listPlanDays, toSlotKey } from './utils'
+import { getMealsOfDay, listPlanDays, listSlots, toSlotKey } from './utils'
 
 export function PlanScreen() {
   const { t } = useTranslation('plan')
@@ -47,13 +48,6 @@ export function PlanScreen() {
   const [pinnedKeys, setPinnedKeys] = useState<ReadonlySet<string>>(new Set())
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
-
-  const togglePin = (key: string) =>
-    setPinnedKeys((previous) => {
-      const next = new Set(previous)
-      if (!next.delete(key)) next.add(key)
-      return next
-    })
 
   return (
     <AppScreen>
@@ -83,14 +77,13 @@ export function PlanScreen() {
           const dayMeals = getMealsOfDay(meals, day)
           const statusLabel = t(PLAN_STATUS_LABEL_KEYS[status])
           const isEditable = status !== 'ARCHIVED'
-          const unpinnedSlots = (slotDays: readonly string[]) =>
-            slotDays
-              .flatMap((mealDate) =>
-                mealTypes.map((mealType) => ({ mealDate, mealType })),
-              )
-              .filter((slot) => !pinnedKeys.has(toSlotKey(slot)))
-          const dayTargets = unpinnedSlots([day])
-          const planTargets = unpinnedSlots(planDays)
+          const isUnpinned = (slot: Parameters<typeof toSlotKey>[0]) =>
+            !pinnedKeys.has(toSlotKey(slot))
+          const dayTargets = listSlots([day], mealTypes).filter(isUnpinned)
+          const planTargets = listSlots(planDays, mealTypes).filter(isUnpinned)
+          const replaceDayTitle = t('replace-day', {
+            day: formatDisplayDay(parseIsoDate(day)),
+          })
           return (
             <>
               <ScreenHeader
@@ -111,15 +104,11 @@ export function PlanScreen() {
                 <View style={styles.tools}>
                   <IconButton
                     icon="refresh"
-                    accessibilityLabel={t('replace-day', {
-                      day: formatDisplayDay(parseIsoDate(day)),
-                    })}
+                    accessibilityLabel={replaceDayTitle}
                     isDisabled={dayTargets.length === 0}
                     onPress={() =>
                       openReplacement({
-                        title: t('replace-day', {
-                          day: formatDisplayDay(parseIsoDate(day)),
-                        }),
+                        title: replaceDayTitle,
                         targets: dayTargets,
                       })
                     }
@@ -176,7 +165,11 @@ export function PlanScreen() {
                                   ? t('pin-remove', { title })
                                   : t('pin-add', { title })
                               }
-                              onPress={() => togglePin(key)}
+                              onPress={() =>
+                                setPinnedKeys((previous) =>
+                                  toggleInSet(previous, key),
+                                )
+                              }
                             />
                           </>
                         ) : null

@@ -15,6 +15,7 @@ import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { showToast } from '@/core/toast/toastStore'
 import { formatDisplayDay, parseIsoDate } from '@/utils/dates'
 import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
+import { toggleInSet } from '@/utils/sets'
 
 import { CandidateWarnings } from './CandidateWarnings'
 import {
@@ -23,7 +24,7 @@ import {
   UNFILLED_REASON_LABEL_KEYS,
 } from './constants'
 import { styles } from './ReplacementsSheet.styles'
-import { toSlotKey } from './utils'
+import { toChoiceKey, toSlotKey } from './utils'
 
 type SlotRef = Pick<MenuSlot, 'mealDate' | 'mealType'>
 
@@ -66,9 +67,7 @@ export function ReplacementsSheet({
   const changes = (data?.slots ?? []).flatMap((slot) =>
     slot.status === 'FILLED' ? [slot] : [],
   )
-  const choiceKey = ({ candidateId, ...slot }: (typeof changes)[number]) =>
-    `${toSlotKey(slot)}|${candidateId}`
-  const chosen = changes.filter((change) => !skipped.has(choiceKey(change)))
+  const chosen = changes.filter((change) => !skipped.has(toChoiceKey(change)))
 
   const showOthers = () => {
     setExcludedBySlot((previous) =>
@@ -121,7 +120,13 @@ export function ReplacementsSheet({
           message={getErrorMessage(error)}
           retryLabel={t('retry')}
           isRetrying={isFetching}
-          onRetry={() => void refetch()}
+          onRetry={() => {
+            if (isRevisionConflictError(error)) {
+              onPlanChanged()
+              return
+            }
+            void refetch()
+          }}
         />
       ) : null}
       {!data && !error ? <Spinner /> : null}
@@ -157,14 +162,11 @@ export function ReplacementsSheet({
                     current: current ?? t('replace-nothing'),
                     proposed,
                   })}
-                  isChecked={!skipped.has(choiceKey(slot))}
-                  onChange={(isChecked) =>
-                    setSkipped((previous) => {
-                      const next = new Set(previous)
-                      if (isChecked) next.delete(choiceKey(slot))
-                      else next.add(choiceKey(slot))
-                      return next
-                    })
+                  isChecked={!skipped.has(toChoiceKey(slot))}
+                  onChange={() =>
+                    setSkipped((previous) =>
+                      toggleInSet(previous, toChoiceKey(slot)),
+                    )
                   }
                 />
                 <CandidateWarnings
