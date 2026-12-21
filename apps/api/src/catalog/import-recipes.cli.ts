@@ -9,8 +9,10 @@ import {
 } from './import-arguments.js'
 import { importRecipes } from './recipe-import.js'
 import { loadRecipeRecords } from './recipe-dataset.js'
+import { loadEnvFiles } from '../config/load-env-files.js'
 
 async function main() {
+  loadEnvFiles()
   const { foodsFile, recipesDirectory, confirmDatabase, confirmHost } =
     parseRecipeImportArguments(process.argv.slice(2))
   const connectionString = process.env['DATABASE_URL']

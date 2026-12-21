@@ -17,6 +17,7 @@ import {
   hostOf,
   parseReviewArguments,
 } from './import-arguments.js'
+import { loadEnvFiles } from '../config/load-env-files.js'
 
 function write(line: string) {
   process.stdout.write(`${line}\n`)
@@ -35,6 +36,7 @@ function describeRow({
 }
 
 async function main() {
+  loadEnvFiles()
   const {
     command,
     slug,

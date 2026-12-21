@@ -16,12 +16,14 @@ import {
   uploadImages,
 } from './catalog-images.js'
 import { createR2Storage } from './r2-storage.js'
+import { loadEnvFiles } from '../config/load-env-files.js'
 
 function write(line: string) {
   process.stdout.write(`${line}\n`)
 }
 
 async function main() {
+  loadEnvFiles()
   const {
     releaseDirectory,
     isCheck,

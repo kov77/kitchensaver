@@ -1,7 +1,9 @@
 import { config } from 'dotenv'
 import { configDefaults, defineConfig } from 'vitest/config'
 
-config({ path: ['.env', '../../.env'], quiet: true })
+import { ENV_FILE_PATHS } from './src/config/constants.js'
+
+config({ path: [...ENV_FILE_PATHS], quiet: true })
 
 const authEnv = {
   AUTH_JWKS_URL: 'https://auth.example.test/.well-known/jwks.json',
