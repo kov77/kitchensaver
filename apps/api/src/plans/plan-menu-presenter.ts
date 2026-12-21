@@ -18,6 +18,7 @@ import type {
   MenuSlotRefDto,
   MenuVariantDto,
   PlanMenusDto,
+  PlanReplacementsDto,
 } from './plan-menus.dto.js'
 
 function toSlotRef({ date, mealType }: MenuSlot): MenuSlotRefDto {
@@ -68,6 +69,35 @@ function findUsedRecipeIds({ variants }: MenuPlanResult) {
   )
 }
 
+function toRecipeSummaries(
+  recipeIds: Iterable<string>,
+  recipes: ReadonlyMap<string, PlanningRecipe>,
+) {
+  return [...recipeIds].map((recipeId) => {
+    const recipe = recipes.get(recipeId)
+    if (!recipe) throw new Error('A menu points to an unknown recipe')
+    return toRecipeSummary(recipe)
+  })
+}
+
+export function toPlanReplacements(
+  revision: number,
+  slots: readonly MenuSlotResult[],
+  recipes: ReadonlyMap<string, PlanningRecipe>,
+  names: ReadonlyMap<string, string>,
+): PlanReplacementsDto {
+  const recipeIds = new Set(
+    slots.flatMap((result) =>
+      result.status === 'FILLED' ? [result.candidate.recipeId] : [],
+    ),
+  )
+  return {
+    revision,
+    slots: slots.map((result) => toMenuSlot(result, names)),
+    recipes: toRecipeSummaries(recipeIds, recipes),
+  }
+}
+
 export function toPlanMenus(
   revision: number,
   result: MenuPlanResult,
@@ -77,11 +107,7 @@ export function toPlanMenus(
   return {
     revision,
     variants: result.variants.map((variant) => toMenuVariant(variant, names)),
-    recipes: [...findUsedRecipeIds(result)].map((recipeId) => {
-      const recipe = recipes.get(recipeId)
-      if (!recipe) throw new Error('A menu points to an unknown recipe')
-      return toRecipeSummary(recipe)
-    }),
+    recipes: toRecipeSummaries(findUsedRecipeIds(result), recipes),
     pools: result.pools.map(({ excluded, ...pool }) => ({
       ...pool,
       excluded: countExclusions(excluded),

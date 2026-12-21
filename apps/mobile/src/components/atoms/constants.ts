@@ -16,6 +16,11 @@ export const ICON_NAMES = {
   favorite: 'heart-outline',
   favoriteOn: 'heart',
   swap: 'swap-horizontal',
+  delete: 'trash-outline',
+  pin: 'pin-outline',
+  pinOn: 'pin',
+  refresh: 'refresh',
+  shuffle: 'shuffle',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
 
 export const IMAGE_TRANSITION_MS = 150

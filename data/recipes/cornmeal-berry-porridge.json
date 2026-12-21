@@ -1,7 +1,7 @@
 {
   "slug": "cornmeal-berry-porridge",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Cornmeal Porridge with Banana and Blueberries"
@@ -115,7 +115,7 @@
       "uses": ["polenta-pot", "burner"],
       "ingredients": ["cinnamon"],
       "text": {
-        "en": "Bring two and a half cups (600 ml) of water and the cinnamon to a boil in a pot."
+        "en": "Bring water (600 ml per 80 g of cornmeal) and the cinnamon to a boil in a pot."
       }
     },
     {

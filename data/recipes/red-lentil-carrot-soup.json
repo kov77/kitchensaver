@@ -1,7 +1,7 @@
 {
   "slug": "red-lentil-carrot-soup",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Red Lentil and Carrot Soup"
@@ -27,7 +27,7 @@
     "technique": "SIMMER",
     "structure": "SOUP",
     "flavorBase": "cumin-turmeric-lemon",
-    "culinaryFamily": "red-lentil-soup"
+    "culinaryFamily": "lentil-soup"
   },
   "leftovers": null,
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
@@ -214,7 +214,7 @@
       "uses": ["soup-pot", "burner"],
       "ingredients": ["lentils-red", "carrot", "potato"],
       "text": {
-        "en": "Add the lentils, the carrot, the potato and four cups (one liter) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the lentils and the vegetables are very soft."
+        "en": "Add the lentils, the carrot, the potato and water (1000 ml per 150 g of red lentils), bring to a boil, then lower the heat and simmer, stirring now and then, until the lentils and the vegetables are very soft."
       }
     },
     {

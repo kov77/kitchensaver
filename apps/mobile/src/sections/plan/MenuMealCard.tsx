@@ -21,8 +21,16 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
   const { t } = useTranslation('plan')
   const [isOpen, { toggle }] = useOpen()
 
+  const mealLabel = t(MEAL_LABEL_KEYS[slot.mealType])
+  const swapButton = (
+    <IconButton
+      icon="swap"
+      accessibilityLabel={t('swap-title', { meal: mealLabel })}
+      onPress={onSwap}
+    />
+  )
+
   if (slot.status === 'UNFILLED' || !recipe) {
-    const mealLabel = t(MEAL_LABEL_KEYS[slot.mealType])
     return (
       <View style={[styles.card, styles.unfilled]}>
         <View style={styles.unfilledText}>
@@ -35,11 +43,7 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
               : t('menu-recipe-missing')}
           </Text>
         </View>
-        <IconButton
-          icon="swap"
-          accessibilityLabel={t('swap-title', { meal: mealLabel })}
-          onPress={onSwap}
-        />
+        {swapButton}
       </View>
     )
   }
@@ -54,8 +58,8 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         servingsNeeded={servingsNeeded}
         accessibilityHint={t('menu-meal-hint')}
         isExpanded={isOpen}
+        actions={swapButton}
         onPress={toggle}
-        onSwap={onSwap}
       />
       <CandidateWarnings portions={portions} warnings={warnings} />
       {isOpen ? (

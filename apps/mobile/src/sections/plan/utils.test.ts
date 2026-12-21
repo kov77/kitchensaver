@@ -75,7 +75,7 @@ describe('createInitialFlowState', () => {
 
 describe('planFlowReducer', () => {
   const initial = createInitialFlowState(TODAY)
-  const plan: DraftPlan = { id: 'plan-1' }
+  const plan: DraftPlan = { id: 'plan-1', revision: 1 }
   const people: PeopleDraft = {
     participants: { 'p-1': { isSelected: true, kcal: '' } },
     hasExtraPortions: true,
@@ -170,10 +170,10 @@ describe('planFlowReducer', () => {
 
     const state = planFlowReducer(requested, {
       type: 'planCreated',
-      plan: { id: 'plan-2' },
+      plan: { id: 'plan-2', revision: 1 },
     })
 
-    expect(state.result?.plan).toEqual({ id: 'plan-2' })
+    expect(state.result?.plan).toEqual({ id: 'plan-2', revision: 1 })
     expect(state.result?.submittedDraft.when.cookingTime).toBe('15')
     expect(state.result?.choice).toEqual(EMPTY_MENU_CHOICE)
   })

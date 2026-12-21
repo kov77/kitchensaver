@@ -1,0 +1,140 @@
+{
+  "slug": "thin-crust-margherita-pizza",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Thin Crust Margherita Pizza"
+  },
+  "summary": {
+    "en": "Stretch dough thinly on parchment."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "basil",
+    "culinaryFamily": "thin-crust-margherita-pizza"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "pizza-dough",
+      "food": {
+        "key": "food:pizza-dough",
+        "revision": 1
+      },
+      "grams": 280,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mozzarella",
+      "food": {
+        "key": "food:mozzarella",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "basil",
+      "food": {
+        "key": "food:basil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": ["pizza-dough", "mozzarella", "tomato", "basil"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": ["pizza-dough", "mozzarella", "tomato", "basil"],
+      "text": {
+        "en": "Stretch dough thinly on parchment."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": ["pizza-dough", "mozzarella", "tomato", "basil"],
+      "text": {
+        "en": "Spread crushed tomato, add mozzarella and bake as directed for dough until baked through and browned. Finish with basil."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

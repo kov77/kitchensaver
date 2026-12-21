@@ -1,0 +1,181 @@
+{
+  "slug": "sesame-tuna-steak-with-cucumber",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sesame Tuna Steak with Cucumber"
+  },
+  "summary": {
+    "en": "Requires pre-cooked rice. Press sesame into tuna, sear both sides in hot oil and reduce heat to cook through."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "veg-oil",
+    "culinaryFamily": "sesame-tuna-steak-with-cucumber"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tuna-steak",
+      "food": {
+        "key": "food:tuna-steak",
+        "revision": 1
+      },
+      "grams": 320,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "sesame-seeds",
+      "food": {
+        "key": "food:sesame-seeds",
+        "revision": 1
+      },
+      "grams": 36,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 210,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "COOKED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "tuna-steak",
+        "sesame-seeds",
+        "cucumber",
+        "rice-white-cooked",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Requires pre-cooked rice. Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "tuna-steak",
+        "sesame-seeds",
+        "cucumber",
+        "rice-white-cooked",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Press sesame seeds into tuna, sear both sides in hot oil, then reduce heat and cook until a food thermometer reads at least 158°F (70°C) in the center."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 11,
+      "after": ["s2"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "tuna-steak",
+        "sesame-seeds",
+        "cucumber",
+        "rice-white-cooked",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Let the cooked tuna cool briefly, then slice and serve with cucumber ribbons and hot rice."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "tuna-steak",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 158,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

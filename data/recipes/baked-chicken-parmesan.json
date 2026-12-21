@@ -1,20 +1,20 @@
 {
   "slug": "baked-chicken-parmesan",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Baked Chicken Parmesan"
   },
   "summary": {
-    "en": "Breaded chicken breast baked with tomato sauce and mozzarella, served over spaghetti."
+    "en": "Small batch for two. Breaded chicken breast baked with tomato sauce and mozzarella, served over spaghetti."
   },
   "mealType": "DINNER",
   "cuisine": "Italian",
   "difficulty": 3,
   "servings": {
-    "base": 4,
-    "min": 2,
+    "base": 2,
+    "min": 1,
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
@@ -49,7 +49,7 @@
         "key": "food:chicken-breast",
         "revision": 1
       },
-      "grams": 600,
+      "grams": 300.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,
@@ -61,7 +61,7 @@
         "key": "food:breadcrumbs",
         "revision": 1
       },
-      "grams": 80,
+      "grams": 40.0,
       "form": "READY",
       "role": "SIDE",
       "required": true,
@@ -73,15 +73,11 @@
         "key": "food:egg",
         "revision": 1
       },
-      "grams": 50,
+      "grams": 25.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
-      "component": "chicken",
-      "display": {
-        "amount": 1,
-        "unit": "large"
-      }
+      "component": "chicken"
     },
     {
       "id": "tomatoes-canned",
@@ -89,7 +85,7 @@
         "key": "food:tomatoes-canned",
         "revision": 1
       },
-      "grams": 400,
+      "grams": 200.0,
       "form": "CANNED_WITH_LIQUID",
       "role": "SAUCE",
       "required": true,
@@ -101,7 +97,7 @@
         "key": "food:mozzarella",
         "revision": 1
       },
-      "grams": 150,
+      "grams": 75.0,
       "form": "READY",
       "role": "SIDE",
       "required": true,
@@ -113,7 +109,7 @@
         "key": "food:parmesan",
         "revision": 1
       },
-      "grams": 40,
+      "grams": 20.0,
       "form": "READY",
       "role": "SIDE",
       "required": true,
@@ -125,13 +121,13 @@
         "key": "food:garlic",
         "revision": 1
       },
-      "grams": 6,
+      "grams": 3.0,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
       "component": "chicken",
       "display": {
-        "amount": 2,
+        "amount": 1.0,
         "unit": "clove"
       }
     },
@@ -141,7 +137,7 @@
         "key": "food:olive-oil",
         "revision": 1
       },
-      "grams": 14,
+      "grams": 7.0,
       "form": "READY",
       "role": "FAT",
       "required": true,
@@ -153,7 +149,7 @@
         "key": "food:spaghetti",
         "revision": 1
       },
-      "grams": 300,
+      "grams": 150.0,
       "form": "DRIED",
       "role": "MAIN",
       "required": true,
@@ -172,7 +168,7 @@
       "uses": ["cutting-board", "knife", "oven", "baking-sheet"],
       "ingredients": ["garlic", "mozzarella", "parmesan", "tomatoes-canned"],
       "text": {
-        "en": "Heat the oven to 425°F (220°C). Mince the garlic, grate the mozzarella and the parmesan and stir the garlic into the tomatoes for the sauce. Do this before the raw chicken."
+        "en": "Beat an egg and weigh the listed amount for coating. Heat the oven to 425°F (220°C). Mince the garlic, grate the mozzarella and the parmesan and stir the garlic into the tomatoes for the sauce. Do this before the raw chicken."
       }
     },
     {
@@ -269,7 +265,7 @@
       "uses": ["plate"],
       "ingredients": ["spaghetti", "chicken-breast"],
       "text": {
-        "en": "Serve the chicken over the spaghetti with the extra sauce."
+        "en": "Before serving verify that chicken breast reached 165°F (74°C). Serve the chicken over the spaghetti with the extra sauce."
       }
     }
   ],
@@ -288,12 +284,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

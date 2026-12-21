@@ -120,6 +120,8 @@ export const KCAL_WARNING_ERROR_CODE = 'GOAL_KCAL_OUT_OF_RANGE'
 
 export const PLAN_REVISION_CONFLICT_ERROR_CODE = 'PLAN_REVISION_CONFLICT'
 
+export const PLAN_NOT_DRAFT_ERROR_CODE = 'PLAN_NOT_DRAFT'
+
 export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['ALLERGY_ALREADY_EXISTS', 'common:errors-codes-ALLERGY_ALREADY_EXISTS'],
   ['ALLERGIES_EXIST', 'common:errors-codes-ALLERGIES_EXIST'],
@@ -140,6 +142,7 @@ export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['FOOD_NOT_CONFIRMABLE', 'common:errors-codes-FOOD_NOT_CONFIRMABLE'],
   ['PLAN_REVISION_CONFLICT', 'common:errors-codes-PLAN_REVISION_CONFLICT'],
   ['PLAN_ARCHIVED', 'common:errors-codes-PLAN_ARCHIVED'],
+  ['PLAN_NOT_DRAFT', 'common:errors-codes-PLAN_NOT_DRAFT'],
   [
     'PLAN_CANDIDATE_NOT_AVAILABLE',
     'common:errors-codes-PLAN_CANDIDATE_NOT_AVAILABLE',

@@ -1,0 +1,183 @@
+{
+  "slug": "sesame-chicken-chopped-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sesame Chicken Chopped Salad"
+  },
+  "summary": {
+    "en": "Requires pre-cooked rice, cooked chicken. Shred vegetables and cooked chicken, toss with oil and toasted seeds."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PLATE",
+    "flavorBase": "rice-white-cooked",
+    "culinaryFamily": "sesame-chicken-chopped-salad"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 320,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cabbage",
+      "food": {
+        "key": "food:cabbage",
+        "revision": 1
+      },
+      "grams": 320,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "sesame-seeds",
+      "food": {
+        "key": "food:sesame-seeds",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "COOKED",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "cabbage",
+        "carrot",
+        "sesame-seeds",
+        "sesame-oil",
+        "rice-white-cooked"
+      ],
+      "text": {
+        "en": "Requires pre-cooked rice, cooked chicken. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "cabbage",
+        "carrot",
+        "sesame-seeds",
+        "sesame-oil",
+        "rice-white-cooked"
+      ],
+      "text": {
+        "en": "Shred vegetables and cooked chicken, toss with oil and toasted seeds."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "cabbage",
+        "carrot",
+        "sesame-seeds",
+        "sesame-oil",
+        "rice-white-cooked"
+      ],
+      "text": {
+        "en": "Serve with warm rice."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

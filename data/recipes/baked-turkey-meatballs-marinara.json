@@ -1,7 +1,7 @@
 {
   "slug": "baked-turkey-meatballs-marinara",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Baked Turkey Meatballs with Marinara"
@@ -170,7 +170,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "sauce"
     },
     {
@@ -198,7 +198,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["onion", "garlic", "parmesan", "basil"],
       "text": {
-        "en": "Heat the oven to 400°F (200°C). Finely chop the onion, mince the garlic, grate the parmesan and chop the basil if you are using it. Do this before the raw turkey."
+        "en": "Heat the oven to 400°F (200°C). Finely chop the onion, mince the garlic, grate the parmesan and chop the basil. Do this before the raw turkey."
       }
     },
     {
@@ -295,7 +295,7 @@
       "uses": ["pasta-pot"],
       "ingredients": ["spaghetti", "tomatoes-canned", "turkey-ground"],
       "text": {
-        "en": "Toss the spaghetti with some of the sauce, top with the meatballs and the rest of the sauce. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Before serving verify that ground turkey reached 165°F (74°C). Toss the spaghetti with some of the sauce, top with the meatballs and the rest of the sauce. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],
@@ -314,12 +314,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

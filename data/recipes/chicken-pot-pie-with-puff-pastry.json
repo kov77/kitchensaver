@@ -1,0 +1,183 @@
+{
+  "slug": "chicken-pot-pie-with-puff-pastry",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken Pot Pie with Puff Pastry"
+  },
+  "summary": {
+    "en": "Requires cooked chicken. Simmer diced carrot and peas in broth."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "flour",
+    "culinaryFamily": "chicken-pot-pie-with-puff-pastry"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 210,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "peas",
+      "food": {
+        "key": "food:peas",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "puff-pastry",
+      "food": {
+        "key": "food:puff-pastry",
+        "revision": 1
+      },
+      "grams": 140,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broth-chicken",
+      "food": {
+        "key": "food:broth-chicken",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "flour",
+      "food": {
+        "key": "food:flour",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "peas",
+        "carrot",
+        "puff-pastry",
+        "broth-chicken",
+        "flour"
+      ],
+      "text": {
+        "en": "Requires cooked chicken. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 11,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": [
+        "chicken-cooked",
+        "peas",
+        "carrot",
+        "puff-pastry",
+        "broth-chicken",
+        "flour"
+      ],
+      "text": {
+        "en": "Simmer diced carrot and peas in broth."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 24,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": [
+        "chicken-cooked",
+        "peas",
+        "carrot",
+        "puff-pastry",
+        "broth-chicken",
+        "flour"
+      ],
+      "text": {
+        "en": "Whisk flour with cold water, stir in and simmer until thick. Add cooked chicken, transfer to ramekin, cover with thawed pastry, vent and bake at 205°C until puffed and hot throughout."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

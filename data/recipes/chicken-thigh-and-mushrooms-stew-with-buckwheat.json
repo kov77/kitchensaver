@@ -1,0 +1,209 @@
+{
+  "slug": "chicken-thigh-and-mushrooms-stew-with-buckwheat",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chicken Thigh And Mushrooms Stew With Buckwheat"
+  },
+  "summary": {
+    "en": "Chicken Thigh And Mushrooms Stew With Buckwheat — simmered with tomatoes and oregano."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "STEW",
+    "flavorBase": "oregano",
+    "culinaryFamily": "stew"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-thigh",
+      "food": {
+        "key": "food:chicken-thigh",
+        "revision": 1
+      },
+      "grams": 310,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mushroom",
+      "food": {
+        "key": "food:mushroom",
+        "revision": 1
+      },
+      "grams": 280,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "buckwheat",
+      "food": {
+        "key": "food:buckwheat",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "DRIED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 90,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "oregano",
+      "food": {
+        "key": "food:oregano",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-thigh",
+        "mushroom",
+        "buckwheat",
+        "onion",
+        "olive-oil",
+        "tomatoes-canned",
+        "oregano"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "chicken-thigh",
+        "mushroom",
+        "buckwheat",
+        "onion",
+        "olive-oil",
+        "tomatoes-canned",
+        "oregano"
+      ],
+      "text": {
+        "en": "Sauté diced onion in oil."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 21,
+      "after": ["s2"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "chicken-thigh",
+        "mushroom",
+        "buckwheat",
+        "onion",
+        "olive-oil",
+        "tomatoes-canned",
+        "oregano"
+      ],
+      "text": {
+        "en": "Brown bite-sized chicken thigh pieces, then add sliced mushrooms, tomatoes, oregano and a little water. Simmer until mushrooms are tender and chicken is cooked through. Cook buckwheat according to the package and serve with the stew. Before serving, verify with a food thermometer: chicken thigh 165°F (74°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-thigh",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "slug": "teriyaki-salmon-rice-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Teriyaki Salmon Rice Bowls"
@@ -154,7 +154,7 @@
       "grams": 5,
       "form": "READY",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "rice"
     }
   ],
@@ -248,7 +248,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["salmon"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish."
+        "en": "Check that a food thermometer reads 158°F (70°C) in the thickest part of the fish."
       }
     },
     {
@@ -261,7 +261,7 @@
       "uses": ["bowl"],
       "ingredients": ["rice-white-raw", "salmon", "broccoli", "sesame-seeds"],
       "text": {
-        "en": "Divide the rice among bowls, top with the salmon and the broccoli and drizzle with the glaze you set aside and the sesame seeds if you are using them."
+        "en": "Divide the rice among bowls, top with the salmon and the broccoli and drizzle with the glaze you set aside and the sesame seeds."
       }
     }
   ],
@@ -269,12 +269,12 @@
     {
       "ingredientId": "salmon",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 158,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

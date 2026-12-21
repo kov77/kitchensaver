@@ -1,13 +1,13 @@
 {
   "slug": "shakshuka",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Shakshuka"
   },
   "summary": {
-    "en": "Eggs set in a spiced tomato and pepper sauce, all in one skillet. Serve with bread or rice."
+    "en": "Eggs set in a spiced tomato and bell pepper sauce."
   },
   "mealType": "BREAKFAST",
   "cuisine": "Mediterranean",
@@ -37,7 +37,7 @@
   "components": [],
   "ingredients": [
     {
-      "id": "egg",
+      "id": "whole-egg-2",
       "food": {
         "key": "food:egg",
         "revision": 1
@@ -47,7 +47,7 @@
       "role": "MAIN",
       "required": true,
       "display": {
-        "amount": 4,
+        "amount": 4.0,
         "unit": "large"
       }
     },
@@ -131,28 +131,6 @@
       "form": "READY",
       "role": "FAT",
       "required": true
-    },
-    {
-      "id": "feta",
-      "food": {
-        "key": "food:feta",
-        "revision": 1
-      },
-      "grams": 40,
-      "form": "READY",
-      "role": "GARNISH",
-      "required": false
-    },
-    {
-      "id": "parsley",
-      "food": {
-        "key": "food:parsley",
-        "revision": 1
-      },
-      "grams": 5,
-      "form": "RAW",
-      "role": "GARNISH",
-      "required": false
     }
   ],
   "swaps": [],
@@ -217,9 +195,9 @@
       "durationMinutes": 8,
       "after": ["s4"],
       "uses": ["skillet", "burner", "food-thermometer"],
-      "ingredients": ["egg"],
+      "ingredients": ["whole-egg-2"],
       "text": {
-        "en": "Make one small well in the sauce for each egg and crack an egg into each. Cover and cook until the whites and the yolks are completely firm; eggs in a dish must reach 160°F (71°C)."
+        "en": "Make one small well in the sauce for each egg and crack an egg into each. Cover and cook until the whites and the yolks are completely firm; eggs in a dish must reach 165°F (74°C)."
       }
     },
     {
@@ -230,22 +208,22 @@
       "durationMinutes": 1,
       "after": ["s5"],
       "uses": ["skillet"],
-      "ingredients": ["feta", "parsley"],
+      "ingredients": [],
       "text": {
-        "en": "Crumble the feta over the top, scatter the parsley and serve from the skillet."
+        "en": "Serve from the skillet."
       }
     }
   ],
   "safety": [
     {
-      "ingredientId": "egg",
+      "ingredientId": "whole-egg-2",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

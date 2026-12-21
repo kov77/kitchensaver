@@ -18,7 +18,7 @@ const foodRecords = loadFoodRecords(
   new URL('../../../../data/foods/foods.json', import.meta.url),
 )
 const stirFry = loadRecipeRecords(
-  new URL('../../../../data/recipes/', import.meta.url).pathname,
+  new URL('../fixtures/catalog-recipes/', import.meta.url).pathname,
 ).find(({ slug }) => slug === 'chicken-broccoli-stir-fry')
 
 function isolatedWorld() {
@@ -141,6 +141,45 @@ describe('importing the committed stir-fry recipe', () => {
     expect(second.unchanged).toEqual([recipe.slug])
     expect(second.created).toEqual([])
     expect(second.updated).toEqual([])
+  })
+
+  test('keeps the recipes stored before a failing one and finishes on a second run', async () => {
+    const prisma = createCatalogClient()
+    const { recipe, foods, byKey, tag } = isolatedWorld()
+    await importFoods(prisma, foods)
+    const second: RecipeRecord = {
+      ...structuredClone(recipe),
+      slug: `${recipe.slug}-second`,
+    }
+    const broken: RecipeRecord = {
+      ...structuredClone(second),
+      swaps: [
+        {
+          ...(recipe.swaps[0] ?? {
+            to: recipe.ingredients[0]?.food ?? {
+              key: `food:x-${tag}`,
+              revision: 1,
+            },
+            ratio: 1,
+          }),
+          ingredientId: 'not-an-ingredient',
+        },
+      ],
+    }
+
+    await expect(
+      importRecipes(prisma, [recipe, broken], byKey),
+    ).rejects.toThrow(/Unknown local id not-an-ingredient/)
+    const stored = await prisma.recipeVersion.findMany({
+      where: { recipe: { slug: { in: [recipe.slug, second.slug] } } },
+      select: { recipe: { select: { slug: true } } },
+    })
+    expect(stored.map(({ recipe: { slug } }) => slug)).toEqual([recipe.slug])
+
+    const retry = await importRecipes(prisma, [recipe, second], byKey)
+
+    expect(retry.unchanged).toEqual([recipe.slug])
+    expect(retry.created).toEqual([second.slug])
   })
 
   test('updates a draft whose quantity changed and replaces its content', async () => {

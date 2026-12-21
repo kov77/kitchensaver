@@ -1,13 +1,13 @@
 {
   "slug": "avocado-toast-poached-egg",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Avocado Toast with a Poached Egg"
   },
   "summary": {
-    "en": "Mashed avocado with lemon on toast, topped with a poached egg."
+    "en": "Allow for water heating. Use whole eggs only. Check the batch size before cooking. Mashed avocado with lemon on toast, topped with a poached egg."
   },
   "mealType": "BREAKFAST",
   "cuisine": "American",
@@ -59,7 +59,7 @@
       "required": true
     },
     {
-      "id": "egg",
+      "id": "whole-egg-1",
       "food": {
         "key": "food:egg",
         "revision": 1
@@ -69,7 +69,7 @@
       "role": "MAIN",
       "required": true,
       "display": {
-        "amount": 2,
+        "amount": 2.0,
         "unit": "large"
       }
     },
@@ -83,17 +83,6 @@
       "form": "RAW",
       "role": "SAUCE",
       "required": true
-    },
-    {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
     }
   ],
   "swaps": [],
@@ -103,7 +92,7 @@
       "n": 1,
       "phase": "PREP",
       "attended": true,
-      "durationMinutes": 3,
+      "durationMinutes": 9,
       "after": [],
       "uses": ["bowl", "fork"],
       "ingredients": ["avocado", "lemon"],
@@ -132,9 +121,9 @@
       "durationMinutes": 5,
       "after": ["s1"],
       "uses": ["pot", "burner", "food-thermometer", "cup"],
-      "ingredients": ["egg"],
+      "ingredients": ["whole-egg-1"],
       "text": {
-        "en": "Bring a pot of water to a gentle simmer. Crack each egg into a cup, slide it into the water and cook until the whites and the yolks are firm; eggs in a dish must reach 160°F (71°C). Lift out the eggs with a slotted spoon. Wash your hands afterwards."
+        "en": "Bring a pot of water to a gentle simmer. Crack each egg into a cup, slide it into the water and cook until the whites and the yolks are firm; eggs in a dish must reach 165°F (74°C). Lift out the eggs with a slotted spoon. Wash your hands afterwards."
       }
     },
     {
@@ -145,22 +134,22 @@
       "durationMinutes": 2,
       "after": ["s2", "s3"],
       "uses": ["plate"],
-      "ingredients": ["bread", "avocado", "egg", "chili-flakes"],
+      "ingredients": ["bread", "avocado", "whole-egg-1"],
       "text": {
-        "en": "Spread the avocado on the toast, top with the eggs and the chili flakes if you are using them."
+        "en": "Spread the avocado on the toast, top with the eggs."
       }
     }
   ],
   "safety": [
     {
-      "ingredientId": "egg",
+      "ingredientId": "whole-egg-1",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

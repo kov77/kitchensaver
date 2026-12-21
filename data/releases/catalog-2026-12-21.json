@@ -1,0 +1,2506 @@
+{
+  "name": "catalog-2026-12-21",
+  "foods": 210,
+  "recipes": [
+    {
+      "slug": "almond-crusted-cod-with-peas",
+      "version": 2,
+      "inputHash": "f4bb2207b500bcc1"
+    },
+    {
+      "slug": "apple-and-cinnamon-breakfast-cakes",
+      "version": 2,
+      "inputHash": "c42686a94297f01f"
+    },
+    {
+      "slug": "apple-carrot-and-ginger-cooler",
+      "version": 2,
+      "inputHash": "a937be2cb21d8813"
+    },
+    {
+      "slug": "apple-cinnamon-baked-oatmeal",
+      "version": 2,
+      "inputHash": "c6c8c0b0b3a0b281"
+    },
+    {
+      "slug": "apple-dijon-pork-medallions",
+      "version": 2,
+      "inputHash": "6008ab435a059e87"
+    },
+    {
+      "slug": "apple-peanut-butter-wedges",
+      "version": 1,
+      "inputHash": "e5253b04f4c20dc3"
+    },
+    {
+      "slug": "apple-raisin-bircher-muesli",
+      "version": 1,
+      "inputHash": "ba0bcce3d8279d02"
+    },
+    {
+      "slug": "apple-turkey-mustard-wrap",
+      "version": 1,
+      "inputHash": "d5d8bfc174a482ce"
+    },
+    {
+      "slug": "apricot-almond-chickpea-couscous",
+      "version": 2,
+      "inputHash": "a3977966562e4505"
+    },
+    {
+      "slug": "apricot-chia-oat-bars",
+      "version": 1,
+      "inputHash": "e79a8c7a7c7b7d3b"
+    },
+    {
+      "slug": "asparagus-and-goat-cheese-breakfast-fold",
+      "version": 2,
+      "inputHash": "fa823546aaf619e9"
+    },
+    {
+      "slug": "avocado-and-sardines-bites-on-rice-cakes",
+      "version": 2,
+      "inputHash": "55c26c085b7187bd"
+    },
+    {
+      "slug": "avocado-and-tomato-bites-on-crackers",
+      "version": 1,
+      "inputHash": "508c259d4f0adf2c"
+    },
+    {
+      "slug": "avocado-toast-poached-egg",
+      "version": 2,
+      "inputHash": "a5f6dbebe561478c"
+    },
+    {
+      "slug": "avocado-toast-with-sardines",
+      "version": 2,
+      "inputHash": "425364b322109e90"
+    },
+    {
+      "slug": "bacon-sandwich-with-tomato",
+      "version": 1,
+      "inputHash": "44f13b910d61c507"
+    },
+    {
+      "slug": "baked-chicken-parmesan",
+      "version": 2,
+      "inputHash": "af0bad6bebe7fa4d"
+    },
+    {
+      "slug": "baked-cod-tomatoes-olives",
+      "version": 2,
+      "inputHash": "e1df8059c8a86618"
+    },
+    {
+      "slug": "baked-eggplant-parmesan",
+      "version": 1,
+      "inputHash": "d36eea45ce2058ef"
+    },
+    {
+      "slug": "baked-eggs-in-spinach-nests",
+      "version": 2,
+      "inputHash": "321d652dd9c2ee50"
+    },
+    {
+      "slug": "baked-falafel-bowls",
+      "version": 1,
+      "inputHash": "411e791adc141c8e"
+    },
+    {
+      "slug": "baked-feta-tomato-pasta",
+      "version": 1,
+      "inputHash": "093aa50cae074b67"
+    },
+    {
+      "slug": "baked-fish-tacos",
+      "version": 2,
+      "inputHash": "0305f0140e56ed6f"
+    },
+    {
+      "slug": "baked-tortilla-chips-and-salsa",
+      "version": 1,
+      "inputHash": "38d495ebcab14775"
+    },
+    {
+      "slug": "baked-turkey-meatballs-marinara",
+      "version": 2,
+      "inputHash": "056353fca563cdb7"
+    },
+    {
+      "slug": "baked-veggie-egg-cups",
+      "version": 3,
+      "inputHash": "aafd149c0b6c63cd"
+    },
+    {
+      "slug": "banana-and-dark-chocolate-breakfast-cakes",
+      "version": 2,
+      "inputHash": "a3cc9cd0e7717f7d"
+    },
+    {
+      "slug": "banana-and-dates-breakfast-shake",
+      "version": 1,
+      "inputHash": "b38e12e7cddcb6a3"
+    },
+    {
+      "slug": "banana-berry-oatmeal",
+      "version": 2,
+      "inputHash": "317d9005f0bbea09"
+    },
+    {
+      "slug": "banana-coffee-and-milk-cooler",
+      "version": 2,
+      "inputHash": "73d0a97fb3cd0fb7"
+    },
+    {
+      "slug": "banana-oat-pancakes",
+      "version": 2,
+      "inputHash": "3fcdc7960bb7d690"
+    },
+    {
+      "slug": "banana-peanut-butter-buckwheat-porridge",
+      "version": 1,
+      "inputHash": "4657ac33ee8f3574"
+    },
+    {
+      "slug": "banana-tahini-toast",
+      "version": 1,
+      "inputHash": "30ecbd8dba5a0807"
+    },
+    {
+      "slug": "banana-walnut-breakfast-loaf",
+      "version": 2,
+      "inputHash": "c131c955c5e88026"
+    },
+    {
+      "slug": "bbq-chicken-quesadilla",
+      "version": 1,
+      "inputHash": "ee21d9c0081c8e9d"
+    },
+    {
+      "slug": "bean-and-cabbage-tostadas",
+      "version": 2,
+      "inputHash": "63d01e7eb463098c"
+    },
+    {
+      "slug": "beef-and-beet-borscht",
+      "version": 2,
+      "inputHash": "3a767581ab73befd"
+    },
+    {
+      "slug": "beef-and-rice-cabbage-rolls",
+      "version": 2,
+      "inputHash": "4e6e520da9e2c5c8"
+    },
+    {
+      "slug": "beef-bean-chili",
+      "version": 2,
+      "inputHash": "3a805b059716a15e"
+    },
+    {
+      "slug": "beef-bibimbap-bowls",
+      "version": 2,
+      "inputHash": "a8ea92c4f4ca4580"
+    },
+    {
+      "slug": "beef-bulgogi-rice-bowls",
+      "version": 2,
+      "inputHash": "b0b835c04a279eb5"
+    },
+    {
+      "slug": "beef-flank-and-bean-sprouts-stir-fry-with-egg-noodles",
+      "version": 2,
+      "inputHash": "b2cb674b6b161ac9"
+    },
+    {
+      "slug": "beef-flank-tacos-with-red-onion-and-avocado",
+      "version": 2,
+      "inputHash": "735fe0eb7b3506ac"
+    },
+    {
+      "slug": "beef-kofta-pita",
+      "version": 2,
+      "inputHash": "18ab95d65e51044e"
+    },
+    {
+      "slug": "beef-mushroom-orzo",
+      "version": 2,
+      "inputHash": "101acd3d7a0c56a8"
+    },
+    {
+      "slug": "beef-potato-carrot-stew",
+      "version": 2,
+      "inputHash": "00c29a57d7a63b7c"
+    },
+    {
+      "slug": "beef-sirloin-and-bell-pepper-stir-fry-with-soba",
+      "version": 2,
+      "inputHash": "9170f239c7cfb7fa"
+    },
+    {
+      "slug": "beef-stroganoff-with-mushrooms",
+      "version": 2,
+      "inputHash": "79ba51f8b49e0ffd"
+    },
+    {
+      "slug": "beef-sweet-potato-taco-bowls",
+      "version": 1,
+      "inputHash": "193fdfcc12400b6e"
+    },
+    {
+      "slug": "bell-pepper-and-feta-breakfast-fold",
+      "version": 2,
+      "inputHash": "df4190a14d833ef9"
+    },
+    {
+      "slug": "berry-dutch-baby",
+      "version": 2,
+      "inputHash": "218b85aafb23bece"
+    },
+    {
+      "slug": "besan-chilla",
+      "version": 2,
+      "inputHash": "eb586b13f6e81ddf"
+    },
+    {
+      "slug": "black-bean-breakfast-burritos",
+      "version": 2,
+      "inputHash": "b76de5f5b9f121cd"
+    },
+    {
+      "slug": "black-bean-burgers",
+      "version": 2,
+      "inputHash": "6d94556320e17b6a"
+    },
+    {
+      "slug": "black-bean-corn-rice-bowls",
+      "version": 1,
+      "inputHash": "b36f63fcb9e0a0c4"
+    },
+    {
+      "slug": "black-bean-quesadillas",
+      "version": 1,
+      "inputHash": "b3a8c92aa5b6875e"
+    },
+    {
+      "slug": "black-bean-salsa-eggs",
+      "version": 2,
+      "inputHash": "58d5f1b95b41ffae"
+    },
+    {
+      "slug": "black-bean-stuffed-avocado",
+      "version": 2,
+      "inputHash": "9cbb2f0f96ac2d78"
+    },
+    {
+      "slug": "black-bean-sweet-potato",
+      "version": 2,
+      "inputHash": "a5fecc89190cefab"
+    },
+    {
+      "slug": "black-bean-sweet-potato-chili",
+      "version": 2,
+      "inputHash": "ff4d6e9eec040927"
+    },
+    {
+      "slug": "black-bean-sweet-potato-enchiladas",
+      "version": 2,
+      "inputHash": "da05f743c5b31d71"
+    },
+    {
+      "slug": "black-beans-and-avocado-lunch-wrap",
+      "version": 2,
+      "inputHash": "0290ba5731429318"
+    },
+    {
+      "slug": "black-beans-and-bell-pepper-soup-with-corn",
+      "version": 2,
+      "inputHash": "6385d0be735c9d58"
+    },
+    {
+      "slug": "black-beans-and-corn-stew-with-rice",
+      "version": 2,
+      "inputHash": "e9e56beb26008018"
+    },
+    {
+      "slug": "black-beans-tacos-with-bell-pepper-and-feta",
+      "version": 2,
+      "inputHash": "16970ec12c85736c"
+    },
+    {
+      "slug": "blueberries-and-apple-breakfast-shake",
+      "version": 1,
+      "inputHash": "5218b964d1e34caf"
+    },
+    {
+      "slug": "blueberries-and-lemon-breakfast-cakes",
+      "version": 2,
+      "inputHash": "6ce97403709e2e07"
+    },
+    {
+      "slug": "blueberries-pear-and-greek-yogurt-cooler",
+      "version": 2,
+      "inputHash": "812d3d79818c6b85"
+    },
+    {
+      "slug": "braised-lemon-olive-chicken",
+      "version": 2,
+      "inputHash": "830d90053ede1d4f"
+    },
+    {
+      "slug": "broccoli-and-cheddar-breakfast-fold",
+      "version": 2,
+      "inputHash": "53476edaaa246b07"
+    },
+    {
+      "slug": "broccoli-cheddar-jacket-potato",
+      "version": 1,
+      "inputHash": "a223726ba94ea12e"
+    },
+    {
+      "slug": "broccoli-white-bean-soup",
+      "version": 2,
+      "inputHash": "407290a70124a606"
+    },
+    {
+      "slug": "brown-butter-gnocchi-spinach",
+      "version": 2,
+      "inputHash": "abdc3a6e38550f93"
+    },
+    {
+      "slug": "buckwheat-crepes-with-turkey-and-spinach",
+      "version": 2,
+      "inputHash": "ba0426d41a1801e3"
+    },
+    {
+      "slug": "buckwheat-porridge-with-cherries-and-dark-chocolate",
+      "version": 1,
+      "inputHash": "b237639de5f7fa33"
+    },
+    {
+      "slug": "buckwheat-salad-with-goat-cheese-and-pear",
+      "version": 1,
+      "inputHash": "818698249975835e"
+    },
+    {
+      "slug": "bulgur-porridge-with-banana-and-cocoa",
+      "version": 1,
+      "inputHash": "33a333e88eedb46a"
+    },
+    {
+      "slug": "bulgur-salad-with-feta-and-cucumber",
+      "version": 1,
+      "inputHash": "8716836e760b9f26"
+    },
+    {
+      "slug": "canned-salmon-and-bell-pepper-lunch-wrap",
+      "version": 2,
+      "inputHash": "13102ee49b188259"
+    },
+    {
+      "slug": "canned-salmon-sandwich-with-cucumber",
+      "version": 2,
+      "inputHash": "7de4125b806eca4e"
+    },
+    {
+      "slug": "caprese-panini",
+      "version": 1,
+      "inputHash": "c04ab3cca1c92481"
+    },
+    {
+      "slug": "carrot-and-raisins-breakfast-cakes",
+      "version": 2,
+      "inputHash": "6b7dc5ebbbc9e7bc"
+    },
+    {
+      "slug": "carrot-sticks-with-lemon-hummus",
+      "version": 1,
+      "inputHash": "a58176de1369f844"
+    },
+    {
+      "slug": "cashew-chicken-with-peppers",
+      "version": 2,
+      "inputHash": "efe8111d9c2b853a"
+    },
+    {
+      "slug": "cauliflower-steaks-with-white-bean-mash",
+      "version": 2,
+      "inputHash": "5ab755909f1b809e"
+    },
+    {
+      "slug": "cheddar-corn-breakfast-muffins",
+      "version": 2,
+      "inputHash": "d143f830a81115b4"
+    },
+    {
+      "slug": "cheddar-sandwich-with-apple",
+      "version": 1,
+      "inputHash": "e8ad983320e4bef0"
+    },
+    {
+      "slug": "cheddar-tuna-melt",
+      "version": 2,
+      "inputHash": "90de6c81816ab4b8"
+    },
+    {
+      "slug": "cherries-orange-and-chia-cooler",
+      "version": 2,
+      "inputHash": "1775d02aa24f11be"
+    },
+    {
+      "slug": "chicken-and-egg-oyakodon",
+      "version": 2,
+      "inputHash": "9be86cdc97f51886"
+    },
+    {
+      "slug": "chicken-breast-and-asparagus-stir-fry-with-rice-noodles",
+      "version": 2,
+      "inputHash": "29c6bdae45a0ff69"
+    },
+    {
+      "slug": "chicken-breast-and-olives-stew-with-quinoa",
+      "version": 2,
+      "inputHash": "091ea94835d43037"
+    },
+    {
+      "slug": "chicken-breast-curry-with-cauliflower-and-rice",
+      "version": 2,
+      "inputHash": "4cc5e5634c3b77c5"
+    },
+    {
+      "slug": "chicken-broccoli-rice-noodle-stir-fry",
+      "version": 2,
+      "inputHash": "a54b7b78a82436a9"
+    },
+    {
+      "slug": "chicken-broccoli-stir-fry",
+      "version": 2,
+      "inputHash": "7a15e1fc6c08b777"
+    },
+    {
+      "slug": "chicken-burrito-bowls",
+      "version": 2,
+      "inputHash": "0d6ee738eb2277ee"
+    },
+    {
+      "slug": "chicken-caesar-wraps",
+      "version": 2,
+      "inputHash": "dbc067ab6ba3c32d"
+    },
+    {
+      "slug": "chicken-club-sandwich",
+      "version": 1,
+      "inputHash": "19325effda18ac0f"
+    },
+    {
+      "slug": "chicken-cobb-salad",
+      "version": 2,
+      "inputHash": "fde3bfc73d9c28bd"
+    },
+    {
+      "slug": "chicken-feta-spinach-rice-skillet",
+      "version": 2,
+      "inputHash": "99d95bad9e73b914"
+    },
+    {
+      "slug": "chicken-ginger-congee",
+      "version": 1,
+      "inputHash": "8ec57968a7942842"
+    },
+    {
+      "slug": "chicken-grape-avocado-salad",
+      "version": 2,
+      "inputHash": "cc3228a00d537158"
+    },
+    {
+      "slug": "chicken-lettuce-cups-lime-chili",
+      "version": 2,
+      "inputHash": "fe6013d12e58c773"
+    },
+    {
+      "slug": "chicken-lettuce-snack-rolls",
+      "version": 1,
+      "inputHash": "a84dfc1a5f65e10e"
+    },
+    {
+      "slug": "chicken-mushroom-buckwheat-skillet",
+      "version": 2,
+      "inputHash": "1e503a2a398fb4e2"
+    },
+    {
+      "slug": "chicken-noodle-soup",
+      "version": 1,
+      "inputHash": "c362c87898651103"
+    },
+    {
+      "slug": "chicken-piccata-with-spaghetti",
+      "version": 2,
+      "inputHash": "3a48ad0365063a4b"
+    },
+    {
+      "slug": "chicken-pot-pie-with-puff-pastry",
+      "version": 1,
+      "inputHash": "4a5cacfa92d08fc6"
+    },
+    {
+      "slug": "chicken-schnitzel-with-potato-salad",
+      "version": 2,
+      "inputHash": "71cc4f5bb6485a12"
+    },
+    {
+      "slug": "chicken-shawarma-bowls",
+      "version": 2,
+      "inputHash": "a3f9a502cdcee626"
+    },
+    {
+      "slug": "chicken-thigh-and-green-beans-stir-fry-with-rice",
+      "version": 2,
+      "inputHash": "4dfbabc9590f2906"
+    },
+    {
+      "slug": "chicken-thigh-and-mushrooms-stew-with-buckwheat",
+      "version": 2,
+      "inputHash": "0f9d8ee3836917bc"
+    },
+    {
+      "slug": "chicken-thigh-curry-with-eggplant-and-rice",
+      "version": 2,
+      "inputHash": "7aaf59dd34989e34"
+    },
+    {
+      "slug": "chicken-thigh-tacos-with-romaine-and-pineapple",
+      "version": 2,
+      "inputHash": "c5678bd33b2551db"
+    },
+    {
+      "slug": "chicken-tikka-masala",
+      "version": 2,
+      "inputHash": "1c0822d27e327fe4"
+    },
+    {
+      "slug": "chicken-tortilla-soup",
+      "version": 2,
+      "inputHash": "8cc0dd2d70e91f9d"
+    },
+    {
+      "slug": "chickpea-and-grape-salad-with-almonds",
+      "version": 2,
+      "inputHash": "6d680476fcab1dbe"
+    },
+    {
+      "slug": "chickpea-bulgur-tabbouleh",
+      "version": 2,
+      "inputHash": "a3092266088e0ae0"
+    },
+    {
+      "slug": "chickpea-coconut-curry",
+      "version": 1,
+      "inputHash": "b7ff40f75e68e80b"
+    },
+    {
+      "slug": "chickpea-greek-salad",
+      "version": 2,
+      "inputHash": "cf1b455586ede7b0"
+    },
+    {
+      "slug": "chickpea-spinach-curry-rice",
+      "version": 2,
+      "inputHash": "58847a03eb547829"
+    },
+    {
+      "slug": "chickpeas-and-cauliflower-stew-with-buckwheat",
+      "version": 2,
+      "inputHash": "f4927f7ada95130f"
+    },
+    {
+      "slug": "chickpeas-and-eggplant-soup-with-basil",
+      "version": 2,
+      "inputHash": "e93afe3f364563f5"
+    },
+    {
+      "slug": "chickpeas-and-sweet-potato-soup-with-parsley",
+      "version": 2,
+      "inputHash": "e1a7c4b861c0a569"
+    },
+    {
+      "slug": "chickpeas-and-tomato-lunch-wrap",
+      "version": 2,
+      "inputHash": "b0ea19f102447b2b"
+    },
+    {
+      "slug": "chickpeas-curry-with-zucchini-and-bulgur",
+      "version": 2,
+      "inputHash": "8a948696ca17ec18"
+    },
+    {
+      "slug": "chilaquiles-verdes",
+      "version": 2,
+      "inputHash": "3f9efd222dba107e"
+    },
+    {
+      "slug": "chili-lime-edamame",
+      "version": 1,
+      "inputHash": "8baf4affd7450bc2"
+    },
+    {
+      "slug": "chili-lime-shrimp-corn-bowls",
+      "version": 2,
+      "inputHash": "17aeb5450115104f"
+    },
+    {
+      "slug": "chili-lime-watermelon",
+      "version": 1,
+      "inputHash": "4bdc730080a32247"
+    },
+    {
+      "slug": "chili-shrimp-with-zucchini-couscous",
+      "version": 2,
+      "inputHash": "33374be9b7ca6525"
+    },
+    {
+      "slug": "chimichurri-steak-and-potatoes",
+      "version": 2,
+      "inputHash": "bca9a74a71fd376d"
+    },
+    {
+      "slug": "chocolate-cherry-yogurt-cream",
+      "version": 1,
+      "inputHash": "6dc0c06dec8a4115"
+    },
+    {
+      "slug": "chocolate-dipped-frozen-banana",
+      "version": 1,
+      "inputHash": "e2435db392375522"
+    },
+    {
+      "slug": "chocolate-tofu-mousse",
+      "version": 1,
+      "inputHash": "c038b1c788ab2533"
+    },
+    {
+      "slug": "cinnamon-apple-chips",
+      "version": 1,
+      "inputHash": "a19bb26a5b9230c1"
+    },
+    {
+      "slug": "cinnamon-apricot-trail-mix",
+      "version": 1,
+      "inputHash": "d94ce42ed76eb458"
+    },
+    {
+      "slug": "cinnamon-french-toast",
+      "version": 2,
+      "inputHash": "7aeb3213e69657e1"
+    },
+    {
+      "slug": "cinnamon-pita-crisps",
+      "version": 1,
+      "inputHash": "a3a3cd80046908c0"
+    },
+    {
+      "slug": "cinnamon-quinoa-breakfast-bowls",
+      "version": 2,
+      "inputHash": "8d16d955df4e72f2"
+    },
+    {
+      "slug": "classic-beef-stew",
+      "version": 1,
+      "inputHash": "6fe0670005ce947a"
+    },
+    {
+      "slug": "coconut-chia-pudding",
+      "version": 2,
+      "inputHash": "991b37dc6edf1f46"
+    },
+    {
+      "slug": "coconut-chicken-soup",
+      "version": 2,
+      "inputHash": "e72a7733ca6bd5a2"
+    },
+    {
+      "slug": "coconut-lime-cod-with-green-beans",
+      "version": 2,
+      "inputHash": "24dd6a18a486f818"
+    },
+    {
+      "slug": "coconut-mango-breakfast-rice",
+      "version": 1,
+      "inputHash": "70c42e092be0a0d0"
+    },
+    {
+      "slug": "coconut-red-lentil-and-sweet-potato-curry",
+      "version": 1,
+      "inputHash": "8d1b4b0366694109"
+    },
+    {
+      "slug": "cod-curry-with-tomato-and-couscous",
+      "version": 2,
+      "inputHash": "b146b8a573079b6b"
+    },
+    {
+      "slug": "cod-tacos-with-cucumber-and-avocado",
+      "version": 2,
+      "inputHash": "95e09db9ec191a69"
+    },
+    {
+      "slug": "cooked-chicken-and-carrot-lunch-wrap",
+      "version": 1,
+      "inputHash": "919181ec15021017"
+    },
+    {
+      "slug": "cooked-chicken-and-pineapple-lunch-wrap",
+      "version": 1,
+      "inputHash": "e614b2b5adad904a"
+    },
+    {
+      "slug": "cooked-chicken-and-zucchini-soup-with-ditalini",
+      "version": 1,
+      "inputHash": "a4c018327bc7a822"
+    },
+    {
+      "slug": "cooked-chicken-sandwich-with-avocado",
+      "version": 1,
+      "inputHash": "86a353680c990a18"
+    },
+    {
+      "slug": "cooked-chicken-sandwich-with-grapes",
+      "version": 1,
+      "inputHash": "518095725c44c072"
+    },
+    {
+      "slug": "corn-and-cauliflower-soup-with-cheddar",
+      "version": 1,
+      "inputHash": "200e9cb5f9df3da8"
+    },
+    {
+      "slug": "corn-and-green-onion-breakfast-cakes",
+      "version": 2,
+      "inputHash": "97cd4f458c338918"
+    },
+    {
+      "slug": "corn-potato-chowder",
+      "version": 1,
+      "inputHash": "1db203d00a70e3f7"
+    },
+    {
+      "slug": "cornmeal-berry-porridge",
+      "version": 2,
+      "inputHash": "889f58680db59ea6"
+    },
+    {
+      "slug": "cornmeal-porridge-with-dates-and-almonds",
+      "version": 1,
+      "inputHash": "aad09a73d28d7f7f"
+    },
+    {
+      "slug": "cottage-cheese-toast-with-tomato",
+      "version": 1,
+      "inputHash": "789bdc9e13116c31"
+    },
+    {
+      "slug": "cottage-cheese-with-apple-and-walnuts",
+      "version": 1,
+      "inputHash": "bbcd454685f81d0d"
+    },
+    {
+      "slug": "cottage-cheese-with-cucumber-and-sesame-seeds",
+      "version": 1,
+      "inputHash": "3e7718ee78555793"
+    },
+    {
+      "slug": "cottage-cheese-with-grapes-and-almonds",
+      "version": 1,
+      "inputHash": "c0d1a96df020c30c"
+    },
+    {
+      "slug": "cottage-pie",
+      "version": 1,
+      "inputHash": "285c929c22cbaa41"
+    },
+    {
+      "slug": "couscous-salad-with-tuna-and-tomato",
+      "version": 2,
+      "inputHash": "4acb8b203de82158"
+    },
+    {
+      "slug": "couscous-salad-with-white-beans-and-olives",
+      "version": 2,
+      "inputHash": "6c46e3fc26d6f0e6"
+    },
+    {
+      "slug": "cream-cheese-and-sliced-turkey-bites-on-crackers",
+      "version": 1,
+      "inputHash": "9f7a049f3bdf2d7f"
+    },
+    {
+      "slug": "cream-cheese-and-smoked-salmon-bites-on-rice-cakes",
+      "version": 1,
+      "inputHash": "a1e29bd4976962dc"
+    },
+    {
+      "slug": "cream-cheese-toast-with-smoked-salmon",
+      "version": 1,
+      "inputHash": "1bf1c76cf5f812da"
+    },
+    {
+      "slug": "crispy-chickpea-avocado-tacos",
+      "version": 2,
+      "inputHash": "21df312172160722"
+    },
+    {
+      "slug": "crispy-egg-and-potato-breakfast-wrap",
+      "version": 2,
+      "inputHash": "7f4d13fbb45b3039"
+    },
+    {
+      "slug": "crispy-tofu-peanut-cabbage",
+      "version": 1,
+      "inputHash": "14af8308cd49a0ab"
+    },
+    {
+      "slug": "crispy-tofu-tahini-wrap",
+      "version": 1,
+      "inputHash": "448552c86d1bff74"
+    },
+    {
+      "slug": "crispy-tuna-avocado-rice-skillet",
+      "version": 2,
+      "inputHash": "eec1a1dfa04c4696"
+    },
+    {
+      "slug": "crunchy-kidney-bean-and-carrot-salad",
+      "version": 2,
+      "inputHash": "6ddf0a51f1caf1f2"
+    },
+    {
+      "slug": "cuban-style-black-bean-soup",
+      "version": 2,
+      "inputHash": "c8a6cb20ac15aa97"
+    },
+    {
+      "slug": "cucumber-hummus-toast",
+      "version": 1,
+      "inputHash": "dafd6723f8c4f08d"
+    },
+    {
+      "slug": "cucumber-peanut-tofu-slaw",
+      "version": 1,
+      "inputHash": "47863c7f1a798eb8"
+    },
+    {
+      "slug": "cucumber-rice-nori-bites",
+      "version": 1,
+      "inputHash": "33fae16edbaa8298"
+    },
+    {
+      "slug": "cucumber-yogurt-dip-with-pita",
+      "version": 1,
+      "inputHash": "089d6e698beffe51"
+    },
+    {
+      "slug": "dark-chocolate-almond-dates",
+      "version": 1,
+      "inputHash": "918c303cfac60dd9"
+    },
+    {
+      "slug": "edamame-soba-salad",
+      "version": 1,
+      "inputHash": "bd8db497255738a1"
+    },
+    {
+      "slug": "egg-pea-fried-rice",
+      "version": 2,
+      "inputHash": "f5122912188fcab4"
+    },
+    {
+      "slug": "egg-salad-lettuce-wraps",
+      "version": 2,
+      "inputHash": "99d0d043d31830cf"
+    },
+    {
+      "slug": "egg-stuffed-tomatoes-with-parmesan",
+      "version": 2,
+      "inputHash": "0aed385faf9f6b46"
+    },
+    {
+      "slug": "eggless-banana-oat-pancakes",
+      "version": 2,
+      "inputHash": "5fd59d865263d5ed"
+    },
+    {
+      "slug": "eggplant-pesto-sandwich",
+      "version": 1,
+      "inputHash": "128f37779877636e"
+    },
+    {
+      "slug": "feta-olive-pepper-bites",
+      "version": 1,
+      "inputHash": "e7e6d72c59ce2c64"
+    },
+    {
+      "slug": "frozen-berry-yogurt-bark",
+      "version": 1,
+      "inputHash": "8d328b8c1a6cdbcb"
+    },
+    {
+      "slug": "garlic-butter-steak-bites-broccoli",
+      "version": 2,
+      "inputHash": "3f6a2ec858a3de71"
+    },
+    {
+      "slug": "garlic-shrimp-and-grits",
+      "version": 2,
+      "inputHash": "c3ef78fede40f6c9"
+    },
+    {
+      "slug": "garlic-shrimp-spinach-tomato-rice",
+      "version": 2,
+      "inputHash": "a67869229b83b1e2"
+    },
+    {
+      "slug": "ginger-beef-and-broccoli",
+      "version": 2,
+      "inputHash": "917db1c96b8a8fa5"
+    },
+    {
+      "slug": "ginger-beef-cabbage-stir-fry",
+      "version": 2,
+      "inputHash": "e79fd605b746df71"
+    },
+    {
+      "slug": "ginger-turkey-and-pineapple-rice",
+      "version": 1,
+      "inputHash": "d855ffa1242ef829"
+    },
+    {
+      "slug": "gnocchi-with-cooked-chicken-and-spinach",
+      "version": 1,
+      "inputHash": "742e7ce505db437a"
+    },
+    {
+      "slug": "goat-cheese-and-apple-bites-on-crackers",
+      "version": 1,
+      "inputHash": "6e368507716000f5"
+    },
+    {
+      "slug": "grape-cheddar-skewers",
+      "version": 1,
+      "inputHash": "eae53898c9ec4a40"
+    },
+    {
+      "slug": "grapes-and-cucumber-breakfast-shake",
+      "version": 1,
+      "inputHash": "e4f4e89fe2684d51"
+    },
+    {
+      "slug": "grapes-banana-and-cocoa-cooler",
+      "version": 2,
+      "inputHash": "88a43bbc59ed2799"
+    },
+    {
+      "slug": "greek-turkey-patties-with-tzatziki",
+      "version": 2,
+      "inputHash": "4194034e233345d2"
+    },
+    {
+      "slug": "greek-yogurt-chicken-salad",
+      "version": 2,
+      "inputHash": "095ea4cd733c6a6b"
+    },
+    {
+      "slug": "greek-yogurt-waffles-with-blueberries",
+      "version": 2,
+      "inputHash": "cbfe56e1c7bff63e"
+    },
+    {
+      "slug": "greek-yogurt-with-banana-and-peanuts",
+      "version": 1,
+      "inputHash": "5b09fbe88f9d623f"
+    },
+    {
+      "slug": "greek-yogurt-with-dates-and-cashews",
+      "version": 1,
+      "inputHash": "4a7abfdba255ea36"
+    },
+    {
+      "slug": "greek-yogurt-with-pear-and-cinnamon",
+      "version": 1,
+      "inputHash": "04782e1d7d0ba9ef"
+    },
+    {
+      "slug": "greek-yogurt-with-pineapple-and-chia",
+      "version": 1,
+      "inputHash": "3de9d1dbc1651f80"
+    },
+    {
+      "slug": "green-lentil-feta-salad",
+      "version": 2,
+      "inputHash": "a77cd9f39112b844"
+    },
+    {
+      "slug": "grilled-pineapple-with-mint-and-lime",
+      "version": 1,
+      "inputHash": "8175cf6131c1db67"
+    },
+    {
+      "slug": "ground-beef-and-eggplant-stew-with-orzo",
+      "version": 2,
+      "inputHash": "08a836cf28e8118e"
+    },
+    {
+      "slug": "ground-beef-patties-with-cucumber-and-tahini",
+      "version": 2,
+      "inputHash": "8cf453d57cdd3829"
+    },
+    {
+      "slug": "ground-beef-patties-with-red-onion-and-cheddar",
+      "version": 2,
+      "inputHash": "2d425c556e2eb13b"
+    },
+    {
+      "slug": "ground-beef-patties-with-tomato-and-pesto",
+      "version": 2,
+      "inputHash": "d8513218e6f37ccc"
+    },
+    {
+      "slug": "ground-lamb-patties-with-cucumber-and-feta",
+      "version": 2,
+      "inputHash": "85bee3b7e09f606c"
+    },
+    {
+      "slug": "ground-lamb-patties-with-tomato-and-greek-yogurt",
+      "version": 2,
+      "inputHash": "55a9b276dc45d593"
+    },
+    {
+      "slug": "ground-pork-and-red-cabbage-stir-fry-with-rice-noodles",
+      "version": 2,
+      "inputHash": "f65c6b502100110a"
+    },
+    {
+      "slug": "ground-pork-patties-with-cabbage-and-mustard-dijon",
+      "version": 2,
+      "inputHash": "e13ba85a0edf22ef"
+    },
+    {
+      "slug": "ground-pork-patties-with-tomato-and-salsa-verde",
+      "version": 2,
+      "inputHash": "abbd5be0f8aad5a1"
+    },
+    {
+      "slug": "ground-turkey-and-carrot-stew-with-bulgur",
+      "version": 2,
+      "inputHash": "e7e3f740266668b7"
+    },
+    {
+      "slug": "ground-turkey-and-zucchini-stir-fry-with-soba",
+      "version": 2,
+      "inputHash": "ed7f58180eb3848e"
+    },
+    {
+      "slug": "ground-turkey-curry-with-peas-and-quinoa",
+      "version": 2,
+      "inputHash": "9c63df613a245559"
+    },
+    {
+      "slug": "ground-turkey-patties-with-bell-pepper-and-avocado",
+      "version": 2,
+      "inputHash": "d9d8953124a867d9"
+    },
+    {
+      "slug": "ground-turkey-patties-with-carrot-and-salsa",
+      "version": 2,
+      "inputHash": "b63477fe4deb72e0"
+    },
+    {
+      "slug": "ground-turkey-patties-with-cucumber-and-hummus",
+      "version": 2,
+      "inputHash": "26e8b2581da7b5a6"
+    },
+    {
+      "slug": "ground-turkey-tacos-with-tomato-and-cheddar",
+      "version": 2,
+      "inputHash": "be76f9eb3c37d56c"
+    },
+    {
+      "slug": "guacamole-with-bell-pepper-strips",
+      "version": 1,
+      "inputHash": "7a84f13a39abf3d0"
+    },
+    {
+      "slug": "hearty-minestrone",
+      "version": 2,
+      "inputHash": "47489920d5ccd833"
+    },
+    {
+      "slug": "herb-roasted-pork-tenderloin",
+      "version": 2,
+      "inputHash": "563eeb3685723fc5"
+    },
+    {
+      "slug": "honey-garlic-chicken-green-beans",
+      "version": 1,
+      "inputHash": "5c3ab61037380b8a"
+    },
+    {
+      "slug": "honey-ricotta-pears",
+      "version": 1,
+      "inputHash": "66dcc1bb48e66331"
+    },
+    {
+      "slug": "huevos-rancheros",
+      "version": 2,
+      "inputHash": "77f06efa8a776720"
+    },
+    {
+      "slug": "hummus-and-bell-pepper-bites-on-rice-cakes",
+      "version": 1,
+      "inputHash": "2dd6921c9c241c0b"
+    },
+    {
+      "slug": "hummus-and-cucumber-bites-on-crackers",
+      "version": 1,
+      "inputHash": "d8a9dae24abe0978"
+    },
+    {
+      "slug": "hummus-toast-with-avocado",
+      "version": 1,
+      "inputHash": "bff7e7cfdc934ca9"
+    },
+    {
+      "slug": "hummus-veggie-pita",
+      "version": 1,
+      "inputHash": "cdc252516a4932c7"
+    },
+    {
+      "slug": "iced-coffee-oat-smoothie",
+      "version": 1,
+      "inputHash": "7e105e51178d212a"
+    },
+    {
+      "slug": "japanese-chicken-curry-rice",
+      "version": 1,
+      "inputHash": "9150d4fc3effde57"
+    },
+    {
+      "slug": "jerk-chicken-rice-and-peas",
+      "version": 2,
+      "inputHash": "e9026add27156cc1"
+    },
+    {
+      "slug": "kidney-beans-and-celery-soup-with-tomatoes-canned",
+      "version": 2,
+      "inputHash": "f008b0e1a67d388b"
+    },
+    {
+      "slug": "kidney-beans-and-sweet-potato-stew-with-couscous",
+      "version": 2,
+      "inputHash": "5ef3fab936c22f46"
+    },
+    {
+      "slug": "kimchi-fried-rice",
+      "version": 2,
+      "inputHash": "de238b7842d28179"
+    },
+    {
+      "slug": "korean-style-pork-rice-bowls",
+      "version": 2,
+      "inputHash": "19ad445fc235402f"
+    },
+    {
+      "slug": "lamb-kofta-plates",
+      "version": 1,
+      "inputHash": "b9bce039c9f86dfa"
+    },
+    {
+      "slug": "lemon-baked-salmon-asparagus",
+      "version": 2,
+      "inputHash": "0c4ca3e7d55855ea"
+    },
+    {
+      "slug": "lemon-chicken-avgolemono-soup",
+      "version": 2,
+      "inputHash": "8f652ce16925c8d3"
+    },
+    {
+      "slug": "lemon-chicken-pea-couscous",
+      "version": 2,
+      "inputHash": "4b175fc0aad0920e"
+    },
+    {
+      "slug": "lemon-garlic-shrimp-salad",
+      "version": 2,
+      "inputHash": "cf84247cfcf7215f"
+    },
+    {
+      "slug": "lemon-parsley-sardine-toast",
+      "version": 2,
+      "inputHash": "a3ce220aa9bf8291"
+    },
+    {
+      "slug": "lemon-ricotta-griddle-cakes",
+      "version": 2,
+      "inputHash": "02621250a68570c7"
+    },
+    {
+      "slug": "lemon-ricotta-spinach-tagliatelle",
+      "version": 1,
+      "inputHash": "ac44ae6db25eae61"
+    },
+    {
+      "slug": "lemon-white-bean-and-olive-skillet",
+      "version": 2,
+      "inputHash": "22de17a372988cdf"
+    },
+    {
+      "slug": "lentil-bolognese",
+      "version": 1,
+      "inputHash": "1c49c994013c0622"
+    },
+    {
+      "slug": "lime-chicken-and-mango-lettuce-boats",
+      "version": 1,
+      "inputHash": "1b9b53d531dfc686"
+    },
+    {
+      "slug": "lime-chicken-rice-noodle-salad",
+      "version": 2,
+      "inputHash": "d0dbc260abf07e9a"
+    },
+    {
+      "slug": "linguine-with-shrimp-and-asparagus",
+      "version": 2,
+      "inputHash": "ff77ed354e770a19"
+    },
+    {
+      "slug": "macaroni-salad-with-canned-salmon-and-celery",
+      "version": 2,
+      "inputHash": "e7718da085c3f964"
+    },
+    {
+      "slug": "macaroni-with-cooked-chicken-and-broccoli",
+      "version": 1,
+      "inputHash": "7d957c706e5e9e6d"
+    },
+    {
+      "slug": "mango-banana-chia-pudding",
+      "version": 2,
+      "inputHash": "fd0c6f7d5ec7f2fb"
+    },
+    {
+      "slug": "mango-banana-oat-smoothie-bowls",
+      "version": 2,
+      "inputHash": "b2df3b660cdbe1b9"
+    },
+    {
+      "slug": "mango-lime-sorbet",
+      "version": 1,
+      "inputHash": "85257fed5f27cd50"
+    },
+    {
+      "slug": "mango-lime-yogurt",
+      "version": 1,
+      "inputHash": "5785f503a2c1140c"
+    },
+    {
+      "slug": "mango-shrimp-green-curry",
+      "version": 2,
+      "inputHash": "ed5abdfa4ccb82ba"
+    },
+    {
+      "slug": "mango-shrimp-summer-rolls",
+      "version": 2,
+      "inputHash": "f6234c46b5946640"
+    },
+    {
+      "slug": "maple-almond-sweet-potato-mash",
+      "version": 1,
+      "inputHash": "ba736371a4497fe9"
+    },
+    {
+      "slug": "mapo-style-tofu",
+      "version": 2,
+      "inputHash": "ae519a380a4ca068"
+    },
+    {
+      "slug": "masala-oats",
+      "version": 2,
+      "inputHash": "10f2f06af869267a"
+    },
+    {
+      "slug": "mediterranean-pasta-salad",
+      "version": 2,
+      "inputHash": "3b80488e3a9bfb04"
+    },
+    {
+      "slug": "mini-caprese-skewers",
+      "version": 1,
+      "inputHash": "c5ad3882b6760251"
+    },
+    {
+      "slug": "minted-green-pea-soup",
+      "version": 1,
+      "inputHash": "0029bfe2d6ae3a2e"
+    },
+    {
+      "slug": "miso-glazed-eggplant-rice",
+      "version": 2,
+      "inputHash": "1a5637cc505bd090"
+    },
+    {
+      "slug": "miso-salmon-with-asparagus",
+      "version": 2,
+      "inputHash": "8917c6eb1949edd8"
+    },
+    {
+      "slug": "moroccan-chicken-chickpea-tagine",
+      "version": 1,
+      "inputHash": "35ed6a775899e615"
+    },
+    {
+      "slug": "mozzarella-and-tomato-lunch-wrap",
+      "version": 1,
+      "inputHash": "3a4fa88132520b9b"
+    },
+    {
+      "slug": "mozzarella-pepper-pita-pizza",
+      "version": 1,
+      "inputHash": "f2679a351dc2d937"
+    },
+    {
+      "slug": "mozzarella-sandwich-with-bell-pepper",
+      "version": 1,
+      "inputHash": "a2239bd064542baf"
+    },
+    {
+      "slug": "mushroom-and-goat-cheese-omelet",
+      "version": 2,
+      "inputHash": "61fa2fbb9d5194cd"
+    },
+    {
+      "slug": "mushroom-barley-soup",
+      "version": 1,
+      "inputHash": "7c66416e5e46d0cb"
+    },
+    {
+      "slug": "mushroom-risotto",
+      "version": 1,
+      "inputHash": "6df675875b625ef4"
+    },
+    {
+      "slug": "mushrooms-and-mozzarella-breakfast-fold",
+      "version": 2,
+      "inputHash": "a3459071c9e73b7a"
+    },
+    {
+      "slug": "mushrooms-tacos-with-cabbage-and-jack-cheese",
+      "version": 1,
+      "inputHash": "78f016226e819aa2"
+    },
+    {
+      "slug": "mustard-salmon-potato-salad",
+      "version": 2,
+      "inputHash": "4183d644274cc248"
+    },
+    {
+      "slug": "oat-crumble-baked-apple",
+      "version": 1,
+      "inputHash": "4cc25dcaf4926e8d"
+    },
+    {
+      "slug": "oats-porridge-with-dried-apricots-and-tahini",
+      "version": 1,
+      "inputHash": "7511192805477d15"
+    },
+    {
+      "slug": "oats-porridge-with-pear-and-walnuts",
+      "version": 1,
+      "inputHash": "780462f65d50a048"
+    },
+    {
+      "slug": "one-pot-broccoli-mac-and-cheese",
+      "version": 1,
+      "inputHash": "fdeb2fb63a468fcd"
+    },
+    {
+      "slug": "one-pot-lemon-chicken-orzo",
+      "version": 2,
+      "inputHash": "6f1892cda670a906"
+    },
+    {
+      "slug": "orange-and-carrot-breakfast-shake",
+      "version": 1,
+      "inputHash": "b93829435ac0e916"
+    },
+    {
+      "slug": "orange-carrot-ginger-smoothie",
+      "version": 1,
+      "inputHash": "2efeb09905fff107"
+    },
+    {
+      "slug": "orange-ginger-crispy-tofu",
+      "version": 1,
+      "inputHash": "7da5becb66d68c29"
+    },
+    {
+      "slug": "orange-pineapple-and-mint-cooler",
+      "version": 2,
+      "inputHash": "c33e18adc272c00b"
+    },
+    {
+      "slug": "orange-salmon-edamame",
+      "version": 2,
+      "inputHash": "73a984d8b72c4329"
+    },
+    {
+      "slug": "orzo-salad-with-mozzarella-and-cherry-tomato",
+      "version": 1,
+      "inputHash": "1d53af69191d3401"
+    },
+    {
+      "slug": "orzo-with-white-beans-and-spinach",
+      "version": 2,
+      "inputHash": "86b935f4d2c8ca57"
+    },
+    {
+      "slug": "oven-chicken-breast-with-beet-and-carrot",
+      "version": 2,
+      "inputHash": "ce1222de6e3f0556"
+    },
+    {
+      "slug": "oven-chicken-breast-with-potato-and-zucchini",
+      "version": 2,
+      "inputHash": "29bbb07deeaa9c1d"
+    },
+    {
+      "slug": "oven-chicken-thigh-with-sweet-potato-and-onion",
+      "version": 2,
+      "inputHash": "7effdbd9de522aff"
+    },
+    {
+      "slug": "oven-cod-with-sweet-potato-and-green-beans",
+      "version": 2,
+      "inputHash": "241dcad4b2e440c7"
+    },
+    {
+      "slug": "oven-fried-chicken-with-coleslaw",
+      "version": 2,
+      "inputHash": "bd68f4fd494a5a16"
+    },
+    {
+      "slug": "oven-pork-chop-with-potato-and-bell-pepper",
+      "version": 2,
+      "inputHash": "fe3923dd330208b5"
+    },
+    {
+      "slug": "oven-pork-sausage-with-potato-and-cauliflower",
+      "version": 2,
+      "inputHash": "8ecd9b731bdef7ba"
+    },
+    {
+      "slug": "oven-pork-tenderloin-with-sweet-potato-and-mushrooms",
+      "version": 2,
+      "inputHash": "c958a7a562d0163b"
+    },
+    {
+      "slug": "oven-salmon-with-potato-and-cherry-tomato",
+      "version": 2,
+      "inputHash": "951de75a8bcc493b"
+    },
+    {
+      "slug": "oven-salmon-with-sweet-potato-and-broccoli",
+      "version": 2,
+      "inputHash": "beb850eaa3959bb9"
+    },
+    {
+      "slug": "oven-tofu-with-potato-and-broccoli",
+      "version": 1,
+      "inputHash": "f43a2d118f94b9f2"
+    },
+    {
+      "slug": "overnight-oats-berries",
+      "version": 2,
+      "inputHash": "5fe31bbc26ac4ae8"
+    },
+    {
+      "slug": "palak-paneer",
+      "version": 2,
+      "inputHash": "255c65d30fd5e28c"
+    },
+    {
+      "slug": "pan-con-tomate",
+      "version": 1,
+      "inputHash": "9c26ace74513a6c4"
+    },
+    {
+      "slug": "paprika-chickpea-skillet",
+      "version": 2,
+      "inputHash": "3311fa6dca68f726"
+    },
+    {
+      "slug": "paprika-roasted-chickpeas",
+      "version": 2,
+      "inputHash": "d379ff217ec297fb"
+    },
+    {
+      "slug": "parmesan-popcorn",
+      "version": 1,
+      "inputHash": "334e30f83a67bed1"
+    },
+    {
+      "slug": "parmesan-zucchini-crisps",
+      "version": 1,
+      "inputHash": "d36499f20bcc51d9"
+    },
+    {
+      "slug": "peanut-butter-and-pear-bites-on-rice-cakes",
+      "version": 1,
+      "inputHash": "658a7e55988a9851"
+    },
+    {
+      "slug": "peanut-butter-banana-smoothie",
+      "version": 2,
+      "inputHash": "65c4706d9335f833"
+    },
+    {
+      "slug": "peanut-butter-toast-with-strawberries",
+      "version": 1,
+      "inputHash": "8c8718eb281482c6"
+    },
+    {
+      "slug": "peanut-noodle-salad",
+      "version": 2,
+      "inputHash": "a9a79b46ed836500"
+    },
+    {
+      "slug": "peanut-oat-bites",
+      "version": 1,
+      "inputHash": "3cf1b31694795148"
+    },
+    {
+      "slug": "peanut-raisin-celery-boats",
+      "version": 1,
+      "inputHash": "9d9e2a2d5f083c95"
+    },
+    {
+      "slug": "pear-and-almonds-breakfast-cakes",
+      "version": 2,
+      "inputHash": "ffad2d2877d73b5f"
+    },
+    {
+      "slug": "pear-and-banana-breakfast-shake",
+      "version": 1,
+      "inputHash": "90f298294f1e05b5"
+    },
+    {
+      "slug": "pear-strawberries-and-almonds-cooler",
+      "version": 2,
+      "inputHash": "edfae7d49ea57f28"
+    },
+    {
+      "slug": "peas-and-potato-soup-with-mint",
+      "version": 1,
+      "inputHash": "7602284bb978d846"
+    },
+    {
+      "slug": "pesto-pasta-cherry-tomatoes",
+      "version": 2,
+      "inputHash": "6cbd7c79243a06c2"
+    },
+    {
+      "slug": "pineapple-almond-cottage-cheese-bowl",
+      "version": 1,
+      "inputHash": "4324881f40e5a0fa"
+    },
+    {
+      "slug": "pineapple-and-banana-breakfast-shake",
+      "version": 1,
+      "inputHash": "55bbcc0bb24be9db"
+    },
+    {
+      "slug": "pineapple-cucumber-and-greek-yogurt-cooler",
+      "version": 2,
+      "inputHash": "08fa378e1c1c6d22"
+    },
+    {
+      "slug": "pork-and-cabbage-yaki-udon",
+      "version": 2,
+      "inputHash": "02cc7ddc88234855"
+    },
+    {
+      "slug": "pork-beans-ginger-noodles",
+      "version": 2,
+      "inputHash": "3c03fe0b92dcf490"
+    },
+    {
+      "slug": "pork-cabbage-egg-roll-skillet",
+      "version": 1,
+      "inputHash": "1e77481f22fa50eb"
+    },
+    {
+      "slug": "pork-carnitas-bowls",
+      "version": 2,
+      "inputHash": "740e0fbd4365684b"
+    },
+    {
+      "slug": "pork-chops-with-apple-slaw",
+      "version": 2,
+      "inputHash": "b6c1d78a58f1be1a"
+    },
+    {
+      "slug": "pork-ginger-rice-congee",
+      "version": 2,
+      "inputHash": "94fd76dc0ff35451"
+    },
+    {
+      "slug": "pork-sausage-and-cabbage-stew-with-macaroni",
+      "version": 2,
+      "inputHash": "339496d543b1052f"
+    },
+    {
+      "slug": "pork-tenderloin-and-bell-pepper-stew-with-rice",
+      "version": 2,
+      "inputHash": "1732524414ff2896"
+    },
+    {
+      "slug": "pork-tenderloin-and-mushrooms-stir-fry-with-udon",
+      "version": 2,
+      "inputHash": "cecc2787faebe1ba"
+    },
+    {
+      "slug": "pork-tenderloin-tacos-with-cabbage-and-mango",
+      "version": 2,
+      "inputHash": "6a5f1f9f36ce8e56"
+    },
+    {
+      "slug": "potato-pancakes-with-scallion-yogurt",
+      "version": 2,
+      "inputHash": "84a3b89bf77afee0"
+    },
+    {
+      "slug": "quinoa-black-bean-stuffed-peppers",
+      "version": 2,
+      "inputHash": "11f823a6be92c3e4"
+    },
+    {
+      "slug": "quinoa-chickpea-herb-salad",
+      "version": 1,
+      "inputHash": "a255b31ede2389c8"
+    },
+    {
+      "slug": "quinoa-porridge-with-pineapple-and-cashews",
+      "version": 1,
+      "inputHash": "4050ec4da9ff7c40"
+    },
+    {
+      "slug": "quinoa-salad-with-black-beans-and-avocado",
+      "version": 2,
+      "inputHash": "59953427faaeb9a3"
+    },
+    {
+      "slug": "quinoa-salad-with-cooked-chicken-and-orange",
+      "version": 1,
+      "inputHash": "e018d82aaf673cbc"
+    },
+    {
+      "slug": "ratatouille",
+      "version": 2,
+      "inputHash": "1b650eb76c3a090b"
+    },
+    {
+      "slug": "red-lentil-carrot-soup",
+      "version": 2,
+      "inputHash": "728ea2852f0c9847"
+    },
+    {
+      "slug": "red-lentil-soup",
+      "version": 2,
+      "inputHash": "897c5b5a4668f565"
+    },
+    {
+      "slug": "red-lentils-and-carrot-soup-with-ginger",
+      "version": 1,
+      "inputHash": "6c6e1380ddc44864"
+    },
+    {
+      "slug": "red-lentils-and-tomato-soup-with-carrot",
+      "version": 1,
+      "inputHash": "31c4dfa897c2e55b"
+    },
+    {
+      "slug": "red-lentils-curry-with-sweet-potato-and-rice",
+      "version": 1,
+      "inputHash": "ef49ad9b69a3b164"
+    },
+    {
+      "slug": "rice-noodles-salad-with-cooked-chicken-and-mango",
+      "version": 1,
+      "inputHash": "dbaab7d9fb84eac0"
+    },
+    {
+      "slug": "rice-porridge-with-raisins-and-peanuts",
+      "version": 1,
+      "inputHash": "1fe34d01cbfe09fa"
+    },
+    {
+      "slug": "ricotta-and-grapes-bites-on-crackers",
+      "version": 1,
+      "inputHash": "91f7caf8e676b093"
+    },
+    {
+      "slug": "ricotta-toast-with-pear",
+      "version": 1,
+      "inputHash": "1c37a1f7289091a7"
+    },
+    {
+      "slug": "ricotta-with-cherries-and-honey",
+      "version": 1,
+      "inputHash": "3c92552b9554957f"
+    },
+    {
+      "slug": "ricotta-with-orange-and-cocoa",
+      "version": 1,
+      "inputHash": "59ac86c5618ba055"
+    },
+    {
+      "slug": "ricotta-with-strawberries-and-maple-syrup",
+      "version": 1,
+      "inputHash": "91b4a64627ca54d7"
+    },
+    {
+      "slug": "roasted-beet-lentil-and-feta-salad",
+      "version": 1,
+      "inputHash": "2732f4e77b1b31b4"
+    },
+    {
+      "slug": "roasted-bell-pepper-and-kidney-beans-with-cheddar-pita",
+      "version": 2,
+      "inputHash": "ffd854b123706e05"
+    },
+    {
+      "slug": "roasted-broccoli-and-chickpeas-with-greek-yogurt-pita",
+      "version": 2,
+      "inputHash": "8bfb90f168afb0c9"
+    },
+    {
+      "slug": "roasted-carrot-and-chickpeas-with-goat-cheese-pita",
+      "version": 2,
+      "inputHash": "051772812c07330a"
+    },
+    {
+      "slug": "roasted-cauliflower-and-chickpeas-with-hummus-pita",
+      "version": 2,
+      "inputHash": "0429db9f46ddbbbf"
+    },
+    {
+      "slug": "roasted-cauliflower-and-kidney-beans-with-ricotta-pita",
+      "version": 2,
+      "inputHash": "eaf76644110c1497"
+    },
+    {
+      "slug": "roasted-cauliflower-tacos",
+      "version": 1,
+      "inputHash": "7d7ad2d8e933da27"
+    },
+    {
+      "slug": "roasted-eggplant-and-chickpeas-with-tahini-pita",
+      "version": 2,
+      "inputHash": "dcb2f39faf2e3044"
+    },
+    {
+      "slug": "roasted-mushrooms-and-white-beans-with-pesto-pita",
+      "version": 2,
+      "inputHash": "70d1c5fb95adb480"
+    },
+    {
+      "slug": "roasted-sweet-potato-and-black-beans-with-salsa-pita",
+      "version": 2,
+      "inputHash": "0c813aa5889e112b"
+    },
+    {
+      "slug": "roasted-tomato-and-black-beans-with-avocado-pita",
+      "version": 2,
+      "inputHash": "ac4a72460c7c71de"
+    },
+    {
+      "slug": "roasted-veggie-quinoa-bowls",
+      "version": 1,
+      "inputHash": "8792b3469ce26c44"
+    },
+    {
+      "slug": "roasted-zucchini-and-chickpeas-with-mozzarella-pita",
+      "version": 2,
+      "inputHash": "ef4a5a939897c146"
+    },
+    {
+      "slug": "roasted-zucchini-and-white-beans-with-feta-pita",
+      "version": 2,
+      "inputHash": "ab670d35dac6fd51"
+    },
+    {
+      "slug": "rolled-omelet-rice",
+      "version": 2,
+      "inputHash": "a6f47aa4e2123a29"
+    },
+    {
+      "slug": "rosemary-pork-tenderloin-sheet-pan",
+      "version": 2,
+      "inputHash": "ddc01b6b23338297"
+    },
+    {
+      "slug": "rosemary-white-bean-crostini",
+      "version": 2,
+      "inputHash": "1ffbd3645da9e33a"
+    },
+    {
+      "slug": "rotini-salad-with-chickpeas-and-bell-pepper",
+      "version": 2,
+      "inputHash": "48f69d596e14e637"
+    },
+    {
+      "slug": "rotini-with-ground-turkey-and-zucchini",
+      "version": 2,
+      "inputHash": "a45d738f64f28c01"
+    },
+    {
+      "slug": "rotini-with-pork-sausage-and-bell-pepper",
+      "version": 2,
+      "inputHash": "074e0315a9fa0701"
+    },
+    {
+      "slug": "sage-turkey-breakfast-patties",
+      "version": 1,
+      "inputHash": "9487f243629561f4"
+    },
+    {
+      "slug": "salmon-and-asparagus-stir-fry-with-soba",
+      "version": 2,
+      "inputHash": "f9c56978f75df255"
+    },
+    {
+      "slug": "salmon-and-white-bean-smash",
+      "version": 2,
+      "inputHash": "c1c72196315e05ce"
+    },
+    {
+      "slug": "salmon-curry-with-green-beans-and-rice",
+      "version": 2,
+      "inputHash": "a266c4c3aabb08ae"
+    },
+    {
+      "slug": "salmon-patties-salad",
+      "version": 2,
+      "inputHash": "20bf09ba527847bc"
+    },
+    {
+      "slug": "salmon-pea-rotini",
+      "version": 2,
+      "inputHash": "8c47a60b61450816"
+    },
+    {
+      "slug": "salmon-potato-breakfast-hash",
+      "version": 1,
+      "inputHash": "4555e16af4e1dd81"
+    },
+    {
+      "slug": "salmon-sushi-style-bowls",
+      "version": 2,
+      "inputHash": "655c9d9ad1f3bb56"
+    },
+    {
+      "slug": "salmon-tacos-with-cabbage-and-cucumber",
+      "version": 2,
+      "inputHash": "e80eccc6ddf7ee7b"
+    },
+    {
+      "slug": "sardine-and-caper-tomato-couscous",
+      "version": 2,
+      "inputHash": "28f2a1e803e564b4"
+    },
+    {
+      "slug": "sardines-sandwich-with-red-onion",
+      "version": 2,
+      "inputHash": "38c514d918551e6b"
+    },
+    {
+      "slug": "sausage-peppers-polenta",
+      "version": 2,
+      "inputHash": "a36761e91cc75f98"
+    },
+    {
+      "slug": "savory-oats-mushroom",
+      "version": 1,
+      "inputHash": "0a62c6dca62d994d"
+    },
+    {
+      "slug": "seared-cod-quinoa-garlic-spinach",
+      "version": 2,
+      "inputHash": "07b7fda20a466397"
+    },
+    {
+      "slug": "sesame-avocado-rice-cakes",
+      "version": 1,
+      "inputHash": "050b7e4fe651f18c"
+    },
+    {
+      "slug": "sesame-chicken-chopped-salad",
+      "version": 1,
+      "inputHash": "5ad5bfb52f499468"
+    },
+    {
+      "slug": "sesame-cucumber-noodle-bowls",
+      "version": 2,
+      "inputHash": "77a75f0587ae5c98"
+    },
+    {
+      "slug": "sesame-tuna-steak-with-cucumber",
+      "version": 2,
+      "inputHash": "fec126d5b9112574"
+    },
+    {
+      "slug": "shakshuka",
+      "version": 2,
+      "inputHash": "54fdfd49b5307811"
+    },
+    {
+      "slug": "sheet-pan-chicken-vegetables",
+      "version": 1,
+      "inputHash": "6a7cb08a99e7f7d6"
+    },
+    {
+      "slug": "sheet-pan-sausage-gnocchi",
+      "version": 2,
+      "inputHash": "e34cc88091df5902"
+    },
+    {
+      "slug": "shrimp-and-broccoli-stir-fry-with-udon",
+      "version": 2,
+      "inputHash": "762053d576a61709"
+    },
+    {
+      "slug": "shrimp-curry-with-spinach-and-quinoa",
+      "version": 2,
+      "inputHash": "b733ae4f54ea2750"
+    },
+    {
+      "slug": "shrimp-pad-thai",
+      "version": 2,
+      "inputHash": "68fb0a887b13a324"
+    },
+    {
+      "slug": "shrimp-scampi-linguine",
+      "version": 2,
+      "inputHash": "434a7927f66c4a2b"
+    },
+    {
+      "slug": "shrimp-tacos-with-red-cabbage-and-avocado",
+      "version": 2,
+      "inputHash": "d17a3264d36f2906"
+    },
+    {
+      "slug": "skillet-lasagna-with-ricotta",
+      "version": 1,
+      "inputHash": "3abf9b3ff09c64f2"
+    },
+    {
+      "slug": "sliced-turkey-and-avocado-lunch-wrap",
+      "version": 1,
+      "inputHash": "e12869d793762147"
+    },
+    {
+      "slug": "sliced-turkey-and-jack-cheese-breakfast-fold",
+      "version": 2,
+      "inputHash": "2c5495ad07c7fdab"
+    },
+    {
+      "slug": "sliced-turkey-sandwich-with-pear",
+      "version": 1,
+      "inputHash": "7c522165e0d146b9"
+    },
+    {
+      "slug": "slow-cooker-pulled-bbq-chicken",
+      "version": 2,
+      "inputHash": "b1ef03951c8a5139"
+    },
+    {
+      "slug": "smash-burgers-oven-fries",
+      "version": 2,
+      "inputHash": "30c1170516d8c599"
+    },
+    {
+      "slug": "smashed-chickpea-avocado-salad",
+      "version": 1,
+      "inputHash": "58418c1c06fa9e0b"
+    },
+    {
+      "slug": "smoked-salmon-and-cream-cheese-breakfast-fold",
+      "version": 2,
+      "inputHash": "77ab6f35d83ce2bf"
+    },
+    {
+      "slug": "smoked-salmon-and-cucumber-lunch-wrap",
+      "version": 1,
+      "inputHash": "256a46ea12b9c5c1"
+    },
+    {
+      "slug": "smoked-salmon-bagel",
+      "version": 1,
+      "inputHash": "7a08787e94c1ae58"
+    },
+    {
+      "slug": "smoked-salmon-breakfast-crepes",
+      "version": 2,
+      "inputHash": "03b2215ca23007e2"
+    },
+    {
+      "slug": "smoked-salmon-cucumber-bites",
+      "version": 1,
+      "inputHash": "d340714a269236fc"
+    },
+    {
+      "slug": "smoked-salmon-rice-bowls",
+      "version": 2,
+      "inputHash": "bdebf8d5f7388988"
+    },
+    {
+      "slug": "smoked-salmon-sandwich-with-tomato",
+      "version": 1,
+      "inputHash": "0392d091f6f8a8a2"
+    },
+    {
+      "slug": "soba-salad-with-tofu-and-cucumber",
+      "version": 1,
+      "inputHash": "8c10a0bc961fa8e7"
+    },
+    {
+      "slug": "soft-polenta-with-egg-and-cherry-tomatoes",
+      "version": 2,
+      "inputHash": "de0f69a789f33285"
+    },
+    {
+      "slug": "soft-scrambled-eggs-toast",
+      "version": 2,
+      "inputHash": "29ee796cfc38df71"
+    },
+    {
+      "slug": "soy-ginger-ramen-bowls",
+      "version": 2,
+      "inputHash": "c574fdaec4d9a562"
+    },
+    {
+      "slug": "spaghetti-meat-sauce",
+      "version": 2,
+      "inputHash": "6850c10c6a34053f"
+    },
+    {
+      "slug": "spaghetti-puttanesca",
+      "version": 2,
+      "inputHash": "d6379c0bcc3e3cf6"
+    },
+    {
+      "slug": "spaghetti-with-chickpeas-and-tomato",
+      "version": 2,
+      "inputHash": "0bf9111fbedfef7c"
+    },
+    {
+      "slug": "spaghetti-with-tuna-and-cherry-tomato",
+      "version": 2,
+      "inputHash": "fd9c67c01dbe49dd"
+    },
+    {
+      "slug": "spanish-shrimp-and-mussel-rice",
+      "version": 2,
+      "inputHash": "ef65674aca5c27af"
+    },
+    {
+      "slug": "spiced-lamb-rice-bowls",
+      "version": 1,
+      "inputHash": "d0512817ba9f7acb"
+    },
+    {
+      "slug": "spinach-and-feta-breakfast-cakes",
+      "version": 2,
+      "inputHash": "6185b72b4a69ac90"
+    },
+    {
+      "slug": "spinach-cheddar-omelet",
+      "version": 2,
+      "inputHash": "3116402fb7bfcb55"
+    },
+    {
+      "slug": "spinach-mushroom-quesadilla",
+      "version": 1,
+      "inputHash": "c29cca51963297b0"
+    },
+    {
+      "slug": "spinach-ricotta-lasagna",
+      "version": 2,
+      "inputHash": "671ac97b3ec8e1bb"
+    },
+    {
+      "slug": "spinach-stuffed-mushrooms",
+      "version": 1,
+      "inputHash": "1e61a4d16ba9be7d"
+    },
+    {
+      "slug": "steak-fajitas",
+      "version": 2,
+      "inputHash": "c3297b26c5c7b108"
+    },
+    {
+      "slug": "strawberries-and-cherries-breakfast-shake",
+      "version": 1,
+      "inputHash": "3e3bda853163c21c"
+    },
+    {
+      "slug": "strawberries-banana-and-kefir-cooler",
+      "version": 2,
+      "inputHash": "b9dc6a3bfed76bfd"
+    },
+    {
+      "slug": "strawberry-honey-ricotta-toast",
+      "version": 1,
+      "inputHash": "4d81370979955607"
+    },
+    {
+      "slug": "strawberry-kefir-smoothie",
+      "version": 1,
+      "inputHash": "5a84573566bc9e51"
+    },
+    {
+      "slug": "swedish-meatballs-with-egg-noodles",
+      "version": 2,
+      "inputHash": "c11b35519eddc547"
+    },
+    {
+      "slug": "sweet-potato-black-bean-breakfast-bowls",
+      "version": 1,
+      "inputHash": "347375be2f2fd468"
+    },
+    {
+      "slug": "sweet-potato-sausage-hash",
+      "version": 2,
+      "inputHash": "c0e6b6c63577fc47"
+    },
+    {
+      "slug": "tagliatelle-with-canned-salmon-and-peas",
+      "version": 2,
+      "inputHash": "95eb0303fe3f3213"
+    },
+    {
+      "slug": "tagliatelle-with-ground-beef-and-mushrooms",
+      "version": 2,
+      "inputHash": "ead915107756aebd"
+    },
+    {
+      "slug": "tahini-and-banana-bites-on-rice-cakes",
+      "version": 1,
+      "inputHash": "df0c82505e38093f"
+    },
+    {
+      "slug": "tahini-toast-with-dates",
+      "version": 1,
+      "inputHash": "ca7fcd3710491e59"
+    },
+    {
+      "slug": "teriyaki-salmon-rice-bowls",
+      "version": 2,
+      "inputHash": "54cb4cc806f90594"
+    },
+    {
+      "slug": "thai-basil-turkey-with-rice",
+      "version": 2,
+      "inputHash": "6045262763198f81"
+    },
+    {
+      "slug": "thai-green-curry-vegetables",
+      "version": 2,
+      "inputHash": "40fe41224282c10c"
+    },
+    {
+      "slug": "thin-crust-margherita-pizza",
+      "version": 1,
+      "inputHash": "a02f96284bde8154"
+    },
+    {
+      "slug": "three-bean-sweet-potato-chili",
+      "version": 1,
+      "inputHash": "86fb37e4c781d125"
+    },
+    {
+      "slug": "tofu-and-cabbage-stir-fry-with-rice-noodles",
+      "version": 1,
+      "inputHash": "5e007e8bddb65f55"
+    },
+    {
+      "slug": "tofu-and-corn-breakfast-tacos",
+      "version": 1,
+      "inputHash": "98e7b1511408c2a3"
+    },
+    {
+      "slug": "tofu-and-mango-lunch-wrap",
+      "version": 1,
+      "inputHash": "ea5a62225b8e3bf1"
+    },
+    {
+      "slug": "tofu-and-mushrooms-soup-with-green-onion",
+      "version": 1,
+      "inputHash": "02c4285c152f049c"
+    },
+    {
+      "slug": "tofu-curry-with-broccoli-and-rice",
+      "version": 1,
+      "inputHash": "6b87018fc4810303"
+    },
+    {
+      "slug": "tofu-miso-soup-with-rice",
+      "version": 1,
+      "inputHash": "b7269a00a94ef9f7"
+    },
+    {
+      "slug": "tofu-sandwich-with-cucumber",
+      "version": 1,
+      "inputHash": "248477028088d2ef"
+    },
+    {
+      "slug": "tofu-tacos-with-carrot-and-cilantro",
+      "version": 1,
+      "inputHash": "d6dd86d82d151fd0"
+    },
+    {
+      "slug": "tomato-basil-scrambled-eggs-avocado",
+      "version": 2,
+      "inputHash": "c68f66b75c1edc0d"
+    },
+    {
+      "slug": "tomato-gazpacho-with-croutons",
+      "version": 1,
+      "inputHash": "c267bed413767693"
+    },
+    {
+      "slug": "tomato-sardine-rice-with-parsley",
+      "version": 2,
+      "inputHash": "f9d9cfb6d7b28dbf"
+    },
+    {
+      "slug": "tomato-scallion-cottage-cheese",
+      "version": 1,
+      "inputHash": "42d97ed59c5d4333"
+    },
+    {
+      "slug": "tomato-soup-grilled-cheese",
+      "version": 2,
+      "inputHash": "bd302487241e9d8e"
+    },
+    {
+      "slug": "tuna-and-cucumber-lunch-wrap",
+      "version": 2,
+      "inputHash": "5c99f9f4745e86c8"
+    },
+    {
+      "slug": "tuna-and-potato-nicoise-salad",
+      "version": 2,
+      "inputHash": "1b67a9807325b859"
+    },
+    {
+      "slug": "tuna-and-sweet-corn-rice-salad",
+      "version": 2,
+      "inputHash": "2676431d5fd984d4"
+    },
+    {
+      "slug": "tuna-beans-capers",
+      "version": 2,
+      "inputHash": "43fc899fa8dd7b63"
+    },
+    {
+      "slug": "tuna-caper-crackers",
+      "version": 2,
+      "inputHash": "30c72837dd496532"
+    },
+    {
+      "slug": "tuna-egg-and-cucumber-open-sandwich",
+      "version": 2,
+      "inputHash": "22275be1c0851ebb"
+    },
+    {
+      "slug": "tuna-salad-sandwich",
+      "version": 1,
+      "inputHash": "1d2b3c094a28349c"
+    },
+    {
+      "slug": "tuna-sandwich-with-tomato",
+      "version": 2,
+      "inputHash": "a1eec75f2ad6202b"
+    },
+    {
+      "slug": "tuna-sesame-rice-balls",
+      "version": 2,
+      "inputHash": "8d38ae433def5b95"
+    },
+    {
+      "slug": "tuna-stuffed-zucchini-boats",
+      "version": 2,
+      "inputHash": "730893ea9f56aa54"
+    },
+    {
+      "slug": "turkey-avocado-sandwich",
+      "version": 1,
+      "inputHash": "2ecb9c1bf0c0c408"
+    },
+    {
+      "slug": "turkey-corn-lettuce-cups",
+      "version": 2,
+      "inputHash": "35566da7a9517f6e"
+    },
+    {
+      "slug": "turkey-egg-and-cheddar-breakfast-sandwich",
+      "version": 2,
+      "inputHash": "c2dcebcc92103054"
+    },
+    {
+      "slug": "turkey-meatloaf-and-mashed-potatoes",
+      "version": 2,
+      "inputHash": "1795f7797e661afe"
+    },
+    {
+      "slug": "turkey-pepper-pinwheels",
+      "version": 1,
+      "inputHash": "1b1bd4bd2dfb2c13"
+    },
+    {
+      "slug": "turkey-rice-stuffed-peppers",
+      "version": 2,
+      "inputHash": "b66a90da072d987d"
+    },
+    {
+      "slug": "turkey-sweet-potato-skillet-hash",
+      "version": 1,
+      "inputHash": "f01f8f2fb711ad4a"
+    },
+    {
+      "slug": "turkey-tomato-polenta",
+      "version": 2,
+      "inputHash": "fca574906232bdb9"
+    },
+    {
+      "slug": "turkey-zucchini-tomato-rice-skillet",
+      "version": 2,
+      "inputHash": "b40fb9e64aef33da"
+    },
+    {
+      "slug": "turmeric-tofu-scramble",
+      "version": 1,
+      "inputHash": "46a6eac5314b5445"
+    },
+    {
+      "slug": "vegetable-frittata",
+      "version": 2,
+      "inputHash": "5abb551022272288"
+    },
+    {
+      "slug": "veggie-egg-fried-rice",
+      "version": 2,
+      "inputHash": "d79f25dd62ec5151"
+    },
+    {
+      "slug": "veggie-pad-see-ew",
+      "version": 1,
+      "inputHash": "645af8c9480a6c3b"
+    },
+    {
+      "slug": "warm-chickpea-breakfast-pita",
+      "version": 2,
+      "inputHash": "be31852a27555ec5"
+    },
+    {
+      "slug": "warm-mushroom-spinach-and-egg-salad",
+      "version": 2,
+      "inputHash": "be8ee3a559613279"
+    },
+    {
+      "slug": "warm-orange-chicken-couscous-salad",
+      "version": 1,
+      "inputHash": "6bac88e78707bee7"
+    },
+    {
+      "slug": "watermelon-cucumber-feta-salad",
+      "version": 1,
+      "inputHash": "dc9ac519c404be47"
+    },
+    {
+      "slug": "watermelon-strawberries-and-lime-cooler",
+      "version": 2,
+      "inputHash": "12623f84814daea0"
+    },
+    {
+      "slug": "weeknight-beef-tacos",
+      "version": 1,
+      "inputHash": "efdaf1ad528c48ca"
+    },
+    {
+      "slug": "white-bean-pesto-skillet",
+      "version": 2,
+      "inputHash": "77dd55d6bb1fe481"
+    },
+    {
+      "slug": "white-bean-tomato-spinach-soup",
+      "version": 2,
+      "inputHash": "54346a1acc159d1d"
+    },
+    {
+      "slug": "white-beans-and-cucumber-lunch-wrap",
+      "version": 2,
+      "inputHash": "b055c7e6aa39f7c5"
+    },
+    {
+      "slug": "white-beans-and-mushrooms-soup-with-spinach",
+      "version": 2,
+      "inputHash": "3a9aa738c2f73e4c"
+    },
+    {
+      "slug": "white-beans-and-sage-on-toast",
+      "version": 2,
+      "inputHash": "0a9deb5febbd0f2d"
+    },
+    {
+      "slug": "white-beans-and-zucchini-stew-with-quinoa",
+      "version": 2,
+      "inputHash": "ede16a6fab745b66"
+    },
+    {
+      "slug": "white-beans-curry-with-carrot-and-couscous",
+      "version": 2,
+      "inputHash": "2795732335e14f10"
+    },
+    {
+      "slug": "yellow-dal-rice",
+      "version": 2,
+      "inputHash": "d2c34748f188a661"
+    },
+    {
+      "slug": "yogurt-berry-chia-bowls",
+      "version": 1,
+      "inputHash": "7c705c7f65fb7ce1"
+    },
+    {
+      "slug": "yogurt-dijon-deviled-eggs",
+      "version": 2,
+      "inputHash": "b3785e325066a875"
+    },
+    {
+      "slug": "yogurt-granola-parfait",
+      "version": 2,
+      "inputHash": "9afddd4a591108e8"
+    },
+    {
+      "slug": "zucchini-and-ricotta-breakfast-fold",
+      "version": 2,
+      "inputHash": "cfdcd81e7fc1a15e"
+    },
+    {
+      "slug": "zucchini-feta-fritters",
+      "version": 2,
+      "inputHash": "42427c85520a3574"
+    }
+  ]
+}

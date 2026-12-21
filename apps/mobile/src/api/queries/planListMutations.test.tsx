@@ -14,7 +14,7 @@ import { useSavePlan } from './useSavePlan'
 import { useSelectMenu } from './useSelectMenu'
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { GET: jest.fn(), POST: jest.fn(), PATCH: jest.fn() },
+  apiClient: { POST: jest.fn(), PATCH: jest.fn() },
 }))
 
 const CREATE_BODY: CreatePlanBody = {
@@ -41,9 +41,6 @@ beforeEach(() => {
   jest.clearAllMocks()
   jest.mocked(apiClient.POST).mockResolvedValue(apiResult(201, {}))
   jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, {}))
-  jest
-    .mocked(apiClient.GET)
-    .mockResolvedValue(apiResult(200, { status: 'DRAFT' }))
 })
 
 describe('plan writes refresh the list of plans', () => {
@@ -95,9 +92,13 @@ describe('plan writes refresh the list of plans', () => {
       wrapper,
     })
 
-    result.current.mutate('plan-1')
+    result.current.mutate({ planId: 'plan-1', revision: 3 })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/plans/{id}/discard', {
+      params: { path: { id: 'plan-1' } },
+      body: { revision: 3 },
+    })
     expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })
   })
 })

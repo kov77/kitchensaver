@@ -1,0 +1,129 @@
+{
+  "slug": "tuna-caper-crackers",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tuna Caper Crackers"
+  },
+  "summary": {
+    "en": "Flake the tuna and mix with chopped capers."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PLATE",
+    "flavorBase": "capers",
+    "culinaryFamily": "tuna-caper-crackers"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "crackers",
+      "food": {
+        "key": "food:crackers",
+        "revision": 1
+      },
+      "grams": 56,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tuna-canned",
+      "food": {
+        "key": "food:tuna-canned",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "capers",
+      "food": {
+        "key": "food:capers",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": [],
+      "uses": [],
+      "ingredients": ["crackers", "tuna-canned", "capers"],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain tuna in water before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["crackers", "tuna-canned", "capers"],
+      "text": {
+        "en": "Flake the tuna and mix with chopped capers."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": ["crackers", "tuna-canned", "capers"],
+      "text": {
+        "en": "Spoon onto crackers just before serving."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

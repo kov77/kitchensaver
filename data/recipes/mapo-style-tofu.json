@@ -1,20 +1,20 @@
 {
   "slug": "mapo-style-tofu",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
-    "en": "Mapo-Style Tofu"
+    "en": "Mapo-Style Tofu with Ground Pork"
   },
   "summary": {
-    "en": "Firm tofu and ground pork in a spicy doubanjiang sauce with garlic, ginger and green onion, served over rice."
+    "en": "Small batch for two. Firm tofu and ground pork in a spicy doubanjiang sauce with garlic, ginger and green onion, served over rice."
   },
   "mealType": "DINNER",
   "cuisine": "Chinese",
   "difficulty": 3,
   "servings": {
-    "base": 4,
-    "min": 2,
+    "base": 2,
+    "min": 1,
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
@@ -60,7 +60,7 @@
         "key": "food:tofu",
         "revision": 1
       },
-      "grams": 600,
+      "grams": 300.0,
       "form": "READY",
       "role": "MAIN",
       "required": true,
@@ -72,7 +72,7 @@
         "key": "food:pork-ground",
         "revision": 1
       },
-      "grams": 250,
+      "grams": 125.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,
@@ -84,7 +84,7 @@
         "key": "food:doubanjiang",
         "revision": 1
       },
-      "grams": 50,
+      "grams": 25.0,
       "form": "READY",
       "role": "SAUCE",
       "required": true,
@@ -96,13 +96,13 @@
         "key": "food:garlic",
         "revision": 1
       },
-      "grams": 12,
+      "grams": 6.0,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
       "component": "tofu",
       "display": {
-        "amount": 4,
+        "amount": 2.0,
         "unit": "clove"
       }
     },
@@ -112,7 +112,7 @@
         "key": "food:ginger",
         "revision": 1
       },
-      "grams": 15,
+      "grams": 7.5,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
@@ -124,7 +124,7 @@
         "key": "food:green-onion",
         "revision": 1
       },
-      "grams": 40,
+      "grams": 20.0,
       "form": "RAW",
       "role": "GARNISH",
       "required": true,
@@ -136,7 +136,7 @@
         "key": "food:soy-sauce",
         "revision": 1
       },
-      "grams": 30,
+      "grams": 15.0,
       "form": "READY",
       "role": "SAUCE",
       "required": true,
@@ -148,7 +148,7 @@
         "key": "food:cornstarch",
         "revision": 1
       },
-      "grams": 10,
+      "grams": 5.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
@@ -160,7 +160,7 @@
         "key": "food:veg-oil",
         "revision": 1
       },
-      "grams": 28,
+      "grams": 14.0,
       "form": "READY",
       "role": "FAT",
       "required": true,
@@ -172,7 +172,7 @@
         "key": "food:rice-white-raw",
         "revision": 1
       },
-      "grams": 300,
+      "grams": 150.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,
@@ -258,7 +258,7 @@
       "uses": ["wok", "burner"],
       "ingredients": ["tofu", "soy-sauce"],
       "text": {
-        "en": "Add the tofu, the soy sauce and half a cup of water and simmer gently until the tofu is hot."
+        "en": "Add the tofu, the soy sauce and water (60 ml per 300.0 g of tofu) and simmer gently until the tofu is hot."
       }
     },
     {

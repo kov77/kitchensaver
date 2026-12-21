@@ -1,0 +1,183 @@
+{
+  "slug": "chickpea-bulgur-tabbouleh",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chickpea Bulgur Tabbouleh"
+  },
+  "summary": {
+    "en": "Prepare bulgur per pack and let cool slightly."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "BOWL",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "chickpea-bulgur-tabbouleh"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bulgur",
+      "food": {
+        "key": "food:bulgur",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 70,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 280,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 230,
+      "form": "CANNED_DRAINED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "bulgur",
+        "parsley",
+        "tomato",
+        "lemon",
+        "chickpeas",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain chickpeas before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "bulgur",
+        "parsley",
+        "tomato",
+        "lemon",
+        "chickpeas",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Prepare bulgur per pack and let cool slightly."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": ["s2"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "bulgur",
+        "parsley",
+        "tomato",
+        "lemon",
+        "chickpeas",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Toss with chopped parsley, tomato, chickpeas, lemon juice and oil."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

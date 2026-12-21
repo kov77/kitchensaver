@@ -2140,6 +2140,8 @@
               "type": "string",
               "enum": [
                 "open",
+                "saved",
+                "drafts",
                 "archived",
                 "all"
               ]
@@ -2492,6 +2494,77 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/discard": {
+      "post": {
+        "operationId": "PlansController_discard",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDetailDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "409": {
+            "description": "PLAN_NOT_DRAFT or PLAN_REVISION_CONFLICT"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/plans/{id}/candidates": {
       "get": {
         "operationId": "PlanCandidatesController_list",
@@ -2825,6 +2898,117 @@
           },
           "422": {
             "description": "VALIDATION_FAILED, PLAN_SLOT_NOT_IN_PLAN or PLAN_CANDIDATE_NOT_AVAILABLE"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/plans/{id}/preview-replacements": {
+      "post": {
+        "operationId": "PlanMenusController_previewReplacements",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "targetSlots": {
+                    "minItems": 1,
+                    "maxItems": 28,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mealDate": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "mealType": {
+                          "type": "string",
+                          "enum": [
+                            "BREAKFAST",
+                            "LUNCH",
+                            "DINNER",
+                            "SNACK"
+                          ]
+                        },
+                        "excludedCandidateIds": {
+                          "default": [],
+                          "maxItems": 30,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          }
+                        }
+                      },
+                      "required": [
+                        "mealDate",
+                        "mealType"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "revision",
+                  "targetSlots"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanReplacementsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "409": {
+            "description": "PLAN_REVISION_CONFLICT or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED or PLAN_SLOT_NOT_IN_PLAN"
           }
         },
         "security": [
@@ -5644,7 +5828,8 @@
             "type": "string",
             "enum": [
               "NO_ELIGIBLE_RECIPE",
-              "LOCKED_RECIPE_NOT_ELIGIBLE"
+              "LOCKED_RECIPE_NOT_ELIGIBLE",
+              "NO_NEW_RECIPE"
             ]
           }
         },
@@ -5813,6 +5998,48 @@
           "variants",
           "recipes",
           "pools"
+        ]
+      },
+      "PlanReplacementsDto": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "number",
+            "description": "The plan revision this preview was computed against"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/FilledMenuSlotDto"
+                },
+                {
+                  "$ref": "#/components/schemas/UnfilledMenuSlotDto"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "status",
+                "mapping": {
+                  "FILLED": "#/components/schemas/FilledMenuSlotDto",
+                  "UNFILLED": "#/components/schemas/UnfilledMenuSlotDto"
+                }
+              }
+            },
+            "description": "A new dish for each target slot, or the reason it has none; nothing is stored"
+          },
+          "recipes": {
+            "description": "Every recipe the slots refer to, once",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanMealRecipeDto"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "slots",
+          "recipes"
         ]
       },
       "MealRecipeDetailDto": {

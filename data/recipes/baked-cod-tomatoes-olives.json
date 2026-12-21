@@ -1,7 +1,7 @@
 {
   "slug": "baked-cod-tomatoes-olives",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Baked Cod with Tomatoes, Olives and Couscous"
@@ -238,7 +238,7 @@
       "uses": ["food-thermometer", "fork"],
       "ingredients": ["cod", "couscous", "tomatoes"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in the thickest part of the fish. Fluff the couscous with a fork and serve it with the fish and the tomatoes."
+        "en": "Check that a food thermometer reads 158°F (70°C) in the thickest part of the fish. Fluff the couscous with a fork and serve it with the fish and the tomatoes."
       }
     }
   ],
@@ -246,12 +246,12 @@
     {
       "ingredientId": "cod",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 158,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

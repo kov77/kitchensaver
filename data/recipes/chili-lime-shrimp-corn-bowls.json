@@ -1,13 +1,13 @@
 {
   "slug": "chili-lime-shrimp-corn-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chili-Lime Shrimp and Corn Rice Bowls"
   },
   "summary": {
-    "en": "Quick-seared shrimp with paprika and chili, corn, tomato and avocado over warm rice with lime and cilantro."
+    "en": "Requires pre-cooked rice. Quick-seared shrimp with paprika and chili, corn, tomato and avocado over warm rice with lime and cilantro."
   },
   "mealType": "LUNCH",
   "cuisine": "Latin",
@@ -192,7 +192,7 @@
       "uses": ["skillet", "burner", "spatula", "food-thermometer"],
       "ingredients": ["veg-oil", "shrimp", "corn", "paprika", "chili-flakes"],
       "text": {
-        "en": "Heat the oil in a skillet over medium-high heat, add the thawed, peeled and deveined shrimp, the corn, the paprika and the chili flakes and cook until the shrimp are pink and firm and a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+        "en": "Heat the oil in a skillet over medium-high heat, add the thawed, peeled and deveined shrimp, the corn, the paprika and the chili flakes and cook until the shrimp are pink and firm and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
       }
     },
     {
@@ -219,12 +219,12 @@
     {
       "ingredientId": "shrimp",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

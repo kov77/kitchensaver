@@ -1,0 +1,195 @@
+{
+  "slug": "pork-tenderloin-and-mushrooms-stir-fry-with-udon",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Pork Tenderloin And Mushrooms Stir-Fry With Udon"
+  },
+  "summary": {
+    "en": "Requires cooked udon. Cook udon as directed on its package and drain if needed."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "ONE_PAN",
+    "flavorBase": "veg-oil",
+    "culinaryFamily": "stir-fry"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "pork-tenderloin",
+      "food": {
+        "key": "food:pork-tenderloin",
+        "revision": 1
+      },
+      "grams": 310,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mushroom",
+      "food": {
+        "key": "food:mushroom",
+        "revision": 1
+      },
+      "grams": 310,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "udon",
+      "food": {
+        "key": "food:udon",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "COOKED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "pork-tenderloin",
+        "mushroom",
+        "udon",
+        "ginger",
+        "soy-sauce",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Requires cooked udon. Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "pork-tenderloin",
+        "mushroom",
+        "udon",
+        "ginger",
+        "soy-sauce",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Cook udon as directed on its package and drain if needed."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "pork-tenderloin",
+        "mushroom",
+        "udon",
+        "ginger",
+        "soy-sauce",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Cut mushrooms into thin pieces. Pat pork tenderloin dry and cut into bite-sized pieces as needed. Stir-fry in oil over medium-high heat until cooked through and transfer to a clean plate. Cook mushrooms with ginger and a splash of water until tender. Return pork tenderloin, toss with soy sauce and serve over udon. Before serving, verify with a food thermometer: pork tenderloin 160°F (71°C) followed by a 3-minute rest. Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-tenderloin",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 3,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

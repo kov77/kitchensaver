@@ -1,0 +1,195 @@
+{
+  "slug": "chimichurri-steak-and-potatoes",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chimichurri Steak and Potatoes"
+  },
+  "summary": {
+    "en": "Roast potato wedges with half the oil at 210°C."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "vinegar-red-wine",
+    "culinaryFamily": "chimichurri-steak-and-potatoes"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-sirloin",
+      "food": {
+        "key": "food:beef-sirloin",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 36,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 460,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "vinegar-red-wine",
+      "food": {
+        "key": "food:vinegar-red-wine",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "beef-sirloin",
+        "parsley",
+        "garlic",
+        "potato",
+        "olive-oil",
+        "vinegar-red-wine"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 12,
+      "after": ["s1"],
+      "uses": ["oven", "food-thermometer"],
+      "ingredients": [
+        "beef-sirloin",
+        "parsley",
+        "garlic",
+        "potato",
+        "olive-oil",
+        "vinegar-red-wine"
+      ],
+      "text": {
+        "en": "Roast potato wedges with half the oil at 210°C."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 24,
+      "after": ["s2"],
+      "uses": ["oven", "food-thermometer"],
+      "ingredients": [
+        "beef-sirloin",
+        "parsley",
+        "garlic",
+        "potato",
+        "olive-oil",
+        "vinegar-red-wine"
+      ],
+      "text": {
+        "en": "Mix chopped parsley and garlic with vinegar and remaining oil. Sear steak, rest and slice, then drizzle with herb sauce. Before serving, verify with a food thermometer: beef sirloin 145°F (63°C) followed by a 3-minute rest. Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-sirloin",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "FoodSafety.gov, Safe minimum internal temperatures",
+        "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

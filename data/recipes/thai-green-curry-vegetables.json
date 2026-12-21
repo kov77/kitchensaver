@@ -1,20 +1,20 @@
 {
   "slug": "thai-green-curry-vegetables",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Thai Green Curry with Vegetables and Tofu"
   },
   "summary": {
-    "en": "Green curry paste simmered in coconut milk with zucchini, pepper and tofu, served over rice with basil and lime."
+    "en": "Small batch for two. Green curry paste simmered in coconut milk with zucchini, pepper and tofu, served over rice with basil and lime."
   },
   "mealType": "DINNER",
   "cuisine": "Thai",
   "difficulty": 2,
   "servings": {
-    "base": 4,
-    "min": 2,
+    "base": 2,
+    "min": 1,
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
@@ -60,7 +60,7 @@
         "key": "food:curry-paste-green",
         "revision": 1
       },
-      "grams": 60,
+      "grams": 30.0,
       "form": "READY",
       "role": "SAUCE",
       "required": true,
@@ -72,7 +72,7 @@
         "key": "food:coconut-milk",
         "revision": 1
       },
-      "grams": 400,
+      "grams": 200.0,
       "form": "CANNED_WITH_LIQUID",
       "role": "SAUCE",
       "required": true,
@@ -84,7 +84,7 @@
         "key": "food:zucchini",
         "revision": 1
       },
-      "grams": 300,
+      "grams": 150.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
@@ -96,7 +96,7 @@
         "key": "food:bell-pepper",
         "revision": 1
       },
-      "grams": 200,
+      "grams": 100.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
@@ -108,7 +108,7 @@
         "key": "food:tofu",
         "revision": 1
       },
-      "grams": 400,
+      "grams": 200.0,
       "form": "READY",
       "role": "MAIN",
       "required": true,
@@ -120,7 +120,7 @@
         "key": "food:basil",
         "revision": 1
       },
-      "grams": 20,
+      "grams": 10.0,
       "form": "RAW",
       "role": "GARNISH",
       "required": true,
@@ -132,7 +132,7 @@
         "key": "food:lime",
         "revision": 1
       },
-      "grams": 40,
+      "grams": 20.0,
       "form": "RAW",
       "role": "SAUCE",
       "required": true,
@@ -144,7 +144,7 @@
         "key": "food:veg-oil",
         "revision": 1
       },
-      "grams": 14,
+      "grams": 7.0,
       "form": "READY",
       "role": "FAT",
       "required": true,
@@ -156,7 +156,7 @@
         "key": "food:rice-white-raw",
         "revision": 1
       },
-      "grams": 300,
+      "grams": 150.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,

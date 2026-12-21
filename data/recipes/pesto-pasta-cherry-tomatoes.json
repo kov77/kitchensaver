@@ -1,13 +1,13 @@
 {
   "slug": "pesto-pasta-cherry-tomatoes",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Pesto Pasta with Cherry Tomatoes"
   },
   "summary": {
-    "en": "Rotini tossed with basil pesto, cherry tomatoes and fresh mozzarella."
+    "en": "Allow for water heating. Rotini tossed with basil pesto, cherry tomatoes and fresh mozzarella."
   },
   "mealType": "DINNER",
   "cuisine": "Italian",
@@ -100,7 +100,7 @@
       "grams": 14,
       "form": "READY",
       "role": "FAT",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -110,7 +110,7 @@
       "n": 1,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 11,
+      "durationMinutes": 17,
       "after": [],
       "uses": ["pasta-pot", "burner"],
       "ingredients": ["rotini"],
@@ -147,7 +147,7 @@
         "olive-oil"
       ],
       "text": {
-        "en": "Toss the hot pasta with the pesto and a splash of the cooking water, then fold in the tomatoes and the mozzarella and add the oil if you are using it. Refrigerate leftovers within two hours and eat them within three days."
+        "en": "Toss the hot pasta with the pesto and a splash of the cooking water, then fold in the tomatoes and the mozzarella and add the oil. Refrigerate leftovers within two hours and eat them within three days."
       }
     }
   ],

@@ -1,0 +1,206 @@
+{
+  "slug": "spanish-shrimp-and-mussel-rice",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Spanish Shrimp and Mussel Rice"
+  },
+  "summary": {
+    "en": "Warm paprika in oil, stir in rice and tomatoes, add hot water per rice package allowing for tomato liquid."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "BOWL",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "spanish-shrimp-and-mussel-rice"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-raw",
+      "food": {
+        "key": "food:rice-white-raw",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "shrimp",
+      "food": {
+        "key": "food:shrimp",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mussels",
+      "food": {
+        "key": "food:mussels",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 6,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "tomatoes-canned",
+      "food": {
+        "key": "food:tomatoes-canned",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "rice-white-raw",
+        "shrimp",
+        "mussels",
+        "paprika",
+        "tomatoes-canned",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them.  Shrimp must be opaque throughout. Use cleaned, shelled mussel meat."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s1"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "rice-white-raw",
+        "shrimp",
+        "mussels",
+        "paprika",
+        "tomatoes-canned",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Warm paprika in oil, stir in rice and tomatoes, add hot water per rice package allowing for tomato liquid."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 21,
+      "after": ["s2"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "rice-white-raw",
+        "shrimp",
+        "mussels",
+        "paprika",
+        "tomatoes-canned",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Simmer until almost tender, add cleaned mussel meat and peeled shrimp and cook covered until done. Before serving, verify with a food thermometer: shrimp 165°F (74°C), mussels 165°F (74°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "shrimp",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    },
+    {
+      "ingredientId": "mussels",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "slug": "chickpea-greek-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chickpea Greek Salad"
@@ -114,17 +114,6 @@
       "form": "READY",
       "role": "FAT",
       "required": true
-    },
-    {
-      "id": "parsley",
-      "food": {
-        "key": "food:parsley",
-        "revision": 1
-      },
-      "grams": 10,
-      "form": "RAW",
-      "role": "GARNISH",
-      "required": false
     }
   ],
   "steps": [
@@ -149,9 +138,9 @@
       "durationMinutes": 3,
       "after": ["s1"],
       "uses": [],
-      "ingredients": ["feta", "oil", "parsley"],
+      "ingredients": ["feta", "oil"],
       "text": {
-        "en": "Toss everything with the olive oil in a large bowl, crumble the feta on top and add the chopped parsley."
+        "en": "Toss the vegetables, olives and chickpeas with olive oil. Crumble feta on top."
       }
     }
   ]

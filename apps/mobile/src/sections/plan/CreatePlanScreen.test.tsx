@@ -563,7 +563,7 @@ describe('CreatePlanScreen going back', () => {
 
 describe('CreatePlanScreen options', () => {
   const SELECT_PATH = '/api/v1/plans/{id}/select-menu'
-  const ARCHIVE_PATH = '/api/v1/plans/{id}/archive'
+  const DISCARD_PATH = '/api/v1/plans/{id}/discard'
   const PLAN_ROUTE = {
     pathname: '/plan/[planId]',
     params: { planId: 'plan-1' },
@@ -1211,13 +1211,10 @@ describe('CreatePlanScreen options', () => {
 
     expect(await screen.findByText('Lemon chicken')).toBeTruthy()
     expect(getMenus).toHaveBeenCalledTimes(1)
-    expect(postedPaths()).not.toContain(ARCHIVE_PATH)
+    expect(postedPaths()).not.toContain(DISCARD_PATH)
   })
 
-  it('archives the previous draft only after the new one is created', async () => {
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
-    )
+  it('discards the previous draft only after the new one is created', async () => {
     const archive = jest
       .fn()
       .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
@@ -1225,7 +1222,7 @@ describe('CreatePlanScreen options', () => {
       .fn()
       .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
       .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
-    routePost({ '/api/v1/plans': create, [ARCHIVE_PATH]: archive })
+    routePost({ '/api/v1/plans': create, [DISCARD_PATH]: archive })
     const user = await reachOptions()
     await openSettings(user)
     await user.press(screen.getByRole('button', { name: 'Next' }))
@@ -1239,10 +1236,11 @@ describe('CreatePlanScreen options', () => {
     expect(postedPaths()).toEqual([
       '/api/v1/plans',
       '/api/v1/plans',
-      ARCHIVE_PATH,
+      DISCARD_PATH,
     ])
-    expect(apiClient.POST).toHaveBeenLastCalledWith(ARCHIVE_PATH, {
+    expect(apiClient.POST).toHaveBeenLastCalledWith(DISCARD_PATH, {
       params: { path: { id: 'plan-1' } },
+      body: { revision: 1 },
     })
     expect(apiClient.GET).toHaveBeenCalledWith(
       '/api/v1/plans/{id}/menus',
@@ -1250,16 +1248,13 @@ describe('CreatePlanScreen options', () => {
     )
   })
 
-  it('does not archive the previous plan when it was saved elsewhere', async () => {
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 3, status: 'SAVED' }),
-    )
-    const archive = jest.fn()
+  it('says nothing when the previous plan was saved elsewhere', async () => {
+    const archive = jest.fn().mockResolvedValue(apiError(409, 'PLAN_NOT_DRAFT'))
     const create = jest
       .fn()
       .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
       .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
-    routePost({ '/api/v1/plans': create, [ARCHIVE_PATH]: archive })
+    routePost({ '/api/v1/plans': create, [DISCARD_PATH]: archive })
     const user = await reachOptions()
     await openSettings(user)
     await user.press(screen.getByRole('button', { name: 'Next' }))
@@ -1268,22 +1263,19 @@ describe('CreatePlanScreen options', () => {
       await screen.findByRole('button', { name: 'Generate options' }),
     )
 
-    await waitFor(() => expect(getPlan).toHaveBeenCalledTimes(1))
-    expect(archive).not.toHaveBeenCalled()
+    await waitFor(() => expect(archive).toHaveBeenCalledTimes(1))
+    expect(screen.getByText('Choose a menu')).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()
   })
 
   it('keeps the new menu and says so when the previous draft cannot be archived', async () => {
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 1, status: 'DRAFT' }),
-    )
     const create = jest
       .fn()
       .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
       .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
     routePost({
       '/api/v1/plans': create,
-      [ARCHIVE_PATH]: jest.fn().mockResolvedValue(apiError(500, 'INTERNAL')),
+      [DISCARD_PATH]: jest.fn().mockResolvedValue(apiError(500, 'INTERNAL')),
     })
     const user = await reachOptions()
     await openSettings(user)
@@ -1312,7 +1304,7 @@ describe('CreatePlanScreen options', () => {
 
     expect(screen.getByText('Choose a menu')).toBeTruthy()
     expect(getPlan).not.toHaveBeenCalled()
-    expect(postedPaths()).not.toContain(ARCHIVE_PATH)
+    expect(postedPaths()).not.toContain(DISCARD_PATH)
   })
 
   it('goes back to the settings after a conflict when the reloaded plan is archived', async () => {

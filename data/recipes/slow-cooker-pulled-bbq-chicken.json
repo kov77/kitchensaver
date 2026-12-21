@@ -1,13 +1,13 @@
 {
   "slug": "slow-cooker-pulled-bbq-chicken",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Slow Cooker Pulled BBQ Chicken"
   },
   "summary": {
-    "en": "Chicken breast slow-cooked in barbecue sauce, shredded and served on buns with coleslaw."
+    "en": "Plan ahead. Chicken breast slow-cooked in barbecue sauce, shredded and served on buns with coleslaw."
   },
   "mealType": "DINNER",
   "cuisine": "American",
@@ -100,7 +100,7 @@
       "grams": 15,
       "form": "READY",
       "role": "SAUCE",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -115,7 +115,7 @@
       "uses": ["slow-cooker"],
       "ingredients": ["chicken-breast", "bbq-sauce", "vinegar-red-wine"],
       "text": {
-        "en": "Use thawed chicken only. Put the chicken breasts in the slow cooker, pour the barbecue sauce and the vinegar if you are using it over them and turn them to coat. Wash your hands and any utensil that touched the raw chicken."
+        "en": "Use thawed chicken only. Put the chicken breasts in the slow cooker, pour the barbecue sauce and the vinegar over them and turn them to coat. Wash your hands and any utensil that touched the raw chicken."
       }
     },
     {

@@ -1,20 +1,21 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
-import { PLANS_LIST_QUERY_KEY } from '../constants'
+import { getPlansListKey } from '../queryKeys'
+import type { PlanListFilter } from '../types'
 import { unwrapResponse } from '../unwrapResponse'
 
 const FIRST_PAGE_CURSOR: string | undefined = undefined
 
-export function usePlans() {
+export function usePlans(status: PlanListFilter = 'open') {
   return useInfiniteQuery({
-    queryKey: PLANS_LIST_QUERY_KEY,
+    queryKey: getPlansListKey(status),
     meta: { skipGlobalError: true },
     initialPageParam: FIRST_PAGE_CURSOR,
     queryFn: async ({ pageParam }) =>
       unwrapResponse(
         await apiClient.GET('/api/v1/plans', {
-          params: { query: { cursor: pageParam } },
+          params: { query: { status, cursor: pageParam } },
         }),
       ),
     getNextPageParam: ({ nextCursor }) => nextCursor ?? undefined,

@@ -1,13 +1,13 @@
 {
   "slug": "rolled-omelet-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Rolled Omelet with Rice and Nori"
   },
   "summary": {
-    "en": "A thin soy and sugar omelet rolled around warm rice and wrapped with a strip of nori."
+    "en": "Requires pre-cooked rice. A thin soy and sugar omelet rolled around warm rice and wrapped with a strip of nori."
   },
   "mealType": "BREAKFAST",
   "cuisine": "Japanese",
@@ -145,7 +145,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["veg-oil", "egg"],
       "text": {
-        "en": "Heat the oil in a nonstick skillet over medium heat and cook the egg mixture in thin layers, rolling each layer to the side as it sets, until the omelet is set and no longer wet and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash the bowl as soon as the eggs are in the pan."
+        "en": "Heat the oil in a nonstick skillet over medium heat and cook the egg mixture in thin layers, rolling each layer to the side as it sets, until the omelet is set and no longer wet and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash the bowl as soon as the eggs are in the pan."
       }
     },
     {
@@ -166,12 +166,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

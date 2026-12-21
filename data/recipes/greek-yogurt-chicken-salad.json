@@ -1,13 +1,13 @@
 {
   "slug": "greek-yogurt-chicken-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Greek Yogurt Chicken Salad"
   },
   "summary": {
-    "en": "Cooked chicken with Greek yogurt, celery, grapes, almonds, lemon and mustard."
+    "en": "Requires cooked chicken. Cooked chicken with Greek yogurt, celery, grapes, almonds, lemon and mustard."
   },
   "mealType": "LUNCH",
   "cuisine": "American",

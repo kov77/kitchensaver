@@ -1,7 +1,7 @@
 {
   "slug": "white-bean-tomato-spinach-soup",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "White Bean, Tomato and Spinach Soup"
@@ -189,7 +189,7 @@
       "uses": ["soup-pot", "burner"],
       "ingredients": ["tomatoes-canned", "white-beans", "potato", "oregano"],
       "text": {
-        "en": "Add the tomatoes with their liquid, the beans, the potato, the oregano and two cups (500 ml) of water, bring to a boil, then lower the heat and simmer until the potato is tender."
+        "en": "Add the tomatoes with their liquid, the beans, the potato, the oregano and water (500 ml per 300 g of white beans), bring to a boil, then lower the heat and simmer until the potato is tender."
       }
     },
     {

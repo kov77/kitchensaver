@@ -5,6 +5,7 @@ import { apiClient } from '@/api/apiClient'
 import type { PlanDetail, PlanMeal } from '@/api/types'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
+import { showToast } from '@/core/toast/toastStore'
 import { renderWithQuery } from '@/test-utils/renderWithQuery'
 
 import { PlanScreen } from './PlanScreen'
@@ -17,6 +18,8 @@ const mockCanGoBack = jest.fn()
 jest.mock('@/api/apiClient', () => ({
   apiClient: { GET: jest.fn(), POST: jest.fn() },
 }))
+
+jest.mock('@/core/toast/toastStore', () => ({ showToast: jest.fn() }))
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ planId: 'plan-1' }),
@@ -122,6 +125,37 @@ beforeEach(() => {
   jest.clearAllMocks()
   mockCanGoBack.mockReturnValue(true)
 })
+
+const PREVIEW_PATH = '/api/v1/plans/{id}/preview-replacements'
+const SELECT_MENU_PATH = '/api/v1/plans/{id}/select-menu'
+
+function stewSlot(mealType: PlanMeal['mealType'] = 'DINNER') {
+  return {
+    mealDate: '2026-12-07',
+    mealType,
+    status: 'FILLED',
+    locked: false,
+    candidateId: 'version-2',
+    servingsNeeded: 3,
+    portions: [],
+    warnings: [],
+  }
+}
+
+function previewWith(slots: object[]) {
+  return apiResult(200, {
+    revision: 3,
+    slots,
+    recipes: [BEAN_STEW_CANDIDATE.recipe],
+  })
+}
+
+function routePost(handlers: Record<string, jest.Mock>) {
+  jest
+    .mocked(apiClient.POST)
+    .mockImplementation(((path: string, options: object) =>
+      handlers[path]?.(options)) as never)
+}
 
 describe('PlanScreen', () => {
   it('asks for the plan that is in the address', async () => {
@@ -382,5 +416,212 @@ describe('PlanScreen', () => {
     await act(async () => emitState('active'))
 
     await waitFor(() => expect(screen.getByText('Bean stew')).toBeTruthy())
+  })
+
+  describe('replacing dishes', () => {
+    it('asks for new dishes of the day without the kept ones', async () => {
+      respondWith(planWith())
+      const preview = jest.fn().mockResolvedValue(previewWith([]))
+      routePost({ [PREVIEW_PATH]: preview })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'Keep Lentil soup when dishes are replaced',
+        }),
+      )
+      await user.press(
+        screen.getByRole('button', {
+          name: /^New dishes for Monday,? 7 December$/,
+        }),
+      )
+
+      await waitFor(() => expect(preview).toHaveBeenCalledTimes(1))
+      expect(preview).toHaveBeenCalledWith({
+        params: { path: { id: 'plan-1' } },
+        body: {
+          revision: 3,
+          targetSlots: [
+            {
+              mealDate: '2026-12-07',
+              mealType: 'BREAKFAST',
+              excludedCandidateIds: [],
+            },
+          ],
+        },
+      })
+      expect(
+        screen.getByRole('button', { name: 'Stop keeping Lentil soup' }),
+      ).toBeTruthy()
+    })
+
+    it('applies the chosen changes at the plan revision', async () => {
+      respondWith(planWith())
+      const select = jest
+        .fn()
+        .mockResolvedValue(apiResult(200, planWith({ revision: 4 })))
+      routePost({
+        [PREVIEW_PATH]: jest.fn().mockResolvedValue(previewWith([stewSlot()])),
+        [SELECT_MENU_PATH]: select,
+      })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+      const change = await screen.findByRole('checkbox', {
+        name: /Dinner: Bean stew instead of Lentil soup$/,
+      })
+      expect(change.props.accessibilityState).toMatchObject({ checked: true })
+      await user.press(screen.getByRole('button', { name: 'Apply changes: 1' }))
+
+      await waitFor(() =>
+        expect(showToast).toHaveBeenCalledWith({
+          message: 'The plan was updated.',
+        }),
+      )
+      expect(select).toHaveBeenCalledWith({
+        params: { path: { id: 'plan-1' } },
+        body: {
+          revision: 3,
+          meals: [
+            {
+              mealDate: '2026-12-07',
+              mealType: 'DINNER',
+              candidateId: 'version-2',
+            },
+          ],
+        },
+      })
+    })
+
+    it('applies nothing once every change is unticked', async () => {
+      respondWith(planWith())
+      routePost({
+        [PREVIEW_PATH]: jest.fn().mockResolvedValue(previewWith([stewSlot()])),
+      })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+      await user.press(
+        await screen.findByRole('checkbox', {
+          name: /Bean stew instead of Lentil soup$/,
+        }),
+      )
+
+      expect(
+        screen.getByRole('button', { name: 'Apply changes: 0' }).props
+          .accessibilityState,
+      ).toMatchObject({ disabled: true })
+    })
+
+    it('asks again without the dishes it already showed', async () => {
+      respondWith(planWith())
+      const preview = jest.fn().mockResolvedValue(previewWith([stewSlot()]))
+      routePost({ [PREVIEW_PATH]: preview })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+      await screen.findByRole('checkbox', {
+        name: /Bean stew instead of Lentil soup$/,
+      })
+      await user.press(
+        screen.getByRole('button', { name: 'Show other dishes' }),
+      )
+
+      await waitFor(() => expect(preview).toHaveBeenCalledTimes(2))
+      expect(preview.mock.lastCall?.[0].body.targetSlots).toContainEqual({
+        mealDate: '2026-12-07',
+        mealType: 'DINNER',
+        excludedCandidateIds: ['version-2'],
+      })
+    })
+
+    it('reloads the plan before asking again after a conflict', async () => {
+      respondWith(planWith())
+      const preview = jest
+        .fn()
+        .mockResolvedValueOnce(apiError(409, 'PLAN_REVISION_CONFLICT'))
+        .mockResolvedValue(previewWith([stewSlot()]))
+      routePost({ [PREVIEW_PATH]: preview })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+      respondWith(planWith({ revision: 5 }))
+
+      await user.press(await screen.findByRole('button', { name: 'Try again' }))
+
+      await waitFor(() =>
+        expect(preview.mock.lastCall?.[0].body.revision).toBe(5),
+      )
+      expect(
+        await screen.findByRole('checkbox', { name: /Bean stew instead/ }),
+      ).toBeTruthy()
+    })
+
+    it('says why a slot has no new dish and that the dish stays', async () => {
+      respondWith(planWith())
+      routePost({
+        [PREVIEW_PATH]: jest.fn().mockResolvedValue(
+          previewWith([
+            {
+              mealDate: '2026-12-07',
+              mealType: 'DINNER',
+              status: 'UNFILLED',
+              reason: 'NO_NEW_RECIPE',
+            },
+          ]),
+        ),
+      })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+
+      expect(
+        await screen.findByText(
+          'Every other dish that fits was already shown.',
+        ),
+      ).toBeTruthy()
+      expect(screen.getByText('Lentil soup stays.')).toBeTruthy()
+    })
+
+    it('offers no changes in an archived plan', async () => {
+      respondWith(planWith({ status: 'ARCHIVED' }))
+      await renderWithQuery(<PlanScreen />)
+
+      await screen.findByText('Lentil soup')
+
+      expect(
+        screen.queryByRole('button', { name: 'New dishes for the whole plan' }),
+      ).toBeNull()
+      expect(
+        screen.queryByRole('button', {
+          name: 'Keep Lentil soup when dishes are replaced',
+        }),
+      ).toBeNull()
+    })
   })
 })

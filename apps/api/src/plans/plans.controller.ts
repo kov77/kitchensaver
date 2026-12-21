@@ -26,6 +26,8 @@ import { PlanId } from './plan-id.param.js'
 import {
   type CreatePlanRequest,
   createPlanSchema,
+  type DiscardPlanRequest,
+  discardPlanSchema,
   type ListPlansQuery,
   listPlansQuerySchema,
   PlanDetailDto,
@@ -106,5 +108,21 @@ export class PlansController {
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
   archive(@CurrentAccount() accountId: string, @PlanId() id: string) {
     return this.plans.archive(accountId, id)
+  }
+
+  @Post(':id/discard')
+  @HttpCode(200)
+  @ApiOkResponse({ type: PlanDetailDto })
+  @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
+  @ApiConflictResponse({
+    description: 'PLAN_NOT_DRAFT or PLAN_REVISION_CONFLICT',
+  })
+  @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
+  discard(
+    @CurrentAccount() accountId: string,
+    @PlanId() id: string,
+    @Body({ schema: discardPlanSchema }) body: DiscardPlanRequest,
+  ) {
+    return this.plans.discard(accountId, id, body)
   }
 }

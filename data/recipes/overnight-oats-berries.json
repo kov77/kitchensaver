@@ -1,13 +1,13 @@
 {
   "slug": "overnight-oats-berries",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Overnight Oats with Blueberries"
   },
   "summary": {
-    "en": "Rolled oats soaked overnight in milk with chia and honey, topped with fresh blueberries. Five minutes tonight, ready in the morning."
+    "en": "Plan ahead. Rolled oats soaked overnight in milk with chia and honey, topped with fresh blueberries. Five minutes tonight, ready in the morning."
   },
   "mealType": "BREAKFAST",
   "cuisine": "American",
@@ -91,7 +91,7 @@
       "grams": 60,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "steps": [
