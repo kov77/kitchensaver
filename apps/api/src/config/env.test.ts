@@ -69,6 +69,26 @@ describe('validateEnv', () => {
   })
 })
 
+describe('the public catalog image address', () => {
+  it('drops a trailing slash', () => {
+    expect(
+      validateEnv({
+        ...validEnv,
+        CATALOG_IMAGE_BASE_URL: 'https://pub-1.r2.dev/',
+      }).CATALOG_IMAGE_BASE_URL,
+    ).toBe('https://pub-1.r2.dev')
+  })
+
+  it('refuses an address that is not https', () => {
+    expect(() =>
+      validateEnv({
+        ...validEnv,
+        CATALOG_IMAGE_BASE_URL: 'http://pub-1.r2.dev',
+      }),
+    ).toThrow(/CATALOG_IMAGE_BASE_URL/)
+  })
+})
+
 describe('validateR2UploadEnv', () => {
   const upload = {
     DATABASE_URL: 'postgresql://user:pass@localhost:5432/kitchensaver',

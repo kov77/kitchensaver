@@ -288,7 +288,15 @@ describe('toPlanningRecipe', () => {
 
 describe('toRecipeSummary', () => {
   test('shows the recipe, the version, the title, the time and the energy of one serving', () => {
-    expect(toRecipeSummary(toPlanningRecipe(recipeWith()))).toEqual({
+    const images = [
+      {
+        url: 'https://images.example.test/a-288.webp',
+        width: 288,
+        height: 288,
+      },
+    ]
+
+    expect(toRecipeSummary(toPlanningRecipe(recipeWith(), images))).toEqual({
       recipeId: 'recipe-1',
       recipeVersionId: 'version-1',
       slug: 'chicken-fried-rice',
@@ -297,6 +305,7 @@ describe('toRecipeSummary', () => {
       cuisine: 'Thai',
       totalMinutes: 35,
       kcalPerServing: 550,
+      images,
     })
   })
 
