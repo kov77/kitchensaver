@@ -59,7 +59,7 @@
   "list-subtitle": "Your meal plans.",
   "list-failure": "Could not load your plans.",
   "retry": "Try again",
-  "list-empty": "No plans yet. Create one to start.",
+  "list-empty": "No saved plans yet. Create one to start.",
   "list-create": "Create plan",
   "list-load-more": "Show more",
   "card-hint": "Opens the plan",
@@ -118,5 +118,17 @@
   "swap-close": "Close",
   "swap-empty": "No other dish fits this meal for everyone. The current dish stays.",
   "menu-recipe-missing": "The recipe of this meal is no longer available.",
-  "menu-unfilled-NO_NEW_RECIPE": "Every other dish that fits was already shown."
+  "menu-unfilled-NO_NEW_RECIPE": "Every other dish that fits was already shown.",
+  "list-saved-title": "Saved plans",
+  "list-drafts-title": "Drafts",
+  "delete-label": "Delete {{title}}",
+  "delete-cancel": "Cancel",
+  "discard-title": "Discard this draft?",
+  "discard-message": "The draft for {{period}} is closed and its menu is not kept.",
+  "discard-confirm": "Discard",
+  "archive-title": "Archive this plan?",
+  "archive-message": "The plan for {{period}} leaves your plans and the shopping list. It is archived, not deleted.",
+  "archive-confirm": "Archive",
+  "draft-discarded": "Draft discarded.",
+  "plan-archived": "Plan archived."
 }

@@ -16,4 +16,5 @@ export const ICON_NAMES = {
   favorite: 'heart-outline',
   favoriteOn: 'heart',
   swap: 'swap-horizontal',
+  delete: 'trash-outline',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>

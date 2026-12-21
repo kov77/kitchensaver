@@ -59,7 +59,7 @@
   "list-subtitle": "Tus planes de comidas.",
   "list-failure": "No se pudieron cargar tus planes.",
   "retry": "Reintentar",
-  "list-empty": "Aún no tienes planes. Crea uno para empezar.",
+  "list-empty": "Aún no hay planes guardados. Crea uno para empezar.",
   "list-create": "Crear plan",
   "list-load-more": "Mostrar más",
   "card-hint": "Abre el plan",
@@ -118,5 +118,17 @@
   "swap-close": "Cerrar",
   "swap-empty": "Ningún otro plato encaja con esta comida para todos. Se queda el plato actual.",
   "menu-recipe-missing": "La receta de esta comida ya no está disponible.",
-  "menu-unfilled-NO_NEW_RECIPE": "Ya se mostraron todos los demás platos que encajan."
+  "menu-unfilled-NO_NEW_RECIPE": "Ya se mostraron todos los demás platos que encajan.",
+  "list-saved-title": "Planes guardados",
+  "list-drafts-title": "Borradores",
+  "delete-label": "Eliminar {{title}}",
+  "delete-cancel": "Cancelar",
+  "discard-title": "¿Descartar este borrador?",
+  "discard-message": "El borrador para {{period}} se cierra y su menú no se guarda.",
+  "discard-confirm": "Descartar",
+  "archive-title": "¿Archivar este plan?",
+  "archive-message": "El plan para {{period}} sale de tus planes y de la lista de la compra. Se archiva, no se elimina.",
+  "archive-confirm": "Archivar",
+  "draft-discarded": "Borrador descartado.",
+  "plan-archived": "Plan archivado."
 }

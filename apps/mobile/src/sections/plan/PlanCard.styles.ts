@@ -7,10 +7,16 @@ import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
   card: {
-    gap: spacing.xs,
-    minHeight: sizes.touchTargetMin,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     padding: spacing.lg,
     borderRadius: radius.control,
     backgroundColor: colors.surface,
+  },
+  main: {
+    flex: 1,
+    gap: spacing.xs,
+    minHeight: sizes.touchTargetMin,
   },
 })
