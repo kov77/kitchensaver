@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { validateEnv } from './env.js'
+import { validateEnv, validateR2UploadEnv } from './env.js'
 
 const validEnv = {
   DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
@@ -66,5 +66,36 @@ describe('validateEnv', () => {
     expect(() =>
       validateEnv({ DATABASE_URL: 'mysql://user:secret-pass@localhost/db' }),
     ).not.toThrow(/secret-pass/)
+  })
+})
+
+describe('validateR2UploadEnv', () => {
+  const upload = {
+    DATABASE_URL: 'postgresql://user:pass@localhost:5432/kitchensaver',
+    R2_ACCOUNT_ID: '0123456789abcdef0123456789abcdef',
+    R2_ACCESS_KEY_ID: 'access-key',
+    R2_SECRET_ACCESS_KEY: 'secret-value',
+    R2_BUCKET: 'kitchensaver-catalog-dev',
+  }
+
+  it('accepts a complete upload configuration', () => {
+    expect(validateR2UploadEnv(upload)).toEqual(upload)
+  })
+
+  it('names the missing variables without printing any value', () => {
+    let message = ''
+    try {
+      validateR2UploadEnv({
+        ...upload,
+        R2_SECRET_ACCESS_KEY: '',
+        R2_ACCOUNT_ID: 'secret-value',
+      })
+    } catch (error) {
+      message = error instanceof Error ? error.message : ''
+    }
+
+    expect(message).toContain('R2_SECRET_ACCESS_KEY')
+    expect(message).toContain('R2_ACCOUNT_ID')
+    expect(message).not.toContain('secret-value')
   })
 })

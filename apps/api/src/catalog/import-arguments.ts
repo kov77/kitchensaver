@@ -88,6 +88,39 @@ export function parseRecipeImportArguments(
   return { foodsFile, recipesDirectory, confirmDatabase, confirmHost }
 }
 
+export interface ImageUploadArguments {
+  releaseDirectory: string
+  isCheck: boolean
+  confirmDatabase: string
+  confirmHost: string
+  confirmBucket: string
+}
+
+export function parseImageUploadArguments(
+  argv: readonly string[],
+): ImageUploadArguments {
+  const usage = `Usage: --release <directory> ${CONFIRMATION_USAGE} --confirm-bucket <name> [--check]`
+  const { values, flags } = parseOptions(argv, {
+    valueOptions: ['--release', '--confirm-bucket', ...CONFIRMATION_OPTIONS],
+    flagOptions: ['--check'],
+    usage,
+  })
+  const releaseDirectory = values.get('--release')
+  const confirmDatabase = values.get('--confirm-database')
+  const confirmHost = values.get('--confirm-host')
+  const confirmBucket = values.get('--confirm-bucket')
+  if (!releaseDirectory || !confirmDatabase || !confirmHost || !confirmBucket) {
+    throw new Error(usage)
+  }
+  return {
+    releaseDirectory,
+    isCheck: flags.has('--check'),
+    confirmDatabase,
+    confirmHost,
+    confirmBucket,
+  }
+}
+
 export function databaseNameOf(connectionUrl: string) {
   return new URL(connectionUrl).pathname.slice(1)
 }
