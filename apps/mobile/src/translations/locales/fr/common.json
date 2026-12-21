@@ -79,5 +79,6 @@
   "errors-codes-FOOD_NOT_FOUND": "Cet aliment n'est plus disponible.",
   "errors-codes-FOOD_NOT_CONFIRMABLE": "Cet aliment n'a pas besoin de confirmation de produit.",
   "tabs-shopping": "Courses",
-  "errors-codes-PERSON_REMOVAL_CHANGED": "Les plans de cette personne ont changé. Vérifiez ce qui va changer et réessayez."
+  "errors-codes-PERSON_REMOVAL_CHANGED": "Les plans de cette personne ont changé. Vérifiez ce qui va changer et réessayez.",
+  "errors-codes-PLAN_NOT_DRAFT": "Ce plan n'est plus un brouillon, il n'a donc pas été abandonné."
 }

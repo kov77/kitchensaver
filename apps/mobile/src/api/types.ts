@@ -7,6 +7,10 @@ export type Me = Schemas['MeResponseDto']
 export type RecordConsentsBody =
   paths['/api/v1/me/consents']['post']['requestBody']['content']['application/json']
 
+export type PlanListFilter = NonNullable<
+  NonNullable<paths['/api/v1/plans']['get']['parameters']['query']>['status']
+>
+
 export type PeopleStatus = NonNullable<
   NonNullable<paths['/api/v1/people']['get']['parameters']['query']>['status']
 >
@@ -116,3 +120,6 @@ export type RequestTiming = {
 export type PersonRemovalPreview = Schemas['PersonRemovalPreviewDto']
 
 export type PlanCandidate = Schemas['CandidateDto']
+
+export type PreviewReplacementsBody =
+  paths['/api/v1/plans/{id}/preview-replacements']['post']['requestBody']['content']['application/json']

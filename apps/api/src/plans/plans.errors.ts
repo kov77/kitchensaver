@@ -22,6 +22,15 @@ export function planArchived() {
   )
 }
 
+export function planNotDraft(status: string) {
+  return new ApiException(
+    409,
+    'PLAN_NOT_DRAFT',
+    'Only a draft can be discarded; archive a saved plan instead',
+    { status },
+  )
+}
+
 export function planRevisionConflict(currentRevision: number) {
   return new ApiException(
     409,
