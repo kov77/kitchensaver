@@ -1,0 +1,169 @@
+{
+  "slug": "mango-lime-yogurt",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mango Lime Greek Yogurt with Almonds"
+  },
+  "summary": {
+    "en": "Requires thawed ready-to-eat mango. Blend mango with yogurt, lime juice and syrup until thick."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BLEND",
+    "structure": "DRINK",
+    "flavorBase": "maple-syrup",
+    "culinaryFamily": "mango-lime-yogurt"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "mango",
+        "yogurt-greek",
+        "lime",
+        "almonds",
+        "maple-syrup"
+      ],
+      "text": {
+        "en": "Requires thawed ready-to-eat mango. Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": ["blender"],
+      "ingredients": [
+        "mango",
+        "yogurt-greek",
+        "lime",
+        "almonds",
+        "maple-syrup"
+      ],
+      "text": {
+        "en": "Blend mango with yogurt, lime juice and syrup until thick."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s2"],
+      "uses": ["blender"],
+      "ingredients": [
+        "mango",
+        "yogurt-greek",
+        "lime",
+        "almonds",
+        "maple-syrup"
+      ],
+      "text": {
+        "en": "Spoon into a bowl and finish with chopped almonds."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

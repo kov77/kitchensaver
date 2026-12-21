@@ -1,7 +1,7 @@
 {
   "slug": "sausage-peppers-polenta",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Sausage and Peppers over Polenta"
@@ -126,7 +126,7 @@
       "grams": 15,
       "form": "READY",
       "role": "FAT",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -206,7 +206,7 @@
       "uses": ["polenta-pot", "burner"],
       "ingredients": ["butter"],
       "text": {
-        "en": "Turn the heat down and cook, stirring often, until the polenta is thick and creamy. Stir in the butter if you are using it."
+        "en": "Turn the heat down and cook, stirring often, until the polenta is thick and creamy. Stir in the butter."
       }
     },
     {

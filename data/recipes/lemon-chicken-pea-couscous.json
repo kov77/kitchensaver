@@ -1,0 +1,209 @@
+{
+  "slug": "lemon-chicken-pea-couscous",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lemon Chicken Cutlets with Peas and Couscous"
+  },
+  "summary": {
+    "en": "Prepare couscous according to the package and boil peas until tender."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "lemon-chicken-pea-couscous"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-breast",
+      "food": {
+        "key": "food:chicken-breast",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "couscous",
+      "food": {
+        "key": "food:couscous",
+        "revision": 1
+      },
+      "grams": 104,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "peas",
+      "food": {
+        "key": "food:peas",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-breast",
+        "couscous",
+        "peas",
+        "lemon",
+        "parsley",
+        "garlic",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "chicken-breast",
+        "couscous",
+        "peas",
+        "lemon",
+        "parsley",
+        "garlic",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Prepare couscous according to the package and boil peas until tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "chicken-breast",
+        "couscous",
+        "peas",
+        "lemon",
+        "parsley",
+        "garlic",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Slice chicken into cutlets and sear in oil with garlic. Finish with parsley and lemon over the grains and peas. Before serving, verify with a food thermometer: chicken breast 165°F (74°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "chicken-breast",
+      "productClass": "POULTRY",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

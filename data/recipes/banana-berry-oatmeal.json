@@ -1,7 +1,7 @@
 {
   "slug": "banana-berry-oatmeal",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Banana and Blueberry Oatmeal with Chia"
@@ -128,7 +128,7 @@
       "uses": ["small-pot", "burner", "spoon"],
       "ingredients": ["oats", "cinnamon"],
       "text": {
-        "en": "Bring two cups (500 ml) of water to a boil, stir in the oats and the cinnamon and simmer for about five minutes, stirring, until thick."
+        "en": "Bring water (500 ml per 100 g of oats) to a boil, stir in the oats and the cinnamon and simmer for about five minutes, stirring, until thick."
       }
     },
     {

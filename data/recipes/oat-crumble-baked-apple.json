@@ -1,0 +1,140 @@
+{
+  "slug": "oat-crumble-baked-apple",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Oat Crumble Baked Apple"
+  },
+  "summary": {
+    "en": "Core apple and halve."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "butter",
+    "culinaryFamily": "oat-crumble-baked-apple"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "apple",
+      "food": {
+        "key": "food:apple",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "butter",
+      "food": {
+        "key": "food:butter",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["apple", "oats", "cinnamon", "butter"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": ["apple", "oats", "cinnamon", "butter"],
+      "text": {
+        "en": "Core apple and halve."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 16,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": ["apple", "oats", "cinnamon", "butter"],
+      "text": {
+        "en": "Rub butter into oats with cinnamon, press into cavities and bake at 185°C until tender."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

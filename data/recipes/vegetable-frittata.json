@@ -1,13 +1,13 @@
 {
   "slug": "vegetable-frittata",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Vegetable Frittata"
   },
   "summary": {
-    "en": "A skillet frittata with potato, onion, zucchini and feta, finished in the oven."
+    "en": "Light serving. A skillet frittata with potato, onion, zucchini and feta, finished in the oven."
   },
   "mealType": "LUNCH",
   "cuisine": "European",
@@ -126,7 +126,7 @@
       "grams": 40,
       "form": "READY",
       "role": "SAUCE",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -180,7 +180,7 @@
       "uses": ["bowl", "whisk"],
       "ingredients": ["egg", "milk"],
       "text": {
-        "en": "Whisk the eggs with the milk if you are using it. Wash your hands afterwards."
+        "en": "Whisk the eggs with the milk. Wash your hands afterwards."
       }
     },
     {
@@ -219,7 +219,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Check that a food thermometer reads 160°F (71°C) in the center. If it reads lower, bake a few more minutes and check again. Then let it stand a few minutes before slicing. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the center. If it reads lower, bake a few more minutes and check again. Then let it stand a few minutes before slicing. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],
@@ -227,12 +227,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

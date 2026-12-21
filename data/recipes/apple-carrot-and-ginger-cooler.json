@@ -1,0 +1,129 @@
+{
+  "slug": "apple-carrot-and-ginger-cooler",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Apple, Carrot And Ginger Cooler"
+  },
+  "summary": {
+    "en": "Blend fresh apple, carrot and ginger with cold water."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BLEND",
+    "structure": "DRINK",
+    "flavorBase": "ginger",
+    "culinaryFamily": "cooler"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "apple",
+      "food": {
+        "key": "food:apple",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": [],
+      "uses": [],
+      "ingredients": ["apple", "carrot", "ginger"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s1"],
+      "uses": ["blender"],
+      "ingredients": ["apple", "carrot", "ginger"],
+      "text": {
+        "en": "Core the apple, scrub and trim the carrot, peel the ginger and cut everything into small pieces."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": ["blender"],
+      "ingredients": ["apple", "carrot", "ginger"],
+      "text": {
+        "en": "Blend with ginger and cold water until smooth. Add more water to thin if needed and pour into a chilled glass."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

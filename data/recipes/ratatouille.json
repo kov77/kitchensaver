@@ -1,13 +1,13 @@
 {
   "slug": "ratatouille",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Ratatouille"
   },
   "summary": {
-    "en": "Eggplant, zucchini, pepper and tomato stewed with garlic, onion and thyme."
+    "en": "Vegetable side dish. Eggplant, zucchini, pepper and tomato stewed with garlic, onion and thyme."
   },
   "mealType": "DINNER",
   "cuisine": "European",

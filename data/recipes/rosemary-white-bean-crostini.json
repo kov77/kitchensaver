@@ -1,0 +1,116 @@
+{
+  "slug": "rosemary-white-bean-crostini",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Rosemary White Bean Crostini"
+  },
+  "summary": {
+    "en": "Heat white beans with chopped rosemary and a splash of water, crush and spread on toast."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "bread",
+    "culinaryFamily": "rosemary-white-bean-crostini"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "white-beans",
+      "food": {
+        "key": "food:white-beans",
+        "revision": 1
+      },
+      "grams": 140,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "rosemary",
+      "food": {
+        "key": "food:rosemary",
+        "revision": 1
+      },
+      "grams": 2,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 90,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": ["white-beans", "rosemary", "bread"],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain white beans before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": ["white-beans", "rosemary", "bread"],
+      "text": {
+        "en": "Heat white beans with chopped rosemary and a splash of water, crush and spread on toast."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

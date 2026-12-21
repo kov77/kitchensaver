@@ -1,0 +1,169 @@
+{
+  "slug": "apricot-almond-chickpea-couscous",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Apricot Almond Chickpea Couscous"
+  },
+  "summary": {
+    "en": "Hydrate couscous per pack with chopped apricots."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "PLATE",
+    "flavorBase": "lemon",
+    "culinaryFamily": "apricot-almond-chickpea-couscous"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "couscous",
+      "food": {
+        "key": "food:couscous",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "apricots-dried",
+      "food": {
+        "key": "food:apricots-dried",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 44,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 230,
+      "form": "CANNED_DRAINED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "couscous",
+        "apricots-dried",
+        "almonds",
+        "chickpeas",
+        "lemon"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain chickpeas before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "couscous",
+        "apricots-dried",
+        "almonds",
+        "chickpeas",
+        "lemon"
+      ],
+      "text": {
+        "en": "Hydrate couscous per pack with chopped apricots."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "couscous",
+        "apricots-dried",
+        "almonds",
+        "chickpeas",
+        "lemon"
+      ],
+      "text": {
+        "en": "Fold in chickpeas, toasted almonds and lemon juice."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

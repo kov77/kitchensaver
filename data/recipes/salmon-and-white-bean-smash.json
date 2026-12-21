@@ -1,0 +1,183 @@
+{
+  "slug": "salmon-and-white-bean-smash",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Salmon and White Bean Smash"
+  },
+  "summary": {
+    "en": "Crush most of the beans with lemon juice and oil."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SALAD",
+    "flavorBase": "green-onion",
+    "culinaryFamily": "salmon-and-white-bean-smash"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "salmon-canned",
+      "food": {
+        "key": "food:salmon-canned",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "white-beans",
+      "food": {
+        "key": "food:white-beans",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "salmon-canned",
+        "white-beans",
+        "olive-oil",
+        "lemon",
+        "cucumber",
+        "green-onion"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain salmon, white beans before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "salmon-canned",
+        "white-beans",
+        "olive-oil",
+        "lemon",
+        "cucumber",
+        "green-onion"
+      ],
+      "text": {
+        "en": "Crush most of the beans with lemon juice and oil."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "salmon-canned",
+        "white-beans",
+        "olive-oil",
+        "lemon",
+        "cucumber",
+        "green-onion"
+      ],
+      "text": {
+        "en": "Fold in the rest of the beans, flaked salmon and sliced scallion. Scoop onto thick cucumber slices and serve the rest alongside."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "cucumber-rice-nori-bites",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cucumber Rice Nori Bites"
+  },
+  "summary": {
+    "en": "Requires pre-cooked rice. Spread cooked sushi rice over nori, add cucumber strips, roll firmly and slice."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PLATE",
+    "flavorBase": "cucumber",
+    "culinaryFamily": "cucumber-rice-nori-bites"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "nori",
+      "food": {
+        "key": "food:nori",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": ["nori", "rice-white-cooked", "cucumber"],
+      "text": {
+        "en": "Requires pre-cooked rice. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["nori", "rice-white-cooked", "cucumber"],
+      "text": {
+        "en": "Spread cooked sushi rice over nori, add cucumber strips, roll firmly and slice."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

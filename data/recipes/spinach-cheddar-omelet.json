@@ -1,7 +1,7 @@
 {
   "slug": "spinach-cheddar-omelet",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Spinach and Cheddar Omelet"
@@ -40,12 +40,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ],
@@ -136,7 +136,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["egg", "cheddar", "butter", "spinach"],
       "text": {
-        "en": "Melt the rest of the butter in the skillet, pour in the eggs and let them set, lifting the edges. Add the spinach and cheddar on one half and fold the omelet over. Cook until a food thermometer reads 160°F (71°C) in the center."
+        "en": "Melt the rest of the butter in the skillet, pour in the eggs and let them set, lifting the edges. Add the spinach and cheddar on one half and fold the omelet over. Cook until a food thermometer reads 165°F (74°C) in the center."
       }
     }
   ]

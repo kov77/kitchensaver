@@ -1,0 +1,140 @@
+{
+  "slug": "apple-raisin-bircher-muesli",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Apple Raisin Bircher Muesli"
+  },
+  "summary": {
+    "en": "Requires advance chilling. Mix ready-to-eat oat flakes with grated apple, raisins and yogurt."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "yogurt-greek",
+    "culinaryFamily": "apple-raisin-bircher-muesli"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 110,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "apple",
+      "food": {
+        "key": "food:apple",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "raisins",
+      "food": {
+        "key": "food:raisins",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 280,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["oats", "apple", "raisins", "yogurt-greek"],
+      "text": {
+        "en": "Requires advance chilling. Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": ["oats", "apple", "raisins", "yogurt-greek"],
+      "text": {
+        "en": "Mix ready-to-eat oat flakes with grated apple, raisins and yogurt."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 353,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Refrigerate covered overnight until soft."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

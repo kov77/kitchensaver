@@ -1,0 +1,140 @@
+{
+  "slug": "maple-almond-sweet-potato-mash",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Maple Almond Sweet Potato Mash"
+  },
+  "summary": {
+    "en": "Requires a microwave. Pierce sweet potato, microwave until soft and scoop out flesh."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "PLATE",
+    "flavorBase": "yogurt-greek",
+    "culinaryFamily": "maple-almond-sweet-potato-mash"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "sweet-potato",
+      "food": {
+        "key": "food:sweet-potato",
+        "revision": 1
+      },
+      "grams": 460,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "yogurt-greek",
+      "food": {
+        "key": "food:yogurt-greek",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": [],
+      "ingredients": ["sweet-potato", "almonds", "maple-syrup", "yogurt-greek"],
+      "text": {
+        "en": "Requires a microwave. Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["microwave"],
+      "ingredients": ["sweet-potato", "almonds", "maple-syrup", "yogurt-greek"],
+      "text": {
+        "en": "Pierce sweet potato, microwave until soft and scoop out flesh."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["microwave"],
+      "ingredients": ["sweet-potato", "almonds", "maple-syrup", "yogurt-greek"],
+      "text": {
+        "en": "Mash with syrup, add yogurt and chopped almonds."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

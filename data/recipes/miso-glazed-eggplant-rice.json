@@ -1,7 +1,7 @@
 {
   "slug": "miso-glazed-eggplant-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Miso-Glazed Eggplant with Rice"
@@ -124,7 +124,7 @@
       "grams": 5,
       "form": "READY",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "eggplant"
     },
     {
@@ -232,7 +232,7 @@
       "uses": ["plate"],
       "ingredients": ["rice-white-raw", "green-onion", "sesame-seeds"],
       "text": {
-        "en": "Serve the eggplant over the rice with the green onion and the sesame seeds if you are using them."
+        "en": "Serve the eggplant over the rice with the green onion and the sesame seeds."
       }
     }
   ],

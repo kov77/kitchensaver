@@ -1,0 +1,183 @@
+{
+  "slug": "tuna-and-sweet-corn-rice-salad",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tuna and Sweet Corn Rice Salad"
+  },
+  "summary": {
+    "en": "Requires pre-cooked rice. Cook frozen corn according to the package and drain."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "SALAD",
+    "flavorBase": "parsley",
+    "culinaryFamily": "tuna-and-sweet-corn-rice-salad"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tuna-canned",
+      "food": {
+        "key": "food:tuna-canned",
+        "revision": 1
+      },
+      "grams": 230,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 310,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "corn",
+      "food": {
+        "key": "food:corn",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "tuna-canned",
+        "rice-white-cooked",
+        "corn",
+        "olive-oil",
+        "lemon",
+        "parsley"
+      ],
+      "text": {
+        "en": "Requires pre-cooked rice. Wash produce and measure the ingredients. Drain tuna in water before weighing. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tuna-canned",
+        "rice-white-cooked",
+        "corn",
+        "olive-oil",
+        "lemon",
+        "parsley"
+      ],
+      "text": {
+        "en": "Cook frozen corn according to the package and drain."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tuna-canned",
+        "rice-white-cooked",
+        "corn",
+        "olive-oil",
+        "lemon",
+        "parsley"
+      ],
+      "text": {
+        "en": "Toss with promptly chilled cooked rice, flaked tuna and chopped parsley. Dress with lemon and oil."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

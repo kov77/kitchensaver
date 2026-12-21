@@ -1,0 +1,197 @@
+{
+  "slug": "broccoli-white-bean-soup",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Broccoli White Bean Soup with Almonds"
+  },
+  "summary": {
+    "en": "Toast almonds and set aside."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "BOWL",
+    "flavorBase": "lemon",
+    "culinaryFamily": "broccoli-white-bean-soup"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "broccoli",
+      "food": {
+        "key": "food:broccoli",
+        "revision": 1
+      },
+      "grams": 400,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "white-beans",
+      "food": {
+        "key": "food:white-beans",
+        "revision": 1
+      },
+      "grams": 420,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "broccoli",
+        "white-beans",
+        "onion",
+        "garlic",
+        "almonds",
+        "olive-oil",
+        "lemon"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain white beans before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "broccoli",
+        "white-beans",
+        "onion",
+        "garlic",
+        "almonds",
+        "olive-oil",
+        "lemon"
+      ],
+      "text": {
+        "en": "Toast almonds and set aside."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 15,
+      "after": ["s2"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "broccoli",
+        "white-beans",
+        "onion",
+        "garlic",
+        "almonds",
+        "olive-oil",
+        "lemon"
+      ],
+      "text": {
+        "en": "Soften onion and garlic in oil, add broccoli, beans and enough water to barely cover. Simmer until tender, purée and finish with lemon and almonds."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

@@ -1,7 +1,7 @@
 {
   "slug": "shrimp-pad-thai",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Shrimp Pad Thai"
@@ -199,7 +199,7 @@
       "uses": ["wok", "burner", "food-thermometer"],
       "ingredients": ["veg-oil", "shrimp", "garlic"],
       "text": {
-        "en": "Heat half of the oil in a wok over high heat and cook the shrimp with the garlic until they are pink and opaque and a food thermometer reads 145°F (63°C). Move them to a plate. Wash your hands and anything that touched the raw shrimp afterwards."
+        "en": "Heat half of the oil in a wok over high heat and cook the shrimp with the garlic until they are pink and opaque and a food thermometer reads 165°F (74°C). Move them to a plate. Wash your hands and anything that touched the raw shrimp afterwards."
       }
     },
     {
@@ -212,7 +212,7 @@
       "uses": ["wok", "burner", "food-thermometer", "small-bowl"],
       "ingredients": ["veg-oil", "egg"],
       "text": {
-        "en": "Crack and beat the eggs in a small bowl. Heat the rest of the oil, add the eggs and scramble until firm and a food thermometer reads 160°F (71°C). Wash your hands and the bowl afterwards."
+        "en": "Crack and beat the eggs in a small bowl. Heat the rest of the oil, add the eggs and scramble until firm and a food thermometer reads 165°F (74°C). Wash your hands and the bowl afterwards."
       }
     },
     {
@@ -265,23 +265,23 @@
     {
       "ingredientId": "shrimp",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     },
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

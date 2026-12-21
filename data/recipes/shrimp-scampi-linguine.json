@@ -1,13 +1,13 @@
 {
   "slug": "shrimp-scampi-linguine",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Shrimp Scampi Linguine"
   },
   "summary": {
-    "en": "Linguine with garlicky butter shrimp, lemon and parsley."
+    "en": "Allow for water heating. Linguine with garlicky butter shrimp, lemon and parsley."
   },
   "mealType": "DINNER",
   "cuisine": "Italian",
@@ -116,17 +116,6 @@
       "form": "READY",
       "role": "FAT",
       "required": true
-    },
-    {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
     }
   ],
   "swaps": [],
@@ -136,7 +125,7 @@
       "n": 1,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 11,
+      "durationMinutes": 17,
       "after": [],
       "uses": ["pasta-pot", "burner"],
       "ingredients": ["linguine"],
@@ -165,15 +154,9 @@
       "durationMinutes": 6,
       "after": ["s2"],
       "uses": ["skillet", "burner", "food-thermometer"],
-      "ingredients": [
-        "olive-oil",
-        "butter",
-        "shrimp",
-        "garlic",
-        "chili-flakes"
-      ],
+      "ingredients": ["olive-oil", "butter", "shrimp", "garlic"],
       "text": {
-        "en": "Melt the butter with the oil in a large skillet over medium heat. Cook the garlic and the chili flakes, if you are using them, for a minute, add the shrimp and cook until they are pink and opaque and a food thermometer reads 145°F (63°C). Wash your hands and anything that touched the raw shrimp afterwards."
+        "en": "Melt the butter with the oil in a large skillet over medium heat. Cook the garlic for a minute, add the shrimp and cook until they are pink and opaque and a food thermometer reads 165°F (74°C). Wash your hands and anything that touched the raw shrimp afterwards."
       }
     },
     {
@@ -194,12 +177,12 @@
     {
       "ingredientId": "shrimp",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

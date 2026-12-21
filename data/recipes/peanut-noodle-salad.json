@@ -1,13 +1,13 @@
 {
   "slug": "peanut-noodle-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Peanut Noodle Salad"
   },
   "summary": {
-    "en": "Rice noodles with cucumber, carrot and cabbage in a peanut and soy dressing."
+    "en": "Allow for water heating. Rice noodles with cucumber, carrot and cabbage in a peanut and soy dressing."
   },
   "mealType": "LUNCH",
   "cuisine": "Thai",
@@ -155,7 +155,7 @@
       "grams": 20,
       "form": "READY",
       "role": "GARNISH",
-      "required": false
+      "required": true
     },
     {
       "id": "cilantro",
@@ -166,7 +166,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -176,7 +176,7 @@
       "n": 1,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 8,
+      "durationMinutes": 14,
       "after": [],
       "uses": ["pot", "burner"],
       "ingredients": ["rice-noodles"],
@@ -200,7 +200,7 @@
         "cilantro"
       ],
       "text": {
-        "en": "Cut the cucumber and the carrot into thin strips, shred the cabbage and chop the peanuts and the cilantro if you are using them."
+        "en": "Cut the cucumber and the carrot into thin strips, shred the cabbage and chop the peanuts and the cilantro."
       }
     },
     {

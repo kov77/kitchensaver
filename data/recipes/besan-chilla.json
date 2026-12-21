@@ -1,7 +1,7 @@
 {
   "slug": "besan-chilla",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Besan Chilla"
@@ -133,7 +133,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -148,7 +148,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["onion", "tomato", "green-onion", "cilantro"],
       "text": {
-        "en": "Finely chop the onion, the tomato and the green onion, and chop the cilantro if you are using it."
+        "en": "Finely chop the onion, the tomato and the green onion, and chop the cilantro."
       }
     },
     {

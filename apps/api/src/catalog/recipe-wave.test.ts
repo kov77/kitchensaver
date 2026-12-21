@@ -4,6 +4,12 @@ import { loadFoodRecords } from './food-dataset.js'
 import { loadRecipeRecords } from './recipe-dataset.js'
 import { validateRecipe } from './recipe-validation.js'
 
+const MIN_MEAL_KCAL = 150
+
+const MIN_SNACK_KCAL = 80
+
+const MAX_KCAL = 1200
+
 const foods = new Map(
   loadFoodRecords(
     new URL('../../../../data/foods/foods.json', import.meta.url),
@@ -35,8 +41,10 @@ describe('the committed draft recipes', () => {
       const { nutrition } = validateRecipe(recipe, foods)
       const kcal = (nutrition?.totals.kcal ?? 0) / recipe.servings.base
 
-      expect(kcal).toBeGreaterThan(150)
-      expect(kcal).toBeLessThan(1200)
+      expect(kcal).toBeGreaterThan(
+        recipe.mealType === 'SNACK' ? MIN_SNACK_KCAL : MIN_MEAL_KCAL,
+      )
+      expect(kcal).toBeLessThan(MAX_KCAL)
     },
   )
 

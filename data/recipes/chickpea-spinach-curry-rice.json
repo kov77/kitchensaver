@@ -1,7 +1,7 @@
 {
   "slug": "chickpea-spinach-curry-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chickpea and Spinach Curry with Rice"
@@ -153,17 +153,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "veg-oil",
       "food": {
         "key": "food:veg-oil",
@@ -242,11 +231,10 @@
         "ginger",
         "cumin",
         "turmeric",
-        "paprika",
-        "chili-flakes"
+        "paprika"
       ],
       "text": {
-        "en": "Heat the oil in a pot over medium heat and cook the onion until soft. Add the garlic, the ginger, the spices and the chili flakes if you are using them and stir for one minute."
+        "en": "Heat the oil in a pot over medium heat and cook the onion until soft. Add the garlic, the ginger, the spices and stir for one minute."
       }
     },
     {

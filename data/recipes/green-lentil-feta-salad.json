@@ -1,7 +1,7 @@
 {
   "slug": "green-lentil-feta-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Green Lentil and Feta Salad"
@@ -148,7 +148,7 @@
       "uses": ["pot", "burner", "colander"],
       "ingredients": ["lentils-green"],
       "text": {
-        "en": "Rinse the lentils. Put them in a pot with three cups (700 ml) of water and bring it to a boil."
+        "en": "Rinse the lentils. Put them in a pot with water (700 ml per 130 g of lentils green) and bring it to a boil."
       }
     },
     {

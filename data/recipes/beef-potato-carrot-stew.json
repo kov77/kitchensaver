@@ -1,7 +1,7 @@
 {
   "slug": "beef-potato-carrot-stew",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Beef, Potato and Carrot Stew"
@@ -220,7 +220,7 @@
       "uses": ["dutch-oven", "burner"],
       "ingredients": ["thyme", "rosemary"],
       "text": {
-        "en": "Add the thyme, the rosemary and three cups (700 ml) of water, bring to a boil, cover, lower the heat and simmer, stirring now and then."
+        "en": "Add the thyme, the rosemary and water (700 ml per 450 g of beef chuck), bring to a boil, cover, lower the heat and simmer, stirring now and then."
       }
     },
     {

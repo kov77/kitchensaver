@@ -1,7 +1,7 @@
 {
   "slug": "ginger-beef-cabbage-stir-fry",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Ginger Beef and Cabbage Stir-Fry with Rice"
@@ -142,17 +142,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "veg-oil",
       "food": {
         "key": "food:veg-oil",
@@ -208,11 +197,10 @@
         "ginger",
         "garlic",
         "vinegar-rice",
-        "honey",
-        "chili-flakes"
+        "honey"
       ],
       "text": {
-        "en": "Cut the beef into thin strips across the grain; wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw beef. Shred the cabbage, cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey and the chili flakes if you are using them in a small bowl."
+        "en": "Cut the beef into thin strips across the grain; wash your hands, the knife and the board with hot soapy water as soon as you are done with the raw beef. Shred the cabbage, cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey in a small bowl."
       }
     },
     {

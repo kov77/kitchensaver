@@ -1,7 +1,7 @@
 {
   "slug": "chicken-shawarma-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken Shawarma Bowls"
@@ -204,7 +204,7 @@
       "grams": 30,
       "form": "READY",
       "role": "SAUCE",
-      "required": false,
+      "required": true,
       "component": "toppings"
     }
   ],
@@ -352,7 +352,7 @@
         "tahini"
       ],
       "text": {
-        "en": "Slice the chicken and serve it over the rice with the cucumber, the tomato, warm pita and the tahini if you are using it. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Slice the chicken and serve it over the rice with the cucumber, the tomato, warm pita and the tahini. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

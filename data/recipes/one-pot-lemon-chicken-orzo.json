@@ -1,7 +1,7 @@
 {
   "slug": "one-pot-lemon-chicken-orzo",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "One-Pot Lemon Chicken Orzo"
@@ -137,7 +137,7 @@
       "grams": 40,
       "form": "READY",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -152,7 +152,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["garlic", "lemon", "spinach", "feta"],
       "text": {
-        "en": "Mince the garlic, juice and zest the lemon and chop the spinach. Crumble the feta if you are using it. Do this before the raw chicken."
+        "en": "Mince the garlic, juice and zest the lemon and chop the spinach. Crumble the feta. Do this before the raw chicken."
       }
     },
     {
@@ -217,7 +217,7 @@
       "uses": ["plate"],
       "ingredients": ["feta"],
       "text": {
-        "en": "Serve topped with the feta if you are using it. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Serve topped with the feta. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

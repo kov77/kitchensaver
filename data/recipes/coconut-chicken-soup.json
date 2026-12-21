@@ -1,7 +1,7 @@
 {
   "slug": "coconut-chicken-soup",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Coconut Chicken Soup"
@@ -144,7 +144,7 @@
       "grams": 20,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
