@@ -1,7 +1,7 @@
 {
   "slug": "turkey-rice-stuffed-peppers",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Turkey and Rice Stuffed Peppers"
@@ -180,7 +180,7 @@
       "uses": ["bowl"],
       "ingredients": ["rice-white-raw", "tomatoes-canned", "turkey-ground"],
       "text": {
-        "en": "Stir the uncooked rice and the tomatoes with their liquid into the turkey mixture, adding a cup of broth or water for every half cup of rice."
+        "en": "Stir the uncooked rice and the tomatoes with their liquid into the turkey mixture, adding a cup of water for every half cup of rice."
       }
     },
     {

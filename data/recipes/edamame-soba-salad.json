@@ -1,0 +1,151 @@
+{
+  "slug": "edamame-soba-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Edamame Soba Salad"
+  },
+  "summary": {
+    "en": "Boil noodles per pack and rinse cold."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "soy-sauce",
+    "culinaryFamily": "edamame-soba-salad"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "soba",
+      "food": {
+        "key": "food:soba",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "edamame",
+      "food": {
+        "key": "food:edamame",
+        "revision": 1
+      },
+      "grams": 260,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "sesame-oil",
+      "food": {
+        "key": "food:sesame-oil",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": [],
+      "ingredients": ["soba", "edamame", "carrot", "sesame-oil", "soy-sauce"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": ["soba", "edamame", "carrot", "sesame-oil", "soy-sauce"],
+      "text": {
+        "en": "Boil noodles per pack and rinse cold."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 11,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": ["soba", "edamame", "carrot", "sesame-oil", "soy-sauce"],
+      "text": {
+        "en": "Cook edamame per pack and drain. Toss with carrot ribbons, noodles, sesame oil and soy."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

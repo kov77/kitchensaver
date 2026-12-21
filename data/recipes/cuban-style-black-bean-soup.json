@@ -1,13 +1,13 @@
 {
   "slug": "cuban-style-black-bean-soup",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Cuban-Style Black Bean Soup"
   },
   "summary": {
-    "en": "Black beans simmered with onion, pepper, cumin and oregano, served with rice and lime."
+    "en": "Requires pre-cooked rice. Black beans simmered with onion, pepper, cumin and oregano, served with rice and lime."
   },
   "mealType": "LUNCH",
   "cuisine": "Latin",

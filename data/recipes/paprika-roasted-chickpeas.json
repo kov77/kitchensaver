@@ -1,0 +1,116 @@
+{
+  "slug": "paprika-roasted-chickpeas",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Paprika Roasted Chickpeas"
+  },
+  "summary": {
+    "en": "Dry drained chickpeas, coat in paprika and oil and roast at 200°C until crunchy, shaking halfway."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "paprika-roasted-chickpeas"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["chickpeas", "paprika", "olive-oil"],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain chickpeas before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 26,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": ["chickpeas", "paprika", "olive-oil"],
+      "text": {
+        "en": "Dry drained chickpeas, coat in paprika and oil and roast at 200°C until crunchy, shaking halfway."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

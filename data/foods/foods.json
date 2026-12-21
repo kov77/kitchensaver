@@ -94,6 +94,134 @@
     ]
   },
   {
+    "key": "food:anchovies",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "anchovies",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Anchovies in oil, drained"
+    },
+    "form": "CANNED_DRAINED",
+    "foodGroup": "fish",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 166.667,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 20.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 10.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Anchovies by United Natural Foods, Inc.; per 15.0g (kcal, fat, carb, protein) ['25', '1.5', '0', '3']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Anchovies_by_United_Natural_Foods%2C_Inc._1850783_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Anchovies_by_United_Natural_Foods%2C_Inc._1850783_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "FORMULATION",
+      "allergens": ["FISH"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:apple",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "apple",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Apple"
+    },
+    "form": "RAW",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 52.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 0.3,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 14.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Apples, with skin, raw; per 100.0g (kcal, fat, carb, protein) ['52', '0.2', '14', '0.3']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Apples%2C_with_skin%2C_raw_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Apples%2C_with_skin%2C_raw_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:apricots-dried",
     "revision": 1,
     "status": "DRAFT",
@@ -352,6 +480,68 @@
         "source": "USDA FoodData Central food_portion, fdc_id 171705"
       }
     ]
+  },
+  {
+    "key": "food:bacon",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "bacon",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Fully cooked bacon"
+    },
+    "form": "COOKED",
+    "foodGroup": "meat",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 418.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 21.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 38.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.3,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Bacon, middle rasher, untrimmed, baked, roasted, fried,; per 100.0g (kcal, fat, carb, protein) ['418', '38', '0.3', '21']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Bacon%2C_middle_rasher%2C_untrimmed%2C_baked%2C_roasted%2C_fried%2C_grilled_or_BBQ%27d%2C_no_added_fat_100000227_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Bacon%2C_middle_rasher%2C_untrimmed%2C_baked%2C_roasted%2C_fried%2C_grilled_or_BBQ%27d%2C_no_added_fat_100000227_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:bagel",
@@ -620,6 +810,70 @@
         "source": "USDA FoodData Central food_portion, fdc_id 173944"
       }
     ]
+  },
+  {
+    "key": "food:barley",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "barley",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Barley"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 352.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 9.9,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 1.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 78.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Barley, raw, pearled; per 100.0g (kcal, fat, carb, protein) ['352', '1.2', '78', '9.9']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Barley%2C_raw%2C_pearled_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Barley%2C_raw%2C_pearled_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:basil",
@@ -1136,6 +1390,70 @@
         "source": "USDA FoodData Central food_portion, fdc_id 174055"
       }
     ]
+  },
+  {
+    "key": "food:beet",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "beet",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Beet"
+    },
+    "form": "RAW",
+    "foodGroup": "vegetable",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 41.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 1.7,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.3,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 8.8,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Beets, raw; per 100.0g (kcal, fat, carb, protein) ['41', '0.3', '8.8', '1.7']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Beets%2C_raw_2685576_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Beets%2C_raw_2685576_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:bell-pepper",
@@ -1962,6 +2280,198 @@
     ]
   },
   {
+    "key": "food:buckwheat",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "buckwheat",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Buckwheat groats, dry"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 343.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 13.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 3.4,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 72.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Buckwheat; per 100.0g (kcal, fat, carb, protein) ['343', '3.4', '72', '13']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Buckwheat_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Buckwheat_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:buckwheat-flour",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "buckwheat_flour",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Buckwheat flour"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 334.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 8.9,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 2.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 75.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Flour, buckwheat; per 100.0g (kcal, fat, carb, protein) ['334', '2.5', '75', '8.9']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Flour%2C_buckwheat_2512374_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Flour%2C_buckwheat_2512374_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:bulgur",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "bulgur",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Bulgur"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 342.143,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 12.143,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 1.357,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 75.714,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Bulgur, dry; per 140.0g (kcal, fat, carb, protein) ['479', '1.9', '106', '17']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Bulgur%2C_dry_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Bulgur%2C_dry_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["WHEAT"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:buns",
     "revision": 1,
     "status": "DRAFT",
@@ -2495,6 +3005,70 @@
     ]
   },
   {
+    "key": "food:cashews",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "cashews",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Cashews"
+    },
+    "form": "READY",
+    "foodGroup": "nut_seed",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 533.333,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 16.667,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 46.667,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 30.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Raw cashews; per 30.0g (kcal, fat, carb, protein) ['160', '14', '9', '5']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Raw_cashews_597878_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Raw_cashews_597878_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["TREE_NUT"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:cauliflower",
     "revision": 1,
     "status": "DRAFT",
@@ -2760,6 +3334,70 @@
         "source": "USDA FoodData Central food_portion, fdc_id 170899"
       }
     ]
+  },
+  {
+    "key": "food:cherries",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "cherries",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Cherries"
+    },
+    "form": "RAW",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 63.043,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 1.087,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.217,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 15.942,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Cherries, raw, sweet; per 138.0g (kcal, fat, carb, protein) ['87', '0.3', '22', '1.5']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Cherries%2C_raw%2C_sweet_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Cherries%2C_raw%2C_sweet_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:cherry-tomato",
@@ -3629,6 +4267,70 @@
     ]
   },
   {
+    "key": "food:cocoa",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "cocoa",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Cocoa"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 319.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 22.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 15.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 11.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Cocoa powder; per 100.0g (kcal, fat, carb, protein) ['319', '15', '11', '22']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Cocoa_powder_100002980_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Cocoa_powder_100002980_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:coconut-milk",
     "revision": 1,
     "status": "DRAFT",
@@ -3773,6 +4475,70 @@
         "source": "USDA FoodData Central food_portion, fdc_id 171955"
       }
     ]
+  },
+  {
+    "key": "food:coffee",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "coffee",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Brewed coffee, unsweetened"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 0.833,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 0.125,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Coffee, brewed; per 240.0g (kcal, fat, carb, protein) ['2', '0', '0', '0.3']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Coffee%2C_brewed_92101000_nutritional_value.html?size=240+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Coffee%2C_brewed_92101000_nutritional_value.html?size=240+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:coleslaw",
@@ -4096,6 +4862,70 @@
     ]
   },
   {
+    "key": "food:cottage-cheese",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "cottage_cheese",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Cottage cheese, 2%"
+    },
+    "form": "READY",
+    "foodGroup": "dairy",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 80.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 10.4,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 2.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 5.6,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Nordica Cottage Cheese 2%; per 125.0g (kcal, fat, carb, protein) ['100', '2.5', '7', '13']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/public_ingredient_55122.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/public_ingredient_55122.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["MILK"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:couscous",
     "revision": 1,
     "status": "DRAFT",
@@ -4163,6 +4993,73 @@
         "source": "USDA FoodData Central food_portion, fdc_id 169699"
       }
     ]
+  },
+  {
+    "key": "food:crackers",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "crackers",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Crackers"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 400.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 6.667,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 10.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 73.333,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Saltines crackers, original by Giant Eagle, Inc.; per 15.0g (kcal, fat, carb, protein) ['60', '1.5', '11', '1']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Saltines_crackers%2C_original_by_Giant_Eagle%2C_Inc._2543126_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Saltines_crackers%2C_original_by_Giant_Eagle%2C_Inc._2543126_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:cream",
@@ -4754,6 +5651,141 @@
           "basis": "TYPICAL_FORMULATION"
         }
       ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:dark-chocolate",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "dark_chocolate",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Dark chocolate, 70–85%"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 598.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 7.8,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 43.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 46.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Chocolate, 70-85% cacao solids, dark; per 100.0g (kcal, fat, carb, protein) ['598', '43', '46', '7.8']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Chocolate%2C_70-85%25_cacao_solids%2C_dark_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Chocolate%2C_70-85%25_cacao_solids%2C_dark_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "MILK",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "SOY",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:dates",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "dates",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Dates"
+    },
+    "form": "READY",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 277.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 1.8,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 75.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Dates, medjool; per 100.0g (kcal, fat, carb, protein) ['277', '0.2', '75', '1.8']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Dates%2C_medjool_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Dates%2C_medjool_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
     },
     "gluten": {
       "status": "NOT_ASSESSED",
@@ -5916,6 +6948,70 @@
     "unitWeights": []
   },
   {
+    "key": "food:goat-cheese",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "goat_cheese",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Goat cheese"
+    },
+    "form": "READY",
+    "foodGroup": "dairy",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 364.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 22.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 30.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.1,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Cheese, goat; per 100.0g (kcal, fat, carb, protein) ['364', '30', '0.1', '22']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Cheese%2C_goat_14104700_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Cheese%2C_goat_14104700_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["MILK"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:gochujang",
     "revision": 1,
     "status": "DRAFT",
@@ -6648,6 +7744,70 @@
       "status": "UNKNOWN",
       "reason": "BRAND_DEPENDENT",
       "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:kefir",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "kefir",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Plain kefir, 1%"
+    },
+    "form": "READY",
+    "foodGroup": "dairy",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 42.917,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 4.167,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 1.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 4.583,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Kefir, plain, 1% fat; per 240.0g (kcal, fat, carb, protein) ['103', '2.4', '11', '10']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/public_ingredient_60084.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/public_ingredient_60084.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["MILK"],
+      "mayContain": [],
+      "otherAllergenLabels": []
     },
     "gluten": {
       "status": "NOT_ASSESSED",
@@ -7453,6 +8613,73 @@
     ]
   },
   {
+    "key": "food:macaroni",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "macaroni",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Macaroni"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 352.941,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 20.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 1.765,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 74.118,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Barilla Macaroni; per 85.0g (kcal, fat, carb, protein) ['300', '1.5', '63', '17']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/public_ingredient_55126.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/public_ingredient_55126.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:mango",
     "revision": 1,
     "status": "DRAFT",
@@ -7766,6 +8993,70 @@
     ]
   },
   {
+    "key": "food:mint",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "mint",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Mint"
+    },
+    "form": "RAW",
+    "foodGroup": "vegetable",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 44.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 3.4,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.8,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 8.4,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Spearmint, fresh; per 50.0g (kcal, fat, carb, protein) ['22', '0.4', '4.2', '1.7']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Spearmint%2C_fresh_nutritional_value.html?size=50+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Spearmint%2C_fresh_nutritional_value.html?size=50+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:miso",
     "revision": 1,
     "status": "DRAFT",
@@ -7999,6 +9290,70 @@
         "source": "USDA FoodData Central food_portion, fdc_id 168434"
       }
     ]
+  },
+  {
+    "key": "food:mussels",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "mussels",
+    "composition": "W",
+    "safetyClass": "FISH_SEAFOOD",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Blue mussel meat, raw"
+    },
+    "form": "RAW",
+    "foodGroup": "fish",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 86.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 12.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 2.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 3.7,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Mollusks, raw, blue, mussel; per 100.0g (kcal, fat, carb, protein) ['86', '2.2', '3.7', '12']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Mollusks%2C_raw%2C_blue%2C_mussel_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Mollusks%2C_raw%2C_blue%2C_mussel_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["MOLLUSC"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:mustard-dijon",
@@ -9270,6 +10625,70 @@
     ]
   },
   {
+    "key": "food:pear",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "pear",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Pear"
+    },
+    "form": "RAW",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 57.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 0.4,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.1,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 15.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Pears, raw; per 100.0g (kcal, fat, carb, protein) ['57', '0.1', '15', '0.4']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Pears%2C_raw_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Pears%2C_raw_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:peas",
     "revision": 1,
     "status": "DRAFT",
@@ -9420,6 +10839,70 @@
     ]
   },
   {
+    "key": "food:pineapple",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "pineapple",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Pineapple"
+    },
+    "form": "RAW",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 54.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 0.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 14.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Pineapple, raw; per 100.0g (kcal, fat, carb, protein) ['54', '0.2', '14', '0.5']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Pineapple%2C_raw_2346398_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Pineapple%2C_raw_2346398_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:pita",
     "revision": 1,
     "status": "DRAFT",
@@ -9495,6 +10978,201 @@
         "source": "USDA FoodData Central food_portion, fdc_id 174915"
       }
     ]
+  },
+  {
+    "key": "food:pizza-dough",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "pizza_dough",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Unbaked pizza dough"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 218.182,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 7.273,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 45.455,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "The essential baking company, pizza dough, original by ; per 55.0g (kcal, fat, carb, protein) ['120', '0', '25', '4']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/The_essential_baking_company%2C_pizza_dough%2C_original_by_The_Essential_Baking_Company%2C_Inc._1472677_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/The_essential_baking_company%2C_pizza_dough%2C_original_by_The_Essential_Baking_Company%2C_Inc._1472677_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:popcorn",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "popcorn",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Air-popped popcorn"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 387.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 12.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 3.75,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 77.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Snacks, air-popped (Unsalted), popcorn; per 8.0g (kcal, fat, carb, protein) ['31', '0.3', '6.2', '1']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Snacks%2C_air-popped_%28Unsalted%29%2C_popcorn_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Snacks%2C_air-popped_%28Unsalted%29%2C_popcorn_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:pork-chop",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "pork_chop",
+    "composition": "W",
+    "safetyClass": "WHOLE_CUT_RED_MEAT",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Pork loin chop, raw"
+    },
+    "form": "RAW",
+    "foodGroup": "meat",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 168.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 22.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 9.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Pork, loin chop, untrimmed, raw; per 100.0g (kcal, fat, carb, protein) ['168', '9.2', '0', '22']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Pork%2C_loin_chop%2C_untrimmed%2C_raw_100006993_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Pork%2C_loin_chop%2C_untrimmed%2C_raw_100006993_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:pork-ground",
@@ -9870,6 +11548,77 @@
     ]
   },
   {
+    "key": "food:puff-pastry",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "puff_pastry",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Puff pastry, frozen unbaked"
+    },
+    "form": "FROZEN",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 396.552,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 6.897,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 24.138,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 37.931,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Pepperidge farm bulk frozen puff pastry, 10x 15 sheets,; per 58.0g (kcal, fat, carb, protein) ['230', '14', '22', '4']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Pepperidge_farm_bulk_frozen_puff_pastry%2C_10x_15_sheets%2C_12.3_ounces_by_CAMPBELL_SOUP_COMPANY_2705048_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Pepperidge_farm_bulk_frozen_puff_pastry%2C_10x_15_sheets%2C_12.3_ounces_by_CAMPBELL_SOUP_COMPANY_2705048_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "MILK",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:queso-fresco",
     "revision": 1,
     "status": "DRAFT",
@@ -10006,6 +11755,70 @@
         "source": "USDA FoodData Central food_portion, fdc_id 168874"
       }
     ]
+  },
+  {
+    "key": "food:raisins",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "raisins",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Raisins"
+    },
+    "form": "READY",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 301.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 3.3,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.2,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 80.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Raisins, seedless, golden; per 100.0g (kcal, fat, carb, protein) ['301', '0.2', '80', '3.3']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Raisins%2C_seedless%2C_golden_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Raisins%2C_seedless%2C_golden_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:ramen",
@@ -10401,6 +12214,68 @@
     ]
   },
   {
+    "key": "food:rice-cakes",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "rice_cakes",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Rice cakes"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 383.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 8.8,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 3.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 76.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Biscuit, savoury, rice cake, from brown rice, plain; per 100.0g (kcal, fat, carb, protein) ['383', '3.5', '76', '8.8']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Biscuit%2C_savoury%2C_rice_cake%2C_from_brown_rice%2C_plain_100001147_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Biscuit%2C_savoury%2C_rice_cake%2C_from_brown_rice%2C_plain_100001147_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:rice-noodles",
     "revision": 1,
     "status": "DRAFT",
@@ -10468,6 +12343,68 @@
         "source": "USDA FoodData Central food_portion, fdc_id 169742"
       }
     ]
+  },
+  {
+    "key": "food:rice-paper",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "rice_paper",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Rice paper sheets"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 320.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 6.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 2.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 72.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Rice paper; per 5.0g (kcal, fat, carb, protein) ['16', '0.1', '3.6', '0.3']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Rice_paper_54319500_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Rice_paper_54319500_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:rice-white-cooked",
@@ -11455,6 +13392,70 @@
     ]
   },
   {
+    "key": "food:sardines",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "sardines",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Sardines in water, drained"
+    },
+    "form": "CANNED_DRAINED",
+    "foodGroup": "fish",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 135.135,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 21.622,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 6.081,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.27,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Sardines, canned in water; per 74.0g (kcal, fat, carb, protein) ['100', '4.5', '0.2', '16']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/public_ingredient_64743.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/public_ingredient_64743.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "FORMULATION",
+      "allergens": ["FISH"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:sesame-oil",
     "revision": 1,
     "status": "DRAFT",
@@ -11675,6 +13676,201 @@
         "source": "USDA FoodData Central food_portion, fdc_id 175179"
       }
     ]
+  },
+  {
+    "key": "food:silken-tofu",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "silken_tofu",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Silken tofu"
+    },
+    "form": "READY",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 43.956,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 4.396,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 2.198,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 1.099,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Silken tofu; per 91.0g (kcal, fat, carb, protein) ['40', '2', '1', '4']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Silken_tofu_581038_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Silken_tofu_581038_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["SOY"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:soba",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "soba",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Soba"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 359.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 12.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 1.3,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 71.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Noodle, soba, dry; per 100.0g (kcal, fat, carb, protein) ['359', '1.3', '71', '12']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Noodle%2C_soba%2C_dry_100006043_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Noodle%2C_soba%2C_dry_100006043_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:sour-cream",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "sour_cream",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Sour cream"
+    },
+    "form": "READY",
+    "foodGroup": "dairy",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 338.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 1.9,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 36.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 2.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Cream, sour, regular fat; per 100.0g (kcal, fat, carb, protein) ['338', '36', '2', '1.9']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Cream%2C_sour%2C_regular_fat_100003269_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Cream%2C_sour%2C_regular_fat_100003269_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["MILK"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:soy-sauce",
@@ -12295,6 +14491,77 @@
       "status": "UNKNOWN",
       "reason": "BRAND_DEPENDENT",
       "possibleAllergens": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:tagliatelle",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "tagliatelle",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": true,
+    "name": {
+      "en": "Tagliatelle"
+    },
+    "form": "DRIED",
+    "foodGroup": "grain",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 363.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 11.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 1.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 77.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Tagliatelle by PANAG. SP. DAKOS S.A. PASTA & FOOD PRODU; per 100.0g (kcal, fat, carb, protein) ['363', '1.5', '77', '11']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Tagliatelle_by_PANAG._SP._DAKOS_S.A._PASTA_%26_FOOD_PRODUCTS_467607_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Tagliatelle_by_PANAG._SP._DAKOS_S.A._PASTA_%26_FOOD_PRODUCTS_467607_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        },
+        {
+          "code": "EGG",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
     },
     "gluten": {
       "status": "NOT_ASSESSED",
@@ -13061,6 +15328,70 @@
     ]
   },
   {
+    "key": "food:tuna-steak",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "tuna_steak",
+    "composition": "W",
+    "safetyClass": "FISH_SEAFOOD",
+    "excludesVegetarian": true,
+    "excludesVegan": true,
+    "name": {
+      "en": "Yellowfin tuna steak, raw"
+    },
+    "form": "RAW",
+    "foodGroup": "fish",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 109.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 24.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.5,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Fish, raw, yellowfin, fresh, tuna; per 100.0g (kcal, fat, carb, protein) ['109', '0.5', '0', '24']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Fish%2C_raw%2C_yellowfin%2C_fresh%2C_tuna_nutritional_value.html?size=100+g",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Fish%2C_raw%2C_yellowfin%2C_fresh%2C_tuna_nutritional_value.html?size=100+g"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["FISH"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
     "key": "food:turkey-deli",
     "revision": 1,
     "status": "DRAFT",
@@ -13303,6 +15634,73 @@
         "source": "USDA FoodData Central food_portion, fdc_id 172231"
       }
     ]
+  },
+  {
+    "key": "food:udon",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "udon",
+    "composition": "U",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Udon noodles, cooked"
+    },
+    "form": "COOKED",
+    "foodGroup": "other",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 159.292,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 5.31,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 31.858,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Cooked noodles, udon by Target Stores; per 113.0g (kcal, fat, carb, protein) ['180', '0', '36', '6']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Cooked_noodles%2C_udon_by_Target_Stores_2661133_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Cooked_noodles%2C_udon_by_Target_Stores_2661133_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "UNKNOWN",
+      "reason": "BRAND_DEPENDENT",
+      "possibleAllergens": [
+        {
+          "code": "WHEAT",
+          "basis": "TYPICAL_FORMULATION"
+        }
+      ]
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:vanilla",
@@ -13707,6 +16105,134 @@
         "source": "USDA FoodData Central food_portion, fdc_id 172237"
       }
     ]
+  },
+  {
+    "key": "food:walnuts",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "walnuts",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "English walnuts"
+    },
+    "form": "READY",
+    "foodGroup": "nut_seed",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 679.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 15.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 70.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 11.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Nuts, raw, halves, English, walnuts; per 100.0g (kcal, fat, carb, protein) ['679', '70', '11', '15']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Nuts%2C_raw%2C_halves%2C_English%2C_walnuts_2346394_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Nuts%2C_raw%2C_halves%2C_English%2C_walnuts_2346394_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": ["TREE_NUT"],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
+  },
+  {
+    "key": "food:watermelon",
+    "revision": 1,
+    "status": "DRAFT",
+    "c0Key": "watermelon",
+    "composition": "W",
+    "safetyClass": null,
+    "excludesVegetarian": false,
+    "excludesVegan": false,
+    "name": {
+      "en": "Watermelon"
+    },
+    "form": "RAW",
+    "foodGroup": "fruit",
+    "nutrients": {
+      "energyKcal": {
+        "amount": 31.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "proteinG": {
+        "amount": 0.6,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "fatG": {
+        "amount": 0.0,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      },
+      "carbsG": {
+        "amount": 7.1,
+        "derivation": "Normalized from published serving",
+        "samples": null
+      }
+    },
+    "source": {
+      "kind": "DERIVED",
+      "method": "FOOD_TABLE",
+      "description": "Melon, watermelon, peeled, raw; per 100.0g (kcal, fat, carb, protein) ['31', '0', '7.1', '0.6']",
+      "retrievedAt": "2026-12-20",
+      "retrievedFrom": "https://www.nutritionvalue.org/Melon%2C_watermelon%2C_peeled%2C_raw_100005520_nutritional_value.html",
+      "dataset": "NutritionValue.org portion table, preliminary reference",
+      "references": [
+        "https://www.nutritionvalue.org/Melon%2C_watermelon%2C_peeled%2C_raw_100005520_nutritional_value.html"
+      ]
+    },
+    "selectionNote": "Check exact product, form and packaging before release. Reference portion rounded.",
+    "estimate": null,
+    "energyNote": null,
+    "allergenMetadata": {
+      "status": "KNOWN",
+      "evidence": "INHERENT",
+      "allergens": [],
+      "mayContain": [],
+      "otherAllergenLabels": []
+    },
+    "gluten": {
+      "status": "NOT_ASSESSED",
+      "sources": []
+    },
+    "densityGPerMl": null,
+    "unitWeights": []
   },
   {
     "key": "food:white-beans",

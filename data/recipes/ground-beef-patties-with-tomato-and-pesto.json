@@ -1,0 +1,223 @@
+{
+  "slug": "ground-beef-patties-with-tomato-and-pesto",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Ground Beef Patties With Tomato And Pesto"
+  },
+  "summary": {
+    "en": "Mix ground beef with chopped parsley, paprika and breadcrumbs moistened with a little water."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PATTY",
+    "flavorBase": "pita",
+    "culinaryFamily": "patties"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beef-ground",
+      "food": {
+        "key": "food:beef-ground",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 270,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pesto",
+      "food": {
+        "key": "food:pesto",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "breadcrumbs",
+      "food": {
+        "key": "food:breadcrumbs",
+        "revision": 1
+      },
+      "grams": 36,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "paprika",
+      "food": {
+        "key": "food:paprika",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "pita",
+      "food": {
+        "key": "food:pita",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "beef-ground",
+        "tomato",
+        "pesto",
+        "breadcrumbs",
+        "paprika",
+        "parsley",
+        "olive-oil",
+        "pita"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "beef-ground",
+        "tomato",
+        "pesto",
+        "breadcrumbs",
+        "paprika",
+        "parsley",
+        "olive-oil",
+        "pita"
+      ],
+      "text": {
+        "en": "Mix ground beef with chopped parsley, paprika and breadcrumbs moistened with a little water."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "beef-ground",
+        "tomato",
+        "pesto",
+        "breadcrumbs",
+        "paprika",
+        "parsley",
+        "olive-oil",
+        "pita"
+      ],
+      "text": {
+        "en": "Shape thin patties. Sear in oil on both sides, then cover and finish over medium heat until cooked through. Slice tomato, warm the pita and serve with the patties and pesto. Before serving, verify with a food thermometer: ground beef 160°F (71°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-ground",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

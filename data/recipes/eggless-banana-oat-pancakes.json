@@ -1,7 +1,7 @@
 {
   "slug": "eggless-banana-oat-pancakes",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Eggless Banana Oat Pancakes with Blueberries"
@@ -27,7 +27,7 @@
     "technique": "SKILLET",
     "structure": "BATTER",
     "flavorBase": "banana-cinnamon",
-    "culinaryFamily": "eggless-pancakes"
+    "culinaryFamily": "oat-pancakes"
   },
   "leftovers": null,
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",

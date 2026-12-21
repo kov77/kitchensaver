@@ -1,7 +1,7 @@
 {
   "slug": "chicken-broccoli-rice-noodle-stir-fry",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken and Broccoli Rice Noodle Stir-Fry"
@@ -32,7 +32,7 @@
   "leftovers": null,
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
   "resources": {
-    "burner": 1
+    "burner": 2
   },
   "components": [],
   "ingredients": [
@@ -151,17 +151,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "cilantro",
       "food": {
         "key": "food:cilantro",
@@ -196,7 +185,7 @@
       "uses": ["pasta-pot", "burner"],
       "ingredients": [],
       "text": {
-        "en": "Bring a large pot of water to a boil."
+        "en": "On a second burner bring water to a boil. Keep the pot covered until the noodles are ready to soak."
       }
     },
     {
@@ -229,11 +218,10 @@
         "lime",
         "honey",
         "vinegar-rice",
-        "chili-flakes",
         "cilantro"
       ],
       "text": {
-        "en": "Cut the broccoli into small florets, cut the carrot into thin strips, slice the pepper, grate the ginger and mince the garlic. Mix the lime juice, the honey, the rice vinegar and the chili flakes if you are using them in a small bowl and chop the cilantro."
+        "en": "Cut the broccoli into small florets, cut the carrot into thin strips, slice the pepper, grate the ginger and mince the garlic. Mix the lime juice, the honey, the rice vinegar in a small bowl and chop the cilantro."
       }
     },
     {
@@ -296,7 +284,6 @@
         "lime",
         "honey",
         "vinegar-rice",
-        "chili-flakes",
         "cilantro"
       ],
       "text": {

@@ -1,0 +1,169 @@
+{
+  "slug": "mustard-salmon-potato-salad",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mustard Salmon Potato Salad"
+  },
+  "summary": {
+    "en": "Boil cubed potato until fork tender and drain."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "mustard-salmon-potato-salad"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "salmon-canned",
+      "food": {
+        "key": "food:salmon-canned",
+        "revision": 1
+      },
+      "grams": 280,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 520,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "green-onion",
+      "food": {
+        "key": "food:green-onion",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "salmon-canned",
+        "potato",
+        "mustard-dijon",
+        "green-onion",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain salmon before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "salmon-canned",
+        "potato",
+        "mustard-dijon",
+        "green-onion",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Boil cubed potato until fork tender and drain."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 13,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "salmon-canned",
+        "potato",
+        "mustard-dijon",
+        "green-onion",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Toss warm with oil, Dijon and sliced scallions, then flake salmon over top."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

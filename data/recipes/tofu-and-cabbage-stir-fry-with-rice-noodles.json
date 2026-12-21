@@ -1,0 +1,183 @@
+{
+  "slug": "tofu-and-cabbage-stir-fry-with-rice-noodles",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tofu And Cabbage Stir-Fry With Rice Noodles"
+  },
+  "summary": {
+    "en": "Cook rice noodles as directed on its package and drain if needed."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "STIR_FRY",
+    "structure": "ONE_PAN",
+    "flavorBase": "veg-oil",
+    "culinaryFamily": "stir-fry"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 330,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cabbage",
+      "food": {
+        "key": "food:cabbage",
+        "revision": 1
+      },
+      "grams": 330,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "rice-noodles",
+      "food": {
+        "key": "food:rice-noodles",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "DRIED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "soy-sauce",
+      "food": {
+        "key": "food:soy-sauce",
+        "revision": 1
+      },
+      "grams": 28,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "veg-oil",
+      "food": {
+        "key": "food:veg-oil",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "tofu",
+        "cabbage",
+        "rice-noodles",
+        "ginger",
+        "soy-sauce",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tofu",
+        "cabbage",
+        "rice-noodles",
+        "ginger",
+        "soy-sauce",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Cook rice noodles as directed on its package and drain if needed."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tofu",
+        "cabbage",
+        "rice-noodles",
+        "ginger",
+        "soy-sauce",
+        "veg-oil"
+      ],
+      "text": {
+        "en": "Cut cabbage into thin pieces. Pat tofu dry and cut into bite-sized pieces as needed. Stir-fry in oil over medium-high heat until cooked through and transfer to a clean plate. Cook cabbage with ginger and a splash of water until tender. Return tofu, toss with soy sauce and serve over rice noodles."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

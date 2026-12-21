@@ -1,13 +1,13 @@
 {
   "slug": "coconut-chia-pudding",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Coconut Chia Pudding with Mango"
   },
   "summary": {
-    "en": "Chia seeds soaked overnight in coconut milk and maple syrup, topped with mango."
+    "en": "Plan ahead. Chia seeds soaked overnight in coconut milk and maple syrup, topped with mango."
   },
   "mealType": "BREAKFAST",
   "cuisine": "American",

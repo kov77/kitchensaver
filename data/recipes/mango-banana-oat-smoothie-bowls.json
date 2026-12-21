@@ -1,7 +1,7 @@
 {
   "slug": "mango-banana-oat-smoothie-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Mango, Banana and Oat Smoothie Bowls"
@@ -126,7 +126,7 @@
       "uses": ["blender", "cutting-board", "knife"],
       "ingredients": ["mango", "banana", "oats", "orange"],
       "text": {
-        "en": "Squeeze the juice of the orange and blend it with the frozen mango, the banana, the oats and about 100 ml (a scant half cup) of water until thick and smooth."
+        "en": "Squeeze the juice of the orange and blend it with the frozen mango, the banana, the oats and water (100 ml per 200 g of mango) until thick and smooth."
       }
     },
     {

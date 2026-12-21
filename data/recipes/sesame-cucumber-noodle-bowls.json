@@ -1,7 +1,7 @@
 {
   "slug": "sesame-cucumber-noodle-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Cold Sesame Noodle Bowls with Cucumber and Chickpeas"
@@ -147,17 +147,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "sesame-seeds",
       "food": {
         "key": "food:sesame-seeds",
@@ -201,11 +190,10 @@
         "sesame-oil",
         "vinegar-rice",
         "maple-syrup",
-        "ginger",
-        "chili-flakes"
+        "ginger"
       ],
       "text": {
-        "en": "Drain and rinse the chickpeas. Cut the cucumber and the carrot into thin strips and slice the green onion. In a large bowl whisk the tahini, the sesame oil, the rice vinegar, the maple syrup, the grated ginger and the chili flakes if you are using them with two tablespoons of warm water."
+        "en": "Drain and rinse the chickpeas. Cut the cucumber and the carrot into thin strips and slice the green onion. In a large bowl whisk the tahini, the sesame oil, the rice vinegar, the maple syrup, the grated ginger with warm water (30 ml per 120 g of rice noodles)."
       }
     },
     {

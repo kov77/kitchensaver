@@ -1,7 +1,7 @@
 {
   "slug": "tomato-soup-grilled-cheese",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Tomato Soup with Grilled Cheese"
@@ -111,7 +111,7 @@
       "grams": 6,
       "form": "RAW",
       "role": "SEASONING",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -126,7 +126,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["onion", "garlic", "cheddar"],
       "text": {
-        "en": "Chop the onion, mince the garlic if you are using it and slice the cheddar."
+        "en": "Chop the onion, mince the garlic and slice the cheddar."
       }
     },
     {

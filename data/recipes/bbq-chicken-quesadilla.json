@@ -1,0 +1,169 @@
+{
+  "slug": "bbq-chicken-quesadilla",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "BBQ Chicken Quesadilla"
+  },
+  "summary": {
+    "en": "Requires cooked chicken. Toss shredded cooked chicken with sauce and sliced onion."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "cheddar",
+    "culinaryFamily": "bbq-chicken-quesadilla"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 220,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "bbq-sauce",
+      "food": {
+        "key": "food:bbq-sauce",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "red-onion",
+      "food": {
+        "key": "food:red-onion",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "bbq-sauce",
+        "red-onion",
+        "tortilla-flour",
+        "cheddar"
+      ],
+      "text": {
+        "en": "Requires cooked chicken. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "chicken-cooked",
+        "bbq-sauce",
+        "red-onion",
+        "tortilla-flour",
+        "cheddar"
+      ],
+      "text": {
+        "en": "Toss shredded cooked chicken with sauce and sliced onion."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "chicken-cooked",
+        "bbq-sauce",
+        "red-onion",
+        "tortilla-flour",
+        "cheddar"
+      ],
+      "text": {
+        "en": "Fold into tortilla with cheddar and heat on both sides in a covered skillet until hot throughout."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

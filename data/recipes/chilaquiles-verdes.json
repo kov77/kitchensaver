@@ -1,7 +1,7 @@
 {
   "slug": "chilaquiles-verdes",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chilaquiles Verdes"
@@ -59,7 +59,7 @@
       "required": true
     },
     {
-      "id": "egg",
+      "id": "whole-egg-1",
       "food": {
         "key": "food:egg",
         "revision": 1
@@ -69,7 +69,7 @@
       "role": "MAIN",
       "required": true,
       "display": {
-        "amount": 2,
+        "amount": 2.0,
         "unit": "large"
       }
     },
@@ -126,7 +126,7 @@
       "grams": 70,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -147,7 +147,7 @@
         "avocado"
       ],
       "text": {
-        "en": "Cut the tortillas into wedges, dice the onion, chop the cilantro, crumble the cheese and slice the avocado if you are using it."
+        "en": "Cut the tortillas into wedges, dice the onion, chop the cilantro, crumble the cheese and slice the avocado."
       }
     },
     {
@@ -184,9 +184,9 @@
       "durationMinutes": 5,
       "after": ["s2"],
       "uses": ["second-skillet", "burner", "food-thermometer"],
-      "ingredients": ["egg", "veg-oil"],
+      "ingredients": ["whole-egg-1", "veg-oil"],
       "text": {
-        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C). Wash your hands afterwards."
+        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 165°F (74°C). Wash your hands afterwards."
       }
     },
     {
@@ -197,7 +197,13 @@
       "durationMinutes": 2,
       "after": ["s3", "s4"],
       "uses": ["plate"],
-      "ingredients": ["egg", "onion", "cilantro", "queso-fresco", "avocado"],
+      "ingredients": [
+        "whole-egg-1",
+        "onion",
+        "cilantro",
+        "queso-fresco",
+        "avocado"
+      ],
       "text": {
         "en": "Top the chilaquiles with the eggs, the onion, the cilantro, the cheese and the avocado and serve right away."
       }
@@ -205,14 +211,14 @@
   ],
   "safety": [
     {
-      "ingredientId": "egg",
+      "ingredientId": "whole-egg-1",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

@@ -1,0 +1,140 @@
+{
+  "slug": "strawberry-honey-ricotta-toast",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Strawberry Honey Ricotta Toast"
+  },
+  "summary": {
+    "en": "Toast bread."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PLATE",
+    "flavorBase": "honey",
+    "culinaryFamily": "strawberry-honey-ricotta-toast"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "ricotta",
+      "food": {
+        "key": "food:ricotta",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "strawberries",
+      "food": {
+        "key": "food:strawberries",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": [],
+      "uses": [],
+      "ingredients": ["bread", "ricotta", "strawberries", "honey"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["bread", "ricotta", "strawberries", "honey"],
+      "text": {
+        "en": "Toast bread."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": ["bread", "ricotta", "strawberries", "honey"],
+      "text": {
+        "en": "Spread with ricotta, top with sliced berries and drizzle with honey."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

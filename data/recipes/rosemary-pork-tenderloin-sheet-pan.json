@@ -1,7 +1,7 @@
 {
   "slug": "rosemary-pork-tenderloin-sheet-pan",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Rosemary Pork Tenderloin with Roasted Potatoes and Broccoli"
@@ -186,7 +186,7 @@
       "uses": ["oven", "sheet-pan", "food-thermometer"],
       "ingredients": ["pork-tenderloin", "broccoli", "potato", "olive-oil"],
       "text": {
-        "en": "Toss the broccoli with the last third of the oil, push the potatoes aside, add the pork and the broccoli to the pan and wash your hands and the bowl that held the raw pork. Roast until a food thermometer in the thickest part of the pork reads 145°F (63°C); if it reads lower, roast longer and check again."
+        "en": "Toss the broccoli with the last third of the oil, push the potatoes aside, add the pork and the broccoli to the pan and wash your hands and the bowl that held the raw pork. Roast until a food thermometer in the thickest part of the pork reads 160°F (71°C); if it reads lower, roast longer and check again."
       }
     },
     {
@@ -220,12 +220,12 @@
     {
       "ingredientId": "pork-tenderloin",
       "productClass": "WHOLE_CUT_RED_MEAT",
-      "minInternalTempF": 145,
+      "minInternalTempF": 160,
       "restMinutes": 3,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

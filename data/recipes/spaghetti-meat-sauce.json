@@ -1,7 +1,7 @@
 {
   "slug": "spaghetti-meat-sauce",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Spaghetti with Meat Sauce"
@@ -131,18 +131,6 @@
       "component": "sauce"
     },
     {
-      "id": "parmesan",
-      "food": {
-        "key": "food:parmesan",
-        "revision": 1
-      },
-      "grams": 30,
-      "form": "READY",
-      "role": "GARNISH",
-      "required": false,
-      "component": "sauce"
-    },
-    {
       "id": "spaghetti",
       "food": {
         "key": "food:spaghetti",
@@ -243,9 +231,9 @@
       "durationMinutes": 3,
       "after": ["s4", "s6"],
       "uses": ["pasta-pot", "colander"],
-      "ingredients": ["spaghetti", "parmesan"],
+      "ingredients": ["spaghetti"],
       "text": {
-        "en": "Drain the spaghetti, toss it with the sauce and serve with the grated parmesan."
+        "en": "Drain the spaghetti and toss with the sauce."
       }
     }
   ],

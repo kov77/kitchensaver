@@ -1,7 +1,7 @@
 {
   "slug": "soft-scrambled-eggs-toast",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Soft Scrambled Eggs on Toast"
@@ -82,7 +82,7 @@
       "grams": 10,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -123,7 +123,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["egg", "butter"],
       "text": {
-        "en": "Melt the butter in a nonstick skillet over low heat. Pour in the eggs and stir slowly until they are softly set and a food thermometer reads 160°F (71°C)."
+        "en": "Melt the butter in a nonstick skillet over low heat. Pour in the eggs and stir slowly until they are softly set and a food thermometer reads 165°F (74°C)."
       }
     },
     {
@@ -136,7 +136,7 @@
       "uses": ["plate"],
       "ingredients": ["egg", "bread", "green-onion"],
       "text": {
-        "en": "Spoon the eggs onto the toast and top with the sliced green onion if you are using it."
+        "en": "Spoon the eggs onto the toast and top with the sliced green onion."
       }
     }
   ],
@@ -144,12 +144,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

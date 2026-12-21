@@ -1,13 +1,13 @@
 {
   "slug": "mediterranean-pasta-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Mediterranean Pasta Salad"
   },
   "summary": {
-    "en": "Rotini with cherry tomatoes, cucumber, olives, feta and a red wine vinegar dressing."
+    "en": "Allow for water heating. Rotini with cherry tomatoes, cucumber, olives, feta and a red wine vinegar dressing."
   },
   "mealType": "LUNCH",
   "cuisine": "Italian",
@@ -154,7 +154,7 @@
       "n": 1,
       "phase": "COOK",
       "attended": false,
-      "durationMinutes": 10,
+      "durationMinutes": 16,
       "after": [],
       "uses": ["pot", "burner"],
       "ingredients": ["rotini"],

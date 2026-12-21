@@ -1,13 +1,13 @@
 {
   "slug": "baked-veggie-egg-cups",
   "kind": "DISH",
-  "version": 1,
+  "version": 3,
   "status": "DRAFT",
   "title": {
     "en": "Baked Veggie Egg Cups"
   },
   "summary": {
-    "en": "Muffin-tin egg cups with spinach, pepper, onion and cheddar."
+    "en": "Small breakfast portion. Muffin-tin egg cups with spinach, pepper, onion and cheddar."
   },
   "mealType": "BREAKFAST",
   "cuisine": "American",
@@ -130,7 +130,7 @@
       "uses": ["cutting-board", "knife", "oven", "muffin-tin"],
       "ingredients": ["spinach", "bell-pepper", "onion", "cheddar"],
       "text": {
-        "en": "Heat the oven to 350°F (175°C) and grease a muffin tin. Chop the spinach, the pepper and the onion and grate the cheddar. Do this before the raw eggs."
+        "en": "Heat the oven to 350°F (175°C) and use a nonstick silicone muffin tin. Chop the spinach, the pepper and the onion and grate the cheddar. Do this before the raw eggs."
       }
     },
     {
@@ -182,7 +182,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Check that a food thermometer reads 160°F (71°C) in the center of an egg cup. If it reads lower, bake a few more minutes and check again. Then let the cups cool a few minutes before serving. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the center of an egg cup. If it reads lower, bake a few more minutes and check again. Then let the cups cool a few minutes before serving. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],
@@ -190,12 +190,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

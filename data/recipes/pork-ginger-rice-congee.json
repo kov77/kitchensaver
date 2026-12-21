@@ -1,13 +1,13 @@
 {
   "slug": "pork-ginger-rice-congee",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Ground Pork and Ginger Rice Congee"
   },
   "summary": {
-    "en": "Cooked rice simmered in water until creamy with ground pork, ginger, carrot and spinach, topped with green onion."
+    "en": "Requires pre-cooked rice. Cooked rice simmered in water until creamy with ground pork, ginger, carrot and spinach, topped with green onion."
   },
   "mealType": "BREAKFAST",
   "cuisine": "Chinese",
@@ -152,7 +152,7 @@
       "uses": ["soup-pot", "burner"],
       "ingredients": ["rice-white-cooked", "carrot"],
       "text": {
-        "en": "Add the cooked rice (leftover rice should have been refrigerated within two hours of cooking), the carrot and four cups (one liter) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the congee is thick and creamy."
+        "en": "Add the cooked rice (leftover rice should have been refrigerated within two hours of cooking), the carrot and water (1000 ml per 250 g of rice), bring to a boil, then lower the heat and simmer, stirring now and then, until the congee is thick and creamy."
       }
     },
     {

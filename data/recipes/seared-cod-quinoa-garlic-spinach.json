@@ -1,7 +1,7 @@
 {
   "slug": "seared-cod-quinoa-garlic-spinach",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Seared Cod with Quinoa, Garlic Spinach and Lemon"
@@ -141,7 +141,7 @@
       "uses": ["pot", "burner", "colander"],
       "ingredients": ["quinoa"],
       "text": {
-        "en": "Rinse the quinoa in a strainer. Put it in a pot with one and a quarter cups (300 ml) of water and bring it to a boil."
+        "en": "Rinse the quinoa in a strainer. Put it in a pot with water (300 ml per 100 g of quinoa) and bring it to a boil."
       }
     },
     {
@@ -180,7 +180,7 @@
       "uses": ["skillet", "burner", "spatula", "food-thermometer"],
       "ingredients": ["cod", "olive-oil"],
       "text": {
-        "en": "Pat the cod dry, heat half of the oil in a skillet over medium-high heat and sear the fish for about four minutes per side, until a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Move it to a plate. Wash your hands and anything that touched the raw fish afterwards."
+        "en": "Pat the cod dry, heat half of the oil in a skillet over medium-high heat and sear the fish for about four minutes per side, until a food thermometer reads 158°F (70°C); if it reads lower, keep cooking and check again. Move it to a plate. Wash your hands and anything that touched the raw fish afterwards."
       }
     },
     {
@@ -221,12 +221,12 @@
     {
       "ingredientId": "cod",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 158,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]
