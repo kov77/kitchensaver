@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 
 import { encodeCursor } from '../common/pagination.js'
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -8,10 +9,18 @@ import type { ListRecipeMarksQuery } from './recipe-marks.dto.js'
 import { recipeNotFound } from './recipe-marks.errors.js'
 import { toRecipeMark } from './recipe-marks.presenter.js'
 import type { RecipeMark, RecipeMarkKind } from './types.js'
+import type { Env } from '../config/env.js'
 
 @Injectable()
 export class RecipeMarksService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly imageBaseUrl: string | undefined
+
+  constructor(
+    private readonly prisma: PrismaService,
+    config: ConfigService<Env, true>,
+  ) {
+    this.imageBaseUrl = config.get('CATALOG_IMAGE_BASE_URL', { infer: true })
+  }
 
   async list(
     kind: RecipeMarkKind,
@@ -27,7 +36,7 @@ export class RecipeMarksService {
     const page = rows.slice(0, limit)
     const lastRow = page.at(-1)
     return {
-      items: page.flatMap((row) => toRecipeMark(row) ?? []),
+      items: page.flatMap((row) => toRecipeMark(row, this.imageBaseUrl) ?? []),
       nextCursor:
         rows.length > limit && lastRow ? encodeCursor(lastRow.id) : null,
     }
@@ -70,7 +79,7 @@ export class RecipeMarksService {
       await opposite.remove(tx, accountId, recipeId)
       return own.put(tx, accountId, recipeId)
     })
-    const mark = toRecipeMark(row)
+    const mark = toRecipeMark(row, this.imageBaseUrl)
     if (!mark) throw recipeNotFound()
     return mark
   }

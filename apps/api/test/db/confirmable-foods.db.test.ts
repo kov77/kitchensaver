@@ -4,7 +4,11 @@ import { normalizeName } from '@kitchensaver/nutrition'
 import { describe, expect, test } from 'vitest'
 
 import type { PrismaClient } from '../../src/generated/prisma/client.js'
-import { createFoodItem, reviewFood } from '../support/catalog.js'
+import {
+  createFoodItem,
+  reviewFood,
+  storeCatalogImage,
+} from '../support/catalog.js'
 import { createConsentedActor } from '../support/factories.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 import {
@@ -81,6 +85,10 @@ describe('GET /product-confirmations/foods', () => {
     const sauce = await brandDependentFood(prisma)
     await dish(prisma, bread)
     await dish(prisma, bread, sauce)
+    const breadImage = await storeCatalogImage(prisma, {
+      foodKey: bread.food.foodKey,
+      foodRevision: bread.food.revision,
+    })
 
     const response = await foods.foods()
 
@@ -97,10 +105,12 @@ describe('GET /product-confirmations/foods', () => {
       name: bread.name,
       recipeCount: 2,
       onlyUnverifiedCount: 1,
+      images: [breadImage],
     })
     expect(byKey.get(sauce.food.foodKey)).toMatchObject({
       recipeCount: 1,
       onlyUnverifiedCount: 0,
+      images: [],
     })
   })
 

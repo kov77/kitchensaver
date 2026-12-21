@@ -3,6 +3,7 @@ import { ApiProperty } from '@nestjs/swagger'
 import * as zod from 'zod'
 
 import { pageQueryShape } from '../common/constants.js'
+import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
 export const addRecipeMarkSchema = zod.strictObject({
   recipeId: zod.uuid(),
@@ -27,6 +28,13 @@ export class RecipeMarkDto {
   @ApiProperty() isVegetarian: boolean
   @ApiProperty() isVegan: boolean
   @ApiProperty({ format: 'date-time' }) markedAt: string
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description:
+      'Pictures of the published version shown, smallest first; empty when there is none',
+  })
+  images: CatalogImageDto[]
 }
 
 export class RecipeMarkListDto {

@@ -1,3 +1,5 @@
+import type { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
+
 interface UnverifiedLine {
   recipeVersionId: string
   foodKey: string
@@ -8,6 +10,7 @@ interface ConfirmableFoodCandidate {
   foodKey: string
   revision: number
   name: string
+  images: CatalogImageDto[]
 }
 
 export function toConfirmableFoods(
@@ -20,7 +23,7 @@ export function toConfirmableFoods(
     unverifiedFoodsOf.set(recipeVersionId, known.add(foodKey))
   }
   return foods
-    .map(({ foodKey, revision, name }) => {
+    .map(({ foodKey, revision, name, images }) => {
       const recipeVersionIds = new Set(
         lines
           .filter(
@@ -38,6 +41,7 @@ export function toConfirmableFoods(
         name,
         recipeCount: recipeVersionIds.size,
         onlyUnverifiedCount: onlyUnverified.length,
+        images,
       }
     })
     .filter(({ recipeCount }) => recipeCount > 0)
