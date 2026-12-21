@@ -51,13 +51,16 @@ async function main() {
     adapter: new PrismaPg({ connectionString: env.DATABASE_URL }),
   })
   try {
-    const { uploaded, alreadyStored, missingOwner, conflicts } =
+    const { uploaded, recorded, alreadyStored, missingOwner, conflicts } =
       await uploadImages(prisma, createR2Storage(env), candidates, { isCheck })
     write(
       `bucket ${env.R2_BUCKET}, database ${databaseName} on ${host}: checked ${candidates.length} images`,
     )
     write(`${isCheck ? 'would upload' : 'uploaded'}: ${uploaded.length}`)
-    write(`already stored: ${alreadyStored.length}`)
+    write(
+      `${isCheck ? 'would record' : 'recorded'} without uploading, already in the bucket: ${recorded.length}`,
+    )
+    write(`already stored and recorded: ${alreadyStored.length}`)
     write(`no recipe version or food revision yet: ${missingOwner.length}`)
     for (const owner of missingOwner) write(`  ${owner}`)
     write(`conflicts: ${conflicts.length}`)

@@ -4,14 +4,17 @@ import { basename, dirname, join } from 'node:path'
 
 import * as zod from 'zod'
 
+import { FOOD_KEY_PATTERN } from '../catalog/constants.js'
 import type { PrismaClient } from '../generated/prisma/client.js'
+import { IMAGE_CONTENT_TYPE, MAX_IMAGE_BYTES } from './constants.js'
+import type {
+  ImageCandidate,
+  ImageOwner,
+  ImageStorage,
+  ImageUploadReport,
+} from './types.js'
 import { webpSize } from './webp.js'
 
-export const IMAGE_CONTENT_TYPE = 'image/webp'
-
-export const IMAGE_CACHE_CONTROL = 'public, max-age=31536000, immutable'
-
-const MAX_IMAGE_BYTES = 1024 * 1024
 const FILE_NAME_PATTERN = /^[a-z0-9][a-z0-9.-]*\.webp$/
 const FOOD_KEY_PREFIX = 'food:'
 
@@ -31,37 +34,12 @@ export const imageManifestSchema = zod.object({
   ),
   foods: zod.array(
     manifestImageSchema.extend({
-      key: zod.string().regex(/^food:[a-z0-9]+(-[a-z0-9]+)*$/),
+      key: zod.string().regex(FOOD_KEY_PATTERN),
     }),
   ),
 })
 
 export type ImageManifest = zod.infer<typeof imageManifestSchema>
-
-export type ImageOwner =
-  | { kind: 'recipe'; slug: string; version: number }
-  | { kind: 'food'; foodKey: string; revision: number }
-
-export interface ImageCandidate {
-  owner: ImageOwner
-  bytes: Buffer
-  sha256: string
-  width: number
-  height: number
-  objectKey: string
-}
-
-export interface ImageStorage {
-  findSha256(objectKey: string): Promise<string | null>
-  put(candidate: ImageCandidate): Promise<void>
-}
-
-export interface ImageUploadReport {
-  uploaded: string[]
-  alreadyStored: string[]
-  missingOwner: string[]
-  conflicts: { objectKey: string; message: string }[]
-}
 
 export function objectKeyOf(owner: ImageOwner, sha256: string, width: number) {
   const folder =
@@ -181,6 +159,16 @@ async function findOwnerId(prisma: PrismaClient, owner: ImageOwner) {
   return version ? { recipeVersionId: version.id } : null
 }
 
+async function storeObject(storage: ImageStorage, candidate: ImageCandidate) {
+  const outcome = await storage.put(candidate)
+  if (outcome === 'stored') return
+  if ((await storage.findSha256(candidate.objectKey)) !== candidate.sha256) {
+    throw new Error(
+      `${candidate.objectKey} appeared in the bucket with different content`,
+    )
+  }
+}
+
 export async function uploadImages(
   prisma: PrismaClient,
   storage: ImageStorage,
@@ -189,6 +177,7 @@ export async function uploadImages(
 ): Promise<ImageUploadReport> {
   const report: ImageUploadReport = {
     uploaded: [],
+    recorded: [],
     alreadyStored: [],
     missingOwner: [],
     conflicts: [],
@@ -204,15 +193,14 @@ export async function uploadImages(
       where: { ...ownerColumns, width },
       select: { sha256: true, objectKey: true },
     })
-    if (stored) {
-      if (stored.sha256 === sha256 && stored.objectKey === objectKey) {
-        report.alreadyStored.push(objectKey)
-      } else {
-        report.conflicts.push({
-          objectKey,
-          message: `${describeOwner(owner)} already has another ${width} px image ${stored.objectKey}`,
-        })
-      }
+    if (
+      stored &&
+      (stored.sha256 !== sha256 || stored.objectKey !== objectKey)
+    ) {
+      report.conflicts.push({
+        objectKey,
+        message: `${describeOwner(owner)} already has another ${width} px image ${stored.objectKey}`,
+      })
       continue
     }
     const storedSha256 = await storage.findSha256(objectKey)
@@ -223,23 +211,29 @@ export async function uploadImages(
       })
       continue
     }
-    if (isCheck) {
-      report.uploaded.push(objectKey)
+    if (stored && storedSha256 !== null) {
+      report.alreadyStored.push(objectKey)
       continue
     }
-    if (storedSha256 === null) await storage.put(candidate)
-    await prisma.catalogImage.create({
-      data: {
-        ...ownerColumns,
-        width,
-        height,
-        contentType: IMAGE_CONTENT_TYPE,
-        byteSize: bytes.length,
-        sha256,
-        objectKey,
-      },
-    })
-    report.uploaded.push(objectKey)
+    if (isCheck) {
+      report[storedSha256 === null ? 'uploaded' : 'recorded'].push(objectKey)
+      continue
+    }
+    if (storedSha256 === null) await storeObject(storage, candidate)
+    if (!stored) {
+      await prisma.catalogImage.create({
+        data: {
+          ...ownerColumns,
+          width,
+          height,
+          contentType: IMAGE_CONTENT_TYPE,
+          byteSize: bytes.length,
+          sha256,
+          objectKey,
+        },
+      })
+    }
+    report[storedSha256 === null ? 'uploaded' : 'recorded'].push(objectKey)
   }
   return report
 }

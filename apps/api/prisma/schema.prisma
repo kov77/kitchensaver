@@ -8,11 +8,11 @@ datasource db {
 }
 
 model Account {
-  id                  String                @id @default(uuid(7)) @db.Uuid
-  externalAuthSubject String                @unique
-  createdAt           DateTime              @default(now()) @db.Timestamptz(3)
-  updatedAt           DateTime              @updatedAt @db.Timestamptz(3)
-  deletedAt           DateTime?             @db.Timestamptz(3)
+  id                  String              @id @default(uuid(7)) @db.Uuid
+  externalAuthSubject String              @unique
+  createdAt           DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime            @updatedAt @db.Timestamptz(3)
+  deletedAt           DateTime?           @db.Timestamptz(3)
   consents            AccountConsent[]
   people              PersonProfile[]
   onboardingRequests  OnboardingRequest[]
@@ -400,10 +400,10 @@ model FoodUnitWeight {
 }
 
 model Recipe {
-  id        String           @id @default(uuid(7)) @db.Uuid
-  slug      String           @unique
+  id        String          @id @default(uuid(7)) @db.Uuid
+  slug      String          @unique
   kind      RecipeKind
-  createdAt DateTime         @default(now()) @db.Timestamptz(3)
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
   versions  RecipeVersion[]
   favorites FavoriteRecipe[]
   dislikes  DislikedRecipe[]
@@ -609,20 +609,20 @@ enum PlanStatus {
 }
 
 model MealPlan {
-  id              String             @id @default(uuid(7)) @db.Uuid
-  accountId       String             @db.Uuid
+  id              String            @id @default(uuid(7)) @db.Uuid
+  accountId       String            @db.Uuid
   label           String?
-  periodStartDate DateTime           @db.Date
-  periodDays      Int                @db.SmallInt
+  periodStartDate DateTime          @db.Date
+  periodDays      Int               @db.SmallInt
   timezone        String
-  status          PlanStatus         @default(DRAFT)
-  archivedAt      DateTime?          @db.Timestamptz(3)
+  status          PlanStatus        @default(DRAFT)
+  archivedAt      DateTime?         @db.Timestamptz(3)
   config          Json
-  extraPortions   Int                @default(0) @db.SmallInt
-  currentRevision Int                @default(1)
-  createdAt       DateTime           @default(now()) @db.Timestamptz(3)
-  updatedAt       DateTime           @updatedAt @db.Timestamptz(3)
-  account         Account            @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  extraPortions   Int               @default(0) @db.SmallInt
+  currentRevision Int               @default(1)
+  createdAt       DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime          @updatedAt @db.Timestamptz(3)
+  account         Account           @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
   participants    PlanParticipant[]
   meals           PlanMeal[]
   createRequest   PlanCreateRequest?

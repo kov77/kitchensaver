@@ -1,13 +1,10 @@
+import type { ImageSize } from './types.js'
+
 const RIFF = 'RIFF'
 const WEBP = 'WEBP'
 const VP8_SIGNATURE = [0x9d, 0x01, 0x2a]
 const VP8L_SIGNATURE = 0x2f
 const FOURTEEN_BITS = 0x3fff
-
-export interface ImageSize {
-  width: number
-  height: number
-}
 
 function textAt(bytes: Buffer, start: number) {
   return bytes.subarray(start, start + 4).toString('latin1')
