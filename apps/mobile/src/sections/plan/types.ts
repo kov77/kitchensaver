@@ -42,7 +42,7 @@ export type PlanDraft = {
   when: WhenDraft
 }
 
-export type DraftPlan = { id: string }
+export type DraftPlan = { id: string; revision: number }
 
 type MenuEmphasis = MenuVariant['emphasis']
 

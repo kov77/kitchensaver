@@ -117,5 +117,6 @@
   "swap-title": "Autres plats pour {{meal}}",
   "swap-close": "Fermer",
   "swap-empty": "Aucun autre plat ne convient à ce repas pour tout le monde. Le plat actuel reste.",
-  "menu-recipe-missing": "La recette de ce repas n'est plus disponible."
+  "menu-recipe-missing": "La recette de ce repas n'est plus disponible.",
+  "menu-unfilled-NO_NEW_RECIPE": "Tous les autres plats qui conviennent ont déjà été proposés."
 }

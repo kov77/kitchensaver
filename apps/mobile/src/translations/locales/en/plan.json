@@ -117,5 +117,6 @@
   "swap-title": "Other dishes for {{meal}}",
   "swap-close": "Close",
   "swap-empty": "No other dish fits this meal for everyone. The current dish stays.",
-  "menu-recipe-missing": "The recipe of this meal is no longer available."
+  "menu-recipe-missing": "The recipe of this meal is no longer available.",
+  "menu-unfilled-NO_NEW_RECIPE": "Every other dish that fits was already shown."
 }
