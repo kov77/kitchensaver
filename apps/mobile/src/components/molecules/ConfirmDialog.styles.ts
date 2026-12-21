@@ -12,9 +12,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.overlay,
   },
   dialog: {
+    maxHeight: '100%',
     gap: spacing.lg,
     padding: spacing.xxl,
     borderRadius: radius.dialog,
     backgroundColor: colors.background,
+  },
+  content: {
+    flexShrink: 1,
+  },
+  contentLines: {
+    gap: spacing.sm,
   },
 })

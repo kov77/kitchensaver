@@ -10,5 +10,8 @@
   "account-title": "Cuenta",
   "account-prompt": "Las etiquetas y el cierre de sesión están en",
   "account-link": "Cuenta",
-  "back": "Atrás"
+  "back": "Atrás",
+  "edit-label": "Editar a {{name}}",
+  "delete-label": "Eliminar a {{name}}",
+  "deleted": "Se eliminó a {{name}}."
 }

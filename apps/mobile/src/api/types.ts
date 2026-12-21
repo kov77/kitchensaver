@@ -113,4 +113,6 @@ export type RequestTiming = {
   clientRequestId: string
 }
 
+export type PersonRemovalPreview = Schemas['PersonRemovalPreviewDto']
+
 export type PlanCandidate = Schemas['CandidateDto']

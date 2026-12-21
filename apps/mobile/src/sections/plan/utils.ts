@@ -13,12 +13,7 @@ import type {
   ShoppingListItem,
   ShoppingListMeal,
 } from '@/api/types'
-import {
-  addDays,
-  formatDisplayDate,
-  parseIsoDate,
-  toIsoDate,
-} from '@/utils/dates'
+import { addDays, parseIsoDate, toIsoDate } from '@/utils/dates'
 import { parseDecimal } from '@/utils/numbers'
 
 import {
@@ -187,12 +182,6 @@ export function listPlanDays(periodStart: string, days: number) {
   return Array.from({ length: days }, (_day, index) =>
     toIsoDate(addDays(start, index)),
   )
-}
-
-export function formatPlanPeriod(periodStart: string, days: number) {
-  const start = parseIsoDate(periodStart)
-  if (days === 1) return formatDisplayDate(start)
-  return `${formatDisplayDate(start)} – ${formatDisplayDate(addDays(start, days - 1))}`
 }
 
 export function getMealsOfDay(meals: readonly PlanMeal[], mealDate: string) {

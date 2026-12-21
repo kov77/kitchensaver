@@ -1,32 +1,21 @@
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
-import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { FormMessage } from '@/components/molecules/FormMessage'
+import { PersonRemovalDialog } from '@/components/organisms/PersonRemovalDialog'
+import type { PersonRemoval } from '@/core/usePersonRemoval'
 import { getErrorMessage } from '@/utils/errors'
-import { useOpen } from '@/utils/useOpen'
 
 type DeletePersonProps = {
-  name: string
-  isDeleting: boolean
-  error: Error | null
-  onDelete: () => void
+  removal: PersonRemoval
+  onRemoved: () => void
 }
 
 export function DeletePerson({
-  name,
-  isDeleting,
-  error,
-  onDelete,
+  removal: { preview, isBusy, error, ask, cancel, confirm },
+  onRemoved,
 }: DeletePersonProps) {
   const { t } = useTranslation('person')
-  const [isConfirming, { open: openConfirmation, close: closeConfirmation }] =
-    useOpen()
-
-  const confirm = () => {
-    closeConfirmation()
-    onDelete()
-  }
 
   return (
     <>
@@ -34,18 +23,16 @@ export function DeletePerson({
       <Button
         title={t('delete-button')}
         variant="danger"
-        isLoading={isDeleting}
-        onPress={openConfirmation}
+        isLoading={isBusy}
+        onPress={ask}
       />
-      {isConfirming ? (
-        <ConfirmDialog
-          title={t('delete-title', { name })}
-          message={t('delete-message')}
-          confirmLabel={t('delete-confirm')}
-          cancelLabel={t('cancel')}
-          confirmVariant="danger"
-          onConfirm={confirm}
-          onCancel={closeConfirmation}
+      {preview ? (
+        <PersonRemovalDialog
+          name={preview.name}
+          isLastProfile={preview.isLastProfile}
+          plans={preview.plans}
+          onConfirm={() => confirm(onRemoved)}
+          onCancel={cancel}
         />
       ) : null}
     </>

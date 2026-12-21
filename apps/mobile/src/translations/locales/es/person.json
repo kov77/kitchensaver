@@ -57,5 +57,8 @@
   "profile-summary": "{{age}} años · nacimiento: {{date}}",
   "profile-edit": "Editar perfil",
   "add": "Añadir",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "delete-plan-keeps": "{{period}}: se quitan las porciones de {{name}}, las comidas se mantienen.",
+  "delete-plan-archives": "{{period}}: {{name}} es la única persona, así que el plan pasa al archivo con sus comidas.",
+  "delete-last-profile": "Es el último perfil. Te pediremos añadir uno antes de volver a planificar."
 }

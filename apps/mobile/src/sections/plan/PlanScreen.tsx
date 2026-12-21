@@ -14,7 +14,7 @@ import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
-import { toIsoDate } from '@/utils/dates'
+import { formatPlanPeriod, toIsoDate } from '@/utils/dates'
 import { useOpenValue } from '@/utils/useOpen'
 
 import { AlternativesSheet } from './AlternativesSheet'
@@ -22,7 +22,7 @@ import { PLAN_STATUS_LABEL_KEYS } from './constants'
 import { DayStrip } from './DayStrip'
 import { MealSummary } from './MealSummary'
 import { styles } from './PlanScreen.styles'
-import { formatPlanPeriod, getMealsOfDay, listPlanDays } from './utils'
+import { getMealsOfDay, listPlanDays } from './utils'
 
 export function PlanScreen() {
   const { t } = useTranslation('plan')

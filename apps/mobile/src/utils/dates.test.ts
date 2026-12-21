@@ -3,6 +3,7 @@ import {
   addYears,
   formatDisplayDate,
   formatDisplayDay,
+  formatPlanPeriod,
   fromDateParts,
   getDatePartOrder,
   hasEmptyDatePart,
@@ -137,5 +138,17 @@ describe('date parts', () => {
     expect(getDatePartOrder('en-CA')).toEqual(['month', 'day', 'year'])
     expect(getDatePartOrder('fr')).toEqual(['day', 'month', 'year'])
     expect(getDatePartOrder('es')).toEqual(['day', 'month', 'year'])
+  })
+})
+
+describe('formatPlanPeriod', () => {
+  it('writes one date for one day', () => {
+    expect(formatPlanPeriod('2026-12-07', 1)).toBe('7 December 2026')
+  })
+
+  it('writes the first and the last day for several days', () => {
+    expect(formatPlanPeriod('2026-12-30', 3)).toBe(
+      '30 December 2026 – 1 January 2027',
+    )
   })
 })

@@ -8,9 +8,10 @@ import { Text } from '@/components/atoms/Text'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { formatPlanPeriod } from '@/utils/dates'
 
 import { ShoppingListContent } from './ShoppingListContent'
-import { findCurrentPlan, formatPlanPeriod } from './utils'
+import { findCurrentPlan } from './utils'
 
 export function ShoppingTabScreen() {
   const { t } = useTranslation('plan')

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 
 import type { PlanSummary } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
+import { formatPlanPeriod } from '@/utils/dates'
 
 import { PLAN_STATUS_LABEL_KEYS } from './constants'
 import { styles } from './PlanCard.styles'
-import { formatPlanPeriod } from './utils'
 
 type PlanCardProps = {
   plan: PlanSummary
