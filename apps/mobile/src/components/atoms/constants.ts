@@ -22,3 +22,5 @@ export const ICON_NAMES = {
   refresh: 'refresh',
   shuffle: 'shuffle',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
+
+export const IMAGE_TRANSITION_MS = 150

@@ -107,6 +107,29 @@ describe('ShoppingListScreen', () => {
     ).toBeTruthy()
   })
 
+  it('shows the picture of a food only when the server has one', async () => {
+    respondWith({
+      items: [
+        itemWith({
+          images: [
+            {
+              url: 'https://images.example.test/catalog/v1/x-288.webp',
+              width: 288,
+              height: 288,
+            },
+          ],
+        }),
+        itemWith({ foodKey: 'lentils', name: 'Lentils' }),
+      ],
+    })
+
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await screen.findByText('Rice · raw')
+    expect(screen.getAllByTestId('catalog-image')).toHaveLength(1)
+    expect(screen.getAllByTestId('catalog-image-placeholder')).toHaveLength(1)
+  })
+
   it('shows the food with its state and the grams it needs', async () => {
     respondWith({
       items: [

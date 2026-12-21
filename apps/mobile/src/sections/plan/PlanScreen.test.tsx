@@ -252,6 +252,39 @@ describe('PlanScreen', () => {
     ])
   })
 
+  it('shows the picture of a meal only when the server has one', async () => {
+    respondWith(
+      planWith({
+        mealCount: 2,
+        meals: [
+          mealWith({
+            recipe: {
+              ...mealWith().recipe,
+              images: [
+                {
+                  url: 'https://images.example.test/catalog/v1/x-288.webp',
+                  width: 288,
+                  height: 288,
+                },
+              ],
+            },
+          }),
+          mealWith({
+            id: 'meal-2',
+            mealType: 'BREAKFAST',
+            recipe: { ...mealWith().recipe, title: 'Oat porridge' },
+          }),
+        ],
+      }),
+    )
+
+    await renderWithQuery(<PlanScreen />)
+
+    await screen.findByText('Oat porridge')
+    expect(screen.getAllByTestId('catalog-image')).toHaveLength(1)
+    expect(screen.getAllByTestId('catalog-image-placeholder')).toHaveLength(1)
+  })
+
   it('uses the label as the title and keeps the dates and the state under it', async () => {
     respondWith(planWith({ label: 'Week 50' }))
 

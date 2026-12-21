@@ -11,4 +11,13 @@ export const styles = StyleSheet.create({
     borderRadius: radius.control,
     backgroundColor: colors.surface,
   },
+  summary: {
+    flexDirection: 'row',
+    gap: spacing.md,
+  },
+  text: {
+    flex: 1,
+    minWidth: 0,
+    gap: spacing.xs,
+  },
 })

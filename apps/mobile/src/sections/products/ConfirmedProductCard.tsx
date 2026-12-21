@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { ProductConfirmation } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
 import { describeAllergens } from '@/core/allergens'
 import { formatDisplayDate } from '@/utils/dates'
 
@@ -52,12 +53,14 @@ export function ConfirmedProductCard({
 
   return (
     <View style={styles.card}>
-      <Text variant="button">{productName}</Text>
-      {foodName ? (
-        <Text variant="subtitle" color="textMuted">
-          {foodName}
-        </Text>
-      ) : null}
+      <FoodWithThumbnail images={confirmation.images}>
+        <Text variant="button">{productName}</Text>
+        {foodName ? (
+          <Text variant="subtitle" color="textMuted">
+            {foodName}
+          </Text>
+        ) : null}
+      </FoodWithThumbnail>
       <Text variant="subtitle" color={isCalm ? 'textMuted' : 'warning'}>
         {validityMessage}
       </Text>

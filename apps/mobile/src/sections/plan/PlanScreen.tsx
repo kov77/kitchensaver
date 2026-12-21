@@ -23,6 +23,7 @@ import {
 } from '@/utils/dates'
 import { toggleInSet } from '@/utils/sets'
 import { useOpenValue } from '@/utils/useOpen'
+import { usePrefetchImages } from '@/utils/usePrefetchImages'
 
 import { AlternativesSheet } from './AlternativesSheet'
 import { MEAL_LABEL_KEYS, PLAN_STATUS_LABEL_KEYS } from './constants'
@@ -39,6 +40,11 @@ export function PlanScreen() {
   const router = useRouter()
   const planQuery = usePlan(planId)
   useRefetchOnForeground(planQuery.refetch)
+  usePrefetchImages(
+    (planQuery.data?.meals ?? []).flatMap(({ recipe: { images } }) =>
+      images.slice(0, 1).map(({ url }) => url),
+    ),
+  )
   const { goBack } = useLeaveScreen('/')
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
   const [swapMeal, { open: openSwap, close: closeSwap }] =

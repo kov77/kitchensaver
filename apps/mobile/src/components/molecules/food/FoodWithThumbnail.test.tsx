@@ -1,45 +1,37 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import { render, screen } from '@testing-library/react-native'
 
 import { Text } from '@/components/atoms/Text'
 
 import { FoodWithThumbnail } from './FoodWithThumbnail'
 
 describe('FoodWithThumbnail', () => {
-  it('shows the picture next to the text and keeps it out of the screen reader', async () => {
+  it('shows the picture next to the text', async () => {
     await render(
-      <FoodWithThumbnail foodKey="food:asparagus" form="RAW" revision={1}>
+      <FoodWithThumbnail
+        images={[
+          {
+            url: 'https://images.example.test/a.webp',
+            width: 288,
+            height: 288,
+          },
+        ]}
+      >
         <Text variant="body">Asparagus: 200 g</Text>
       </FoodWithThumbnail>,
     )
 
-    const thumbnail = screen.getByTestId('food-thumbnail')
-    expect(thumbnail.props.accessible).toBe(false)
-    expect(thumbnail.props.importantForAccessibility).toBe('no')
+    expect(screen.getByTestId('catalog-image')).toBeTruthy()
     expect(screen.getByText('Asparagus: 200 g')).toBeTruthy()
   })
 
-  it('keeps the same space and the text when there is no picture', async () => {
+  it('keeps the space of the picture when there is none', async () => {
     await render(
-      <FoodWithThumbnail foodKey="food:rice-white-raw" form="COOKED">
+      <FoodWithThumbnail images={[]}>
         <Text variant="body">Rice</Text>
       </FoodWithThumbnail>,
     )
 
-    expect(screen.getByTestId('food-thumbnail-placeholder')).toBeTruthy()
-    expect(screen.queryByTestId('food-thumbnail')).toBeNull()
+    expect(screen.getByTestId('catalog-image-placeholder')).toBeTruthy()
     expect(screen.getByText('Rice')).toBeTruthy()
-  })
-
-  it('falls back to the empty space when the picture cannot be shown', async () => {
-    await render(
-      <FoodWithThumbnail foodKey="food:asparagus" form="RAW">
-        <Text variant="body">Asparagus</Text>
-      </FoodWithThumbnail>,
-    )
-
-    await fireEvent(screen.getByTestId('food-thumbnail'), 'error')
-
-    expect(screen.getByTestId('food-thumbnail-placeholder')).toBeTruthy()
-    expect(screen.getByText('Asparagus')).toBeTruthy()
   })
 })

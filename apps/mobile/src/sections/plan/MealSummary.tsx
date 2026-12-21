@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { MealType, MenuRecipe } from '@/api/types'
+import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Text } from '@/components/atoms/Text'
 
 import { MEAL_LABEL_KEYS } from './constants'
@@ -21,7 +22,7 @@ type MealSummaryProps = {
 
 export function MealSummary({
   mealType,
-  recipe: { recipeId, title, cuisine, totalMinutes, kcalPerServing },
+  recipe: { recipeId, title, cuisine, totalMinutes, kcalPerServing, images },
   servingsNeeded,
   accessibilityHint,
   isExpanded,
@@ -52,7 +53,7 @@ export function MealSummary({
         onPress={onPress}
         style={styles.pressable}
       >
-        <View style={styles.image} />
+        <CatalogImage images={images} size="dish" />
         <View style={styles.text}>
           <Text variant="label" color="textMuted">
             {mealLabel}

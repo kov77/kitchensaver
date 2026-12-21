@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanMeal } from '@/api/queries/usePlanMeal'
+import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
 import { BackHeader } from '@/components/molecules/BackHeader'
@@ -50,6 +51,7 @@ export function CookScreen() {
                 minutes: meal.recipe.totalMinutes,
               })}
             />
+            <CatalogImage images={meal.recipe.images} size="hero" />
             <Text variant="subtitle" color="textMuted">
               {t('meta-active', { minutes: meal.recipe.activeMinutes })} ·{' '}
               {t('servings', { count: meal.servingsNeeded })}
