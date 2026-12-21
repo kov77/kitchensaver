@@ -4,27 +4,24 @@ import { apiClient } from '../apiClient'
 import { PLANS_LIST_QUERY_KEY } from '../constants'
 import { unwrapResponse } from '../unwrapResponse'
 
+type DiscardDraftPlanVariables = {
+  planId: string
+  revision: number
+}
+
 export function useDiscardDraftPlan() {
   const queryClient = useQueryClient()
 
   return useMutation({
     meta: { skipGlobalError: true },
-    mutationFn: async (planId: string) => {
-      const { status } = unwrapResponse(
-        await apiClient.GET('/api/v1/plans/{id}', {
-          params: { path: { id: planId } },
-        }),
-      )
-      if (status !== 'DRAFT') return { status, isDiscarded: false }
+    mutationFn: async ({ planId, revision }: DiscardDraftPlanVariables) =>
       unwrapResponse(
-        await apiClient.POST('/api/v1/plans/{id}/archive', {
+        await apiClient.POST('/api/v1/plans/{id}/discard', {
           params: { path: { id: planId } },
+          body: { revision },
         }),
-      )
-      return { status, isDiscarded: true }
-    },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
-    },
+      ),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
   })
 }
