@@ -440,7 +440,7 @@ describe('PlanScreen', () => {
         }),
       )
       const change = await screen.findByRole('checkbox', {
-        name: /Dinner: Lentil soup → Bean stew$/,
+        name: /Dinner: Bean stew instead of Lentil soup$/,
       })
       expect(change.props.accessibilityState).toMatchObject({ checked: true })
       await user.press(screen.getByRole('button', { name: 'Apply changes: 1' }))
@@ -479,7 +479,9 @@ describe('PlanScreen', () => {
         }),
       )
       await user.press(
-        await screen.findByRole('checkbox', { name: /Bean stew$/ }),
+        await screen.findByRole('checkbox', {
+          name: /Bean stew instead of Lentil soup$/,
+        }),
       )
 
       expect(
@@ -500,7 +502,9 @@ describe('PlanScreen', () => {
           name: 'New dishes for the whole plan',
         }),
       )
-      await screen.findByRole('checkbox', { name: /Bean stew$/ })
+      await screen.findByRole('checkbox', {
+        name: /Bean stew instead of Lentil soup$/,
+      })
       await user.press(
         screen.getByRole('button', { name: 'Show other dishes' }),
       )
@@ -511,6 +515,32 @@ describe('PlanScreen', () => {
         mealType: 'DINNER',
         excludedCandidateIds: ['version-2'],
       })
+    })
+
+    it('reloads the plan before asking again after a conflict', async () => {
+      respondWith(planWith())
+      const preview = jest
+        .fn()
+        .mockResolvedValueOnce(apiError(409, 'PLAN_REVISION_CONFLICT'))
+        .mockResolvedValue(previewWith([stewSlot()]))
+      routePost({ [PREVIEW_PATH]: preview })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+      respondWith(planWith({ revision: 5 }))
+
+      await user.press(await screen.findByRole('button', { name: 'Try again' }))
+
+      await waitFor(() =>
+        expect(preview.mock.lastCall?.[0].body.revision).toBe(5),
+      )
+      expect(
+        await screen.findByRole('checkbox', { name: /Bean stew instead/ }),
+      ).toBeTruthy()
     })
 
     it('says why a slot has no new dish and that the dish stays', async () => {

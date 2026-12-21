@@ -4,6 +4,7 @@ import { MEAL_TYPES, MENU_LIMITS } from '@kitchensaver/nutrition'
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
+import { MAX_EXCLUDED_CANDIDATES_PER_SLOT } from '../../src/plans/constants.js'
 import {
   createPlan as createDinnerPlan,
   createReadyPerson,
@@ -773,6 +774,21 @@ describe('POST /plans/:id/preview-replacements', () => {
     [
       'the same slot twice',
       { revision: 1, targetSlots: [slot(FIRST_DAY), slot(FIRST_DAY)] },
+    ],
+    [
+      'more excluded ids than the limit',
+      {
+        revision: 1,
+        targetSlots: [
+          {
+            ...slot(FIRST_DAY),
+            excludedCandidateIds: Array.from(
+              { length: MAX_EXCLUDED_CANDIDATES_PER_SLOT + 1 },
+              () => randomUUID(),
+            ),
+          },
+        ],
+      },
     ],
     [
       'an excluded id that is not a uuid',
