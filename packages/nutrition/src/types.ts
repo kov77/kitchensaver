@@ -247,6 +247,10 @@ export interface LockedMeal extends MenuSlot {
   recipeId: string
 }
 
+export interface ExcludedMeal extends MenuSlot {
+  recipeId: string
+}
+
 export interface MenuPlanRequest {
   slots: readonly MenuSlot[]
   participants: readonly CandidateParticipant[]
@@ -256,6 +260,7 @@ export interface MenuPlanRequest {
   maxMinutes?: number | null
   mealShares?: MealShares
   lockedMeals?: readonly LockedMeal[]
+  excludedMeals?: readonly ExcludedMeal[]
   variants?: number
 }
 
