@@ -3,7 +3,7 @@ import type { FoodRecord } from './food-record.schema.js'
 import type { RecipeRecord } from './recipe-record.schema.js'
 import { validateRecipe, type RecipeValidation } from './recipe-validation.js'
 
-const IMPORT_TIMEOUT_MILLISECONDS = 600_000
+const RECIPE_TIMEOUT_MILLISECONDS = 60_000
 
 export interface RecipeImportReport {
   created: string[]
@@ -90,66 +90,72 @@ async function writeChildren(
   record: RecipeRecord,
   validation: RecipeValidation,
 ) {
-  const componentIds = new Map<string, string>()
-  for (const [position, { key }] of record.components.entries()) {
-    const { id } = await transaction.recipeComponent.create({
-      data: { recipeVersionId: versionId, key, position },
-    })
-    componentIds.set(key, id)
-  }
-  const ingredientIds = new Map<string, string>()
-  for (const [position, ingredient] of record.ingredients.entries()) {
-    const { id } = await transaction.recipeIngredient.create({
-      data: {
-        recipeVersionId: versionId,
-        localId: ingredient.id,
-        position,
-        foodKey: ingredient.food.key,
-        foodRevision: ingredient.food.revision,
-        grams: ingredient.grams,
-        form: ingredient.form,
-        yieldFactor: ingredient.yieldFactor ?? null,
-        yieldBasis: ingredient.yieldBasis ?? null,
-        role: ingredient.role,
-        required: ingredient.required,
-        componentId: ingredient.component
-          ? (componentIds.get(ingredient.component) ?? null)
-          : null,
-        displayAmount: ingredient.display?.amount ?? null,
-        displayUnit: ingredient.display?.unit ?? null,
-      },
-    })
-    ingredientIds.set(ingredient.id, id)
-  }
-  for (const swap of record.swaps) {
-    await transaction.recipeSwap.create({
-      data: {
+  const components = await transaction.recipeComponent.createManyAndReturn({
+    data: record.components.map(({ key }, position) => ({
+      recipeVersionId: versionId,
+      key,
+      position,
+    })),
+    select: { id: true, key: true },
+  })
+  const componentIds = new Map(components.map(({ id, key }) => [key, id]))
+  const ingredients = await transaction.recipeIngredient.createManyAndReturn({
+    data: record.ingredients.map((ingredient, position) => ({
+      recipeVersionId: versionId,
+      localId: ingredient.id,
+      position,
+      foodKey: ingredient.food.key,
+      foodRevision: ingredient.food.revision,
+      grams: ingredient.grams,
+      form: ingredient.form,
+      yieldFactor: ingredient.yieldFactor ?? null,
+      yieldBasis: ingredient.yieldBasis ?? null,
+      role: ingredient.role,
+      required: ingredient.required,
+      componentId: ingredient.component
+        ? (componentIds.get(ingredient.component) ?? null)
+        : null,
+      displayAmount: ingredient.display?.amount ?? null,
+      displayUnit: ingredient.display?.unit ?? null,
+    })),
+    select: { id: true, localId: true },
+  })
+  const ingredientIds = new Map(
+    ingredients.map(({ id, localId }) => [localId, id]),
+  )
+  if (record.swaps.length > 0) {
+    await transaction.recipeSwap.createMany({
+      data: record.swaps.map((swap) => ({
         recipeVersionId: versionId,
         ingredientId: requiredId(ingredientIds, swap.ingredientId),
         toFoodKey: swap.to.key,
         toFoodRevision: swap.to.revision,
         ratio: swap.ratio,
-      },
+      })),
     })
   }
-  for (const step of record.steps) {
-    const { id } = await transaction.recipeStep.create({
-      data: {
-        recipeVersionId: versionId,
-        localId: step.id,
-        n: step.n,
-        phase: step.phase,
-        attended: step.attended,
-        durationMinutes: step.durationMinutes,
-        after: step.after,
-        uses: step.uses,
-        ingredientIds: step.ingredients,
-      },
-    })
-    await transaction.recipeStepTranslation.create({
-      data: { recipeStepId: id, language: 'en', text: step.text.en },
-    })
-  }
+  const steps = await transaction.recipeStep.createManyAndReturn({
+    data: record.steps.map((step) => ({
+      recipeVersionId: versionId,
+      localId: step.id,
+      n: step.n,
+      phase: step.phase,
+      attended: step.attended,
+      durationMinutes: step.durationMinutes,
+      after: step.after,
+      uses: step.uses,
+      ingredientIds: step.ingredients,
+    })),
+    select: { id: true, localId: true },
+  })
+  const stepIds = new Map(steps.map(({ id, localId }) => [localId, id]))
+  await transaction.recipeStepTranslation.createMany({
+    data: record.steps.map((step) => ({
+      recipeStepId: requiredId(stepIds, step.id),
+      language: 'en',
+      text: step.text.en,
+    })),
+  })
   await transaction.recipeTranslation.create({
     data: {
       recipeVersionId: versionId,
@@ -158,9 +164,9 @@ async function writeChildren(
       summary: record.summary.en,
     },
   })
-  for (const rule of record.safety) {
-    await transaction.recipeSafety.create({
-      data: {
+  if (record.safety.length > 0) {
+    await transaction.recipeSafety.createMany({
+      data: record.safety.map((rule) => ({
         recipeVersionId: versionId,
         ingredientId: requiredId(ingredientIds, rule.ingredientId),
         productClass: rule.productClass,
@@ -169,15 +175,19 @@ async function writeChildren(
         sourceName: rule.source.name,
         sourceUrl: rule.source.url,
         sourceRetrievedAt: new Date(rule.source.retrievedOn),
-      },
+      })),
     })
   }
   await transaction.recipeBlocker.deleteMany({
     where: { recipeVersionId: versionId },
   })
-  for (const { code, details } of validation.blockers) {
-    await transaction.recipeBlocker.create({
-      data: { recipeVersionId: versionId, code, details },
+  if (validation.blockers.length > 0) {
+    await transaction.recipeBlocker.createMany({
+      data: validation.blockers.map(({ code, details }) => ({
+        recipeVersionId: versionId,
+        code,
+        details,
+      })),
     })
   }
 }
@@ -218,81 +228,83 @@ async function assertFoodsExist(
   }
 }
 
+type RecipeOutcome =
+  | { kind: 'created' | 'updated' | 'unchanged'; codes: string[] }
+  | { kind: 'conflict'; status: string }
+
+async function importRecipe(
+  transaction: Prisma.TransactionClient,
+  record: RecipeRecord,
+  validation: RecipeValidation,
+): Promise<RecipeOutcome> {
+  const { slug, version } = record
+  const codes = validation.blockers.map(({ code }) => code)
+  const recipe = await transaction.recipe.upsert({
+    where: { slug },
+    create: { slug, kind: record.kind },
+    update: {},
+  })
+  if (recipe.kind !== record.kind) {
+    return { kind: 'conflict', status: `KIND_${recipe.kind}` }
+  }
+  const existing = await transaction.recipeVersion.findUnique({
+    where: { recipeId_version: { recipeId: recipe.id, version } },
+  })
+  const columns = versionColumns(record, validation)
+  if (!existing) {
+    const { id } = await transaction.recipeVersion.create({
+      data: { recipeId: recipe.id, version, status: 'DRAFT', ...columns },
+    })
+    await writeChildren(transaction, id, record, validation)
+    return { kind: 'created', codes }
+  }
+  if (existing.inputHash === validation.inputHash) {
+    return { kind: 'unchanged', codes }
+  }
+  if (existing.status !== 'DRAFT') {
+    return { kind: 'conflict', status: existing.status }
+  }
+  const where = { recipeVersionId: existing.id }
+  await transaction.recipeIngredient.deleteMany({ where })
+  await transaction.recipeStep.deleteMany({ where })
+  await transaction.recipeComponent.deleteMany({ where })
+  await transaction.recipeTranslation.deleteMany({ where })
+  await transaction.recipeVersion.update({
+    where: { id: existing.id },
+    data: columns,
+  })
+  await writeChildren(transaction, existing.id, record, validation)
+  return { kind: 'updated', codes }
+}
+
 export async function importRecipes(
   prisma: PrismaClient,
   records: readonly RecipeRecord[],
   foods: ReadonlyMap<string, FoodRecord>,
 ): Promise<RecipeImportReport> {
   await assertFoodsExist(prisma, records)
-  return prisma.$transaction(
-    async (transaction) => {
-      const report: RecipeImportReport = {
-        created: [],
-        updated: [],
-        unchanged: [],
-        conflicts: [],
-        blocked: [],
-      }
-      for (const record of records) {
-        const validation = validateRecipe(record, foods)
-        const { slug, version } = record
-        const recipe = await transaction.recipe.upsert({
-          where: { slug },
-          create: { slug, kind: record.kind },
-          update: {},
-        })
-        if (recipe.kind !== record.kind) {
-          report.conflicts.push({
-            slug,
-            version,
-            status: `KIND_${recipe.kind}`,
-          })
-          continue
-        }
-        const existing = await transaction.recipeVersion.findUnique({
-          where: { recipeId_version: { recipeId: recipe.id, version } },
-        })
-        const columns = versionColumns(record, validation)
-        if (!existing) {
-          const { id } = await transaction.recipeVersion.create({
-            data: { recipeId: recipe.id, version, status: 'DRAFT', ...columns },
-          })
-          await writeChildren(transaction, id, record, validation)
-          report.created.push(slug)
-        } else if (existing.inputHash === validation.inputHash) {
-          report.unchanged.push(slug)
-        } else if (existing.status !== 'DRAFT') {
-          report.conflicts.push({ slug, version, status: existing.status })
-          continue
-        } else {
-          await transaction.recipeIngredient.deleteMany({
-            where: { recipeVersionId: existing.id },
-          })
-          await transaction.recipeStep.deleteMany({
-            where: { recipeVersionId: existing.id },
-          })
-          await transaction.recipeComponent.deleteMany({
-            where: { recipeVersionId: existing.id },
-          })
-          await transaction.recipeTranslation.deleteMany({
-            where: { recipeVersionId: existing.id },
-          })
-          await transaction.recipeVersion.update({
-            where: { id: existing.id },
-            data: columns,
-          })
-          await writeChildren(transaction, existing.id, record, validation)
-          report.updated.push(slug)
-        }
-        if (validation.blockers.length > 0) {
-          report.blocked.push({
-            slug,
-            codes: validation.blockers.map(({ code }) => code),
-          })
-        }
-      }
-      return report
-    },
-    { timeout: IMPORT_TIMEOUT_MILLISECONDS },
-  )
+  const report: RecipeImportReport = {
+    created: [],
+    updated: [],
+    unchanged: [],
+    conflicts: [],
+    blocked: [],
+  }
+  for (const record of records) {
+    const validation = validateRecipe(record, foods)
+    const { slug, version } = record
+    const outcome = await prisma.$transaction(
+      (transaction) => importRecipe(transaction, record, validation),
+      { timeout: RECIPE_TIMEOUT_MILLISECONDS },
+    )
+    if (outcome.kind === 'conflict') {
+      report.conflicts.push({ slug, version, status: outcome.status })
+      continue
+    }
+    report[outcome.kind].push(slug)
+    if (outcome.codes.length > 0) {
+      report.blocked.push({ slug, codes: outcome.codes })
+    }
+  }
+  return report
 }
