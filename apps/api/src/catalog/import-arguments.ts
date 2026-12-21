@@ -88,6 +88,62 @@ export function parseRecipeImportArguments(
   return { foodsFile, recipesDirectory, confirmDatabase, confirmHost }
 }
 
+export interface ReleaseArguments {
+  releaseFile: string
+  foodsFile: string
+  recipesDirectory: string
+  reviewer: string | undefined
+  accept: AcceptableFlag[]
+  isCheck: boolean
+  confirmDatabase: string
+  confirmHost: string
+}
+
+export function parseReleaseArguments(
+  argv: readonly string[],
+): ReleaseArguments {
+  const usage = `Usage: --release <path> --foods <path> --recipes <directory> ${CONFIRMATION_USAGE} (--check | --reviewer <name>) [--accept <ESTIMATED_FOOD,UNVERIFIED_COMPOSITION>]`
+  const { values, flags } = parseOptions(argv, {
+    valueOptions: [
+      '--release',
+      '--foods',
+      '--recipes',
+      '--reviewer',
+      '--accept',
+      ...CONFIRMATION_OPTIONS,
+    ],
+    flagOptions: ['--check'],
+    usage,
+  })
+  const releaseFile = values.get('--release')
+  const foodsFile = values.get('--foods')
+  const recipesDirectory = values.get('--recipes')
+  const confirmDatabase = values.get('--confirm-database')
+  const confirmHost = values.get('--confirm-host')
+  const reviewer = values.get('--reviewer')?.trim()
+  const isCheck = flags.has('--check')
+  if (
+    !releaseFile ||
+    !foodsFile ||
+    !recipesDirectory ||
+    !confirmDatabase ||
+    !confirmHost ||
+    (!isCheck && !reviewer)
+  ) {
+    throw new Error(usage)
+  }
+  return {
+    releaseFile,
+    foodsFile,
+    recipesDirectory,
+    reviewer,
+    accept: acceptedFlagsOf(values.get('--accept'), usage),
+    isCheck,
+    confirmDatabase,
+    confirmHost,
+  }
+}
+
 export function databaseNameOf(connectionUrl: string) {
   return new URL(connectionUrl).pathname.slice(1)
 }
