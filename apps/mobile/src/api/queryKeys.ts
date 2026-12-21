@@ -15,6 +15,10 @@ export function getPersonKey(personId: string) {
   return [...PERSON_QUERY_KEY, personId] as const
 }
 
+export function getPersonRemovalKey(personId: string) {
+  return [...getPersonKey(personId), 'removal-preview'] as const
+}
+
 export function getAllergiesKey(personId: string) {
   return [...getPersonKey(personId), 'allergies'] as const
 }

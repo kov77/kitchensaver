@@ -13,7 +13,7 @@ import { AppScreen } from '@/components/templates/AppScreen'
 import { getErrorMessage } from '@/utils/errors'
 
 import { styles } from './PeopleScreen.styles'
-import { PersonCard } from './PersonCard'
+import { PersonRow } from './PersonRow'
 
 export function PeopleScreen() {
   const { t } = useTranslation('people')
@@ -49,10 +49,10 @@ export function PeopleScreen() {
       {people ? (
         <View style={styles.list}>
           {people.map((person) => (
-            <PersonCard
+            <PersonRow
               key={person.id}
               person={person}
-              onPress={() =>
+              onOpen={() =>
                 router.push({
                   pathname: '/person/[personId]',
                   params: { personId: person.id },

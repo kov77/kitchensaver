@@ -2933,6 +2933,133 @@
         ]
       }
     },
+    "/api/v1/people/{id}/removal-preview": {
+      "get": {
+        "operationId": "PersonRemovalController_preview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonRemovalPreviewDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PERSON_NOT_FOUND"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "people"
+        ]
+      }
+    },
+    "/api/v1/people/{id}/remove": {
+      "post": {
+        "operationId": "PersonRemovalController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "plans": {
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "planId": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "revision": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "planId",
+                        "revision"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "plans"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "The person is deleted"
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PERSON_NOT_FOUND"
+          },
+          "409": {
+            "description": "PERSON_REMOVAL_CHANGED with the new preview in details; nothing is changed"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "people"
+        ]
+      }
+    },
     "/api/v1/product-confirmations/foods": {
       "get": {
         "operationId": "ProductConfirmationsController_listFoods",
@@ -6350,6 +6477,88 @@
           "revision",
           "meals",
           "items"
+        ]
+      },
+      "PersonRemovalPlanDto": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "periodStart": {
+            "type": "string",
+            "format": "date"
+          },
+          "days": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "SAVED",
+              "ACTIVE",
+              "ARCHIVED"
+            ]
+          },
+          "revision": {
+            "type": "number"
+          },
+          "mealCount": {
+            "type": "number",
+            "description": "Number of chosen meals"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "KEEPS_MEALS",
+              "ARCHIVES_PLAN"
+            ],
+            "description": "KEEPS_MEALS: others remain, or extra portions remain in a plan without macro fit, and the meals stay; ARCHIVES_PLAN: otherwise the plan moves to the archive with its meals"
+          }
+        },
+        "required": [
+          "planId",
+          "label",
+          "periodStart",
+          "days",
+          "status",
+          "revision",
+          "mealCount",
+          "outcome"
+        ]
+      },
+      "PersonRemovalPreviewDto": {
+        "type": "object",
+        "properties": {
+          "personId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "isLastProfile": {
+            "type": "boolean",
+            "description": "True when no other profile of the account would remain"
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonRemovalPlanDto"
+            }
+          }
+        },
+        "required": [
+          "personId",
+          "name",
+          "isLastProfile",
+          "plans"
         ]
       },
       "ConfirmableFoodDto": {

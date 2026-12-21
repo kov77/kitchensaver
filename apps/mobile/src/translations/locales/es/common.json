@@ -78,5 +78,6 @@
   "errors-codes-RECIPE_NOT_FOUND": "Esta receta ya no está disponible.",
   "errors-codes-FOOD_NOT_FOUND": "Este alimento ya no está disponible.",
   "errors-codes-FOOD_NOT_CONFIRMABLE": "Este alimento no necesita confirmar un producto.",
-  "tabs-shopping": "Compras"
+  "tabs-shopping": "Compras",
+  "errors-codes-PERSON_REMOVAL_CHANGED": "Los planes de esta persona cambiaron. Revisa qué cambiará y vuelve a intentarlo."
 }

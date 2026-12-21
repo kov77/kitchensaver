@@ -104,3 +104,9 @@ export function getDatePartOrder(language: string) {
   )
   return isMonthFirst ? MONTH_FIRST_ORDER : DAY_FIRST_ORDER
 }
+
+export function formatPlanPeriod(periodStart: string, days: number) {
+  const start = parseIsoDate(periodStart)
+  if (days === 1) return formatDisplayDate(start)
+  return `${formatDisplayDate(start)} – ${formatDisplayDate(addDays(start, days - 1))}`
+}

@@ -1,7 +1,6 @@
 import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
-import { useDeletePerson } from '@/api/queries/useDeletePerson'
 import { usePerson } from '@/api/queries/usePerson'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
@@ -9,6 +8,7 @@ import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
+import { usePersonRemoval } from '@/core/usePersonRemoval'
 import { getErrorMessage } from '@/utils/errors'
 
 import { PersonDetails } from './PersonDetails'
@@ -16,29 +16,23 @@ import { PersonDetails } from './PersonDetails'
 export function PersonScreen() {
   const { t } = useTranslation('person')
   const { personId } = useLocalSearchParams<{ personId: string }>()
-  const {
-    mutate: deletePerson,
-    error: deleteError,
-    isPending: isDeleting,
-    isSuccess: isDeleted,
-  } = useDeletePerson(personId)
+  const removal = usePersonRemoval(personId)
+  const { isRemoved, isBusy } = removal
   const {
     data: person,
     error,
     isFetching,
     isPending,
     refetch,
-  } = usePerson({ personId, enabled: !isDeleted })
+  } = usePerson({ personId, enabled: !isRemoved })
 
-  const { goBack, leave } = useLeaveScreen('/people', {
-    isBlocked: isDeleting,
-  })
+  const { goBack, leave } = useLeaveScreen('/people', { isBlocked: isBusy })
 
-  if (isDeleted) return null
+  if (isRemoved) return null
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} isDisabled={isDeleting} onBack={goBack} />
+      <BackHeader label={t('back')} isDisabled={isBusy} onBack={goBack} />
       {isPending && !error ? <Spinner /> : null}
       {error && !person ? (
         <>
@@ -52,12 +46,7 @@ export function PersonScreen() {
         </>
       ) : null}
       {person ? (
-        <PersonDetails
-          person={person}
-          isDeleting={isDeleting}
-          deleteError={deleteError}
-          onDelete={() => deletePerson(undefined, { onSuccess: leave })}
-        />
+        <PersonDetails person={person} removal={removal} onRemoved={leave} />
       ) : null}
     </AppScreen>
   )
