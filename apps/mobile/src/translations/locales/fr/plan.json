@@ -73,7 +73,6 @@
   "detail-extra": "Portions supplémentaires : {{count}}",
   "detail-archived": "Ce plan est archivé. Ses repas ne sont pas comparés aux profils.",
   "day-empty": "Aucun repas choisi pour ce jour.",
-  "meal-meta": "{{cuisine}} · {{minutes}} min au total",
   "meal-servings": "Portions : {{count}}",
   "meal-hint": "Ouvre la recette",
   "shopping-open": "Liste de courses",
@@ -109,5 +108,14 @@
   "menu-locked-blocked": "Un repas enregistré dans ce plan ne convient plus. Modifiez les réglages pour recommencer le plan.",
   "shopping-tab-plan": "Pour le plan du {{period}}.",
   "shopping-tab-empty": "Aucun plan enregistré pour aujourd’hui ou les jours à venir. Enregistrez un plan pour voir quoi acheter.",
-  "shopping-tab-open-plans": "Ouvrir les plans"
+  "shopping-tab-open-plans": "Ouvrir les plans",
+  "favorite-add": "Ajouter {{title}} aux favoris",
+  "favorite-remove": "Retirer {{title}} des favoris",
+  "kcal-per-serving": "{{kcal}} kcal par portion",
+  "menu-meal-hint": "Affiche la portion de chaque personne",
+  "menu-portion": "{{name}} : {{factor}} × portion, {{kcal}} kcal",
+  "swap-title": "Autres plats pour {{meal}}",
+  "swap-close": "Fermer",
+  "swap-empty": "Aucun autre plat ne convient à ce repas pour tout le monde. Le plat actuel reste.",
+  "menu-recipe-missing": "La recette de ce repas n'est plus disponible."
 }

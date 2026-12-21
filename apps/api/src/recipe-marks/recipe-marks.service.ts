@@ -33,6 +33,15 @@ export class RecipeMarksService {
     }
   }
 
+  async favoriteIds(accountId: string) {
+    const rows = await this.prisma.favoriteRecipe.findMany({
+      where: { accountId },
+      select: { recipeId: true },
+      orderBy: { id: 'asc' },
+    })
+    return { recipeIds: rows.map(({ recipeId }) => recipeId) }
+  }
+
   async markOf(
     accountId: string,
     recipeId: string,

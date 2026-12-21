@@ -3385,6 +3385,38 @@
         ]
       }
     },
+    "/api/v1/favorites/ids": {
+      "get": {
+        "operationId": "FavoritesController_ids",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoriteIdsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "favorites"
+        ]
+      }
+    },
     "/api/v1/favorites/{recipeId}": {
       "delete": {
         "operationId": "FavoritesController_remove",
@@ -4951,6 +4983,11 @@
       "PlanMealRecipeDto": {
         "type": "object",
         "properties": {
+          "recipeId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The stable recipe, as used by favorites and Not For Me"
+          },
           "recipeVersionId": {
             "type": "string",
             "format": "uuid"
@@ -4970,15 +5007,22 @@
           },
           "totalMinutes": {
             "type": "number"
+          },
+          "kcalPerServing": {
+            "type": "number",
+            "nullable": true,
+            "description": "Energy of one standard serving; null when the recipe has no complete values"
           }
         },
         "required": [
+          "recipeId",
           "recipeVersionId",
           "slug",
           "version",
           "title",
           "cuisine",
-          "totalMinutes"
+          "totalMinutes",
+          "kcalPerServing"
         ]
       },
       "PlanMealPortionDto": {
@@ -6788,6 +6832,22 @@
         "required": [
           "items",
           "nextCursor"
+        ]
+      },
+      "FavoriteIdsDto": {
+        "type": "object",
+        "properties": {
+          "recipeIds": {
+            "description": "Every recipe in the favorites of the account, oldest mark first",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "required": [
+          "recipeIds"
         ]
       },
       "OnboardingDto": {

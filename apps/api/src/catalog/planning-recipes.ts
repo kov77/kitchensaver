@@ -18,12 +18,14 @@ import type {
 import { computedSchema } from './catalog-review.js'
 
 export interface RecipeSummary {
+  recipeId: string
   recipeVersionId: string
   slug: string
   version: number
   title: string
   cuisine: string
   totalMinutes: number
+  kcalPerServing: number | null
 }
 
 export interface PlanningRecipe {
@@ -139,7 +141,7 @@ function familyKeyOf(classification: unknown, slug: string) {
   return parsed.success ? parsed.data.culinaryFamily : slug
 }
 
-function kcalPerServingOf(computed: unknown) {
+export function kcalPerServingOf(computed: unknown) {
   const parsed = computedSchema.safeParse(computed)
   return parsed.success
     ? (parsed.data.nutrition?.perServing.kcal ?? null)
@@ -173,17 +175,20 @@ export function toPlanningRecipe(row: PlanningRecipeInput): PlanningRecipe {
 }
 
 export function toRecipeSummary({
+  recipeId,
   recipe,
   slug,
   title,
   cuisine,
 }: PlanningRecipe): RecipeSummary {
   return {
+    recipeId,
     recipeVersionId: recipe.id,
     slug,
     version: recipe.version,
     title,
     cuisine,
     totalMinutes: recipe.totalMinutes,
+    kcalPerServing: recipe.kcalPerServing,
   }
 }

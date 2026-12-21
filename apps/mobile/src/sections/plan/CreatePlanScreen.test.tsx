@@ -4,6 +4,7 @@ import { BackHandler } from 'react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type {
+  FilledMenuSlot,
   MenuPool,
   MenuRecipe,
   MenuSlot,
@@ -76,12 +77,14 @@ const CREATED_PLAN = { id: 'plan-1', revision: 1 }
 const MENU_DATE = toIsoDate(new Date())
 
 const LEMON_CHICKEN: MenuRecipe = {
+  recipeId: 'recipe-1',
   recipeVersionId: 'recipe-version-1',
   slug: 'lemon-chicken',
   version: 1,
   title: 'Lemon chicken',
   cuisine: 'Mediterranean',
   totalMinutes: 30,
+  kcalPerServing: 500,
 }
 
 const BEAN_STEW: MenuRecipe = {
@@ -90,6 +93,25 @@ const BEAN_STEW: MenuRecipe = {
   slug: 'bean-stew',
   title: 'Bean stew',
 }
+
+const MAX_PORTIONS: FilledMenuSlot['portions'] = [
+  {
+    personId: 'person-1',
+    name: 'Max',
+    factor: 1,
+    kcal: 700,
+    targetKcal: 700,
+    deviationRatio: 0,
+    bound: null,
+    verdict: 'NO_KNOWN_CONFLICT',
+    badge: {
+      allergens: ['MILK'],
+      mayContainAllergens: [],
+      possibleAllergens: [],
+      unverifiedIngredientIds: [],
+    },
+  },
+]
 
 function filledSlot(
   recipe: MenuRecipe,
@@ -103,24 +125,7 @@ function filledSlot(
     locked: false,
     candidateId: recipe.recipeVersionId,
     servingsNeeded: 1,
-    portions: [
-      {
-        personId: 'person-1',
-        name: 'Max',
-        factor: 1,
-        kcal: 700,
-        targetKcal: 700,
-        deviationRatio: 0,
-        bound: null,
-        verdict: 'NO_KNOWN_CONFLICT',
-        badge: {
-          allergens: ['MILK'],
-          mayContainAllergens: [],
-          possibleAllergens: [],
-          unverifiedIngredientIds: [],
-        },
-      },
-    ],
+    portions: MAX_PORTIONS,
     warnings: [],
   }
 }
@@ -163,6 +168,7 @@ function menusResult(
 }
 
 const getMenus = jest.fn()
+const getCandidates = jest.fn()
 const getPlan = jest.fn()
 
 async function renderScreen(people: PersonListItem[] = [MAX]) {
@@ -171,6 +177,9 @@ async function renderScreen(people: PersonListItem[] = [MAX]) {
     if (path === '/api/v1/people')
       return Promise.resolve(apiResult(200, people))
     if (path === '/api/v1/plans/{id}/menus') return getMenus(path)
+    if (path === '/api/v1/plans/{id}/candidates') return getCandidates(path)
+    if (path === '/api/v1/favorites/ids')
+      return Promise.resolve(apiResult(200, { recipeIds: [] }))
     return getPlan(path)
   }) as never)
   await renderWithQuery(<CreatePlanScreen />)
@@ -588,16 +597,26 @@ describe('CreatePlanScreen options', () => {
     return user
   }
 
-  it('shows each menu with its meals and the allergen note', async () => {
-    await reachOptions()
+  it('shows the first menu with its meals and switches to another one', async () => {
+    const user = await reachOptions()
 
     expect(await screen.findByText('Lemon chicken')).toBeTruthy()
+    expect(screen.queryByText('Bean stew')).toBeNull()
+    expect(
+      screen.getByRole('radio', { name: 'Balanced' }).props.accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(screen.getByText('1 of 1 meals')).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Mediterranean · 30 min · 500 kcal per serving · Servings: 1',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByText('Contains: Milk')).toBeTruthy()
+
+    await user.press(screen.getByRole('radio', { name: 'More variety' }))
+
     expect(screen.getByText('Bean stew')).toBeTruthy()
-    expect(screen.getByText('Balanced')).toBeTruthy()
-    expect(screen.getByText('More variety')).toBeTruthy()
-    expect(screen.getAllByText('1 of 1 meals')).toHaveLength(2)
-    expect(screen.getAllByText('Mediterranean · 30 min')).toHaveLength(2)
-    expect(screen.getAllByText('Contains: Milk')).toHaveLength(2)
+    expect(screen.queryByText('Lemon chicken')).toBeNull()
     expect(
       screen.getByText(
         'No known conflict with the profiles. This is not a guarantee, always check the labels.',
@@ -605,17 +624,22 @@ describe('CreatePlanScreen options', () => {
     ).toBeTruthy()
   })
 
-  it('keeps Save plan off until a menu is chosen', async () => {
+  it('saves the first menu when no other one was picked', async () => {
+    routePost({
+      [SELECT_PATH]: jest
+        .fn()
+        .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 })),
+    })
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
     const user = await reachOptions()
     await screen.findByText('Lemon chicken')
 
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
 
-    expect(postedPaths()).toEqual(['/api/v1/plans'])
-    await user.press(screen.getByRole('radio', { name: /^Balanced/ }))
-    expect(
-      screen.getByRole('radio', { name: /^Balanced/ }).props.accessibilityState,
-    ).toMatchObject({ checked: true })
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(jest.mocked(apiClient.POST).mock.calls[1]?.[1]).toMatchObject({
+      body: { meals: [DINNER_SELECTION('recipe-version-1')] },
+    })
   })
 
   it('shows a plan of several days day by day and says when a recipe repeats', async () => {
@@ -642,9 +666,18 @@ describe('CreatePlanScreen options', () => {
 
     expect(await screen.findByText('More shared ingredients')).toBeTruthy()
     expect(screen.getByText('2 of 2 meals')).toBeTruthy()
-    expect(screen.getAllByText('Lemon chicken')).toHaveLength(2)
-    expect(screen.getAllByRole('header')).toHaveLength(3)
     expect(screen.getByText('Lemon chicken comes up 2 times.')).toBeTruthy()
+    expect(screen.getAllByText('Lemon chicken')).toHaveLength(1)
+    const dayChips = screen
+      .getAllByRole('radio')
+      .filter(
+        ({ props }) =>
+          !/^(Balanced|More)/.test(String(props.accessibilityLabel)),
+      )
+    expect(dayChips).toHaveLength(2)
+    expect(dayChips[0]?.props.accessibilityState).toMatchObject({
+      checked: true,
+    })
   })
 
   it('shows a meal that has no recipe and saves only the meals that have one', async () => {
@@ -698,14 +731,70 @@ describe('CreatePlanScreen options', () => {
     expect(postedPaths()).toEqual(['/api/v1/plans'])
   })
 
-  it('names the dishes of a menu for a screen reader', async () => {
-    await reachOptions()
-
-    expect(
-      await screen.findByRole('radio', {
-        name: 'Balanced. 1 of 1 meals. Lemon chicken',
+  it('swaps one dish of the menu before it is saved', async () => {
+    const select = jest
+      .fn()
+      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
+    routePost({ [SELECT_PATH]: select })
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
+    getCandidates.mockResolvedValue(
+      apiResult(200, {
+        mealDate: MENU_DATE,
+        mealType: 'DINNER',
+        consideredCount: 2,
+        excluded: [],
+        candidates: [
+          {
+            candidateId: LEMON_CHICKEN.recipeVersionId,
+            recipe: LEMON_CHICKEN,
+            servingsNeeded: 1,
+            extraPortions: 0,
+            portions: MAX_PORTIONS,
+            warnings: [],
+          },
+          {
+            candidateId: BEAN_STEW.recipeVersionId,
+            recipe: BEAN_STEW,
+            servingsNeeded: 1,
+            extraPortions: 0,
+            portions: MAX_PORTIONS,
+            warnings: [],
+          },
+        ],
       }),
-    ).toBeTruthy()
+    )
+    const user = await reachOptions()
+    await screen.findByText('Lemon chicken')
+
+    await user.press(
+      screen.getByRole('button', { name: 'Other dishes for Dinner' }),
+    )
+    const stew = await screen.findByRole('button', { name: /^Bean stew/ })
+    expect(screen.getAllByText('Contains: Milk')).toHaveLength(2)
+    await user.press(stew)
+
+    expect(screen.getByText('Bean stew')).toBeTruthy()
+    expect(screen.queryByText('Lemon chicken')).toBeNull()
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(select).toHaveBeenCalledTimes(1)
+    expect(apiClient.POST).toHaveBeenCalledWith(SELECT_PATH, {
+      params: { path: { id: 'plan-1' } },
+      body: { revision: 1, meals: [DINNER_SELECTION('recipe-version-2')] },
+    })
+  })
+
+  it('names each meal for a screen reader and shows the portions on a tap', async () => {
+    const user = await reachOptions()
+    const meal = await screen.findByRole('button', {
+      name: 'Dinner. Lemon chicken. Mediterranean · 30 min · 500 kcal per serving · Servings: 1',
+    })
+    expect(screen.queryByText('Max: 1 × serving, 700 kcal')).toBeNull()
+
+    await user.press(meal)
+
+    expect(meal.props.accessibilityState).toMatchObject({ expanded: true })
+    expect(screen.getByText('Max: 1 × serving, 700 kcal')).toBeTruthy()
   })
 
   it('shows the warnings of a meal', async () => {

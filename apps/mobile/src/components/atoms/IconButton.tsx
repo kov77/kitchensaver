@@ -1,22 +1,25 @@
+import Ionicons from '@expo/vector-icons/Ionicons'
 import { Pressable } from 'react-native'
 
-import { ICON_SYMBOLS } from './constants'
+import { colors } from '@/theme/colors'
+import { sizes } from '@/theme/sizes'
+
+import { ICON_NAMES } from './constants'
 import { styles } from './IconButton.styles'
-import { Text } from './Text'
 
 type IconButtonVariant = 'neutral' | 'danger'
 
 type IconButtonProps = {
-  icon: keyof typeof ICON_SYMBOLS
+  icon: keyof typeof ICON_NAMES
   accessibilityLabel: string
   onPress: () => void
   variant?: IconButtonVariant
   isDisabled?: boolean
 }
 
-const SYMBOL_COLORS = {
-  neutral: 'brandPrimary',
-  danger: 'danger',
+const ICON_COLORS = {
+  neutral: colors.brandPrimary,
+  danger: colors.danger,
 } as const
 
 export function IconButton({
@@ -39,9 +42,11 @@ export function IconButton({
         (pressed || isDisabled) && styles.inactive,
       ]}
     >
-      <Text variant="button" color={SYMBOL_COLORS[variant]}>
-        {ICON_SYMBOLS[icon]}
-      </Text>
+      <Ionicons
+        name={ICON_NAMES[icon]}
+        size={sizes.icon}
+        color={ICON_COLORS[variant]}
+      />
     </Pressable>
   )
 }

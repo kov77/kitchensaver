@@ -15,7 +15,7 @@ const mockPush = jest.fn()
 const mockCanGoBack = jest.fn()
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { GET: jest.fn() },
+  apiClient: { GET: jest.fn(), POST: jest.fn() },
 }))
 
 jest.mock('expo-router', () => ({
@@ -35,12 +35,14 @@ function mealWith(changes: Partial<PlanMeal> = {}): PlanMeal {
     mealType: 'DINNER',
     status: 'PLANNED',
     recipe: {
+      recipeId: 'recipe-1',
       recipeVersionId: 'version-1',
       slug: 'lentil-soup',
       version: 1,
       title: 'Lentil soup',
       cuisine: 'Mediterranean',
       totalMinutes: 35,
+      kcalPerServing: 500,
     },
     servingsNeeded: 3,
     portions: [],
@@ -78,8 +80,41 @@ function planWith(changes: Partial<PlanDetail> = {}): PlanDetail {
   }
 }
 
+const CANDIDATES_PATH = '/api/v1/plans/{id}/candidates'
+
+const BEAN_STEW_CANDIDATE = {
+  candidateId: 'version-2',
+  recipe: {
+    ...mealWith().recipe,
+    recipeId: 'recipe-2',
+    recipeVersionId: 'version-2',
+    title: 'Bean stew',
+  },
+  servingsNeeded: 3,
+  extraPortions: 0,
+  portions: [],
+  warnings: [],
+}
+
 function respondWith(plan: PlanDetail) {
-  jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, plan))
+  jest.mocked(apiClient.GET).mockImplementation(((path: string) => {
+    if (path === '/api/v1/favorites/ids')
+      return Promise.resolve(apiResult(200, { recipeIds: [] }))
+    if (path === CANDIDATES_PATH)
+      return Promise.resolve(
+        apiResult(200, {
+          mealDate: '2026-12-07',
+          mealType: 'DINNER',
+          consideredCount: 2,
+          excluded: [],
+          candidates: [
+            { ...BEAN_STEW_CANDIDATE, candidateId: 'version-1' },
+            BEAN_STEW_CANDIDATE,
+          ],
+        }),
+      )
+    return Promise.resolve(apiResult(200, plan))
+  }) as never)
 }
 
 beforeEach(() => {
@@ -99,14 +134,59 @@ describe('PlanScreen', () => {
     })
   })
 
-  it('shows every day of the plan, also a day without a meal', async () => {
+  it('shows one day at a time, also a day without a meal', async () => {
     respondWith(planWith())
-
     await renderWithQuery(<PlanScreen />)
 
-    expect(await screen.findByText(/^Monday,? 7 December$/)).toBeTruthy()
-    expect(screen.getByText(/^Tuesday,? 8 December$/)).toBeTruthy()
+    const monday = await screen.findByRole('radio', {
+      name: /^Monday,? 7 December$/,
+    })
+    expect(monday.props.accessibilityState).toMatchObject({ checked: true })
+    expect(screen.getByText('Lentil soup')).toBeTruthy()
+    await userEvent
+      .setup()
+      .press(screen.getByRole('radio', { name: /^Tuesday,? 8 December$/ }))
+
     expect(screen.getByText('No meal chosen for this day.')).toBeTruthy()
+    expect(screen.queryByText('Lentil soup')).toBeNull()
+  })
+
+  it('swaps one meal of a saved plan with the plan revision', async () => {
+    respondWith(planWith())
+    jest
+      .mocked(apiClient.POST)
+      .mockResolvedValue(apiResult(200, planWith({ revision: 4 })))
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Other dishes for Dinner' }),
+    )
+    await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
+
+    expect(apiClient.POST).toHaveBeenCalledWith(
+      '/api/v1/plans/{id}/select-candidate',
+      {
+        params: { path: { id: 'plan-1' } },
+        body: {
+          revision: 3,
+          mealDate: '2026-12-07',
+          mealType: 'DINNER',
+          candidateId: 'version-2',
+        },
+      },
+    )
+  })
+
+  it('offers no swap in an archived plan', async () => {
+    respondWith(planWith({ status: 'ARCHIVED' }))
+    await renderWithQuery(<PlanScreen />)
+
+    await screen.findByText('Lentil soup')
+
+    expect(
+      screen.queryByRole('button', { name: 'Other dishes for Dinner' }),
+    ).toBeNull()
   })
 
   it('shows the meals of a day from breakfast to dinner with their facts', async () => {
@@ -129,13 +209,12 @@ describe('PlanScreen', () => {
     await screen.findByText('Oat porridge')
     const titles = screen
       .getAllByRole('button')
-      .map((button) => button.props.accessibilityLabel as string)
-      .filter((label) => Boolean(label) && label !== 'Back')
-    expect(titles[0]).toMatch(/^Breakfast\. Oat porridge/)
-    expect(titles[1]).toMatch(/^Dinner\. Lentil soup\. Mediterranean · 35 min/)
-    expect(
-      screen.getAllByText('Mediterranean · 35 min in total · Servings: 3'),
-    ).toHaveLength(2)
+      .map((button) => String(button.props.accessibilityLabel))
+      .filter((label) => /^(Breakfast|Dinner)\./.test(label))
+    expect(titles).toEqual([
+      'Breakfast. Oat porridge. Mediterranean · 35 min · 500 kcal per serving · Servings: 3',
+      'Dinner. Lentil soup. Mediterranean · 35 min · 500 kcal per serving · Servings: 3',
+    ])
   })
 
   it('uses the label as the title and keeps the dates and the state under it', async () => {
@@ -184,7 +263,7 @@ describe('PlanScreen', () => {
 
     await renderWithQuery(<PlanScreen />)
 
-    await screen.findByText(/^Monday,? 7 December$/)
+    await screen.findByText('No meal chosen for this day.')
     expect(screen.queryByRole('button', { name: 'Shopping list' })).toBeNull()
   })
 

@@ -1,21 +1,26 @@
 import { useLocalSearchParams, useRouter } from 'expo-router'
+import { useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlan } from '@/api/queries/usePlan'
+import { useSelectCandidate } from '@/api/queries/useSelectCandidate'
+import type { PlanMeal } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
 import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
-import { SectionCard } from '@/components/molecules/SectionCard'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
-import { formatDisplayDay, formatPlanPeriod, parseIsoDate } from '@/utils/dates'
+import { formatPlanPeriod, toIsoDate } from '@/utils/dates'
+import { useOpenValue } from '@/utils/useOpen'
 
+import { AlternativesSheet } from './AlternativesSheet'
 import { PLAN_STATUS_LABEL_KEYS } from './constants'
-import { PlanMealRow } from './PlanMealRow'
+import { DayStrip } from './DayStrip'
+import { MealSummary } from './MealSummary'
 import { styles } from './PlanScreen.styles'
 import { getMealsOfDay, listPlanDays } from './utils'
 
@@ -26,6 +31,11 @@ export function PlanScreen() {
   const planQuery = usePlan(planId)
   useRefetchOnForeground(planQuery.refetch)
   const { goBack } = useLeaveScreen('/')
+  const [selectedDay, setSelectedDay] = useState<string | null>(null)
+  const [swapMeal, { open: openSwap, close: closeSwap }] =
+    useOpenValue<PlanMeal>()
+  const { mutate: selectCandidate, isPending: isSwapping } =
+    useSelectCandidate()
 
   return (
     <AppScreen>
@@ -37,6 +47,14 @@ export function PlanScreen() {
       >
         {({ label, status, periodStart, days, extraPortions, meals }) => {
           const period = formatPlanPeriod(periodStart, days)
+          const planDays = listPlanDays(periodStart, days)
+          const today = toIsoDate(new Date())
+          const day =
+            planDays.find((planDay) => planDay === selectedDay) ??
+            planDays.find((planDay) => planDay === today) ??
+            planDays[0] ??
+            periodStart
+          const dayMeals = getMealsOfDay(meals, day)
           const statusLabel = t(PLAN_STATUS_LABEL_KEYS[status])
           return (
             <>
@@ -54,40 +72,61 @@ export function PlanScreen() {
                   {t('detail-extra', { count: extraPortions })}
                 </Text>
               ) : null}
-              {listPlanDays(periodStart, days).map((mealDate) => {
-                const dayMeals = getMealsOfDay(meals, mealDate)
-                return (
-                  <SectionCard
-                    key={mealDate}
-                    title={formatDisplayDay(parseIsoDate(mealDate))}
-                  >
-                    {dayMeals.length === 0 ? (
-                      <Text variant="body" color="textMuted">
-                        {t('day-empty')}
-                      </Text>
-                    ) : (
-                      <View style={styles.meals}>
-                        {dayMeals.map((meal) => (
-                          <PlanMealRow
-                            key={meal.id}
-                            meal={meal}
-                            onPress={() =>
-                              router.push({
-                                pathname: '/cook/[planId]/[mealId]',
-                                params: { planId, mealId: meal.id },
-                              })
-                            }
-                          />
-                        ))}
-                      </View>
-                    )}
-                  </SectionCard>
-                )
-              })}
+              <DayStrip
+                days={planDays}
+                selectedDay={day}
+                onSelect={setSelectedDay}
+              />
+              {dayMeals.length === 0 ? (
+                <Text variant="body" color="textMuted">
+                  {t('day-empty')}
+                </Text>
+              ) : null}
+              {dayMeals.map((meal) => (
+                <View key={meal.id} style={styles.card}>
+                  <MealSummary
+                    mealType={meal.mealType}
+                    recipe={meal.recipe}
+                    servingsNeeded={meal.servingsNeeded}
+                    accessibilityHint={t('meal-hint')}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/cook/[planId]/[mealId]',
+                        params: { planId, mealId: meal.id },
+                      })
+                    }
+                    onSwap={
+                      status === 'ARCHIVED'
+                        ? undefined
+                        : () => {
+                            if (!isSwapping) openSwap(meal)
+                          }
+                    }
+                  />
+                </View>
+              ))}
             </>
           )
         }}
       </QueryContent>
+      {swapMeal && planQuery.data ? (
+        <AlternativesSheet
+          planId={planId}
+          slot={swapMeal}
+          currentCandidateId={swapMeal.recipe.recipeVersionId}
+          onChoose={({ candidateId }) => {
+            selectCandidate({
+              planId,
+              revision: planQuery.data.revision,
+              mealDate: swapMeal.mealDate,
+              mealType: swapMeal.mealType,
+              candidateId,
+            })
+            closeSwap()
+          }}
+          onClose={closeSwap}
+        />
+      ) : null}
       {planQuery.data && planQuery.data.meals.length > 0 ? (
         <Button
           title={t('shopping-open')}

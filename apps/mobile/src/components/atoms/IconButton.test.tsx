@@ -13,8 +13,6 @@ describe('IconButton', () => {
     )
 
     expect(screen.getByRole('button', { name: 'Remove Kiwi' })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: '✕' })).toBeNull()
-    expect(screen.getByText('✕')).toBeTruthy()
   })
 
   it('calls onPress when pressed', async () => {

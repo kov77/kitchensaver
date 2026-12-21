@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
+import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
 import { PrismaService } from '../../src/prisma/prisma.service.js'
@@ -391,5 +392,32 @@ describe('database guard', () => {
         where: { accountId: user.accountId },
       }),
     ).toBe(0)
+  })
+})
+
+describe('GET /favorites/ids', () => {
+  test('lists the favorite recipe ids of the account only, oldest first', async () => {
+    const { prisma, server, favorites, disliked, otherFavorites } =
+      await setup()
+    const first = await publishedRecipeVersion(prisma)
+    const second = await publishedRecipeVersion(prisma)
+    const notForMe = await publishedRecipeVersion(prisma)
+    const othersOnly = await publishedRecipeVersion(prisma)
+    await favorites.add(first.recipeId)
+    await favorites.add(second.recipeId)
+    await disliked.add(notForMe.recipeId)
+    await otherFavorites.add(othersOnly.recipeId)
+
+    const own = await favorites.ids()
+    const anonymous = await request(server).get('/api/v1/favorites/ids')
+
+    expect(own.status).toBe(200)
+    expect(own.body).toEqual({
+      recipeIds: [first.recipeId, second.recipeId],
+    })
+    expect((await otherFavorites.ids()).body).toEqual({
+      recipeIds: [othersOnly.recipeId],
+    })
+    expect(anonymous.status).toBe(401)
   })
 })

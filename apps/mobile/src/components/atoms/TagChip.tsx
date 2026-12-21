@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native'
 
-import { ICON_SYMBOLS } from './constants'
+import { REMOVE_SYMBOL } from './constants'
 import { Text } from './Text'
 import { styles } from './TagChip.styles'
 
@@ -32,7 +32,7 @@ export function TagChip({
         ]}
       >
         <Text variant="button" color="danger">
-          {ICON_SYMBOLS.remove}
+          {REMOVE_SYMBOL}
         </Text>
       </Pressable>
     </View>

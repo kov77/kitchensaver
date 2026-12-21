@@ -11,6 +11,7 @@ import { type MealRecipe, toMealRecipe } from './meal-recipe.js'
 import {
   type PlanningRecipe,
   type RecipeSummary,
+  kcalPerServingOf,
   toPlanningRecipe,
 } from './planning-recipes.js'
 
@@ -88,21 +89,32 @@ export class CatalogService {
         version: true,
         cuisine: true,
         totalMinutes: true,
-        recipe: { select: { slug: true } },
+        computed: true,
+        recipe: { select: { id: true, slug: true } },
         translations: { where: { language: PLANNING_LANGUAGE } },
       },
     })
     return new Map(
       versions.map(
-        ({ id, version, cuisine, totalMinutes, recipe, translations }) => [
+        ({
+          id,
+          version,
+          cuisine,
+          totalMinutes,
+          computed,
+          recipe,
+          translations,
+        }) => [
           id,
           {
+            recipeId: recipe.id,
             recipeVersionId: id,
             slug: recipe.slug,
             version,
             title: translations[0]?.title ?? recipe.slug,
             cuisine,
             totalMinutes,
+            kcalPerServing: kcalPerServingOf(computed),
           },
         ],
       ),

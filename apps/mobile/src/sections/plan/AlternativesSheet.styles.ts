@@ -6,19 +6,14 @@ import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
-  card: {
-    gap: spacing.md,
-    padding: spacing.lg,
-    minHeight: sizes.touchTargetMin,
-    borderWidth: sizes.checkboxBorderWidth,
-    borderColor: colors.surface,
-    borderRadius: radius.control,
-    backgroundColor: colors.surface,
-  },
-  selected: {
-    borderColor: colors.brandPrimary,
-  },
-  day: {
+  list: {
     gap: spacing.sm,
+  },
+  option: {
+    gap: spacing.xs,
+    minHeight: sizes.touchTargetMin,
+    padding: spacing.md,
+    borderRadius: radius.control,
+    backgroundColor: colors.surfaceMuted,
   },
 })

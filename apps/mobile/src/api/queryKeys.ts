@@ -5,7 +5,7 @@ import {
   PRODUCT_CONFIRMATIONS_QUERY_KEY,
   RECIPE_MARKS_QUERY_KEY,
 } from './constants'
-import type { PeopleStatus, RecipeMarkValue } from './types'
+import type { MealType, PeopleStatus, RecipeMarkValue } from './types'
 
 export function getPeopleListKey(status: PeopleStatus) {
   return [...PEOPLE_LIST_QUERY_KEY, status] as const
@@ -47,8 +47,20 @@ export function getPlanMenusKey(planId: string) {
   return [...getPlanKey(planId), 'menus'] as const
 }
 
+export function getPlanCandidatesKey(
+  planId: string,
+  mealDate: string,
+  mealType: MealType,
+) {
+  return [...getPlanKey(planId), 'candidates', mealDate, mealType] as const
+}
+
 export function getPlanMealKey(planId: string, mealId: string) {
   return [...getPlanKey(planId), 'meal', mealId] as const
+}
+
+export function getFavoriteIdsKey() {
+  return [...RECIPE_MARKS_QUERY_KEY, 'favorite-ids'] as const
 }
 
 export function getRecipeMarksKey(mark: RecipeMarkValue) {

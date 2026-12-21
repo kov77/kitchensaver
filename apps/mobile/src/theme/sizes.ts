@@ -5,6 +5,8 @@ export const sizes = {
   checkbox: 24,
   avatar: 40,
   foodThumbnail: 36,
+  icon: 22,
+  dishThumbnail: 72,
   checkboxBorderWidth: 2,
   inputBorderWidth: 1,
 } as const

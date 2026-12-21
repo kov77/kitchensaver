@@ -287,14 +287,23 @@ describe('toPlanningRecipe', () => {
 })
 
 describe('toRecipeSummary', () => {
-  test('shows the version, the title and the time of the recipe', () => {
+  test('shows the recipe, the version, the title, the time and the energy of one serving', () => {
     expect(toRecipeSummary(toPlanningRecipe(recipeWith()))).toEqual({
+      recipeId: 'recipe-1',
       recipeVersionId: 'version-1',
       slug: 'chicken-fried-rice',
       version: 3,
       title: 'Chicken fried rice',
       cuisine: 'Thai',
       totalMinutes: 35,
+      kcalPerServing: 550,
     })
+  })
+
+  test('shows no energy when the recipe has no complete values', () => {
+    expect(
+      toRecipeSummary(toPlanningRecipe(recipeWith({ computed: null })))
+        .kcalPerServing,
+    ).toBeNull()
   })
 })

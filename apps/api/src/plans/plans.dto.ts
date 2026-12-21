@@ -225,6 +225,11 @@ export class PlanParticipantDto {
 }
 
 export class PlanMealRecipeDto {
+  @ApiProperty({
+    format: 'uuid',
+    description: 'The stable recipe, as used by favorites and Not For Me',
+  })
+  recipeId: string
   @ApiProperty({ format: 'uuid' }) recipeVersionId: string
   @ApiProperty() slug: string
   @ApiProperty() version: number
@@ -232,6 +237,13 @@ export class PlanMealRecipeDto {
   title: string
   @ApiProperty() cuisine: string
   @ApiProperty() totalMinutes: number
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description:
+      'Energy of one standard serving; null when the recipe has no complete values',
+  })
+  kcalPerServing: number | null
 }
 
 export class PlanMealPortionDto {
