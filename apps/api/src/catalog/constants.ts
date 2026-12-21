@@ -195,6 +195,7 @@ export const PLANNING_RECIPE_ARGS = {
 export const MEAL_RECIPE_ARGS = {
   include: {
     recipe: { select: { id: true, slug: true } },
+    images: CATALOG_IMAGE_SELECT,
     translations: { where: { language: PLANNING_LANGUAGE } },
     ingredients: {
       orderBy: { position: 'asc' },
@@ -202,6 +203,7 @@ export const MEAL_RECIPE_ARGS = {
         safetyRules: true,
         foodItem: {
           include: {
+            images: CATALOG_IMAGE_SELECT,
             food: {
               include: {
                 aliases: {

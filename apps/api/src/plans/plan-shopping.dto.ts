@@ -2,9 +2,17 @@ import { FOOD_STATES, MEAL_TYPES } from '@kitchensaver/nutrition'
 import { ApiProperty } from '@nestjs/swagger'
 
 import { PlanMealReviewDto } from './plan-meal-detail.dto.js'
+import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
 export class ShoppingListItemDto {
   @ApiProperty() foodKey: string
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description:
+      'Pictures of the newest food revision the lines use, smallest first',
+  })
+  images: CatalogImageDto[]
   @ApiProperty({ enum: FOOD_STATES }) form: string
   @ApiProperty() name: string
   @ApiProperty({

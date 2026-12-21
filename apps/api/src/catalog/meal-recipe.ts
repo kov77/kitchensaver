@@ -11,6 +11,8 @@ import type {
 } from '../generated/prisma/client.js'
 import { computedSchema } from './catalog-review.js'
 import { ESTIMATE_SOURCE_PREFIX, type MEAL_RECIPE_ARGS } from './constants.js'
+import type { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
+import { toCatalogImages } from '../catalog-images/image-urls.js'
 import { toPlanningRecipe } from './planning-recipes.js'
 import { toIsoDate } from '../common/dates.js'
 
@@ -20,6 +22,7 @@ export type MealRecipeRow = Prisma.RecipeVersionGetPayload<
 
 export interface MealIngredient {
   localId: string
+  images: CatalogImageDto[]
   foodKey: string
   foodRevision: number
   name: string
@@ -78,6 +81,7 @@ export interface MealRecipe {
   isVegetarian: boolean
   isVegan: boolean
   checked: CandidateRecipe
+  images: CatalogImageDto[]
   ingredients: MealIngredient[]
   steps: MealStep[]
   perServing: PerServingNutrition | null
@@ -85,7 +89,10 @@ export interface MealRecipe {
   energyDifferenceRatio: number | null
 }
 
-export function toMealRecipe(row: MealRecipeRow): MealRecipe {
+export function toMealRecipe(
+  row: MealRecipeRow,
+  imageBaseUrl: string | undefined,
+): MealRecipe {
   const [translation] = row.translations
   const nutrition = computedSchema.safeParse(row.computed)
   const computed = nutrition.success ? nutrition.data.nutrition : null
@@ -107,6 +114,7 @@ export function toMealRecipe(row: MealRecipeRow): MealRecipe {
     isVegetarian: row.isVegetarian,
     isVegan: row.isVegan,
     checked: toPlanningRecipe(row).recipe,
+    images: toCatalogImages(row.images, imageBaseUrl),
     ingredients: row.ingredients.map(
       ({
         localId,
@@ -124,6 +132,7 @@ export function toMealRecipe(row: MealRecipeRow): MealRecipe {
         const [safety] = safetyRules
         return {
           localId,
+          images: toCatalogImages(foodItem.images, imageBaseUrl),
           foodKey,
           foodRevision,
           name: foodItem.food.aliases[0]?.term ?? foodKey,

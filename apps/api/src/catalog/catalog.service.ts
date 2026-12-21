@@ -87,7 +87,7 @@ export class CatalogService {
       where: { id: recipeVersionId },
       ...MEAL_RECIPE_ARGS,
     })
-    return version ? toMealRecipe(version) : null
+    return version ? toMealRecipe(version, this.imageBaseUrl) : null
   }
 
   async findMealRecipes(
@@ -98,7 +98,10 @@ export class CatalogService {
       ...MEAL_RECIPE_ARGS,
     })
     return new Map(
-      versions.map((version) => [version.id, toMealRecipe(version)]),
+      versions.map((version) => [
+        version.id,
+        toMealRecipe(version, this.imageBaseUrl),
+      ]),
     )
   }
 
