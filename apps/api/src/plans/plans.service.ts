@@ -32,12 +32,14 @@ import {
 import { goalSnapshotSchema } from './plan-snapshots.js'
 import type {
   CreatePlanRequest,
+  DiscardPlanRequest,
   ListPlansQuery,
   UpdatePlanRequest,
 } from './plans.dto.js'
 import {
   planArchived,
   participantNotInPlan,
+  planNotDraft,
   planNotFound,
   planRevisionConflict,
 } from './plans.errors.js'
@@ -46,6 +48,8 @@ import { toDbDate } from '../common/dates.js'
 
 const LIST_FILTERS = {
   open: { status: { not: 'ARCHIVED' } },
+  saved: { status: { in: ['SAVED', 'ACTIVE'] } },
+  drafts: { status: 'DRAFT' },
   archived: { status: 'ARCHIVED' },
   all: {},
 } satisfies Record<ListPlansQuery['status'], Prisma.MealPlanWhereInput>
@@ -262,6 +266,26 @@ export class PlansService {
         })
       }
       await raiseRevision(tx, accountId, id, request.revision, fields)
+      return this.findDetail(tx, accountId, id)
+    })
+    return this.present(plan)
+  }
+
+  async discard(
+    accountId: string,
+    id: string,
+    { revision }: DiscardPlanRequest,
+  ) {
+    const plan = await this.people.withAccountLock(accountId, async (tx) => {
+      const current = await lockPlan(tx, accountId, id)
+      if (current.status !== 'DRAFT') throw planNotDraft(current.status)
+      if (current.currentRevision !== revision) {
+        throw planRevisionConflict(current.currentRevision)
+      }
+      await raiseRevision(tx, accountId, id, revision, {
+        status: 'ARCHIVED',
+        archivedAt: new Date(),
+      })
       return this.findDetail(tx, accountId, id)
     })
     return this.present(plan)

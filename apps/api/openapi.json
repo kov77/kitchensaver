@@ -2140,6 +2140,8 @@
               "type": "string",
               "enum": [
                 "open",
+                "saved",
+                "drafts",
                 "archived",
                 "all"
               ]
@@ -2480,6 +2482,77 @@
           },
           "404": {
             "description": "PLAN_NOT_FOUND"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/v1/plans/{id}/discard": {
+      "post": {
+        "operationId": "PlansController_discard",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDetailDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND"
+          },
+          "409": {
+            "description": "PLAN_NOT_DRAFT or PLAN_REVISION_CONFLICT"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
           }
         },
         "security": [

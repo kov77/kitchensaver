@@ -468,9 +468,10 @@ describe('authorization', () => {
       anonymous('get', `/${id}`),
       anonymous('patch', `/${id}`),
       anonymous('post', `/${id}/archive`),
+      anonymous('post', `/${id}/discard`),
     ]).then((responses) => responses.map(({ status }) => status))
 
-    expect(statuses).toEqual([401, 401, 401, 401, 401])
+    expect(statuses).toEqual([401, 401, 401, 401, 401, 401])
   })
 
   test('answers 404 for the plan of another account on every route', async () => {
@@ -482,10 +483,12 @@ describe('authorization', () => {
       await otherPlansApi.get(plan.id),
       await otherPlansApi.patch(plan.id, { revision: 1, label: 'Mine now' }),
       await otherPlansApi.archive(plan.id),
+      await otherPlansApi.discard(plan.id, { revision: 1 }),
     ]
 
-    expect(responses.map(({ status }) => status)).toEqual([404, 404, 404])
+    expect(responses.map(({ status }) => status)).toEqual([404, 404, 404, 404])
     expect(responses.map(({ body }) => body.code)).toEqual([
+      'PLAN_NOT_FOUND',
       'PLAN_NOT_FOUND',
       'PLAN_NOT_FOUND',
       'PLAN_NOT_FOUND',
@@ -647,6 +650,25 @@ describe('GET /plans', () => {
       ids[0],
     ])
     expect(all.body.items).toHaveLength(3)
+  })
+
+  test('lists saved and active plans apart from drafts', async () => {
+    const { plansApi, ids } = await createThreePlans()
+    const [draftId, savedId, activeId] = ids as [string, string, string]
+    await plansApi.patch(savedId, { revision: 1, status: 'SAVED' })
+    await plansApi.patch(activeId, { revision: 1, status: 'SAVED' })
+    await plansApi.patch(activeId, { revision: 2, status: 'ACTIVE' })
+
+    const saved = await plansApi.list('?status=saved')
+    const drafts = await plansApi.list('?status=drafts')
+
+    expect(saved.body.items.map(({ id }: { id: string }) => id)).toEqual([
+      activeId,
+      savedId,
+    ])
+    expect(drafts.body.items.map(({ id }: { id: string }) => id)).toEqual([
+      draftId,
+    ])
   })
 
   test.each([
@@ -1076,6 +1098,75 @@ describe('POST /plans/:id/archive', () => {
     const response = await plansApi.archive(plan.id)
 
     expect(response.body).toMatchObject({ status: 'ARCHIVED', revision: 4 })
+  })
+})
+
+describe('POST /plans/:id/discard', () => {
+  test('archives a draft at its revision', async () => {
+    const { plansApi } = await setup()
+    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
+
+    const response = await plansApi.discard(plan.id, { revision: 1 })
+
+    expect(response.status).toBe(200)
+    expect(response.body).toMatchObject({ status: 'ARCHIVED', revision: 2 })
+    expect(response.body.archivedAt).toEqual(expect.any(String))
+  })
+
+  test('keeps a draft that changed since it was read', async () => {
+    const { plansApi } = await setup()
+    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
+    await plansApi.patch(plan.id, { revision: 1, label: 'Changed' })
+
+    const response = await plansApi.discard(plan.id, { revision: 1 })
+
+    expect(response.status).toBe(409)
+    expect(response.body).toMatchObject({
+      code: 'PLAN_REVISION_CONFLICT',
+      details: { currentRevision: 2 },
+    })
+    expect((await plansApi.get(plan.id)).body.status).toBe('DRAFT')
+  })
+
+  test('refuses a plan that is no longer a draft and leaves it as it is', async () => {
+    const { plansApi } = await setup()
+    const saved = await createPlan(plansApi, [], { extraPortions: 1 })
+    await plansApi.patch(saved.id, { revision: 1, status: 'SAVED' })
+    const archived = await createPlan(plansApi, [], { extraPortions: 1 })
+    await plansApi.archive(archived.id)
+
+    const responses = [
+      await plansApi.discard(saved.id, { revision: 2 }),
+      await plansApi.discard(archived.id, { revision: 2 }),
+    ]
+
+    expect(responses.map(({ status }) => status)).toEqual([409, 409])
+    expect(responses.map(({ body }) => body.details)).toEqual([
+      { status: 'SAVED' },
+      { status: 'ARCHIVED' },
+    ])
+    expect(responses.map(({ body }) => body.code)).toEqual([
+      'PLAN_NOT_DRAFT',
+      'PLAN_NOT_DRAFT',
+    ])
+    expect((await plansApi.get(saved.id)).body).toMatchObject({
+      status: 'SAVED',
+      revision: 2,
+    })
+  })
+
+  test.each([
+    ['no revision', {}],
+    ['a revision of zero', { revision: 0 }],
+    ['an unknown field', { revision: 1, status: 'ARCHIVED' }],
+  ])('rejects %s', async (_name, body) => {
+    const { plansApi } = await setup()
+    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
+
+    const response = await plansApi.discard(plan.id, body)
+
+    expect(response.status).toBe(422)
+    expect(response.body.code).toBe('VALIDATION_FAILED')
   })
 })
 

@@ -19,6 +19,8 @@ export function createPlansClient(
     get: (id: string) => send('get', `/${id}`),
     patch: (id: string, body: object) => send('patch', `/${id}`).send(body),
     archive: (id: string) => send('post', `/${id}/archive`),
+    discard: (id: string, body: object) =>
+      send('post', `/${id}/discard`).send(body),
     meal: (id: string, mealId: string) => send('get', `/${id}/meals/${mealId}`),
     candidates: (id: string, query = '') =>
       send('get', `/${id}/candidates${query}`),
