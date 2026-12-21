@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { APP_FILTER } from '@nestjs/core'
 
+import { ENV_FILE_PATHS } from './config/constants.js'
 import { validateEnv } from './config/env.js'
 import { AuthModule } from './auth/auth.module.js'
 import { ApiExceptionFilter } from './common/api-exception.filter.js'
@@ -22,7 +23,7 @@ import { RestrictionsModule } from './restrictions/restrictions.module.js'
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env', '../../.env'],
+      envFilePath: [...ENV_FILE_PATHS],
       validate: validateEnv,
     }),
     PrismaModule,

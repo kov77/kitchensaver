@@ -8,8 +8,10 @@ import {
   hostOf,
   parseImportArguments,
 } from './import-arguments.js'
+import { loadEnvFiles } from '../config/load-env-files.js'
 
 async function main() {
+  loadEnvFiles()
   const { file, confirmDatabase, confirmHost, updateDrafts } =
     parseImportArguments(process.argv.slice(2))
   const connectionString = process.env['DATABASE_URL']
