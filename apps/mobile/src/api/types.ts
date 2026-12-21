@@ -116,3 +116,5 @@ export type RequestTiming = {
 export type PersonRemovalPreview = Schemas['PersonRemovalPreviewDto']
 
 export type PlanCandidate = Schemas['CandidateDto']
+
+export type CatalogImage = Schemas['CatalogImageDto']

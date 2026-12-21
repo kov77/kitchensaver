@@ -18,7 +18,7 @@ type ShoppingItemRowProps = {
 export function ShoppingItemRow({ item, meals }: ShoppingItemRowProps) {
   const { t } = useTranslation('plan')
   const labelSlot = useSlotLabel()
-  const { foodKey, name, form, requiredG, optionalG, unmeasured } = item
+  const { images, name, form, requiredG, optionalG, unmeasured } = item
   const reviewMeals = findItemReviewMeals(item, meals)
   const amounts = [
     requiredG > 0 ? t('shopping-amount', { grams: requiredG }) : null,
@@ -48,7 +48,7 @@ export function ShoppingItemRow({ item, meals }: ShoppingItemRowProps) {
         .join('. ')}
       style={[styles.item, check ? styles.itemToCheck : null]}
     >
-      <FoodWithThumbnail foodKey={foodKey} form={form}>
+      <FoodWithThumbnail images={images}>
         <Text variant="button">{title}</Text>
         {amounts.length > 0 ? (
           <Text variant="body">{amounts.join(' + ')}</Text>

@@ -1,8 +1,9 @@
-import { Pressable, ScrollView } from 'react-native'
+import { Pressable, ScrollView, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanCandidates } from '@/api/queries/usePlanCandidates'
 import type { MenuSlot, PlanCandidate } from '@/api/types'
+import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
@@ -69,11 +70,14 @@ export function AlternativesSheet({
                 onPress={() => onChoose(candidate)}
                 style={styles.option}
               >
-                <Text variant="button">{recipe.title}</Text>
-                <Text variant="subtitle" color="textMuted">
-                  {meta}
-                </Text>
-                <CandidateWarnings portions={portions} warnings={warnings} />
+                <CatalogImage images={recipe.images} size="dish" />
+                <View style={styles.optionText}>
+                  <Text variant="button">{recipe.title}</Text>
+                  <Text variant="subtitle" color="textMuted">
+                    {meta}
+                  </Text>
+                  <CandidateWarnings portions={portions} warnings={warnings} />
+                </View>
               </Pressable>
             )
           })}

@@ -17,3 +17,5 @@ export const ICON_NAMES = {
   favoriteOn: 'heart',
   swap: 'swap-horizontal',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
+
+export const IMAGE_TRANSITION_MS = 150

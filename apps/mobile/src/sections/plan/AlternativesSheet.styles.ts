@@ -10,10 +10,16 @@ export const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   option: {
-    gap: spacing.xs,
+    flexDirection: 'row',
+    gap: spacing.md,
     minHeight: sizes.touchTargetMin,
     padding: spacing.md,
     borderRadius: radius.control,
     backgroundColor: colors.surfaceMuted,
+  },
+  optionText: {
+    flex: 1,
+    minWidth: 0,
+    gap: spacing.xs,
   },
 })

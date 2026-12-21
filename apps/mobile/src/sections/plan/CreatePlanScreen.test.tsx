@@ -77,6 +77,7 @@ const CREATED_PLAN = { id: 'plan-1', revision: 1 }
 const MENU_DATE = toIsoDate(new Date())
 
 const LEMON_CHICKEN: MenuRecipe = {
+  images: [],
   recipeId: 'recipe-1',
   recipeVersionId: 'recipe-version-1',
   slug: 'lemon-chicken',

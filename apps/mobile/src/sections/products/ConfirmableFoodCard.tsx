@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { ConfirmableFood } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
 
 import { styles } from './ProductCard.styles'
 
@@ -20,15 +21,17 @@ export function ConfirmableFoodCard({
 
   return (
     <View style={styles.card}>
-      <Text variant="button">{food.name}</Text>
-      <Text variant="subtitle" color="textMuted">
-        {t('food-dishes', { count: food.recipeCount })}
-      </Text>
-      {food.onlyUnverifiedCount > 0 ? (
+      <FoodWithThumbnail images={food.images}>
+        <Text variant="button">{food.name}</Text>
         <Text variant="subtitle" color="textMuted">
-          {t('food-dishes-only', { count: food.onlyUnverifiedCount })}
+          {t('food-dishes', { count: food.recipeCount })}
         </Text>
-      ) : null}
+        {food.onlyUnverifiedCount > 0 ? (
+          <Text variant="subtitle" color="textMuted">
+            {t('food-dishes-only', { count: food.onlyUnverifiedCount })}
+          </Text>
+        ) : null}
+      </FoodWithThumbnail>
       <Button
         title={t('confirm')}
         accessibilityLabel={t('confirm-label', { title: food.name })}

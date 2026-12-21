@@ -26,9 +26,7 @@ export function IngredientList({ ingredients, servings }: IngredientListProps) {
       {ingredients.map(
         ({
           localId,
-          foodKey,
-          foodRevision,
-          form,
+          images,
           name,
           required,
           totalGrams,
@@ -45,12 +43,7 @@ export function IngredientList({ ingredients, servings }: IngredientListProps) {
                 })
               : t('ingredient-grams', { grams: totalGrams })
           return (
-            <FoodWithThumbnail
-              key={localId}
-              foodKey={foodKey}
-              form={form}
-              revision={foodRevision}
-            >
+            <FoodWithThumbnail key={localId} images={images}>
               <Text variant="body">
                 {name}: {amount}
                 {required ? '' : ` (${t('ingredient-optional')})`}

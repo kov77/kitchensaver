@@ -1,6 +1,7 @@
 import type { ConfirmableFood, ProductConfirmation } from '@/api/types'
 
 export const BREAD: ConfirmableFood = {
+  images: [],
   foodKey: 'food:bread',
   foodRevision: 2,
   name: 'Bread',
@@ -9,6 +10,7 @@ export const BREAD: ConfirmableFood = {
 }
 
 export const SOY_SAUCE: ConfirmableFood = {
+  images: [],
   foodKey: 'food:soy-sauce',
   foodRevision: 1,
   name: 'Soy sauce',
@@ -17,6 +19,7 @@ export const SOY_SAUCE: ConfirmableFood = {
 }
 
 export const BREAD_CONFIRMATION: ProductConfirmation = {
+  images: [],
   foodKey: 'food:bread',
   foodRevision: 2,
   productName: 'Brand loaf',
