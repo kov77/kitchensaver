@@ -57,6 +57,7 @@ function reviewMeal(changes: Partial<ShoppingListMeal> = {}) {
 function itemWith(changes: Partial<ShoppingListItem> = {}): ShoppingListItem {
   return {
     foodKey: 'rice',
+    images: [],
     form: 'RAW',
     name: 'Rice',
     requiredG: 250,

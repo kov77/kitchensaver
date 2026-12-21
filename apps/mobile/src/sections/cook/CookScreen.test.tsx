@@ -59,6 +59,7 @@ const MEAL: PlanMealDetail = {
   status: 'PLANNED',
   recipeMark: null,
   recipe: {
+    images: [],
     recipeId: 'recipe-1',
     recipeVersionId: 'version-1',
     slug: 'lemon-chicken',
@@ -81,6 +82,7 @@ const MEAL: PlanMealDetail = {
   portions: [PORTION],
   ingredients: [
     {
+      images: [],
       localId: 'ingredient-0',
       foodKey: 'rice',
       foodRevision: 1,
@@ -101,6 +103,7 @@ const MEAL: PlanMealDetail = {
       safety: null,
     },
     {
+      images: [],
       localId: 'ingredient-1',
       foodKey: 'chicken',
       foodRevision: 1,

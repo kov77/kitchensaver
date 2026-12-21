@@ -14,6 +14,7 @@ jest.mock('@/api/apiClient', () => ({
 
 function recipe(id: string, title: string): RecipeMarkCard {
   return {
+    images: [],
     recipeId: id,
     recipeVersionId: `${id}-version`,
     slug: id,

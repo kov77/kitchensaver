@@ -21,6 +21,7 @@ const VALUES: ConfirmProductValues = {
 }
 
 const CONFIRMATION: ProductConfirmation = {
+  images: [],
   foodKey: 'food:bread',
   foodRevision: 2,
   productName: 'Brand loaf',

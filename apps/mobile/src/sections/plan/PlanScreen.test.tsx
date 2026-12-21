@@ -38,6 +38,7 @@ function mealWith(changes: Partial<PlanMeal> = {}): PlanMeal {
     mealType: 'DINNER',
     status: 'PLANNED',
     recipe: {
+      images: [],
       recipeId: 'recipe-1',
       recipeVersionId: 'version-1',
       slug: 'lentil-soup',

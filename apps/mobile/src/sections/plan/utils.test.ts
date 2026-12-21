@@ -356,6 +356,7 @@ describe('getMealsOfDay', () => {
       mealType,
       status: 'PLANNED',
       recipe: {
+        images: [],
         recipeId: 'recipe-1',
         recipeVersionId: 'version-1',
         slug: 'rice',
@@ -412,6 +413,7 @@ describe('shopping list review helpers', () => {
 
   function itemWith(reviewMealIds: string[]): ShoppingListItem {
     return {
+      images: [],
       foodKey: 'rice',
       form: 'RAW',
       name: 'Rice',
@@ -550,6 +552,7 @@ describe('menu variant helpers', () => {
 
   it('finds a filled slot whose recipe is not in the list of recipes', () => {
     const recipe: MenuRecipe = {
+      images: [],
       recipeId: 'recipe-rice',
       recipeVersionId: 'recipe-1',
       kcalPerServing: 400,
@@ -580,6 +583,7 @@ describe('menu variant helpers', () => {
 
   describe('swaps', () => {
     const RECIPE: MenuRecipe = {
+      images: [],
       recipeId: 'recipe-stew',
       recipeVersionId: 'recipe-9',
       slug: 'stew',

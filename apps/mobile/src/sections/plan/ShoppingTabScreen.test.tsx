@@ -47,6 +47,7 @@ function answer(plans: PlanSummary[]) {
           items: [
             {
               foodKey: 'food:rice-white-raw',
+              images: [],
               form: 'RAW',
               name: 'Rice',
               requiredG: 250,
