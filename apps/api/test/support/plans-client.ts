@@ -30,6 +30,8 @@ export function createPlansClient(
     menus: (id: string, query = '') => send('get', `/${id}/menus${query}`),
     selectMenu: (id: string, body: object) =>
       send('post', `/${id}/select-menu`).send(body),
+    previewReplacements: (id: string, body: object) =>
+      send('post', `/${id}/preview-replacements`).send(body),
   }
 }
 
