@@ -4,10 +4,18 @@ import {
   MENU_LIMITS,
   MENU_UNFILLED_REASONS,
 } from '@kitchensaver/nutrition'
-import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger'
+import {
+  ApiExtraModels,
+  ApiProperty,
+  type ApiPropertyOptions,
+  getSchemaPath,
+} from '@nestjs/swagger'
 import * as zod from 'zod'
 
-import { MIN_MENU_VARIANTS } from './constants.js'
+import {
+  MAX_EXCLUDED_CANDIDATES_PER_SLOT,
+  MIN_MENU_VARIANTS,
+} from './constants.js'
 import {
   CandidateExclusionCountDto,
   CandidatePortionDto,
@@ -60,7 +68,28 @@ export const selectMenuSchema = zod.strictObject({
     .refine(hasUniqueSlots, { message: 'Each meal slot can appear only once' }),
 })
 
+const replacementSlotSchema = zod.strictObject({
+  mealDate: mealDateSchema,
+  mealType: mealTypeSchema,
+  excludedCandidateIds: zod
+    .array(zod.uuid())
+    .max(MAX_EXCLUDED_CANDIDATES_PER_SLOT)
+    .default([]),
+})
+
+export const previewReplacementsSchema = zod.strictObject({
+  revision: zod.number().int().min(1),
+  targetSlots: zod
+    .array(replacementSlotSchema)
+    .min(1)
+    .max(MENU_LIMITS.maxSlots)
+    .refine(hasUniqueSlots, { message: 'Each meal slot can appear only once' }),
+})
+
 export type ListMenusQuery = zod.infer<typeof listMenusQuerySchema>
+export type PreviewReplacementsRequest = zod.infer<
+  typeof previewReplacementsSchema
+>
 export type SelectMenuRequest = zod.infer<typeof selectMenuSchema>
 
 export class MenuSlotRefDto {
@@ -100,25 +129,27 @@ export class MenuWarningDto {
   slots: MenuSlotRefDto[]
 }
 
+const MENU_SLOTS_PROPERTY: ApiPropertyOptions = {
+  type: 'array',
+  items: {
+    oneOf: [
+      { $ref: getSchemaPath(FilledMenuSlotDto) },
+      { $ref: getSchemaPath(UnfilledMenuSlotDto) },
+    ],
+    discriminator: {
+      propertyName: 'status',
+      mapping: {
+        [FILLED_STATUS]: getSchemaPath(FilledMenuSlotDto),
+        [UNFILLED_STATUS]: getSchemaPath(UnfilledMenuSlotDto),
+      },
+    },
+  },
+}
+
 @ApiExtraModels(FilledMenuSlotDto, UnfilledMenuSlotDto)
 export class MenuVariantDto {
   @ApiProperty({ enum: MENU_EMPHASES }) emphasis: string
-  @ApiProperty({
-    type: 'array',
-    items: {
-      oneOf: [
-        { $ref: getSchemaPath(FilledMenuSlotDto) },
-        { $ref: getSchemaPath(UnfilledMenuSlotDto) },
-      ],
-      discriminator: {
-        propertyName: 'status',
-        mapping: {
-          [FILLED_STATUS]: getSchemaPath(FilledMenuSlotDto),
-          [UNFILLED_STATUS]: getSchemaPath(UnfilledMenuSlotDto),
-        },
-      },
-    },
-  })
+  @ApiProperty(MENU_SLOTS_PROPERTY)
   slots: MenuSlotDto[]
   @ApiProperty({ type: MenuWarningDto, isArray: true })
   warnings: MenuWarningDto[]
@@ -148,4 +179,24 @@ export class PlanMenusDto {
   })
   recipes: PlanMealRecipeDto[]
   @ApiProperty({ type: MenuPoolDto, isArray: true }) pools: MenuPoolDto[]
+}
+
+@ApiExtraModels(FilledMenuSlotDto, UnfilledMenuSlotDto)
+export class PlanReplacementsDto {
+  @ApiProperty({
+    description: 'The plan revision this preview was computed against',
+  })
+  revision: number
+  @ApiProperty({
+    ...MENU_SLOTS_PROPERTY,
+    description:
+      'A new dish for each target slot, or the reason it has none; nothing is stored',
+  })
+  slots: MenuSlotDto[]
+  @ApiProperty({
+    type: PlanMealRecipeDto,
+    isArray: true,
+    description: 'Every recipe the slots refer to, once',
+  })
+  recipes: PlanMealRecipeDto[]
 }

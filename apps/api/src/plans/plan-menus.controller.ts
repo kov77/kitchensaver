@@ -17,6 +17,9 @@ import {
   type ListMenusQuery,
   listMenusQuerySchema,
   PlanMenusDto,
+  PlanReplacementsDto,
+  type PreviewReplacementsRequest,
+  previewReplacementsSchema,
   type SelectMenuRequest,
   selectMenuSchema,
 } from './plan-menus.dto.js'
@@ -62,5 +65,25 @@ export class PlanMenusController {
     @Body({ schema: selectMenuSchema }) body: SelectMenuRequest,
   ) {
     return this.menus.select(accountId, id, body)
+  }
+
+  @Post(':id/preview-replacements')
+  @HttpCode(200)
+  @StrictRateLimit()
+  @ApiOkResponse({ type: PlanReplacementsDto })
+  @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
+  @ApiConflictResponse({
+    description: 'PLAN_REVISION_CONFLICT or PLAN_ARCHIVED',
+  })
+  @ApiUnprocessableEntityResponse({
+    description: 'VALIDATION_FAILED or PLAN_SLOT_NOT_IN_PLAN',
+  })
+  previewReplacements(
+    @CurrentAccount() accountId: string,
+    @PlanId() id: string,
+    @Body({ schema: previewReplacementsSchema })
+    body: PreviewReplacementsRequest,
+  ) {
+    return this.menus.previewReplacements(accountId, id, body)
   }
 }

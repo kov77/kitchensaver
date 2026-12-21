@@ -6,6 +6,11 @@ import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
+  tools: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: spacing.sm,
+  },
   card: {
     padding: spacing.lg,
     borderRadius: radius.card,

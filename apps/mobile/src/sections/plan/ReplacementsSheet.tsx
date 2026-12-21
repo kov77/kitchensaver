@@ -1,0 +1,198 @@
+import { useState } from 'react'
+import { ScrollView, View } from 'react-native'
+import { useTranslation } from 'react-i18next'
+
+import { usePlanReplacements } from '@/api/queries/usePlanReplacements'
+import { useSelectMenu } from '@/api/queries/useSelectMenu'
+import type { MenuSlot, PlanMeal } from '@/api/types'
+import { Button } from '@/components/atoms/Button'
+import { Checkbox } from '@/components/atoms/Checkbox'
+import { Spinner } from '@/components/atoms/Spinner'
+import { Text } from '@/components/atoms/Text'
+import { BottomSheet } from '@/components/molecules/BottomSheet'
+import { FormMessage } from '@/components/molecules/FormMessage'
+import { LoadFailure } from '@/components/molecules/LoadFailure'
+import { showToast } from '@/core/toast/toastStore'
+import { formatDisplayDay, parseIsoDate } from '@/utils/dates'
+import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
+import { toggleInSet } from '@/utils/sets'
+
+import { CandidateWarnings } from './CandidateWarnings'
+import {
+  MAX_EXCLUDED_CANDIDATES_PER_SLOT,
+  MEAL_LABEL_KEYS,
+  UNFILLED_REASON_LABEL_KEYS,
+} from './constants'
+import { styles } from './ReplacementsSheet.styles'
+import { toChoiceKey, toSlotKey } from './utils'
+
+type SlotRef = Pick<MenuSlot, 'mealDate' | 'mealType'>
+
+type ReplacementsSheetProps = {
+  planId: string
+  revision: number
+  title: string
+  targets: readonly SlotRef[]
+  meals: readonly PlanMeal[]
+  onPlanChanged: () => void
+  onClose: () => void
+}
+
+export function ReplacementsSheet({
+  planId,
+  revision,
+  title,
+  targets,
+  meals,
+  onPlanChanged,
+  onClose,
+}: ReplacementsSheetProps) {
+  const { t } = useTranslation('plan')
+  const [excludedBySlot, setExcludedBySlot] = useState<
+    Readonly<Record<string, readonly string[]>>
+  >({})
+  const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set())
+  const { data, error, isFetching, refetch } = usePlanReplacements(planId, {
+    revision,
+    targetSlots: targets.map((slot) => ({
+      ...slot,
+      excludedCandidateIds: [...(excludedBySlot[toSlotKey(slot)] ?? [])],
+    })),
+  })
+  const selectMenu = useSelectMenu()
+  const recipesById = new Map(
+    (data?.recipes ?? []).map((recipe) => [recipe.recipeVersionId, recipe]),
+  )
+  const currentByKey = new Map(meals.map((meal) => [toSlotKey(meal), meal]))
+  const changes = (data?.slots ?? []).flatMap((slot) =>
+    slot.status === 'FILLED' ? [slot] : [],
+  )
+  const chosen = changes.filter((change) => !skipped.has(toChoiceKey(change)))
+
+  const showOthers = () => {
+    setExcludedBySlot((previous) =>
+      Object.fromEntries([
+        ...Object.entries(previous),
+        ...changes.map((change) => {
+          const key = toSlotKey(change)
+          return [
+            key,
+            [...(previous[key] ?? []), change.candidateId].slice(
+              -MAX_EXCLUDED_CANDIDATES_PER_SLOT,
+            ),
+          ]
+        }),
+      ]),
+    )
+  }
+
+  const apply = () => {
+    if (!data) return
+    selectMenu.mutate(
+      {
+        planId,
+        body: {
+          revision: data.revision,
+          meals: chosen.map(({ mealDate, mealType, candidateId }) => ({
+            mealDate,
+            mealType,
+            candidateId,
+          })),
+        },
+      },
+      {
+        onSuccess: () => {
+          showToast({ message: t('replace-applied') })
+          onPlanChanged()
+          onClose()
+        },
+        onError: (applyError) => {
+          if (isRevisionConflictError(applyError)) onPlanChanged()
+        },
+      },
+    )
+  }
+
+  return (
+    <BottomSheet title={title} closeLabel={t('swap-close')} onClose={onClose}>
+      {!data && error ? (
+        <LoadFailure
+          message={getErrorMessage(error)}
+          retryLabel={t('retry')}
+          isRetrying={isFetching}
+          onRetry={() => {
+            if (isRevisionConflictError(error)) {
+              onPlanChanged()
+              return
+            }
+            void refetch()
+          }}
+        />
+      ) : null}
+      {!data && !error ? <Spinner /> : null}
+      {data ? (
+        <ScrollView contentContainerStyle={styles.list}>
+          {data.slots.map((slot) => {
+            const key = toSlotKey(slot)
+            const place = `${formatDisplayDay(parseIsoDate(slot.mealDate))} · ${t(MEAL_LABEL_KEYS[slot.mealType])}`
+            const current = currentByKey.get(key)?.recipe.title
+            if (slot.status === 'UNFILLED') {
+              return (
+                <View key={key} style={styles.slot}>
+                  <Text variant="label" color="textMuted">
+                    {place}
+                  </Text>
+                  <Text variant="subtitle" color="textMuted">
+                    {t(UNFILLED_REASON_LABEL_KEYS[slot.reason])}
+                  </Text>
+                  {current ? (
+                    <Text variant="subtitle">
+                      {t('replace-kept', { title: current })}
+                    </Text>
+                  ) : null}
+                </View>
+              )
+            }
+            const proposed = recipesById.get(slot.candidateId)?.title ?? ''
+            return (
+              <View key={key} style={styles.slot}>
+                <Checkbox
+                  label={t('replace-change', {
+                    place,
+                    current: current ?? t('replace-nothing'),
+                    proposed,
+                  })}
+                  isChecked={!skipped.has(toChoiceKey(slot))}
+                  onChange={() =>
+                    setSkipped((previous) =>
+                      toggleInSet(previous, toChoiceKey(slot)),
+                    )
+                  }
+                />
+                <CandidateWarnings
+                  portions={slot.portions}
+                  warnings={slot.warnings}
+                />
+              </View>
+            )
+          })}
+        </ScrollView>
+      ) : null}
+      {selectMenu.error ? (
+        <FormMessage message={getErrorMessage(selectMenu.error)} />
+      ) : null}
+      <Button
+        title={t('replace-apply', { count: chosen.length })}
+        isDisabled={chosen.length === 0 || isFetching}
+        isLoading={selectMenu.isPending}
+        onPress={apply}
+      />
+      <Button
+        title={t('replace-others')}
+        variant="secondary"
+        isDisabled={changes.length === 0 || isFetching || selectMenu.isPending}
+        onPress={showOthers}
+      />
+    </BottomSheet>
+  )
+}
