@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   databaseNameOf,
   hostOf,
+  parseImageUploadArguments,
   parseImportArguments,
   parseRecipeImportArguments,
   parseReleaseArguments,
@@ -255,6 +256,40 @@ describe('parseReleaseArguments', () => {
         '--accept',
         'ENERGY_MISMATCH',
       ]),
+    ).toThrow(/Usage/)
+  })
+})
+
+describe('parseImageUploadArguments', () => {
+  const base = [
+    '--release',
+    'release',
+    '--confirm-database',
+    'dev',
+    '--confirm-host',
+    'localhost:5432',
+    '--confirm-bucket',
+    'kitchensaver-catalog-dev',
+  ]
+
+  it('reads every option and a check', () => {
+    expect(parseImageUploadArguments([...base, '--check'])).toEqual({
+      releaseDirectory: 'release',
+      isCheck: true,
+      confirmDatabase: 'dev',
+      confirmHost: 'localhost:5432',
+      confirmBucket: 'kitchensaver-catalog-dev',
+    })
+    expect(parseImageUploadArguments(base).isCheck).toBe(false)
+  })
+
+  it('needs the bucket to be confirmed', () => {
+    expect(() => parseImageUploadArguments(base.slice(0, 6))).toThrow(/Usage/)
+  })
+
+  it('refuses an option given twice', () => {
+    expect(() =>
+      parseImageUploadArguments([...base, '--confirm-bucket', 'other']),
     ).toThrow(/Usage/)
   })
 })

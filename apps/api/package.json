@@ -24,9 +24,11 @@
     "catalog:import-foods": "node --env-file-if-exists=.env dist/catalog/import-foods.cli.js",
     "catalog:import-recipes": "node --env-file-if-exists=.env dist/catalog/import-recipes.cli.js",
     "catalog:review": "node --env-file-if-exists=.env dist/catalog/review.cli.js",
-    "catalog:release": "node --env-file-if-exists=.env dist/catalog/release.cli.js"
+    "catalog:release": "node --env-file-if-exists=.env dist/catalog/release.cli.js",
+    "catalog:upload-images": "node --env-file-if-exists=.env dist/catalog-images/upload-images.cli.js"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1194.0",
     "@kitchensaver/nutrition": "workspace:*",
     "@nestjs/common": "12.4.2",
     "@nestjs/config": "12.1.1",

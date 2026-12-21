@@ -365,6 +365,7 @@ model FoodItem {
   ingredients         RecipeIngredient[]
   swapTargets         RecipeSwap[]
   confirmations       ProductConfirmation[]
+  images              CatalogImage[]
 
   @@id([foodKey, revision])
   @@map("food_item")
@@ -456,6 +457,7 @@ model RecipeVersion {
   blockers              RecipeBlocker[]
   componentYield        ComponentYield?
   planMeals             PlanMeal[]
+  images                CatalogImage[]
 
   @@unique([recipeId, version])
   @@map("recipe_version")
@@ -747,4 +749,24 @@ model ProductConfirmation {
   @@unique([accountId, foodKey])
   @@index([foodKey, foodRevision])
   @@map("product_confirmation")
+}
+
+model CatalogImage {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  recipeVersionId String?        @db.Uuid
+  foodKey         String?
+  foodRevision    Int?
+  width           Int
+  height          Int
+  contentType     String
+  byteSize        Int
+  sha256          String
+  objectKey       String         @unique
+  createdAt       DateTime       @default(now()) @db.Timestamptz(3)
+  recipeVersion   RecipeVersion? @relation(fields: [recipeVersionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  foodItem        FoodItem?      @relation(fields: [foodKey, foodRevision], references: [foodKey, revision], onDelete: Restrict, onUpdate: Restrict)
+
+  @@unique([recipeVersionId, width])
+  @@unique([foodKey, foodRevision, width])
+  @@map("catalog_image")
 }

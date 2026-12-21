@@ -13,6 +13,16 @@ const envSchema = zod.object({
 
 export type Env = zod.infer<typeof envSchema>
 
+const r2UploadEnvSchema = zod.object({
+  DATABASE_URL: zod.url({ protocol: /^postgres(ql)?$/ }),
+  R2_ACCOUNT_ID: zod.string().regex(/^[0-9a-f]{32}$/),
+  R2_ACCESS_KEY_ID: zod.string().min(1),
+  R2_SECRET_ACCESS_KEY: zod.string().min(1),
+  R2_BUCKET: zod.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/),
+})
+
+export type R2UploadEnv = zod.infer<typeof r2UploadEnvSchema>
+
 export function validateEnv(raw: Record<string, unknown>): Env {
   const result = envSchema.safeParse(raw)
   if (!result.success) {
@@ -20,6 +30,17 @@ export function validateEnv(raw: Record<string, unknown>): Env {
       .map(({ path, message }) => `${path.join('.')}: ${message}`)
       .join('; ')
     throw new Error(`Invalid environment configuration: ${problems}`)
+  }
+  return result.data
+}
+
+export function validateR2UploadEnv(raw: Record<string, unknown>): R2UploadEnv {
+  const result = r2UploadEnvSchema.safeParse(raw)
+  if (!result.success) {
+    const names = [
+      ...new Set(result.error.issues.map(({ path }) => path.join('.'))),
+    ].join(', ')
+    throw new Error(`Invalid upload configuration: ${names}`)
   }
   return result.data
 }
