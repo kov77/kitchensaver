@@ -120,3 +120,6 @@ export type RequestTiming = {
 export type PersonRemovalPreview = Schemas['PersonRemovalPreviewDto']
 
 export type PlanCandidate = Schemas['CandidateDto']
+
+export type PreviewReplacementsBody =
+  paths['/api/v1/plans/{id}/preview-replacements']['post']['requestBody']['content']['application/json']

@@ -130,5 +130,15 @@
   "archive-message": "The plan for {{period}} leaves your plans and the shopping list. It is archived, not deleted.",
   "archive-confirm": "Archive",
   "draft-discarded": "Draft discarded.",
-  "plan-archived": "Plan archived."
+  "plan-archived": "Plan archived.",
+  "replace-day": "New dishes for {{day}}",
+  "replace-week": "New dishes for the whole plan",
+  "replace-change": "{{place}}: {{current}} → {{proposed}}",
+  "replace-nothing": "empty",
+  "replace-kept": "{{title}} stays.",
+  "replace-apply": "Apply changes: {{count}}",
+  "replace-others": "Show other dishes",
+  "replace-applied": "The plan was updated.",
+  "pin-add": "Keep {{title}} when dishes are replaced",
+  "pin-remove": "Stop keeping {{title}}"
 }

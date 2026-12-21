@@ -2,6 +2,7 @@ import type {
   FilledMenuSlot,
   MealType,
   MenuRecipe,
+  MenuSlot,
   MenuVariant,
 } from '@/api/types'
 
@@ -84,3 +85,8 @@ export type PlanFlowAction =
   | { type: 'settingsClosed' }
   | { type: 'menuChosen'; choice: MenuChoice }
   | { type: 'planGone' }
+
+export type Replacement = {
+  title: string
+  targets: readonly Pick<MenuSlot, 'mealDate' | 'mealType'>[]
+}

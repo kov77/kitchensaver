@@ -130,5 +130,15 @@
   "archive-message": "Le plan pour {{period}} quitte vos plans et la liste de courses. Il est archivé, pas supprimé.",
   "archive-confirm": "Archiver",
   "draft-discarded": "Brouillon abandonné.",
-  "plan-archived": "Plan archivé."
+  "plan-archived": "Plan archivé.",
+  "replace-day": "Nouveaux plats pour {{day}}",
+  "replace-week": "Nouveaux plats pour tout le plan",
+  "replace-change": "{{place}} : {{current}} → {{proposed}}",
+  "replace-nothing": "vide",
+  "replace-kept": "{{title}} reste.",
+  "replace-apply": "Appliquer les changements : {{count}}",
+  "replace-others": "Voir d'autres plats",
+  "replace-applied": "Le plan a été mis à jour.",
+  "pin-add": "Garder {{title}} lors du remplacement des plats",
+  "pin-remove": "Ne plus garder {{title}}"
 }

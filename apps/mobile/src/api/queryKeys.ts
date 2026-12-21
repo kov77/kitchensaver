@@ -10,6 +10,7 @@ import type {
   MealType,
   PeopleStatus,
   PlanListFilter,
+  PreviewReplacementsBody,
   RecipeMarkValue,
 } from './types'
 
@@ -63,6 +64,13 @@ export function getPlanCandidatesKey(
   mealType: MealType,
 ) {
   return [...getPlanKey(planId), 'candidates', mealDate, mealType] as const
+}
+
+export function getPlanReplacementsKey(
+  planId: string,
+  body: PreviewReplacementsBody,
+) {
+  return [...getPlanKey(planId), 'replacements', body] as const
 }
 
 export function getPlanMealKey(planId: string, mealId: string) {
