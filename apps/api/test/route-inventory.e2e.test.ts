@@ -167,6 +167,7 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'GET /api/v1/plans/{id}': PLAN,
   'PATCH /api/v1/plans/{id}': PLAN,
   'POST /api/v1/plans/{id}/archive': PLAN,
+  'POST /api/v1/plans/{id}/discard': PLAN,
   'GET /api/v1/plans/{id}/candidates': PLAN_CANDIDATES,
   'POST /api/v1/plans/{id}/select-candidate': PLAN_SELECT_CANDIDATE,
   'GET /api/v1/plans/{id}/menus': PLAN_MENUS,

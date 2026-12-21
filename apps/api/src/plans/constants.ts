@@ -24,7 +24,13 @@ export const BUDGET_TIERS = ['LOW', 'MEDIUM'] as const
 
 export const PANTRY_MODES = ['STRICT', 'FLEXIBLE'] as const
 
-export const PLAN_LIST_FILTERS = ['open', 'archived', 'all'] as const
+export const PLAN_LIST_FILTERS = [
+  'open',
+  'saved',
+  'drafts',
+  'archived',
+  'all',
+] as const
 
 export const ALLOWED_STATUS_MOVES: Record<PlanStatus, readonly PlanStatus[]> = {
   DRAFT: ['SAVED', 'ARCHIVED'],
