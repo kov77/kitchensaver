@@ -1,7 +1,7 @@
 {
   "slug": "black-bean-sweet-potato-chili",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Black Bean and Sweet Potato Chili"
@@ -151,17 +151,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "veg-oil",
       "food": {
         "key": "food:veg-oil",
@@ -232,11 +221,10 @@
         "garlic",
         "cumin",
         "paprika",
-        "oregano",
-        "chili-flakes"
+        "oregano"
       ],
       "text": {
-        "en": "Heat the oil in a pot over medium heat, cook the onion and the pepper until soft and stir in the garlic and the spices, with the chili flakes if you are using them, for one minute."
+        "en": "Heat the oil in a pot over medium heat, cook the onion and the pepper until soft and stir in the garlic and the spices for one minute."
       }
     },
     {
@@ -249,7 +237,7 @@
       "uses": ["soup-pot", "burner"],
       "ingredients": ["tomatoes-canned", "black-beans", "sweet-potato", "corn"],
       "text": {
-        "en": "Add the tomatoes with their liquid, the beans, the sweet potato, the corn and one cup (250 ml) of water, bring to a boil, then lower the heat and simmer, stirring now and then, until the sweet potato is tender."
+        "en": "Add the tomatoes with their liquid, the beans, the sweet potato, the corn and water (250 ml per 400 g of black beans), bring to a boil, then lower the heat and simmer, stirring now and then, until the sweet potato is tender."
       }
     },
     {

@@ -1,0 +1,183 @@
+{
+  "slug": "cooked-chicken-and-pineapple-lunch-wrap",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cooked Chicken And Pineapple Lunch Wrap"
+  },
+  "summary": {
+    "en": "Requires cooked chicken. Warm the tortilla briefly in a dry pan."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "WRAP",
+    "flavorBase": "lime",
+    "culinaryFamily": "wrap"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 210,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pineapple",
+      "food": {
+        "key": "food:pineapple",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "bbq-sauce",
+      "food": {
+        "key": "food:bbq-sauce",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cabbage",
+      "food": {
+        "key": "food:cabbage",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "pineapple",
+        "bbq-sauce",
+        "tortilla-flour",
+        "cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Requires cooked chicken. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "pineapple",
+        "bbq-sauce",
+        "tortilla-flour",
+        "cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Warm the tortilla briefly in a dry pan."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "pineapple",
+        "bbq-sauce",
+        "tortilla-flour",
+        "cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Mix bbq sauce with lime juice and spread over the center. Add shredded cooked chicken, thinly sliced pineapple and cabbage. Tuck in both sides and roll firmly."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

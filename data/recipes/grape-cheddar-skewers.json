@@ -1,0 +1,105 @@
+{
+  "slug": "grape-cheddar-skewers",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Grape Cheddar Skewers"
+  },
+  "summary": {
+    "en": "Cut cheddar into cubes and alternate with grapes on small skewers."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PLATE",
+    "flavorBase": "cheddar",
+    "culinaryFamily": "grape-cheddar-skewers"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "grapes",
+      "food": {
+        "key": "food:grapes",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": [],
+      "uses": [],
+      "ingredients": ["grapes", "cheddar"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["grapes", "cheddar"],
+      "text": {
+        "en": "Cut cheddar into cubes and alternate with grapes on small skewers."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

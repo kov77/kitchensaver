@@ -1,13 +1,13 @@
 {
   "slug": "kimchi-fried-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Kimchi Fried Rice"
   },
   "summary": {
-    "en": "Cooked rice stir-fried with kimchi and gochujang, topped with a fried egg and green onion."
+    "en": "Requires pre-cooked rice. Cooked rice stir-fried with kimchi and gochujang, topped with a fried egg and green onion."
   },
   "mealType": "DINNER",
   "cuisine": "Korean",
@@ -59,7 +59,7 @@
       "required": true
     },
     {
-      "id": "egg",
+      "id": "whole-egg-1",
       "food": {
         "key": "food:egg",
         "revision": 1
@@ -69,7 +69,7 @@
       "role": "MAIN",
       "required": true,
       "display": {
-        "amount": 2,
+        "amount": 2.0,
         "unit": "large"
       }
     },
@@ -126,7 +126,7 @@
       "grams": 5,
       "form": "READY",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -178,9 +178,9 @@
       "durationMinutes": 5,
       "after": ["s3"],
       "uses": ["skillet", "burner", "food-thermometer"],
-      "ingredients": ["egg", "veg-oil"],
+      "ingredients": ["whole-egg-1", "veg-oil"],
       "text": {
-        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
+        "en": "Fry the eggs in the rest of the oil in a second pan until the whites and the yolks are firm and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Wash your hands afterwards."
       }
     },
     {
@@ -191,22 +191,22 @@
       "durationMinutes": 2,
       "after": ["s3", "s4"],
       "uses": ["plate"],
-      "ingredients": ["egg", "green-onion", "sesame-seeds"],
+      "ingredients": ["whole-egg-1", "green-onion", "sesame-seeds"],
       "text": {
-        "en": "Serve the rice topped with the eggs, the green onion and the sesame seeds if you are using them."
+        "en": "Serve the rice topped with the eggs, the green onion and the sesame seeds."
       }
     }
   ],
   "safety": [
     {
-      "ingredientId": "egg",
+      "ingredientId": "whole-egg-1",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

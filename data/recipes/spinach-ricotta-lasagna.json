@@ -1,7 +1,7 @@
 {
   "slug": "spinach-ricotta-lasagna",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Spinach Ricotta Lasagna"
@@ -245,7 +245,7 @@
       "uses": ["food-thermometer"],
       "ingredients": ["egg"],
       "text": {
-        "en": "Check that a food thermometer reads 160°F (71°C) in the center, then let it stand 10 minutes before cutting. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Check that a food thermometer reads 165°F (74°C) in the center, then let it stand 10 minutes before cutting. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],
@@ -253,12 +253,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

@@ -1,0 +1,147 @@
+{
+  "slug": "black-bean-quesadillas",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Black Bean Quesadillas"
+  },
+  "summary": {
+    "en": "Crisp flour tortillas filled with black beans, melted Monterey Jack and salsa."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "Mexican",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "COMPONENT_BASED",
+  "mealPrep": false,
+  "familyFriendly": true,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "PAN_SEAR",
+    "structure": "WRAP",
+    "flavorBase": "mexican-cheese",
+    "culinaryFamily": "quesadilla"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [
+    {
+      "key": "quesadilla"
+    }
+  ],
+  "swaps": [],
+  "safety": [],
+  "ingredients": [
+    {
+      "id": "beans",
+      "food": {
+        "key": "food:black-beans",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true,
+      "component": "quesadilla"
+    },
+    {
+      "id": "cheese",
+      "food": {
+        "key": "food:jack-cheese",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true,
+      "component": "quesadilla"
+    },
+    {
+      "id": "tortillas",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true,
+      "component": "quesadilla"
+    },
+    {
+      "id": "salsa",
+      "food": {
+        "key": "food:salsa",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true,
+      "component": "quesadilla"
+    },
+    {
+      "id": "oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 10,
+      "form": "READY",
+      "role": "FAT",
+      "required": true,
+      "component": "quesadilla"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": ["bowl"],
+      "ingredients": ["beans", "salsa"],
+      "text": {
+        "en": "Drain and rinse the black beans. Mash half of them with a fork and stir in the rest and the salsa."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["beans", "cheese", "tortillas"],
+      "text": {
+        "en": "Spread the bean mixture over half of each tortilla, add the cheese and fold the tortillas over."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["skillet", "burner"],
+      "ingredients": ["oil"],
+      "text": {
+        "en": "Heat a little of the oil in a skillet over medium heat. Cook each quesadilla two to three minutes per side until golden and the cheese has melted. Cut into wedges."
+      }
+    }
+  ]
+}

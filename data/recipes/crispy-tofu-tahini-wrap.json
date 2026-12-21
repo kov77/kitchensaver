@@ -1,0 +1,169 @@
+{
+  "slug": "crispy-tofu-tahini-wrap",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Crispy Tofu Tahini Wrap"
+  },
+  "summary": {
+    "en": "Brown dry tofu strips in nonstick skillet."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "lime",
+    "culinaryFamily": "crispy-tofu-tahini-wrap"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tofu",
+      "food": {
+        "key": "food:tofu",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tahini",
+      "food": {
+        "key": "food:tahini",
+        "revision": 1
+      },
+      "grams": 44,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 140,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "red-cabbage",
+      "food": {
+        "key": "food:red-cabbage",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "tofu",
+        "tahini",
+        "tortilla-flour",
+        "red-cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tofu",
+        "tahini",
+        "tortilla-flour",
+        "red-cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Brown dry tofu strips in nonstick skillet."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tofu",
+        "tahini",
+        "tortilla-flour",
+        "red-cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Thin tahini with lime and water. Roll tofu, shredded cabbage and dressing into a warm tortilla."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

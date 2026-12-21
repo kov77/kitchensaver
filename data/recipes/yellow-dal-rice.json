@@ -1,7 +1,7 @@
 {
   "slug": "yellow-dal-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Yellow Dal with Rice"
@@ -152,7 +152,7 @@
       "grams": 10,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "dal"
     },
     {

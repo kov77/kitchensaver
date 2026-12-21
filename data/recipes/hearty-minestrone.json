@@ -1,13 +1,13 @@
 {
   "slug": "hearty-minestrone",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Hearty Minestrone"
   },
   "summary": {
-    "en": "A thick vegetable soup with white beans, zucchini, tomatoes and small pasta."
+    "en": "Light first course. A thick vegetable soup with white beans, zucchini, tomatoes and small pasta."
   },
   "mealType": "LUNCH",
   "cuisine": "Italian",
@@ -170,7 +170,7 @@
       "grams": 20,
       "form": "READY",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -257,7 +257,7 @@
       "uses": ["bowl"],
       "ingredients": ["parmesan"],
       "text": {
-        "en": "Taste and adjust the seasoning, ladle into bowls and top with the parmesan if you are using it. Cool leftovers within two hours and store them covered in the refrigerator."
+        "en": "Taste and adjust the seasoning, ladle into bowls and top with the parmesan. Cool leftovers within two hours and store them covered in the refrigerator."
       }
     }
   ],

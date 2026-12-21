@@ -1,7 +1,7 @@
 {
   "slug": "cinnamon-quinoa-breakfast-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Cinnamon Quinoa Breakfast Bowls with Fruit"
@@ -104,7 +104,7 @@
       "uses": ["pot", "burner", "colander"],
       "ingredients": ["quinoa", "cinnamon"],
       "text": {
-        "en": "Rinse the quinoa in a strainer. Put it in a pot with one and a quarter cups (300 ml) of water and the cinnamon and bring it to a boil."
+        "en": "Rinse the quinoa in a strainer. Put it in a pot with water (300 ml per 110 g of quinoa) and the cinnamon and bring it to a boil."
       }
     },
     {

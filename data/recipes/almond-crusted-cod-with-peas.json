@@ -1,0 +1,163 @@
+{
+  "slug": "almond-crusted-cod-with-peas",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Almond Crusted Cod with Peas"
+  },
+  "summary": {
+    "en": "Spread Dijon on cod and press chopped almonds on top."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "almond-crusted-cod-with-peas"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cod",
+      "food": {
+        "key": "food:cod",
+        "revision": 1
+      },
+      "grams": 360,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "peas",
+      "food": {
+        "key": "food:peas",
+        "revision": 1
+      },
+      "grams": 330,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "mustard-dijon",
+      "food": {
+        "key": "food:mustard-dijon",
+        "revision": 1
+      },
+      "grams": 30,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 18,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": [],
+      "uses": [],
+      "ingredients": ["cod", "almonds", "peas", "mustard-dijon", "olive-oil"],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["oven", "food-thermometer"],
+      "ingredients": ["cod", "almonds", "peas", "mustard-dijon", "olive-oil"],
+      "text": {
+        "en": "Spread Dijon on cod and press chopped almonds on top."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 13,
+      "after": ["s2"],
+      "uses": ["oven", "food-thermometer"],
+      "ingredients": ["cod", "almonds", "peas", "mustard-dijon", "olive-oil"],
+      "text": {
+        "en": "Bake at 200°C until flaky. Cook peas until tender and toss with oil. Before serving, verify with a food thermometer: cod 158°F (70°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "cod",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 158,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

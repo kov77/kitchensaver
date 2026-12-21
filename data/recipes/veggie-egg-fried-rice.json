@@ -1,13 +1,13 @@
 {
   "slug": "veggie-egg-fried-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Vegetable Egg Fried Rice"
   },
   "summary": {
-    "en": "Fried rice with egg, carrot, peas and green onion. Made with rice that was cooked fresh and chilled in the refrigerator within two hours, and used within three to four days."
+    "en": "Requires pre-cooked rice. Fried rice with egg, carrot, peas and green onion. Made with rice that was cooked fresh and chilled in the refrigerator within two hours, and used within three to four days."
   },
   "mealType": "LUNCH",
   "cuisine": "Chinese",
@@ -27,7 +27,7 @@
     "technique": "STIR_FRY",
     "structure": "RICE_DISH",
     "flavorBase": "soy-ginger",
-    "culinaryFamily": "fried-rice"
+    "culinaryFamily": "egg-fried-rice"
   },
   "leftovers": null,
   "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
@@ -169,7 +169,7 @@
       "uses": ["wok", "burner", "food-thermometer"],
       "ingredients": ["oil", "egg"],
       "text": {
-        "en": "Heat half of the vegetable oil in a wok or large skillet over medium-high heat. Scramble the eggs until firm and a food thermometer reads 160°F (71°C), then move them to a plate."
+        "en": "Heat half of the vegetable oil in a wok or large skillet over medium-high heat. Scramble the eggs until firm and a food thermometer reads 165°F (74°C), then move them to a plate."
       }
     },
     {
@@ -216,12 +216,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

@@ -1,8 +1,8 @@
+import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { MealType, MenuRecipe } from '@/api/types'
-import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
 
 import { MEAL_LABEL_KEYS } from './constants'
@@ -15,8 +15,8 @@ type MealSummaryProps = {
   servingsNeeded: number
   accessibilityHint: string
   isExpanded?: boolean
+  actions: ReactNode
   onPress: () => void
-  onSwap?: () => void
 }
 
 export function MealSummary({
@@ -25,8 +25,8 @@ export function MealSummary({
   servingsNeeded,
   accessibilityHint,
   isExpanded,
+  actions,
   onPress,
-  onSwap,
 }: MealSummaryProps) {
   const { t } = useTranslation('plan')
   const mealLabel = t(MEAL_LABEL_KEYS[mealType])
@@ -65,13 +65,7 @@ export function MealSummary({
       </Pressable>
       <View style={styles.actions}>
         <FavoriteButton recipeId={recipeId} title={title} />
-        {onSwap ? (
-          <IconButton
-            icon="swap"
-            accessibilityLabel={t('swap-title', { meal: mealLabel })}
-            onPress={onSwap}
-          />
-        ) : null}
+        {actions}
       </View>
     </View>
   )

@@ -1,0 +1,116 @@
+{
+  "slug": "smoked-salmon-cucumber-bites",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Smoked Salmon Cucumber Bites"
+  },
+  "summary": {
+    "en": "Slice cucumber into rounds, spread with cream cheese and top with folded salmon."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PLATE",
+    "flavorBase": "cream-cheese",
+    "culinaryFamily": "smoked-salmon-cucumber-bites"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cucumber",
+      "food": {
+        "key": "food:cucumber",
+        "revision": 1
+      },
+      "grams": 220,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "salmon-smoked",
+      "food": {
+        "key": "food:salmon-smoked",
+        "revision": 1
+      },
+      "grams": 110,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cream-cheese",
+      "food": {
+        "key": "food:cream-cheese",
+        "revision": 1
+      },
+      "grams": 70,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": [],
+      "uses": [],
+      "ingredients": ["cucumber", "salmon-smoked", "cream-cheese"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["cucumber", "salmon-smoked", "cream-cheese"],
+      "text": {
+        "en": "Slice cucumber into rounds, spread with cream cheese and top with folded salmon."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

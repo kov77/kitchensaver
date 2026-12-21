@@ -1,0 +1,118 @@
+{
+  "slug": "cinnamon-apple-chips",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cinnamon Apple Chips"
+  },
+  "summary": {
+    "en": "Core and slice apples very thinly, dust with cinnamon and bake on parchment at 105°C until dry, turning halfway."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "cinnamon",
+    "culinaryFamily": "cinnamon-apple-chips"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "apple",
+      "food": {
+        "key": "food:apple",
+        "revision": 1
+      },
+      "grams": 500,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cinnamon",
+      "food": {
+        "key": "food:cinnamon",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["apple", "cinnamon"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 32,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": ["apple", "cinnamon"],
+      "text": {
+        "en": "Core and slice apples very thinly, dust with cinnamon and bake on parchment at 105°C until dry, turning halfway."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 64,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": ["apple", "cinnamon"],
+      "text": {
+        "en": "Cool to crisp."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

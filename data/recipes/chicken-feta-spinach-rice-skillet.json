@@ -1,13 +1,13 @@
 {
   "slug": "chicken-feta-spinach-rice-skillet",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken, Spinach and Feta Rice Skillet"
   },
   "summary": {
-    "en": "Diced chicken cooked with oregano, then tossed with spinach, cherry tomatoes and warm rice and topped with crumbled feta and lemon."
+    "en": "Requires pre-cooked rice. Diced chicken cooked with oregano, then tossed with spinach, cherry tomatoes and warm rice and topped with crumbled feta and lemon."
   },
   "mealType": "DINNER",
   "cuisine": "Greek",

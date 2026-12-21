@@ -1,7 +1,7 @@
 {
   "slug": "egg-salad-lettuce-wraps",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Egg Salad Lettuce Wraps"
@@ -48,7 +48,7 @@
   "components": [],
   "ingredients": [
     {
-      "id": "egg",
+      "id": "whole-egg-3",
       "food": {
         "key": "food:egg",
         "revision": 1
@@ -58,7 +58,7 @@
       "role": "MAIN",
       "required": true,
       "display": {
-        "amount": 6,
+        "amount": 6.0,
         "unit": "large"
       }
     },
@@ -115,7 +115,7 @@
       "grams": 1,
       "form": "DRIED",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -128,7 +128,7 @@
       "durationMinutes": 12,
       "after": [],
       "uses": ["pot", "burner", "food-thermometer"],
-      "ingredients": ["egg"],
+      "ingredients": ["whole-egg-3"],
       "text": {
         "en": "Put the eggs in a pot, cover them with cold water, bring to a boil, then cover, turn off the heat and leave them for 12 minutes so they are cooked hard; the yolks should be firm all the way through. Cool them under cold running water. Wash your hands after handling the raw eggs."
       }
@@ -141,7 +141,7 @@
       "durationMinutes": 5,
       "after": ["s1"],
       "uses": ["bowl", "fork", "cutting-board", "knife"],
-      "ingredients": ["egg", "mayonnaise", "celery", "mustard-dijon"],
+      "ingredients": ["whole-egg-3", "mayonnaise", "celery", "mustard-dijon"],
       "text": {
         "en": "Peel the eggs, chop them and mix with the mayonnaise, the chopped celery and the mustard."
       }
@@ -156,20 +156,20 @@
       "uses": ["plate"],
       "ingredients": ["romaine", "paprika"],
       "text": {
-        "en": "Spoon the egg salad into the romaine leaves and dust with the paprika if you are using it. Refrigerate leftover egg salad within two hours and eat it within three days."
+        "en": "Before serving verify that eggs reached 165°F (74°C). Spoon the egg salad into the romaine leaves and dust with the paprika. Refrigerate leftover egg salad within two hours and eat it within three days."
       }
     }
   ],
   "safety": [
     {
-      "ingredientId": "egg",
+      "ingredientId": "whole-egg-3",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

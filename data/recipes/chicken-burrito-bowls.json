@@ -1,7 +1,7 @@
 {
   "slug": "chicken-burrito-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken Burrito Bowls"
@@ -181,7 +181,7 @@
       "grams": 10,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "toppings"
     }
   ],
@@ -223,7 +223,7 @@
       "uses": ["cutting-board", "knife", "colander"],
       "ingredients": ["beans", "lime", "cilantro"],
       "text": {
-        "en": "Drain and rinse the beans, cut the lime into wedges and chop the cilantro, if you are using it. Do this before the raw chicken."
+        "en": "Drain and rinse the beans, cut the lime into wedges and chop the cilantro. Do this before the raw chicken."
       }
     },
     {

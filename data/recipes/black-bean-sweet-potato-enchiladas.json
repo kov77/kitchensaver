@@ -1,7 +1,7 @@
 {
   "slug": "black-bean-sweet-potato-enchiladas",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Black Bean Sweet Potato Enchiladas"
@@ -133,7 +133,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -205,7 +205,7 @@
       "uses": ["plate"],
       "ingredients": ["cilantro"],
       "text": {
-        "en": "Serve topped with the cilantro if you are using it."
+        "en": "Serve topped with the cilantro."
       }
     }
   ],

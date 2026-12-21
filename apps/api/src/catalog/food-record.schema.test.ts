@@ -30,11 +30,12 @@ describe('the committed USDA food dataset', () => {
     expect(records.length).toBeGreaterThan(100)
   })
 
-  test('has every ingredient of the C0 catalog exactly once, resolved or not', () => {
+  test('has every ingredient of the catalog exactly once, resolved or not', () => {
     const resolved = records.map(({ c0Key }) => c0Key)
     const open = unresolved.map(({ c0Key }) => c0Key)
 
-    expect(new Set([...resolved, ...open]).size).toBe(171)
+    expect(new Set([...resolved, ...open]).size).toBe(210)
+    expect(new Set(records.map(({ key }) => key)).size).toBe(records.length)
     expect(resolved.filter((key) => open.includes(key))).toEqual([])
   })
 
@@ -366,22 +367,39 @@ describe('the food record schema', () => {
 describe('foods from product labels and food tables', () => {
   const derived = records.filter(({ source }) => source.kind === 'DERIVED')
 
-  test('cover the thirteen foods that USDA does not have', () => {
-    expect(derived.map(({ c0Key }) => c0Key).sort()).toEqual([
-      'curry_paste_green',
-      'curry_roux',
-      'doubanjiang',
-      'garam_masala',
-      'gnocchi',
-      'gochujang',
-      'jerk_seasoning',
-      'nori',
-      'paneer',
-      'ramen',
-      'sage',
-      'taco_seasoning',
-      'turkey_deli',
-    ])
+  test('keep the thirteen first foods that USDA does not have', () => {
+    expect(derived.map(({ c0Key }) => c0Key)).toEqual(
+      expect.arrayContaining([
+        'curry_paste_green',
+        'curry_roux',
+        'doubanjiang',
+        'garam_masala',
+        'gnocchi',
+        'gochujang',
+        'jerk_seasoning',
+        'nori',
+        'paneer',
+        'ramen',
+        'sage',
+        'taco_seasoning',
+        'turkey_deli',
+      ]),
+    )
+  })
+
+  test('every food table record names its table and where it was read', () => {
+    const tables = derived.filter(
+      ({ source }) =>
+        source.kind === 'DERIVED' && source.method === 'FOOD_TABLE',
+    )
+
+    expect(tables.length).toBe(40)
+    for (const { source, nutrients } of tables) {
+      if (source.kind !== 'DERIVED' || source.method !== 'FOOD_TABLE') continue
+      expect(source.dataset.length).toBeGreaterThan(0)
+      expect(source.retrievedFrom).toMatch(/^https:\/\//)
+      expect(nutrients.energyKcal.samples).toBeNull()
+    }
   })
 
   test('every label food rests on at least three products and says so in each nutrient', () => {
@@ -414,7 +432,10 @@ describe('foods from product labels and food tables', () => {
   })
 
   test('the schema refuses a label food with fewer than three products', () => {
-    const [labelFood] = derived
+    const labelFood = derived.find(
+      ({ source }) =>
+        source.kind === 'DERIVED' && source.method === 'LABEL_MEDIAN',
+    )
     const source = labelFood?.source
     if (source?.kind !== 'DERIVED' || source.method !== 'LABEL_MEDIAN') {
       throw new Error('Expected a label food')

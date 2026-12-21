@@ -1,0 +1,118 @@
+{
+  "slug": "chocolate-dipped-frozen-banana",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chocolate Dipped Frozen Banana"
+  },
+  "summary": {
+    "en": "Requires advance chilling. Dip thick banana slices in melted chocolate."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "dark-chocolate",
+    "culinaryFamily": "chocolate-dipped-frozen-banana"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "banana",
+      "food": {
+        "key": "food:banana",
+        "revision": 1
+      },
+      "grams": 210,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "dark-chocolate",
+      "food": {
+        "key": "food:dark-chocolate",
+        "revision": 1
+      },
+      "grams": 36,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["banana", "dark-chocolate"],
+      "text": {
+        "en": "Requires advance chilling. Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["bowl"],
+      "ingredients": ["banana", "dark-chocolate"],
+      "text": {
+        "en": "Dip thick banana slices in melted chocolate."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 113,
+      "after": ["s2"],
+      "uses": ["refrigerator"],
+      "ingredients": [],
+      "text": {
+        "en": "Freeze on parchment until firm."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

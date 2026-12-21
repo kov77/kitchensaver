@@ -1,13 +1,13 @@
 {
   "slug": "pork-carnitas-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Pork Carnitas Bowls"
   },
   "summary": {
-    "en": "Slow-braised orange and cumin pork shoulder served over rice with black beans, cilantro and lime."
+    "en": "Plan ahead. Slow-braised orange and cumin pork shoulder served over rice with black beans, cilantro and lime."
   },
   "mealType": "DINNER",
   "cuisine": "Mexican",
@@ -287,7 +287,7 @@
       "uses": ["dutch-oven", "food-thermometer", "fork"],
       "ingredients": ["pork-shoulder"],
       "text": {
-        "en": "Check that a food thermometer reads 145°F (63°C) in the pork, let it rest for 3 minutes, then shred it with two forks and mix it with its juices."
+        "en": "Check that a food thermometer reads 160°F (71°C) in the pork, let it rest for 3 minutes, then shred it with two forks and mix it with its juices."
       }
     },
     {
@@ -328,12 +328,12 @@
     {
       "ingredientId": "pork-shoulder",
       "productClass": "WHOLE_CUT_RED_MEAT",
-      "minInternalTempF": 145,
+      "minInternalTempF": 160,
       "restMinutes": 3,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

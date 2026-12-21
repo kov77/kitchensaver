@@ -222,6 +222,7 @@ export const MENU_SCORING: Readonly<
 export const MENU_UNFILLED_REASONS = [
   'NO_ELIGIBLE_RECIPE',
   'LOCKED_RECIPE_NOT_ELIGIBLE',
+  'NO_NEW_RECIPE',
 ] as const
 
 export const SHOPPING_LIMITS = {

@@ -1,0 +1,197 @@
+{
+  "slug": "corn-and-cauliflower-soup-with-cheddar",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Corn And Cauliflower Soup With Cheddar"
+  },
+  "summary": {
+    "en": "Dice cauliflower and onion."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "SOUP",
+    "flavorBase": "bread",
+    "culinaryFamily": "soup"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "corn",
+      "food": {
+        "key": "food:corn",
+        "revision": 1
+      },
+      "grams": 360,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cauliflower",
+      "food": {
+        "key": "food:cauliflower",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cheddar",
+      "food": {
+        "key": "food:cheddar",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broth-veg",
+      "food": {
+        "key": "food:broth-veg",
+        "revision": 1
+      },
+      "grams": 640,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 80,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 18,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "bread",
+      "food": {
+        "key": "food:bread",
+        "revision": 1
+      },
+      "grams": 140,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "corn",
+        "cauliflower",
+        "cheddar",
+        "broth-veg",
+        "onion",
+        "olive-oil",
+        "bread"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "corn",
+        "cauliflower",
+        "cheddar",
+        "broth-veg",
+        "onion",
+        "olive-oil",
+        "bread"
+      ],
+      "text": {
+        "en": "Dice cauliflower and onion."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 18,
+      "after": ["s2"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "corn",
+        "cauliflower",
+        "cheddar",
+        "broth-veg",
+        "onion",
+        "olive-oil",
+        "bread"
+      ],
+      "text": {
+        "en": "Soften in oil, stirring until fragrant. Add broth and corn. Simmer until tender, adding water as needed. Fold in chopped cheddar, cook until tender and hot throughout, and serve with toast."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

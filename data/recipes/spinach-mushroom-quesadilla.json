@@ -1,0 +1,140 @@
+{
+  "slug": "spinach-mushroom-quesadilla",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Spinach Mushroom Quesadilla"
+  },
+  "summary": {
+    "en": "Cook sliced mushrooms in a dry skillet until browned, wilt spinach and drain."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "jack-cheese",
+    "culinaryFamily": "spinach-mushroom-quesadilla"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mushroom",
+      "food": {
+        "key": "food:mushroom",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "spinach",
+      "food": {
+        "key": "food:spinach",
+        "revision": 1
+      },
+      "grams": 180,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "jack-cheese",
+      "food": {
+        "key": "food:jack-cheese",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": [],
+      "ingredients": ["tortilla-flour", "mushroom", "spinach", "jack-cheese"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": ["tortilla-flour", "mushroom", "spinach", "jack-cheese"],
+      "text": {
+        "en": "Cook sliced mushrooms in a dry skillet until browned, wilt spinach and drain."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": ["tortilla-flour", "mushroom", "spinach", "jack-cheese"],
+      "text": {
+        "en": "Fold into tortilla with cheese and toast on both sides."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

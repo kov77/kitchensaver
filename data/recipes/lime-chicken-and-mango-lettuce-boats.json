@@ -1,0 +1,183 @@
+{
+  "slug": "lime-chicken-and-mango-lettuce-boats",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lime Chicken and Mango Lettuce Boats"
+  },
+  "summary": {
+    "en": "Requires cooked chicken, thawed ready-to-eat mango. Shred the chilled cooked chicken and dice the thawed mango and avocado."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SALAD",
+    "flavorBase": "almonds",
+    "culinaryFamily": "lime-chicken-and-mango-lettuce-boats"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 250,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "romaine",
+      "food": {
+        "key": "food:romaine",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 32,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "mango",
+        "avocado",
+        "lime",
+        "romaine",
+        "almonds"
+      ],
+      "text": {
+        "en": "Requires cooked chicken, thawed ready-to-eat mango. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "mango",
+        "avocado",
+        "lime",
+        "romaine",
+        "almonds"
+      ],
+      "text": {
+        "en": "Shred the chilled cooked chicken and dice the thawed mango and avocado."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "mango",
+        "avocado",
+        "lime",
+        "romaine",
+        "almonds"
+      ],
+      "text": {
+        "en": "Toss with lime juice. Spoon into washed lettuce leaves and finish with chopped almonds."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

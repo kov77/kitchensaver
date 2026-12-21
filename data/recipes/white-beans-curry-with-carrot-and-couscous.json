@@ -1,0 +1,183 @@
+{
+  "slug": "white-beans-curry-with-carrot-and-couscous",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "White Beans Curry With Carrot And Couscous"
+  },
+  "summary": {
+    "en": "Cook couscous per package."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "CURRY",
+    "flavorBase": "ginger",
+    "culinaryFamily": "curry"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "white-beans",
+      "food": {
+        "key": "food:white-beans",
+        "revision": 1
+      },
+      "grams": 310,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 280,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "couscous",
+      "food": {
+        "key": "food:couscous",
+        "revision": 1
+      },
+      "grams": 104,
+      "form": "DRIED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "coconut-milk",
+      "food": {
+        "key": "food:coconut-milk",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "curry-powder",
+      "food": {
+        "key": "food:curry-powder",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "ginger",
+      "food": {
+        "key": "food:ginger",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "white-beans",
+        "carrot",
+        "couscous",
+        "coconut-milk",
+        "curry-powder",
+        "ginger"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain white beans before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s1"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "white-beans",
+        "carrot",
+        "couscous",
+        "coconut-milk",
+        "curry-powder",
+        "ginger"
+      ],
+      "text": {
+        "en": "Cook couscous per package."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 18,
+      "after": ["s2"],
+      "uses": ["burner", "pot"],
+      "ingredients": [
+        "white-beans",
+        "carrot",
+        "couscous",
+        "coconut-milk",
+        "curry-powder",
+        "ginger"
+      ],
+      "text": {
+        "en": "Cut carrot into small pieces. Simmer curry powder and ginger in coconut milk with a splash of water. Add carrot and simmer until nearly tender. Add bite-size white beans, stirring until cooked through. Serve over couscous."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

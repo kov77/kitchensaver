@@ -1,7 +1,7 @@
 {
   "slug": "lime-chicken-rice-noodle-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Lime Chicken and Rice Noodle Salad"
@@ -147,17 +147,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "veg-oil",
       "food": {
         "key": "food:veg-oil",
@@ -187,11 +176,10 @@
         "lime",
         "vinegar-rice",
         "honey",
-        "ginger",
-        "chili-flakes"
+        "ginger"
       ],
       "text": {
-        "en": "Cut the cucumber and the carrot into thin strips, tear the romaine and chop the cilantro. In a small bowl whisk the lime juice, the rice vinegar, the honey, the grated ginger and the chili flakes if you are using them."
+        "en": "Cut the cucumber and the carrot into thin strips, tear the romaine and chop the cilantro. In a small bowl whisk the lime juice, the rice vinegar, the honey, the grated ginger."
       }
     },
     {
@@ -264,7 +252,6 @@
         "vinegar-rice",
         "honey",
         "ginger",
-        "chili-flakes",
         "cilantro"
       ],
       "text": {

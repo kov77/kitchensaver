@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-import type { PrismaClient } from '../generated/prisma/client.js'
+import type { Prisma, PrismaClient } from '../generated/prisma/client.js'
 import {
   approveRecipe,
   computedSchema,
@@ -127,6 +127,65 @@ function batchHashOf(
     .slice(0, BATCH_HASH_LENGTH)
 }
 
+export const BATCH_VERSION_INCLUDE = {
+  recipe: true,
+  ingredients: { include: { foodItem: true } },
+  swaps: { include: { toFoodItem: true } },
+} as const satisfies Prisma.RecipeVersionInclude
+
+export type BatchVersion = Prisma.RecipeVersionGetPayload<{
+  include: typeof BATCH_VERSION_INCLUDE
+}>
+
+export function toBatchRow({
+  recipe,
+  version,
+  inputHash,
+  computed,
+  totalMinutes,
+  containsAllergens,
+  compositionUnverified,
+  ingredients,
+  swaps,
+}: BatchVersion): BatchRow | null {
+  if (inputHash === null) return null
+  const foods = [
+    ...ingredients.map(({ foodItem }) => foodItem),
+    ...swaps.map(({ toFoodItem }) => toFoodItem),
+  ]
+  const parsed = computedSchema.safeParse(computed)
+  const kcal = parsed.success
+    ? (parsed.data.nutrition?.perServing.kcal ?? null)
+    : null
+  return {
+    slug: recipe.slug,
+    version,
+    inputHash,
+    kcalPerServing: kcal,
+    totalMinutes,
+    contains: containsAllergens,
+    flags: flagsOf({ computed, compositionUnverified, foods }),
+    estimatedFoods: foods
+      .filter(({ sourceDescription }) =>
+        sourceDescription.startsWith(ESTIMATE_SOURCE_PREFIX),
+      )
+      .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
+    unknownAllergenFoods: foods
+      .filter(({ allergenKnowledge }) => allergenKnowledge === 'UNKNOWN')
+      .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
+    draftFoods: foods
+      .filter(({ status }) => status === 'DRAFT')
+      .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
+  }
+}
+
+export function isAccepted(
+  flags: readonly AttentionFlag[],
+  accepted: readonly AcceptableFlag[],
+) {
+  return flags.every((flag) => accepted.some((candidate) => candidate === flag))
+}
+
 export async function buildBatchReport(
   prisma: Pick<PrismaClient, 'recipeVersion'>,
   { slugPrefix, accept = [] }: BatchScope = {},
@@ -140,60 +199,14 @@ export async function buildBatchReport(
         ? {}
         : { recipe: { slug: { startsWith: slugPrefix } } }),
     },
-    include: {
-      recipe: true,
-      ingredients: { include: { foodItem: true } },
-      swaps: { include: { toFoodItem: true } },
-    },
+    include: BATCH_VERSION_INCLUDE,
     orderBy: [{ recipe: { slug: 'asc' } }, { version: 'asc' }],
   })
-  const rows = versions.flatMap(
-    ({
-      recipe,
-      version,
-      inputHash,
-      computed,
-      totalMinutes,
-      containsAllergens,
-      compositionUnverified,
-      ingredients,
-      swaps,
-    }): BatchRow[] => {
-      if (inputHash === null) return []
-      const foods = [
-        ...ingredients.map(({ foodItem }) => foodItem),
-        ...swaps.map(({ toFoodItem }) => toFoodItem),
-      ]
-      const parsed = computedSchema.safeParse(computed)
-      const kcal = parsed.success
-        ? (parsed.data.nutrition?.perServing.kcal ?? null)
-        : null
-      return [
-        {
-          slug: recipe.slug,
-          version,
-          inputHash,
-          kcalPerServing: kcal,
-          totalMinutes,
-          contains: containsAllergens,
-          flags: flagsOf({ computed, compositionUnverified, foods }),
-          estimatedFoods: foods
-            .filter(({ sourceDescription }) =>
-              sourceDescription.startsWith(ESTIMATE_SOURCE_PREFIX),
-            )
-            .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
-          unknownAllergenFoods: foods
-            .filter(({ allergenKnowledge }) => allergenKnowledge === 'UNKNOWN')
-            .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
-          draftFoods: foods
-            .filter(({ status }) => status === 'DRAFT')
-            .map(({ foodKey, revision }) => `${foodKey}#${revision}`),
-        },
-      ]
-    },
-  )
-  const isClean = ({ flags }: BatchRow) =>
-    flags.every((flag) => acceptedFlags.some((accepted) => accepted === flag))
+  const rows = versions.flatMap((version) => {
+    const row = toBatchRow(version)
+    return row ? [row] : []
+  })
+  const isClean = ({ flags }: BatchRow) => isAccepted(flags, acceptedFlags)
   const clean = rows.filter(isClean)
   return {
     batchHash: batchHashOf(clean, acceptedFlags),

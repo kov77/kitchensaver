@@ -1,7 +1,7 @@
 {
   "slug": "garlic-butter-steak-bites-broccoli",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Garlic Butter Steak Bites with Broccoli"
@@ -115,7 +115,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -130,7 +130,7 @@
       "uses": ["cutting-board", "knife", "oven", "sheet-pan"],
       "ingredients": ["potato", "broccoli", "garlic", "olive-oil", "parsley"],
       "text": {
-        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into small pieces, cut the broccoli into florets, mince the garlic and chop the parsley if you are using it. Toss the potatoes with half of the oil on a sheet pan. Do this before the raw beef."
+        "en": "Heat the oven to 425°F (220°C). Cut the potatoes into small pieces, cut the broccoli into florets, mince the garlic and chop the parsley. Toss the potatoes with half of the oil on a sheet pan. Do this before the raw beef."
       }
     },
     {

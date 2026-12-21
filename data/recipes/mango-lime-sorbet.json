@@ -1,0 +1,118 @@
+{
+  "slug": "mango-lime-sorbet",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Mango Lime Sorbet"
+  },
+  "summary": {
+    "en": "Requires thawed ready-to-eat mango. Use frozen mango suitable for direct consumption."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BLEND",
+    "structure": "DRINK",
+    "flavorBase": "lime",
+    "culinaryFamily": "mango-lime-sorbet"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 420,
+      "form": "FROZEN",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": [],
+      "uses": [],
+      "ingredients": ["mango", "lime"],
+      "text": {
+        "en": "Requires thawed ready-to-eat mango. Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s1"],
+      "uses": ["blender"],
+      "ingredients": ["mango", "lime"],
+      "text": {
+        "en": "Use frozen mango suitable for direct consumption."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": ["blender"],
+      "ingredients": ["mango", "lime"],
+      "text": {
+        "en": "Pulse with lime juice and a splash of water until smooth and serve immediately."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

@@ -1,0 +1,141 @@
+{
+  "slug": "sheet-pan-sausage-gnocchi",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sheet Pan Sausage Gnocchi"
+  },
+  "summary": {
+    "en": "Use oven-ready gnocchi."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "cherry-tomato",
+    "culinaryFamily": "sheet-pan-sausage-gnocchi"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "gnocchi",
+      "food": {
+        "key": "food:gnocchi",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pork-sausage",
+      "food": {
+        "key": "food:pork-sausage",
+        "revision": 1
+      },
+      "grams": 190,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cherry-tomato",
+      "food": {
+        "key": "food:cherry-tomato",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": ["gnocchi", "pork-sausage", "cherry-tomato"],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["oven", "food-thermometer"],
+      "ingredients": ["gnocchi", "pork-sausage", "cherry-tomato"],
+      "text": {
+        "en": "Use oven-ready gnocchi."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 16,
+      "after": ["s2"],
+      "uses": ["oven", "food-thermometer"],
+      "ingredients": ["gnocchi", "pork-sausage", "cherry-tomato"],
+      "text": {
+        "en": "Spread with crumbled sausage and halved tomatoes on a lined tray. Roast at 210°C until browned and cooked through, stirring midway. Before serving, verify with a food thermometer: pork sausage 160°F (71°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "pork-sausage",
+      "productClass": "GROUND_MEAT",
+      "minInternalTempF": 160,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

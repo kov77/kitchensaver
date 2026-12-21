@@ -1,0 +1,181 @@
+{
+  "slug": "lemon-chicken-avgolemono-soup",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Lemon Chicken Avgolemono Soup"
+  },
+  "summary": {
+    "en": "Requires pre-cooked rice, cooked chicken. Bring broth, chicken and rice to a simmer."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "BOWL",
+    "flavorBase": "broth-chicken",
+    "culinaryFamily": "lemon-chicken-avgolemono-soup"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chicken-cooked",
+      "food": {
+        "key": "food:chicken-cooked",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 60,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "egg",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 320,
+      "form": "COOKED",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "broth-chicken",
+      "food": {
+        "key": "food:broth-chicken",
+        "revision": 1
+      },
+      "grams": 600,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chicken-cooked",
+        "lemon",
+        "egg",
+        "rice-white-cooked",
+        "broth-chicken"
+      ],
+      "text": {
+        "en": "Requires pre-cooked rice, cooked chicken. Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C). Measure partial eggs by weight after beating, or prepare a batch using whole eggs."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s1"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "chicken-cooked",
+        "lemon",
+        "egg",
+        "rice-white-cooked",
+        "broth-chicken"
+      ],
+      "text": {
+        "en": "Bring broth, chicken and rice to a simmer."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 10,
+      "after": ["s2"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "chicken-cooked",
+        "lemon",
+        "egg",
+        "rice-white-cooked",
+        "broth-chicken"
+      ],
+      "text": {
+        "en": "Whisk egg with lemon and gradually stir in a ladle of broth. Return to pot and stir gently until thickened and cooked through. Before serving, verify with a food thermometer: eggs 165°F (74°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "egg",
+      "productClass": "EGGS",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

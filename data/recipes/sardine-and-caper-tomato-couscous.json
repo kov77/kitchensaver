@@ -1,0 +1,140 @@
+{
+  "slug": "sardine-and-caper-tomato-couscous",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Sardine and Caper Tomato Couscous"
+  },
+  "summary": {
+    "en": "Hydrate couscous per package, fluff and toss with chopped tomato and capers."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BOIL",
+    "structure": "PLATE",
+    "flavorBase": "tomato",
+    "culinaryFamily": "sardine-and-caper-tomato-couscous"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "sardines",
+      "food": {
+        "key": "food:sardines",
+        "revision": 1
+      },
+      "grams": 220,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "couscous",
+      "food": {
+        "key": "food:couscous",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "capers",
+      "food": {
+        "key": "food:capers",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 270,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": ["sardines", "couscous", "capers", "tomato"],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain sardines in water before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["sardines", "couscous", "capers", "tomato"],
+      "text": {
+        "en": "Hydrate couscous per package, fluff and toss with chopped tomato and capers."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": ["sardines", "couscous", "capers", "tomato"],
+      "text": {
+        "en": "Top with drained sardines."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

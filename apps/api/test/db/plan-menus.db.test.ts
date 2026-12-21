@@ -4,6 +4,7 @@ import { MEAL_TYPES, MENU_LIMITS } from '@kitchensaver/nutrition'
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
+import { MAX_EXCLUDED_CANDIDATES_PER_SLOT } from '../../src/plans/constants.js'
 import {
   createPlan as createDinnerPlan,
   createReadyPerson,
@@ -623,5 +624,202 @@ describe('POST /plans/:id/select-menu', () => {
     expect(response.status).toBe(422)
     expect(response.body.code).toBe('PLAN_CANDIDATE_NOT_AVAILABLE')
     expect(await prisma.planMeal.count({ where: { planId: plan.id } })).toBe(0)
+  })
+})
+
+describe('POST /plans/:id/preview-replacements', () => {
+  async function plannedWorld() {
+    const context = await world()
+    const { plansApi, dish, plan } = context
+    const first = await dish()
+    const second = await dish()
+    await plansApi.selectMenu(plan.id, {
+      revision: 1,
+      meals: [
+        { ...slot(FIRST_DAY), candidateId: first.id },
+        { ...slot(SECOND_DAY), candidateId: second.id },
+      ],
+    })
+    return { ...context, first, second }
+  }
+
+  function storedMeals(
+    prisma: Awaited<ReturnType<typeof world>>['prisma'],
+    planId: string,
+  ) {
+    return prisma.planMeal.findMany({
+      where: { planId },
+      select: { mealDate: true, recipeVersionId: true },
+      orderBy: { mealDate: 'asc' },
+    })
+  }
+
+  test('proposes a new dish only for the target slots and stores nothing', async () => {
+    const { plansApi, prisma, dish, plan, first } = await plannedWorld()
+    await dish()
+    const before = await storedMeals(prisma, plan.id)
+
+    const response = await plansApi.previewReplacements(plan.id, {
+      revision: 2,
+      targetSlots: [slot(FIRST_DAY)],
+    })
+
+    expect(response.status).toBe(200)
+    expect(response.body.revision).toBe(2)
+    expect(response.body.slots).toEqual([
+      expect.objectContaining({
+        ...slot(FIRST_DAY),
+        status: 'FILLED',
+        locked: false,
+      }),
+    ])
+    const [proposed] = response.body.slots
+    expect(proposed.candidateId).not.toBe(first.id)
+    expect(response.body.recipes).toEqual([
+      expect.objectContaining({
+        recipeVersionId: proposed.candidateId,
+        kcalPerServing: expect.any(Number),
+      }),
+    ])
+    expect(await storedMeals(prisma, plan.id)).toEqual(before)
+    expect((await plansApi.get(plan.id)).body.revision).toBe(2)
+  })
+
+  test('leaves out the dishes the app already showed for a slot', async () => {
+    const { plansApi, dish, plan, first } = await plannedWorld()
+    const shown = await dish()
+    await dish()
+
+    const response = await plansApi.previewReplacements(plan.id, {
+      revision: 2,
+      targetSlots: [{ ...slot(FIRST_DAY), excludedCandidateIds: [shown.id] }],
+    })
+
+    expect(response.status).toBe(200)
+    expect([first.id, shown.id]).not.toContain(
+      response.body.slots[0].candidateId,
+    )
+  })
+
+  test('fills an empty target slot and replaces several slots at once', async () => {
+    const { plansApi, plan } = await plannedWorld()
+
+    const response = await plansApi.previewReplacements(plan.id, {
+      revision: 2,
+      targetSlots: [slot(THIRD_DAY), slot(FIRST_DAY)],
+    })
+
+    expect(response.status).toBe(200)
+    expect(
+      response.body.slots.map(({ mealDate, status }: MenuSlot) => [
+        mealDate,
+        status,
+      ]),
+    ).toEqual([
+      [FIRST_DAY, 'FILLED'],
+      [THIRD_DAY, 'FILLED'],
+    ])
+  })
+
+  test('never proposes a dish with an allergen of a participant', async () => {
+    const { plansApi, peopleApi, dish, personId, plan } = await plannedWorld()
+    const peanutDish = await dish({
+      ingredients: [
+        ingredient('noodles'),
+        ingredient('sauce', { allergens: ['PEANUT'] }),
+      ],
+    })
+    await peopleApi.restrictions('allergies').add(personId, PEANUT_ALLERGY)
+
+    const response = await plansApi.previewReplacements(plan.id, {
+      revision: 2,
+      targetSlots: DAYS.map(slot),
+    })
+
+    expect(response.status).toBe(200)
+    expect(
+      response.body.slots.map(({ candidateId }: MenuSlot) => candidateId),
+    ).not.toContain(peanutDish.id)
+  })
+
+  test('refuses a stale revision, an archived plan and a slot outside the plan', async () => {
+    const { plansApi, plan } = await plannedWorld()
+
+    const stale = await plansApi.previewReplacements(plan.id, {
+      revision: 1,
+      targetSlots: [slot(FIRST_DAY)],
+    })
+    const outside = await plansApi.previewReplacements(plan.id, {
+      revision: 2,
+      targetSlots: [{ mealDate: FIRST_DAY, mealType: 'DINNER' }],
+    })
+    await plansApi.archive(plan.id)
+    const archived = await plansApi.previewReplacements(plan.id, {
+      revision: 3,
+      targetSlots: [slot(FIRST_DAY)],
+    })
+
+    expect([stale.status, outside.status, archived.status]).toEqual([
+      409, 422, 409,
+    ])
+    expect([stale.body.code, outside.body.code, archived.body.code]).toEqual([
+      'PLAN_REVISION_CONFLICT',
+      'PLAN_SLOT_NOT_IN_PLAN',
+      'PLAN_ARCHIVED',
+    ])
+  })
+
+  test.each([
+    ['no target slot', { revision: 1, targetSlots: [] }],
+    [
+      'the same slot twice',
+      { revision: 1, targetSlots: [slot(FIRST_DAY), slot(FIRST_DAY)] },
+    ],
+    [
+      'more excluded ids than the limit',
+      {
+        revision: 1,
+        targetSlots: [
+          {
+            ...slot(FIRST_DAY),
+            excludedCandidateIds: Array.from(
+              { length: MAX_EXCLUDED_CANDIDATES_PER_SLOT + 1 },
+              () => randomUUID(),
+            ),
+          },
+        ],
+      },
+    ],
+    [
+      'an excluded id that is not a uuid',
+      {
+        revision: 1,
+        targetSlots: [{ ...slot(FIRST_DAY), excludedCandidateIds: ['rice'] }],
+      },
+    ],
+    [
+      'an unknown field',
+      { revision: 1, targetSlots: [slot(FIRST_DAY)], pinned: [] },
+    ],
+  ])('rejects %s', async (_name, body) => {
+    const { plansApi, plan } = await world()
+
+    const response = await plansApi.previewReplacements(plan.id, body)
+
+    expect(response.status).toBe(422)
+    expect(response.body.code).toBe('VALIDATION_FAILED')
+  })
+
+  test('answers 404 for the plan of another account and 401 without a token when replacements are previewed', async () => {
+    const { otherPlansApi, plan, server } = await world()
+    const body = { revision: 1, targetSlots: [slot(FIRST_DAY)] }
+
+    const other = await otherPlansApi.previewReplacements(plan.id, body)
+    const anonymous = await request(server)
+      .post(`/api/v1/plans/${plan.id}/preview-replacements`)
+      .send(body)
+
+    expect([other.status, anonymous.status]).toEqual([404, 401])
+    expect(other.body.code).toBe('PLAN_NOT_FOUND')
   })
 })

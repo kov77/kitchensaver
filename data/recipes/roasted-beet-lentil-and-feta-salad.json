@@ -1,0 +1,169 @@
+{
+  "slug": "roasted-beet-lentil-and-feta-salad",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Roasted Beet Lentil and Feta Salad"
+  },
+  "summary": {
+    "en": "Roast diced beets in half the oil at 205°C until tender."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "roasted-beet-lentil-and-feta-salad"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beet",
+      "food": {
+        "key": "food:beet",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "lentils-green",
+      "food": {
+        "key": "food:lentils-green",
+        "revision": 1
+      },
+      "grams": 140,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "feta",
+      "food": {
+        "key": "food:feta",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "salad-greens",
+      "food": {
+        "key": "food:salad-greens",
+        "revision": 1
+      },
+      "grams": 110,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "beet",
+        "lentils-green",
+        "feta",
+        "salad-greens",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 15,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": [
+        "beet",
+        "lentils-green",
+        "feta",
+        "salad-greens",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Roast diced beets in half the oil at 205°C until tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 30,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": [
+        "beet",
+        "lentils-green",
+        "feta",
+        "salad-greens",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Simmer lentils until tender and drain. Toss both with greens and remaining oil, crumble feta over."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

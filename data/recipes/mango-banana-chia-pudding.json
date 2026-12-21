@@ -1,7 +1,7 @@
 {
   "slug": "mango-banana-chia-pudding",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Mango and Banana Chia Pudding with Strawberries"
@@ -115,7 +115,7 @@
       "uses": ["blender", "bowl", "spoon"],
       "ingredients": ["mango", "banana", "maple-syrup", "cinnamon", "chia"],
       "text": {
-        "en": "Blend the frozen mango, the banana, the maple syrup, the cinnamon and one and a half cups (350 ml) of water until smooth, pour into a bowl and stir in the chia."
+        "en": "Blend the frozen mango, the banana, the maple syrup, the cinnamon and water (350 ml per 250 g of mango) until smooth, pour into a bowl and stir in the chia."
       }
     },
     {

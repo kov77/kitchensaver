@@ -10,11 +10,16 @@ import { AppScreen } from '@/components/templates/AppScreen'
 import { showToast } from '@/core/toast/toastStore'
 import { useAttemptKey } from '@/core/useAttemptKey'
 import { useLeave } from '@/core/useLeave'
-import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
+import {
+  getErrorMessage,
+  isKcalWarningError,
+  isPlanNotDraftError,
+} from '@/utils/errors'
 
 import { PLAN_STEP } from './constants'
 import { PeopleStep } from './PeopleStep'
 import { PlanMenuStep } from './PlanMenuStep'
+import type { DraftPlan } from './types'
 import { WhenStep } from './WhenStep'
 import {
   buildCreatePlanBody,
@@ -40,24 +45,33 @@ export function CreatePlanScreen() {
   } = useCreatePlan()
   const { getAttemptKey, clearAttemptKey } = useAttemptKey()
   const { mutate: discard } = useDiscardDraftPlan()
-  const previousPlanId = result?.plan.id
+  const previousPlan = result && {
+    id: result.plan.id,
+    revision: result.choice.stored?.revision ?? result.plan.revision,
+  }
 
   const leave = useLeave('/')
 
-  const discardPrevious = (planId: string) =>
-    discard(planId, {
-      onError: () => showToast({ message: t('previous-draft-kept') }),
-    })
+  const discardPrevious = ({ id: planId, revision }: DraftPlan) =>
+    discard(
+      { planId, revision },
+      {
+        onError: (discardError) => {
+          if (isPlanNotDraftError(discardError)) return
+          showToast({ message: t('previous-draft-kept') })
+        },
+      },
+    )
 
   const send = (body: CreatePlanBody) => {
     createPlan(
       { body, idempotencyKey: getAttemptKey(JSON.stringify(body)) },
       {
-        onSuccess: ({ id }) => {
+        onSuccess: ({ id, revision }) => {
           clearAttemptKey()
-          dispatch({ type: 'planCreated', plan: { id } })
-          if (previousPlanId && previousPlanId !== id) {
-            discardPrevious(previousPlanId)
+          dispatch({ type: 'planCreated', plan: { id, revision } })
+          if (previousPlan && previousPlan.id !== id) {
+            discardPrevious(previousPlan)
           }
         },
       },

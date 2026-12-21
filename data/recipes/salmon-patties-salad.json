@@ -1,7 +1,7 @@
 {
   "slug": "salmon-patties-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Salmon Patties with Salad"
@@ -173,7 +173,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["veg-oil"],
       "text": {
-        "en": "Heat the oil in a skillet over medium heat and cook the patties for about five minutes per side until golden and a food thermometer reads 160°F (71°C) in the center. Wash your hands and the bowl as soon as the patties are in the skillet."
+        "en": "Heat the oil in a skillet over medium heat and cook the patties for about five minutes per side until golden and a food thermometer reads 165°F (74°C) in the center. Wash your hands and the bowl as soon as the patties are in the skillet."
       }
     },
     {
@@ -194,12 +194,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

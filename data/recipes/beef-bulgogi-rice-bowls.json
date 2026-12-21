@@ -1,7 +1,7 @@
 {
   "slug": "beef-bulgogi-rice-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Beef Bulgogi Rice Bowls"
@@ -166,7 +166,7 @@
       "grams": 5,
       "form": "READY",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "rice"
     }
   ],
@@ -286,7 +286,7 @@
         "sesame-seeds"
       ],
       "text": {
-        "en": "Divide the rice among bowls and top with the beef, the carrot, the cucumber, the green onion and the sesame seeds if you are using them."
+        "en": "Divide the rice among bowls and top with the beef, the carrot, the cucumber, the green onion and the sesame seeds."
       }
     }
   ],

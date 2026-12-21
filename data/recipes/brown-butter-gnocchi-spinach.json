@@ -1,13 +1,13 @@
 {
   "slug": "brown-butter-gnocchi-spinach",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Brown Butter Gnocchi with Spinach and Sage"
   },
   "summary": {
-    "en": "Potato gnocchi tossed in browned butter with garlic, sage, spinach and parmesan."
+    "en": "Allow for water heating. Potato gnocchi tossed in browned butter with garlic, sage, spinach and parmesan."
   },
   "mealType": "DINNER",
   "cuisine": "Italian",
@@ -114,7 +114,7 @@
       "n": 1,
       "phase": "PREP",
       "attended": true,
-      "durationMinutes": 4,
+      "durationMinutes": 10,
       "after": [],
       "uses": ["cutting-board", "knife", "grater"],
       "ingredients": ["sage", "garlic", "parmesan"],
