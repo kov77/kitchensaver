@@ -11,11 +11,11 @@ type CatalogImageSource = {
 }
 
 type CatalogImageProps = {
-  images?: readonly CatalogImageSource[]
+  images: readonly CatalogImageSource[]
   size: 'food' | 'dish' | 'hero'
 }
 
-export function CatalogImage({ images = [], size }: CatalogImageProps) {
+export function CatalogImage({ images, size }: CatalogImageProps) {
   const style = [styles.image, styles[size]]
   const [first] = images
 

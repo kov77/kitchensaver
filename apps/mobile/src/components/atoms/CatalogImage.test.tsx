@@ -13,6 +13,11 @@ describe('CatalogImage', () => {
     await render(<CatalogImage images={[IMAGE]} size="dish" />)
 
     const image = screen.getByTestId('catalog-image')
+    expect(image.props.source).toEqual([
+      { uri: IMAGE.url, width: 288, height: 288 },
+    ])
+    expect(image.props.recyclingKey).toBe(IMAGE.url)
+    expect(image.props.cachePolicy).toBe('memory-disk')
     expect(image.props.accessible).toBe(false)
     expect(screen.queryByTestId('catalog-image-placeholder')).toBeNull()
   })
@@ -22,11 +27,5 @@ describe('CatalogImage', () => {
 
     expect(screen.getByTestId('catalog-image-placeholder')).toBeTruthy()
     expect(screen.queryByTestId('catalog-image')).toBeNull()
-  })
-
-  it('keeps the same space for an answer of an older server without pictures', async () => {
-    await render(<CatalogImage size="dish" />)
-
-    expect(screen.getByTestId('catalog-image-placeholder')).toBeTruthy()
   })
 })
