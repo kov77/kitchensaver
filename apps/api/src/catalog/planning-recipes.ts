@@ -15,6 +15,7 @@ import type {
   Prisma,
   UnknownAllergenReason,
 } from '../generated/prisma/client.js'
+import type { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 import { computedSchema } from './catalog-review.js'
 
 export interface RecipeSummary {
@@ -26,6 +27,7 @@ export interface RecipeSummary {
   cuisine: string
   totalMinutes: number
   kcalPerServing: number | null
+  images: CatalogImageDto[]
 }
 
 export interface PlanningRecipe {
@@ -34,6 +36,7 @@ export interface PlanningRecipe {
   slug: string
   title: string
   cuisine: string
+  images: CatalogImageDto[]
 }
 
 const classificationSchema = zod.object({
@@ -148,11 +151,15 @@ export function kcalPerServingOf(computed: unknown) {
     : null
 }
 
-export function toPlanningRecipe(row: PlanningRecipeInput): PlanningRecipe {
+export function toPlanningRecipe(
+  row: PlanningRecipeInput,
+  images: CatalogImageDto[],
+): PlanningRecipe {
   const { id: recipeId, slug } = row.recipe
   return {
     recipeId,
     slug,
+    images,
     title: row.translations[0]?.title ?? slug,
     cuisine: row.cuisine,
     recipe: {
@@ -180,6 +187,7 @@ export function toRecipeSummary({
   slug,
   title,
   cuisine,
+  images,
 }: PlanningRecipe): RecipeSummary {
   return {
     recipeId,
@@ -190,5 +198,6 @@ export function toRecipeSummary({
     cuisine,
     totalMinutes: recipe.totalMinutes,
     kcalPerServing: recipe.kcalPerServing,
+    images,
   }
 }

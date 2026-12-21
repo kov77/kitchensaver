@@ -12,6 +12,7 @@ import {
 } from '../support/recipe-marks-client.js'
 import { createTestApp } from '../support/test-app.js'
 import { signTestToken } from '../support/test-auth.js'
+import { storeCatalogImage } from '../support/catalog.js'
 
 async function setup() {
   const app = await createTestApp()
@@ -81,6 +82,24 @@ describe.each([
       isVegan: false,
     })
     expect(typeof response.body.markedAt).toBe('string')
+  })
+
+  test('shows the pictures of the published version on the card', async () => {
+    const { prisma, own } = await clients()
+    const version = await publishedRecipeVersion(prisma)
+    const image = await storeCatalogImage(prisma, {
+      recipeVersionId: version.id,
+    })
+
+    const response = await own.add(version.recipeId)
+    const list = await own.list()
+
+    expect(response.body.images).toEqual([image])
+    expect(
+      list.body.items.find(
+        ({ recipeId }: { recipeId: string }) => recipeId === version.recipeId,
+      )?.images,
+    ).toEqual([image])
   })
 
   test('adding twice changes nothing and keeps one row', async () => {

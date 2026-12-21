@@ -62,14 +62,14 @@ function recipeWith(
 
 describe('toPlanningRecipe', () => {
   test('keeps the id of the recipe next to the id of the version', () => {
-    const { recipeId, recipe } = toPlanningRecipe(recipeWith())
+    const { recipeId, recipe } = toPlanningRecipe(recipeWith(), [])
 
     expect(recipeId).toBe('recipe-1')
     expect(recipe.id).toBe('version-1')
   })
 
   test('maps the recipe version to the input of the candidate search', () => {
-    const { recipe, title, slug, cuisine } = toPlanningRecipe(recipeWith())
+    const { recipe, title, slug, cuisine } = toPlanningRecipe(recipeWith(), [])
 
     expect(recipe).toEqual({
       id: 'version-1',
@@ -117,6 +117,7 @@ describe('toPlanningRecipe', () => {
           }),
         ],
       }),
+      [],
     )
 
     expect(recipe.ingredients[0]?.allergenMetadata).toEqual({
@@ -140,6 +141,7 @@ describe('toPlanningRecipe', () => {
           }),
         ],
       }),
+      [],
     )
 
     expect(recipe.ingredients[0]?.allergenMetadata).toEqual({
@@ -183,6 +185,7 @@ describe('toPlanningRecipe', () => {
   ])('treats %s as an unknown composition', (_name, foodItem) => {
     const { recipe } = toPlanningRecipe(
       recipeWith({ ingredients: [ingredientWith(foodItem)] }),
+      [],
     )
 
     expect(recipe.ingredients[0]?.allergenMetadata).toEqual({
@@ -201,6 +204,7 @@ describe('toPlanningRecipe', () => {
           }),
         ],
       }),
+      [],
     )
 
     expect(recipe.ingredients[0]?.names).toEqual(['cilantro', 'coriander'])
@@ -211,6 +215,7 @@ describe('toPlanningRecipe', () => {
       recipeWith({
         ingredients: [ingredientWith({ food: { aliases: [] } })],
       }),
+      [],
     )
 
     expect(recipe.ingredients[0]?.names).toEqual([])
@@ -223,7 +228,7 @@ describe('toPlanningRecipe', () => {
     ['an empty object', {}],
   ])('has no energy for %s', (_name, computed) => {
     expect(
-      toPlanningRecipe(recipeWith({ computed })).recipe.kcalPerServing,
+      toPlanningRecipe(recipeWith({ computed }), []).recipe.kcalPerServing,
     ).toBe(null)
   })
 
@@ -235,7 +240,7 @@ describe('toPlanningRecipe', () => {
     'falls back to the slug as the variety key for %s',
     (_name, classification) => {
       expect(
-        toPlanningRecipe(recipeWith({ classification })).recipe.varietyKey,
+        toPlanningRecipe(recipeWith({ classification }), []).recipe.varietyKey,
       ).toBe('chicken-fried-rice')
     },
   )
@@ -250,7 +255,7 @@ describe('toPlanningRecipe', () => {
     'falls back to the slug as the family key for %s',
     (_name, classification) => {
       expect(
-        toPlanningRecipe(recipeWith({ classification })).recipe.familyKey,
+        toPlanningRecipe(recipeWith({ classification }), []).recipe.familyKey,
       ).toBe('chicken-fried-rice')
     },
   )
@@ -260,6 +265,7 @@ describe('toPlanningRecipe', () => {
       recipeWith({
         classification: { technique: 'BAKE', structure: 'CASSEROLE' },
       }),
+      [],
     )
 
     expect(recipe.varietyKey).toBe('BAKE:CASSEROLE')
@@ -274,13 +280,14 @@ describe('toPlanningRecipe', () => {
           ingredientWith({ foodKey: 'rice' }, 'ingredient-2'),
         ],
       }),
+      [],
     )
 
     expect(recipe.foodKeys).toEqual(['rice', 'chicken'])
   })
 
   test('falls back to the slug when there is no English title', () => {
-    expect(toPlanningRecipe(recipeWith({ translations: [] })).title).toBe(
+    expect(toPlanningRecipe(recipeWith({ translations: [] }), []).title).toBe(
       'chicken-fried-rice',
     )
   })
@@ -288,7 +295,15 @@ describe('toPlanningRecipe', () => {
 
 describe('toRecipeSummary', () => {
   test('shows the recipe, the version, the title, the time and the energy of one serving', () => {
-    expect(toRecipeSummary(toPlanningRecipe(recipeWith()))).toEqual({
+    const images = [
+      {
+        url: 'https://images.example.test/a-288.webp',
+        width: 288,
+        height: 288,
+      },
+    ]
+
+    expect(toRecipeSummary(toPlanningRecipe(recipeWith(), images))).toEqual({
       recipeId: 'recipe-1',
       recipeVersionId: 'version-1',
       slug: 'chicken-fried-rice',
@@ -297,12 +312,13 @@ describe('toRecipeSummary', () => {
       cuisine: 'Thai',
       totalMinutes: 35,
       kcalPerServing: 550,
+      images,
     })
   })
 
   test('shows no energy when the recipe has no complete values', () => {
     expect(
-      toRecipeSummary(toPlanningRecipe(recipeWith({ computed: null })))
+      toRecipeSummary(toPlanningRecipe(recipeWith({ computed: null }), []))
         .kcalPerServing,
     ).toBeNull()
   })

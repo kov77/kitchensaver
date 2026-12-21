@@ -5164,6 +5164,26 @@
           "effectiveTargets"
         ]
       },
+      "CatalogImageDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public URL of an immutable WebP picture; illustrative, not a photograph"
+          },
+          "width": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "url",
+          "width",
+          "height"
+        ]
+      },
       "PlanMealRecipeDto": {
         "type": "object",
         "properties": {
@@ -5196,6 +5216,13 @@
             "type": "number",
             "nullable": true,
             "description": "Energy of one standard serving; null when the recipe has no complete values"
+          },
+          "images": {
+            "description": "Pictures of this exact recipe version, smallest first; empty when there is none",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
           }
         },
         "required": [
@@ -5206,7 +5233,8 @@
           "title",
           "cuisine",
           "totalMinutes",
-          "kcalPerServing"
+          "kcalPerServing",
+          "images"
         ]
       },
       "PlanMealPortionDto": {
@@ -6070,6 +6098,13 @@
           },
           "isVegan": {
             "type": "boolean"
+          },
+          "images": {
+            "description": "Pictures of this exact recipe version, smallest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
           }
         },
         "required": [
@@ -6087,7 +6122,8 @@
           "unattendedMinutes",
           "totalMinutes",
           "isVegetarian",
-          "isVegan"
+          "isVegan",
+          "images"
         ]
       },
       "PlanMealCheckDto": {
@@ -6250,6 +6286,13 @@
           "localId": {
             "type": "string"
           },
+          "images": {
+            "description": "Pictures of this exact food revision, smallest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
+          },
           "foodKey": {
             "type": "string"
           },
@@ -6304,6 +6347,7 @@
         },
         "required": [
           "localId",
+          "images",
           "foodKey",
           "foodRevision",
           "name",
@@ -6668,6 +6712,13 @@
           "foodKey": {
             "type": "string"
           },
+          "images": {
+            "description": "Pictures of the newest food revision the lines use, smallest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
+          },
           "form": {
             "type": "string",
             "enum": [
@@ -6714,6 +6765,7 @@
         },
         "required": [
           "foodKey",
+          "images",
           "form",
           "name",
           "requiredG",
@@ -6852,6 +6904,13 @@
           "onlyUnverifiedCount": {
             "type": "number",
             "description": "Published dishes in which this is the only food whose allergen status depends on the brand"
+          },
+          "images": {
+            "description": "Pictures of this food revision, smallest first; empty when there is none",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
           }
         },
         "required": [
@@ -6859,7 +6918,8 @@
           "foodRevision",
           "name",
           "recipeCount",
-          "onlyUnverifiedCount"
+          "onlyUnverifiedCount",
+          "images"
         ]
       },
       "ConfirmableFoodListDto": {
@@ -6945,6 +7005,13 @@
             "type": "string",
             "format": "date-time",
             "description": "From this moment the confirmation no longer counts"
+          },
+          "images": {
+            "description": "Pictures of the confirmed food revision, smallest first; empty when there is none",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
           }
         },
         "required": [
@@ -6956,7 +7023,8 @@
           "mayContain",
           "ingredientsText",
           "confirmedAt",
-          "expiresAt"
+          "expiresAt",
+          "images"
         ]
       },
       "ProductConfirmationListDto": {
@@ -7023,6 +7091,13 @@
           "markedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "images": {
+            "description": "Pictures of the published version shown, smallest first; empty when there is none",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
           }
         },
         "required": [
@@ -7038,7 +7113,8 @@
           "activeMinutes",
           "isVegetarian",
           "isVegan",
-          "markedAt"
+          "markedAt",
+          "images"
         ]
       },
       "RecipeMarkListDto": {

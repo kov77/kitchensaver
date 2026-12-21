@@ -13,6 +13,7 @@ import {
   type PlanningRecipeSpec,
   publishPlanningRecipe,
 } from '../support/planning-recipes.js'
+import { storeCatalogImage } from '../support/catalog.js'
 
 const PEANUT_ALLERGY = { allergenCode: 'PEANUT' } as const
 
@@ -120,6 +121,7 @@ describe('GET /plans/:id/shopping-list', () => {
         unmeasured: false,
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
+        images: [],
       },
       {
         foodKey: expect.any(String),
@@ -130,8 +132,29 @@ describe('GET /plans/:id/shopping-list', () => {
         unmeasured: false,
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
+        images: [],
       },
     ])
+  })
+
+  test('shows the picture of the food revision the meals use', async () => {
+    const context = await world()
+    const recipe = await context.dish({
+      ingredients: [ingredient('rice', 200)],
+    })
+    await chooseDish(context, context.plan.id, 1, FIRST_DAY, recipe.id)
+    const { foodKey, foodRevision } =
+      await context.prisma.recipeIngredient.findFirstOrThrow({
+        where: { recipeVersionId: recipe.id },
+      })
+    const image = await storeCatalogImage(context.prisma, {
+      foodKey,
+      foodRevision,
+    })
+
+    const response = await context.plansApi.shoppingList(context.plan.id)
+
+    expect(response.body.items[0].images).toEqual([image])
   })
 
   test('adds a food that two meals share and names both meals', async () => {

@@ -15,6 +15,7 @@ import type {
   MealReviewReasonCode,
   MealWarningCode,
 } from './types.js'
+import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
 export class PlanMealCheckDto {
   @ApiProperty({
@@ -92,6 +93,12 @@ export class MealIngredientSafetyDto {
 
 export class MealIngredientDto {
   @ApiProperty() localId: string
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description: 'Pictures of this exact food revision, smallest first',
+  })
+  images: CatalogImageDto[]
   @ApiProperty() foodKey: string
   @ApiProperty() foodRevision: number
   @ApiProperty() name: string
@@ -139,6 +146,12 @@ export class MealRecipeDetailDto {
   @ApiProperty() totalMinutes: number
   @ApiProperty() isVegetarian: boolean
   @ApiProperty() isVegan: boolean
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description: 'Pictures of this exact recipe version, smallest first',
+  })
+  images: CatalogImageDto[]
 }
 
 export class PerServingNutritionDto {

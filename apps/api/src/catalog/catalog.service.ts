@@ -1,6 +1,11 @@
 import { Injectable } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 
+import { toCatalogImages } from '../catalog-images/image-urls.js'
+import type { Env } from '../config/env.js'
 import type { MealType } from '../generated/prisma/client.js'
+import { CATALOG_IMAGE_SELECT } from '../catalog-images/constants.js'
+import type { Prisma } from '../generated/prisma/client.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import {
   MEAL_RECIPE_ARGS,
@@ -15,9 +20,27 @@ import {
   toPlanningRecipe,
 } from './planning-recipes.js'
 
+type PlanningVersion = Prisma.RecipeVersionGetPayload<
+  typeof PLANNING_RECIPE_ARGS
+>
+
 @Injectable()
 export class CatalogService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly imageBaseUrl: string | undefined
+
+  constructor(
+    private readonly prisma: PrismaService,
+    config: ConfigService<Env, true>,
+  ) {
+    this.imageBaseUrl = config.get('CATALOG_IMAGE_BASE_URL', { infer: true })
+  }
+
+  private toPlanning(version: PlanningVersion) {
+    return toPlanningRecipe(
+      version,
+      toCatalogImages(version.images, this.imageBaseUrl),
+    )
+  }
 
   async findPlanningRecipes(mealType: MealType): Promise<PlanningRecipe[]> {
     const versions = await this.prisma.recipeVersion.findMany({
@@ -25,7 +48,7 @@ export class CatalogService {
       ...PLANNING_RECIPE_ARGS,
       orderBy: { id: 'asc' },
     })
-    return versions.map(toPlanningRecipe)
+    return versions.map((version) => this.toPlanning(version))
   }
 
   async findPlanningRecipe(
@@ -41,7 +64,7 @@ export class CatalogService {
       },
       ...PLANNING_RECIPE_ARGS,
     })
-    return version ? toPlanningRecipe(version) : null
+    return version ? this.toPlanning(version) : null
   }
 
   async findPlanningRecipesByIds(
@@ -56,7 +79,7 @@ export class CatalogService {
       ...PLANNING_RECIPE_ARGS,
       orderBy: { id: 'asc' },
     })
-    return versions.map(toPlanningRecipe)
+    return versions.map((version) => this.toPlanning(version))
   }
 
   async findMealRecipe(recipeVersionId: string): Promise<MealRecipe | null> {
@@ -64,7 +87,7 @@ export class CatalogService {
       where: { id: recipeVersionId },
       ...MEAL_RECIPE_ARGS,
     })
-    return version ? toMealRecipe(version) : null
+    return version ? toMealRecipe(version, this.imageBaseUrl) : null
   }
 
   async findMealRecipes(
@@ -75,7 +98,10 @@ export class CatalogService {
       ...MEAL_RECIPE_ARGS,
     })
     return new Map(
-      versions.map((version) => [version.id, toMealRecipe(version)]),
+      versions.map((version) => [
+        version.id,
+        toMealRecipe(version, this.imageBaseUrl),
+      ]),
     )
   }
 
@@ -92,6 +118,7 @@ export class CatalogService {
         computed: true,
         recipe: { select: { id: true, slug: true } },
         translations: { where: { language: PLANNING_LANGUAGE } },
+        images: CATALOG_IMAGE_SELECT,
       },
     })
     return new Map(
@@ -104,6 +131,7 @@ export class CatalogService {
           computed,
           recipe,
           translations,
+          images,
         }) => [
           id,
           {
@@ -115,6 +143,7 @@ export class CatalogService {
             cuisine,
             totalMinutes,
             kcalPerServing: kcalPerServingOf(computed),
+            images: toCatalogImages(images, this.imageBaseUrl),
           },
         ],
       ),

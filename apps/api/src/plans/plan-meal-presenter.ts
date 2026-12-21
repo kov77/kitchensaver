@@ -94,6 +94,7 @@ export function toPlanMealDetail({
       totalMinutes: recipe.totalMinutes,
       isVegetarian: recipe.isVegetarian,
       isVegan: recipe.isVegan,
+      images: recipe.images,
     },
     recipeMark,
     servingsNeeded,

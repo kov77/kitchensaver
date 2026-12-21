@@ -7,6 +7,7 @@ const authEnv = {
   AUTH_JWKS_URL: 'https://auth.example.test/.well-known/jwks.json',
   AUTH_ISSUER: 'https://auth.example.test',
   AUTH_AUDIENCE: 'authenticated',
+  CATALOG_IMAGE_BASE_URL: 'https://images.example.test',
 }
 
 const COVERAGE_FLOORS = Object.fromEntries(

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 
 import { PrismaPg } from '@prisma/adapter-pg'
 import { onTestFinished } from 'vitest'
@@ -263,4 +263,31 @@ export async function isStillWaiting(
     ),
   ])
   return outcome === 'waiting'
+}
+
+export const TEST_IMAGE_BASE_URL = 'https://images.example.test'
+
+export async function storeCatalogImage(
+  prisma: PrismaClient,
+  owner:
+    { recipeVersionId: string } | { foodKey: string; foodRevision: number },
+) {
+  const sha256 = createHash('sha256').update(randomUUID()).digest('hex')
+  const folder =
+    'recipeVersionId' in owner
+      ? `recipes/test-${randomUUID()}/1`
+      : `foods/test-${randomUUID()}/${owner.foodRevision}`
+  const objectKey = `catalog/v1/${folder}/${sha256}-288.webp`
+  await prisma.catalogImage.create({
+    data: {
+      ...owner,
+      width: 288,
+      height: 288,
+      contentType: 'image/webp',
+      byteSize: 1000,
+      sha256,
+      objectKey,
+    },
+  })
+  return { url: `${TEST_IMAGE_BASE_URL}/${objectKey}`, width: 288, height: 288 }
 }

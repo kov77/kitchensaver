@@ -21,6 +21,7 @@ import {
   type PlanningRecipeSpec,
   publishPlanningRecipe,
 } from '../support/planning-recipes.js'
+import { storeCatalogImage } from '../support/catalog.js'
 
 const SLOT = { mealDate: '2026-12-07', mealType: 'SNACK' } as const
 
@@ -183,6 +184,32 @@ describe('GET /plans/:id/meals/:mealId', () => {
       warnings: ['EXTRA_PORTIONS_NOT_CHECKED'],
     })
     expect(typeof response.body.review.checkedAt).toBe('string')
+  })
+
+  test('shows the pictures of the recipe version and of its foods', async () => {
+    const { prisma, plansApi, recipe, plan, mealId } = await world().then(
+      async (context) => ({ ...context, ...(await context.personWithMeal()) }),
+    )
+    const recipeImage = await storeCatalogImage(prisma, {
+      recipeVersionId: recipe.id,
+    })
+    const [firstLine] = await prisma.recipeIngredient.findMany({
+      where: { recipeVersionId: recipe.id },
+      orderBy: { position: 'asc' },
+    })
+    if (!firstLine) throw new Error('The recipe has no ingredient')
+    const foodImage = await storeCatalogImage(prisma, {
+      foodKey: firstLine.foodKey,
+      foodRevision: firstLine.foodRevision,
+    })
+
+    const meal = await plansApi.meal(plan.id, mealId)
+    const detail = await plansApi.get(plan.id)
+
+    expect(meal.body.recipe.images).toEqual([recipeImage])
+    expect(meal.body.ingredients[0].images).toEqual([foodImage])
+    expect(meal.body.ingredients[1].images).toEqual([])
+    expect(detail.body.meals[0].recipe.images).toEqual([recipeImage])
   })
 
   test('rounds the stored portion totals at the output edge and leaves the stored snapshot raw', async () => {

@@ -2,6 +2,7 @@ import { MEAL_TYPES } from '@kitchensaver/nutrition'
 import { ApiProperty } from '@nestjs/swagger'
 import * as zod from 'zod'
 
+import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 import { nameSchema } from '../common/name.schema.js'
 import { pageQueryShape } from '../common/constants.js'
 import {
@@ -249,6 +250,13 @@ export class PlanMealRecipeDto {
       'Energy of one standard serving; null when the recipe has no complete values',
   })
   kcalPerServing: number | null
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description:
+      'Pictures of this exact recipe version, smallest first; empty when there is none',
+  })
+  images: CatalogImageDto[]
 }
 
 export class PlanMealPortionDto {

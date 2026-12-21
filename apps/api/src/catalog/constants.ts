@@ -1,4 +1,5 @@
 import type { Prisma } from '../generated/prisma/client.js'
+import { CATALOG_IMAGE_SELECT } from '../catalog-images/constants.js'
 
 export const RECIPE_TECHNIQUES = [
   'NO_COOK',
@@ -176,6 +177,7 @@ export const PLANNING_LANGUAGE = 'en'
 export const PLANNING_RECIPE_ARGS = {
   include: {
     recipe: { select: { id: true, slug: true } },
+    images: CATALOG_IMAGE_SELECT,
     translations: { where: { language: PLANNING_LANGUAGE } },
     ingredients: {
       orderBy: { position: 'asc' },
@@ -193,6 +195,7 @@ export const PLANNING_RECIPE_ARGS = {
 export const MEAL_RECIPE_ARGS = {
   include: {
     recipe: { select: { id: true, slug: true } },
+    images: CATALOG_IMAGE_SELECT,
     translations: { where: { language: PLANNING_LANGUAGE } },
     ingredients: {
       orderBy: { position: 'asc' },
@@ -200,6 +203,7 @@ export const MEAL_RECIPE_ARGS = {
         safetyRules: true,
         foodItem: {
           include: {
+            images: CATALOG_IMAGE_SELECT,
             food: {
               include: {
                 aliases: {

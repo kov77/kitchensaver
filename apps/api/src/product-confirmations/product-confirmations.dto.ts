@@ -11,6 +11,7 @@ import {
   INGREDIENTS_TEXT_MAX_LENGTH,
   PRODUCT_NAME_MAX_LENGTH,
 } from './constants.js'
+import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
 const ALLERGEN_COUNT = Object.values(AllergenCode).length
 
@@ -98,6 +99,13 @@ export class ProductConfirmationDto {
     description: 'From this moment the confirmation no longer counts',
   })
   expiresAt: string
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description:
+      'Pictures of the confirmed food revision, smallest first; empty when there is none',
+  })
+  images: CatalogImageDto[]
 }
 
 export class ProductConfirmationListDto {
@@ -118,6 +126,13 @@ export class ConfirmableFoodDto {
       'Published dishes in which this is the only food whose allergen status depends on the brand',
   })
   onlyUnverifiedCount: number
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description:
+      'Pictures of this food revision, smallest first; empty when there is none',
+  })
+  images: CatalogImageDto[]
 }
 
 export class ConfirmableFoodListDto {

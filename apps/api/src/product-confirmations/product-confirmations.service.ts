@@ -1,6 +1,10 @@
 import type { ProductConfirmation } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 
+import { CATALOG_IMAGE_SELECT } from '../catalog-images/constants.js'
+import { toCatalogImages } from '../catalog-images/image-urls.js'
+import type { Env } from '../config/env.js'
 import type { Prisma } from '../generated/prisma/client.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
@@ -15,19 +19,40 @@ import {
 import { allergensWith } from './declarations.js'
 import { toProductConfirmation } from './product-confirmations.presenter.js'
 
+const CONFIRMATION_IMAGES = {
+  foodItem: { select: { images: CATALOG_IMAGE_SELECT } },
+} as const satisfies Prisma.ProductConfirmationInclude
+
+type ConfirmationRow = Prisma.ProductConfirmationGetPayload<{
+  include: typeof CONFIRMATION_IMAGES
+}>
+
 @Injectable()
 export class ProductConfirmationsService {
+  private readonly imageBaseUrl: string | undefined
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly people: PeopleService,
-  ) {}
+    config: ConfigService<Env, true>,
+  ) {
+    this.imageBaseUrl = config.get('CATALOG_IMAGE_BASE_URL', { infer: true })
+  }
+
+  private present(row: ConfirmationRow) {
+    return toProductConfirmation(
+      row,
+      toCatalogImages(row.foodItem.images, this.imageBaseUrl),
+    )
+  }
 
   async list(accountId: string) {
     const rows = await this.prisma.productConfirmation.findMany({
       where: { accountId },
       orderBy: { foodKey: 'asc' },
+      include: CONFIRMATION_IMAGES,
     })
-    return { items: rows.map(toProductConfirmation) }
+    return { items: rows.map((row) => this.present(row)) }
   }
 
   async listConfirmableFoods() {
@@ -51,6 +76,7 @@ export class ProductConfirmationsService {
       select: {
         foodKey: true,
         revision: true,
+        images: CATALOG_IMAGE_SELECT,
         food: {
           select: {
             aliases: {
@@ -63,11 +89,14 @@ export class ProductConfirmationsService {
         },
       },
     })
-    const confirmable = latestRevisions.map(({ foodKey, revision, food }) => ({
-      foodKey,
-      revision,
-      name: food.aliases[0]?.term ?? foodKey,
-    }))
+    const confirmable = latestRevisions.map(
+      ({ foodKey, revision, food, images }) => ({
+        foodKey,
+        revision,
+        name: food.aliases[0]?.term ?? foodKey,
+        images: toCatalogImages(images, this.imageBaseUrl),
+      }),
+    )
     return { items: toConfirmableFoods(lines, confirmable) }
   }
 
@@ -135,8 +164,9 @@ export class ProductConfirmationsService {
         where: { accountId_foodKey: { accountId, foodKey } },
         create: { accountId, foodKey, ...values },
         update: values,
+        include: CONFIRMATION_IMAGES,
       })
-      return toProductConfirmation(row)
+      return this.present(row)
     })
   }
 

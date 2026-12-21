@@ -1,4 +1,5 @@
 import { PLANNING_LANGUAGE } from '../catalog/constants.js'
+import { CATALOG_IMAGE_SELECT } from '../catalog-images/constants.js'
 
 export const RECIPE_MARK_SELECT = {
   id: true,
@@ -13,6 +14,7 @@ export const RECIPE_MARK_SELECT = {
         take: 1,
         select: {
           id: true,
+          images: CATALOG_IMAGE_SELECT,
           mealType: true,
           cuisine: true,
           difficulty: true,
