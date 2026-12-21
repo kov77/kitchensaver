@@ -1,13 +1,13 @@
 {
   "slug": "lemon-garlic-shrimp-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Lemon Garlic Shrimp Salad"
   },
   "summary": {
-    "en": "Garlicky pan-seared shrimp over mixed greens, cherry tomatoes and cucumber with lemon and olive oil."
+    "en": "Light lunch. Garlicky pan-seared shrimp over mixed greens, cherry tomatoes and cucumber with lemon and olive oil."
   },
   "mealType": "LUNCH",
   "cuisine": "Mediterranean",
@@ -126,7 +126,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -147,7 +147,7 @@
         "parsley"
       ],
       "text": {
-        "en": "Halve the tomatoes, slice the cucumber, mince the garlic and chop the parsley if you are using it. Put the greens in a large bowl. Do this before the raw shrimp."
+        "en": "Halve the tomatoes, slice the cucumber, mince the garlic and chop the parsley. Put the greens in a large bowl. Do this before the raw shrimp."
       }
     },
     {
@@ -160,7 +160,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["olive-oil", "shrimp", "garlic"],
       "text": {
-        "en": "Heat half of the oil in a skillet over medium-high heat. Cook the shrimp with the garlic until they are pink and opaque and a food thermometer reads 145°F (63°C). Wash your hands and anything that touched the raw shrimp afterwards."
+        "en": "Heat half of the oil in a skillet over medium-high heat. Cook the shrimp with the garlic until they are pink and opaque and a food thermometer reads 165°F (74°C). Wash your hands and anything that touched the raw shrimp afterwards."
       }
     },
     {
@@ -187,12 +187,12 @@
     {
       "ingredientId": "shrimp",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

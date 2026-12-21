@@ -1,7 +1,7 @@
 {
   "slug": "yogurt-granola-parfait",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Yogurt Granola Parfait"
@@ -79,17 +79,6 @@
       "form": "READY",
       "role": "SAUCE",
       "required": true
-    },
-    {
-      "id": "blueberries",
-      "food": {
-        "key": "food:blueberries",
-        "revision": 1
-      },
-      "grams": 40,
-      "form": "RAW",
-      "role": "GARNISH",
-      "required": false
     }
   ],
   "swaps": [],
@@ -115,15 +104,9 @@
       "durationMinutes": 2,
       "after": ["s1"],
       "uses": ["glass", "spoon"],
-      "ingredients": [
-        "yogurt-greek",
-        "granola",
-        "strawberries",
-        "honey",
-        "blueberries"
-      ],
+      "ingredients": ["yogurt-greek", "granola", "strawberries", "honey"],
       "text": {
-        "en": "Layer the yogurt, the granola and the fruit in a glass, drizzle with the honey and eat right away."
+        "en": "Layer yogurt, granola and strawberries. Finish with honey."
       }
     }
   ],

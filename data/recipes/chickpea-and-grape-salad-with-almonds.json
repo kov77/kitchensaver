@@ -1,0 +1,197 @@
+{
+  "slug": "chickpea-and-grape-salad-with-almonds",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chickpea and Grape Salad with Almonds"
+  },
+  "summary": {
+    "en": "Halve the grapes and slice celery thinly."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "SALAD",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "chickpea-and-grape-salad-with-almonds"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 350,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "grapes",
+      "food": {
+        "key": "food:grapes",
+        "revision": 1
+      },
+      "grams": 220,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "celery",
+      "food": {
+        "key": "food:celery",
+        "revision": 1
+      },
+      "grams": 130,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "almonds",
+      "food": {
+        "key": "food:almonds",
+        "revision": 1
+      },
+      "grams": 44,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "parsley",
+      "food": {
+        "key": "food:parsley",
+        "revision": 1
+      },
+      "grams": 16,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 12,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chickpeas",
+        "grapes",
+        "celery",
+        "almonds",
+        "lemon",
+        "parsley",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain chickpeas before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "chickpeas",
+        "grapes",
+        "celery",
+        "almonds",
+        "lemon",
+        "parsley",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Halve the grapes and slice celery thinly."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "chickpeas",
+        "grapes",
+        "celery",
+        "almonds",
+        "lemon",
+        "parsley",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Toss with chickpeas, parsley, lemon juice and oil. Crush almonds over the salad."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

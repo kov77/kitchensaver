@@ -1,0 +1,183 @@
+{
+  "slug": "chickpeas-and-tomato-lunch-wrap",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Chickpeas And Tomato Lunch Wrap"
+  },
+  "summary": {
+    "en": "Warm the tortilla briefly in a dry pan."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "WRAP",
+    "flavorBase": "lime",
+    "culinaryFamily": "wrap"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chickpeas",
+      "food": {
+        "key": "food:chickpeas",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "tomato",
+      "food": {
+        "key": "food:tomato",
+        "revision": 1
+      },
+      "grams": 190,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "pesto",
+      "food": {
+        "key": "food:pesto",
+        "revision": 1
+      },
+      "grams": 36,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tortilla-flour",
+      "food": {
+        "key": "food:tortilla-flour",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cabbage",
+      "food": {
+        "key": "food:cabbage",
+        "revision": 1
+      },
+      "grams": 120,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "chickpeas",
+        "tomato",
+        "pesto",
+        "tortilla-flour",
+        "cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain chickpeas before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": [
+        "chickpeas",
+        "tomato",
+        "pesto",
+        "tortilla-flour",
+        "cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Warm the tortilla briefly in a dry pan."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": [
+        "chickpeas",
+        "tomato",
+        "pesto",
+        "tortilla-flour",
+        "cabbage",
+        "lime"
+      ],
+      "text": {
+        "en": "Mix pesto with lime juice and spread over the center. Add lightly crushed chickpeas, thinly sliced tomato and cabbage. Tuck in both sides and roll firmly."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

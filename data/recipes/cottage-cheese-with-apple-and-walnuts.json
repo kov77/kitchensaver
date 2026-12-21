@@ -1,0 +1,129 @@
+{
+  "slug": "cottage-cheese-with-apple-and-walnuts",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Cottage Cheese With Apple And Walnuts"
+  },
+  "summary": {
+    "en": "Spoon cottage cheese into a small bowl."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "BOWL",
+    "flavorBase": "walnuts",
+    "culinaryFamily": "fruit-bowl"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "cottage-cheese",
+      "food": {
+        "key": "food:cottage-cheese",
+        "revision": 1
+      },
+      "grams": 260,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "apple",
+      "food": {
+        "key": "food:apple",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "walnuts",
+      "food": {
+        "key": "food:walnuts",
+        "revision": 1
+      },
+      "grams": 18,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": [],
+      "uses": [],
+      "ingredients": ["cottage-cheese", "apple", "walnuts"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s1"],
+      "uses": [],
+      "ingredients": ["cottage-cheese", "apple", "walnuts"],
+      "text": {
+        "en": "Spoon cottage cheese into a small bowl."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 4,
+      "after": ["s2"],
+      "uses": [],
+      "ingredients": ["cottage-cheese", "apple", "walnuts"],
+      "text": {
+        "en": "Cut apple into bite-sized pieces and arrange on top. Finish with walnuts."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

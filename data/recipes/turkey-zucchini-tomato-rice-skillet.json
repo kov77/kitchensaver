@@ -1,13 +1,13 @@
 {
   "slug": "turkey-zucchini-tomato-rice-skillet",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Turkey, Zucchini and Tomato Rice Skillet"
   },
   "summary": {
-    "en": "Ground turkey, zucchini and onion simmered with tomatoes and oregano, folded into warm rice and topped with basil."
+    "en": "Requires pre-cooked rice. Ground turkey, zucchini and onion simmered with tomatoes and oregano, folded into warm rice and topped with basil."
   },
   "mealType": "DINNER",
   "cuisine": "American",

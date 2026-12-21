@@ -110,6 +110,7 @@ export const UNFILLED_REASON_LABEL_KEYS: Record<
   PlanKey
 > = {
   NO_ELIGIBLE_RECIPE: 'menu-unfilled-NO_ELIGIBLE_RECIPE',
+  NO_NEW_RECIPE: 'menu-unfilled-NO_NEW_RECIPE',
   LOCKED_RECIPE_NOT_ELIGIBLE: 'menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE',
 }
 
@@ -126,3 +127,5 @@ export const EMPTY_MENU_CHOICE: MenuChoice = {
   day: null,
   swaps: {},
 }
+
+export const MAX_EXCLUDED_CANDIDATES_PER_SLOT = 30

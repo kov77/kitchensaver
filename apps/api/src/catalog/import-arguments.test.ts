@@ -6,6 +6,7 @@ import {
   parseImageUploadArguments,
   parseImportArguments,
   parseRecipeImportArguments,
+  parseReleaseArguments,
   parseReviewArguments,
 } from './import-arguments.js'
 
@@ -205,6 +206,57 @@ describe('parseReviewArguments', () => {
     [['approve-batch', '--reviewer', 'Founder', ...confirmations]],
   ])('rejects %j', (argv) => {
     expect(() => parseReviewArguments(argv)).toThrow('Usage')
+  })
+})
+
+describe('parseReleaseArguments', () => {
+  const base = [
+    '--release',
+    'release.json',
+    '--foods',
+    'foods.json',
+    '--recipes',
+    'recipes',
+    '--confirm-database',
+    'dev',
+    '--confirm-host',
+    'localhost:5432',
+  ]
+
+  it('reads a check without a reviewer', () => {
+    expect(parseReleaseArguments([...base, '--check'])).toMatchObject({
+      isCheck: true,
+      reviewer: undefined,
+      accept: [],
+    })
+  })
+
+  it('needs a reviewer to publish', () => {
+    expect(() => parseReleaseArguments(base)).toThrow(/Usage/)
+    expect(
+      parseReleaseArguments([
+        ...base,
+        '--reviewer',
+        'Founder',
+        '--accept',
+        'ESTIMATED_FOOD,UNVERIFIED_COMPOSITION',
+      ]),
+    ).toMatchObject({
+      isCheck: false,
+      reviewer: 'Founder',
+      accept: ['ESTIMATED_FOOD', 'UNVERIFIED_COMPOSITION'],
+    })
+  })
+
+  it('never accepts a flag that is not acceptable', () => {
+    expect(() =>
+      parseReleaseArguments([
+        ...base,
+        '--check',
+        '--accept',
+        'ENERGY_MISMATCH',
+      ]),
+    ).toThrow(/Usage/)
   })
 })
 

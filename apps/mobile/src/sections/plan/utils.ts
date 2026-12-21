@@ -1,6 +1,7 @@
 import type {
   CreatePlanBody,
   FilledMenuSlot,
+  MealType,
   MenuExclusionReason,
   MenuPool,
   MenuRecipe,
@@ -344,4 +345,20 @@ export function toSwap(
     },
     recipe,
   }
+}
+
+export function listSlots(
+  days: readonly string[],
+  mealTypes: readonly MealType[],
+) {
+  return days.flatMap((mealDate) =>
+    mealTypes.map((mealType) => ({ mealDate, mealType })),
+  )
+}
+
+export function toChoiceKey({
+  candidateId,
+  ...slot
+}: Pick<FilledMenuSlot, 'mealDate' | 'mealType' | 'candidateId'>) {
+  return `${toSlotKey(slot)}|${candidateId}`
 }

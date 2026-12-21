@@ -1,20 +1,20 @@
 {
   "slug": "chicken-tikka-masala",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken Tikka Masala"
   },
   "summary": {
-    "en": "Yogurt-marinated chicken thighs simmered in a creamy tomato sauce with garam masala, served with rice."
+    "en": "Small batch for two. Yogurt-marinated chicken thighs simmered in a creamy tomato sauce with garam masala, served with rice."
   },
   "mealType": "DINNER",
   "cuisine": "Indian",
   "difficulty": 3,
   "servings": {
-    "base": 4,
-    "min": 2,
+    "base": 2,
+    "min": 1,
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
@@ -63,7 +63,7 @@
         "key": "food:chicken-thigh",
         "revision": 1
       },
-      "grams": 600,
+      "grams": 300.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,
@@ -75,7 +75,7 @@
         "key": "food:yogurt-greek",
         "revision": 1
       },
-      "grams": 150,
+      "grams": 75.0,
       "form": "READY",
       "role": "SAUCE",
       "required": true,
@@ -87,7 +87,7 @@
         "key": "food:garam-masala",
         "revision": 1
       },
-      "grams": 12,
+      "grams": 6.0,
       "form": "DRIED",
       "role": "SEASONING",
       "required": true,
@@ -99,7 +99,7 @@
         "key": "food:turmeric",
         "revision": 1
       },
-      "grams": 3,
+      "grams": 1.5,
       "form": "DRIED",
       "role": "SEASONING",
       "required": true,
@@ -111,13 +111,13 @@
         "key": "food:garlic",
         "revision": 1
       },
-      "grams": 9,
+      "grams": 4.5,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
       "component": "sauce",
       "display": {
-        "amount": 3,
+        "amount": 1.5,
         "unit": "clove"
       }
     },
@@ -127,7 +127,7 @@
         "key": "food:ginger",
         "revision": 1
       },
-      "grams": 15,
+      "grams": 7.5,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
@@ -139,7 +139,7 @@
         "key": "food:onion",
         "revision": 1
       },
-      "grams": 150,
+      "grams": 75.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
@@ -151,7 +151,7 @@
         "key": "food:tomatoes-canned",
         "revision": 1
       },
-      "grams": 400,
+      "grams": 200.0,
       "form": "CANNED_WITH_LIQUID",
       "role": "SAUCE",
       "required": true,
@@ -163,7 +163,7 @@
         "key": "food:cream",
         "revision": 1
       },
-      "grams": 150,
+      "grams": 75.0,
       "form": "READY",
       "role": "SAUCE",
       "required": true,
@@ -175,7 +175,7 @@
         "key": "food:butter",
         "revision": 1
       },
-      "grams": 30,
+      "grams": 15.0,
       "form": "READY",
       "role": "FAT",
       "required": true,
@@ -187,7 +187,7 @@
         "key": "food:rice-white-raw",
         "revision": 1
       },
-      "grams": 300,
+      "grams": 150.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,

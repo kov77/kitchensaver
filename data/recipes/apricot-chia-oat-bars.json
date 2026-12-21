@@ -1,0 +1,140 @@
+{
+  "slug": "apricot-chia-oat-bars",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Apricot Chia Oat Bars"
+  },
+  "summary": {
+    "en": "Soak chia in water until gelled."
+  },
+  "mealType": "SNACK",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "BAKE",
+    "structure": "SHEET_PAN",
+    "flavorBase": "honey",
+    "culinaryFamily": "apricot-chia-oat-bars"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "apricots-dried",
+      "food": {
+        "key": "food:apricots-dried",
+        "revision": 1
+      },
+      "grams": 50,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "oats",
+      "food": {
+        "key": "food:oats",
+        "revision": 1
+      },
+      "grams": 56,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "honey",
+      "food": {
+        "key": "food:honey",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": ["apricots-dried", "chia", "oats", "honey"],
+      "text": {
+        "en": "Wash produce and measure the ingredients."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["oven"],
+      "ingredients": ["apricots-dried", "chia", "oats", "honey"],
+      "text": {
+        "en": "Soak chia in water until gelled."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 15,
+      "after": ["s2"],
+      "uses": ["oven"],
+      "ingredients": ["apricots-dried", "chia", "oats", "honey"],
+      "text": {
+        "en": "Chop apricots, mix with oats, honey and gel, press into lined tin and bake at 180°C until set. Cool before slicing."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

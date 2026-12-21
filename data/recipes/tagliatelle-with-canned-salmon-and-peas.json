@@ -1,0 +1,183 @@
+{
+  "slug": "tagliatelle-with-canned-salmon-and-peas",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tagliatelle With Canned Salmon And Peas"
+  },
+  "summary": {
+    "en": "Boil tagliatelle per pack and reserve a little cooking water before draining."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "PASTA",
+    "flavorBase": "parmesan",
+    "culinaryFamily": "pasta"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tagliatelle",
+      "food": {
+        "key": "food:tagliatelle",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "DRIED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "salmon-canned",
+      "food": {
+        "key": "food:salmon-canned",
+        "revision": 1
+      },
+      "grams": 230,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "peas",
+      "food": {
+        "key": "food:peas",
+        "revision": 1
+      },
+      "grams": 190,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "garlic",
+      "food": {
+        "key": "food:garlic",
+        "revision": 1
+      },
+      "grams": 8,
+      "form": "RAW",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "parmesan",
+      "food": {
+        "key": "food:parmesan",
+        "revision": 1
+      },
+      "grams": 24,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "tagliatelle",
+        "salmon-canned",
+        "peas",
+        "olive-oil",
+        "garlic",
+        "parmesan"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain salmon before weighing."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tagliatelle",
+        "salmon-canned",
+        "peas",
+        "olive-oil",
+        "garlic",
+        "parmesan"
+      ],
+      "text": {
+        "en": "Boil tagliatelle per pack and reserve a little cooking water before draining."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["burner", "skillet"],
+      "ingredients": [
+        "tagliatelle",
+        "salmon-canned",
+        "peas",
+        "olive-oil",
+        "garlic",
+        "parmesan"
+      ],
+      "text": {
+        "en": "Use peas whole; cook from frozen if specified. Cook canned salmon in oil in a wide pan, breaking it up, until fully cooked. Add garlic and peas and soften, splashing in pasta water as needed. Toss with tagliatelle and finish with Parmesan."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

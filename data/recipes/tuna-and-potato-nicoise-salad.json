@@ -1,0 +1,213 @@
+{
+  "slug": "tuna-and-potato-nicoise-salad",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Tuna and Potato Nicoise Salad"
+  },
+  "summary": {
+    "en": "Boil cubed potatoes until tender and blanch beans."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "ONE_PAN",
+    "flavorBase": "lemon",
+    "culinaryFamily": "tuna-and-potato-nicoise-salad"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "tuna-canned",
+      "food": {
+        "key": "food:tuna-canned",
+        "revision": 1
+      },
+      "grams": 220,
+      "form": "CANNED_DRAINED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 440,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "green-beans",
+      "food": {
+        "key": "food:green-beans",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "whole-egg-1",
+      "food": {
+        "key": "food:egg",
+        "revision": 1
+      },
+      "grams": 100,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true,
+      "display": {
+        "amount": 2.0,
+        "unit": "large"
+      }
+    },
+    {
+      "id": "olives",
+      "food": {
+        "key": "food:olives",
+        "revision": 1
+      },
+      "grams": 70,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 26,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    },
+    {
+      "id": "lemon",
+      "food": {
+        "key": "food:lemon",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "tuna-canned",
+        "potato",
+        "green-beans",
+        "whole-egg-1",
+        "olives",
+        "olive-oil",
+        "lemon"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Drain tuna in water before weighing. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them. Use whole eggs."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": ["s1"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "tuna-canned",
+        "potato",
+        "green-beans",
+        "whole-egg-1",
+        "olives",
+        "olive-oil",
+        "lemon"
+      ],
+      "text": {
+        "en": "Boil cubed potatoes until tender and blanch beans."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 15,
+      "after": ["s2"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "tuna-canned",
+        "potato",
+        "green-beans",
+        "whole-egg-1",
+        "olives",
+        "olive-oil",
+        "lemon"
+      ],
+      "text": {
+        "en": "Hard boil and quarter the egg. Arrange with tuna and olives and dress with oil and lemon. Before serving, verify with a food thermometer: eggs 165°F (74°C). Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "whole-egg-1",
+      "productClass": "EGGS",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

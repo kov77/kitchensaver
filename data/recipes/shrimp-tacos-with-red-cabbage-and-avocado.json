@@ -1,0 +1,209 @@
+{
+  "slug": "shrimp-tacos-with-red-cabbage-and-avocado",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Shrimp Tacos With Red Cabbage And Avocado"
+  },
+  "summary": {
+    "en": "Slice red cabbage thinly and dress with lime juice."
+  },
+  "mealType": "DINNER",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SKILLET",
+    "structure": "TACO",
+    "flavorBase": "olive-oil",
+    "culinaryFamily": "tacos"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "shrimp",
+      "food": {
+        "key": "food:shrimp",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "red-cabbage",
+      "food": {
+        "key": "food:red-cabbage",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "avocado",
+      "food": {
+        "key": "food:avocado",
+        "revision": 1
+      },
+      "grams": 160,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "tortilla-corn",
+      "food": {
+        "key": "food:tortilla-corn",
+        "revision": 1
+      },
+      "grams": 170,
+      "form": "READY",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "lime",
+      "food": {
+        "key": "food:lime",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "cumin",
+      "food": {
+        "key": "food:cumin",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "DRIED",
+      "role": "SEASONING",
+      "required": true
+    },
+    {
+      "id": "olive-oil",
+      "food": {
+        "key": "food:olive-oil",
+        "revision": 1
+      },
+      "grams": 14,
+      "form": "READY",
+      "role": "FAT",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 7,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "shrimp",
+        "red-cabbage",
+        "avocado",
+        "tortilla-corn",
+        "lime",
+        "cumin",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them.  Shrimp must be opaque throughout."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 6,
+      "after": ["s1"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "shrimp",
+        "red-cabbage",
+        "avocado",
+        "tortilla-corn",
+        "lime",
+        "cumin",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Slice red cabbage thinly and dress with lime juice."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 14,
+      "after": ["s2"],
+      "uses": ["burner", "skillet", "food-thermometer"],
+      "ingredients": [
+        "shrimp",
+        "red-cabbage",
+        "avocado",
+        "tortilla-corn",
+        "lime",
+        "cumin",
+        "olive-oil"
+      ],
+      "text": {
+        "en": "Cut shrimp into small pieces if needed. Cook in oil with cumin in a skillet, breaking up any clumps, until fully cooked. Before serving, verify with a food thermometer: shrimp 165°F (74°C). Continue cooking until reached. Warm tortillas, divide the filling and add the dressed vegetables and chopped avocado."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "shrimp",
+      "productClass": "FISH_SEAFOOD",
+      "minInternalTempF": 165,
+      "restMinutes": 0,
+      "source": {
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

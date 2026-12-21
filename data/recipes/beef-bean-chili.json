@@ -1,7 +1,7 @@
 {
   "slug": "beef-bean-chili",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Beef and Bean Chili"
@@ -159,7 +159,7 @@
       "grams": 40,
       "form": "READY",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],

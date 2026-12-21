@@ -257,6 +257,96 @@ describe('planMenus period terms', () => {
   })
 })
 
+describe('planMenus with excluded meals', () => {
+  const recipes = [
+    recipeWith('a', [knownIngredient('a1')], { totalMinutes: 20 }),
+    recipeWith('b', [knownIngredient('b1')], { totalMinutes: 30 }),
+    recipeWith('c', [knownIngredient('c1')], { totalMinutes: 40 }),
+  ]
+  const [monday, tuesday] = dinnerSlots(2) as [MenuSlot, MenuSlot]
+
+  test('keeps an excluded recipe out of its slot only', () => {
+    const [variant] = planMenus(
+      planFor(recipes, [monday, tuesday], {
+        variants: 1,
+        excludedMeals: [{ ...monday, recipeId: 'a' }],
+      }),
+    ).variants
+
+    expect(variant?.slots.map(describeSlot)).toEqual(['b', 'a'])
+  })
+
+  test('says a slot ran out of new recipes when every eligible one is excluded', () => {
+    const [variant] = planMenus(
+      planFor(recipes, [monday], {
+        variants: 1,
+        excludedMeals: ['a', 'b', 'c'].map((recipeId) => ({
+          ...monday,
+          recipeId,
+        })),
+      }),
+    ).variants
+
+    expect(variant?.slots.map(describeSlot)).toEqual(['unfilled:NO_NEW_RECIPE'])
+  })
+
+  test('still says no recipe is eligible when the exclusions are not the reason', () => {
+    const pesto = INGREDIENT_LIBRARY['pesto']
+    if (!pesto) throw new Error('The fixture library has no pesto')
+
+    const [variant] = planMenus(
+      planFor([recipeWith('r-pesto', [pesto])], [monday], {
+        variants: 1,
+        participants: [personOf('allergic')],
+        excludedMeals: [{ ...monday, recipeId: 'r-pesto' }],
+      }),
+    ).variants
+
+    expect(variant?.slots.map(describeSlot)).toEqual([
+      'unfilled:NO_ELIGIBLE_RECIPE',
+    ])
+  })
+
+  test('never fills a slot with a recipe excluded from it', () => {
+    const excludedRequestArbitrary = menuRequestArbitrary
+      .filter(({ recipes: pool }) => pool.length > 0)
+      .chain((request) =>
+        fastCheck
+          .uniqueArray(
+            fastCheck.record({
+              slot: fastCheck.constantFrom(...request.slots),
+              recipe: fastCheck.constantFrom(...request.recipes),
+            }),
+            { maxLength: 6 },
+          )
+          .map((pairs) => ({
+            ...request,
+            excludedMeals: pairs.map(({ slot, recipe }) => ({
+              ...slot,
+              recipeId: recipe.id,
+            })),
+          })),
+      )
+
+    fastCheck.assert(
+      fastCheck.property(excludedRequestArbitrary, (request) =>
+        planMenus(request).variants.every(({ slots }) =>
+          slots.every(
+            (result) =>
+              result.status === 'UNFILLED' ||
+              !(request.excludedMeals ?? []).some(
+                ({ date, mealType, recipeId }) =>
+                  date === result.date &&
+                  mealType === result.mealType &&
+                  recipeId === result.candidate.recipeId,
+              ),
+          ),
+        ),
+      ),
+    )
+  })
+})
+
 describe('planMenus request validation', () => {
   const recipes = [recipeWith('a', [knownIngredient('a1')])]
   const oneSlot = dinnerSlots(1)
@@ -290,6 +380,14 @@ describe('planMenus request validation', () => {
     [
       'an unknown meal type',
       { slots: [{ date: '2026-02-03', mealType: 'BRUNCH' as MealType }] },
+    ],
+    [
+      'an excluded meal outside the plan',
+      {
+        excludedMeals: [
+          { date: '2030-01-01', mealType: 'DINNER', recipeId: 'a' },
+        ],
+      },
     ],
     [
       'a locked meal outside the plan',

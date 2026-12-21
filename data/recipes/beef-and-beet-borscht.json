@@ -1,0 +1,195 @@
+{
+  "slug": "beef-and-beet-borscht",
+  "kind": "DISH",
+  "version": 2,
+  "status": "DRAFT",
+  "title": {
+    "en": "Beef and Beet Borscht"
+  },
+  "summary": {
+    "en": "Simmer beef cubes in water until almost tender."
+  },
+  "mealType": "LUNCH",
+  "cuisine": "International",
+  "difficulty": 2,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": false,
+  "isVegan": false,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "BOWL",
+    "flavorBase": "onion",
+    "culinaryFamily": "beef-and-beet-borscht"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "beet",
+      "food": {
+        "key": "food:beet",
+        "revision": 1
+      },
+      "grams": 260,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "beef-chuck",
+      "food": {
+        "key": "food:beef-chuck",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "RAW",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "cabbage",
+      "food": {
+        "key": "food:cabbage",
+        "revision": 1
+      },
+      "grams": 200,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "potato",
+      "food": {
+        "key": "food:potato",
+        "revision": 1
+      },
+      "grams": 290,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "carrot",
+      "food": {
+        "key": "food:carrot",
+        "revision": 1
+      },
+      "grams": 140,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "onion",
+      "food": {
+        "key": "food:onion",
+        "revision": 1
+      },
+      "grams": 90,
+      "form": "RAW",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": [],
+      "uses": [],
+      "ingredients": [
+        "beet",
+        "beef-chuck",
+        "cabbage",
+        "potato",
+        "carrot",
+        "onion"
+      ],
+      "text": {
+        "en": "Wash produce and measure the ingredients. Keep raw animal foods apart from ready-to-eat ingredients. Wash hands, tools and work surfaces after handling them."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 38,
+      "after": ["s1"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "beet",
+        "beef-chuck",
+        "cabbage",
+        "potato",
+        "carrot",
+        "onion"
+      ],
+      "text": {
+        "en": "Simmer beef cubes in water until almost tender."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 78,
+      "after": ["s2"],
+      "uses": ["burner", "pot", "food-thermometer"],
+      "ingredients": [
+        "beet",
+        "beef-chuck",
+        "cabbage",
+        "potato",
+        "carrot",
+        "onion"
+      ],
+      "text": {
+        "en": "Add diced potatoes, onion, grated beet and carrot. Finish with shredded cabbage and simmer until tender. Before serving, verify with a food thermometer: beef chuck 145°F (63°C) followed by a 3-minute rest. Continue cooking until reached."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": [
+    {
+      "ingredientId": "beef-chuck",
+      "productClass": "WHOLE_CUT_RED_MEAT",
+      "minInternalTempF": 145,
+      "restMinutes": 3,
+      "source": {
+        "name": "FoodSafety.gov, Safe minimum internal temperatures",
+        "url": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+        "retrievedOn": "2026-12-20"
+      }
+    }
+  ]
+}

@@ -1,20 +1,20 @@
 {
   "slug": "palak-paneer",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Palak Paneer"
   },
   "summary": {
-    "en": "Spinach simmered with onion, tomato and spices, with cubes of paneer and a little cream, served over rice."
+    "en": "Small batch for two. Spinach simmered with onion, tomato and spices, with cubes of paneer and a little cream, served over rice."
   },
   "mealType": "DINNER",
   "cuisine": "Indian",
   "difficulty": 2,
   "servings": {
-    "base": 4,
-    "min": 2,
+    "base": 2,
+    "min": 1,
     "max": 8
   },
   "portioningMode": "COMPONENT_BASED",
@@ -60,7 +60,7 @@
         "key": "food:paneer",
         "revision": 1
       },
-      "grams": 400,
+      "grams": 200.0,
       "form": "READY",
       "role": "MAIN",
       "required": true,
@@ -72,7 +72,7 @@
         "key": "food:spinach",
         "revision": 1
       },
-      "grams": 500,
+      "grams": 250.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,
@@ -84,7 +84,7 @@
         "key": "food:onion",
         "revision": 1
       },
-      "grams": 150,
+      "grams": 75.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
@@ -96,7 +96,7 @@
         "key": "food:tomato",
         "revision": 1
       },
-      "grams": 200,
+      "grams": 100.0,
       "form": "RAW",
       "role": "SIDE",
       "required": true,
@@ -108,13 +108,13 @@
         "key": "food:garlic",
         "revision": 1
       },
-      "grams": 9,
+      "grams": 4.5,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
       "component": "curry",
       "display": {
-        "amount": 3,
+        "amount": 1.5,
         "unit": "clove"
       }
     },
@@ -124,7 +124,7 @@
         "key": "food:ginger",
         "revision": 1
       },
-      "grams": 15,
+      "grams": 7.5,
       "form": "RAW",
       "role": "SEASONING",
       "required": true,
@@ -136,7 +136,7 @@
         "key": "food:garam-masala",
         "revision": 1
       },
-      "grams": 8,
+      "grams": 4.0,
       "form": "DRIED",
       "role": "SEASONING",
       "required": true,
@@ -148,7 +148,7 @@
         "key": "food:turmeric",
         "revision": 1
       },
-      "grams": 3,
+      "grams": 1.5,
       "form": "DRIED",
       "role": "SEASONING",
       "required": true,
@@ -160,7 +160,7 @@
         "key": "food:cream",
         "revision": 1
       },
-      "grams": 100,
+      "grams": 50.0,
       "form": "READY",
       "role": "SAUCE",
       "required": true,
@@ -172,7 +172,7 @@
         "key": "food:veg-oil",
         "revision": 1
       },
-      "grams": 28,
+      "grams": 14.0,
       "form": "READY",
       "role": "FAT",
       "required": true,
@@ -184,7 +184,7 @@
         "key": "food:rice-white-raw",
         "revision": 1
       },
-      "grams": 300,
+      "grams": 150.0,
       "form": "RAW",
       "role": "MAIN",
       "required": true,

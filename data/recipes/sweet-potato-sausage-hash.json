@@ -1,13 +1,13 @@
 {
   "slug": "sweet-potato-sausage-hash",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Sweet Potato and Sausage Hash"
   },
   "summary": {
-    "en": "Diced sweet potato browned with pork sausage, onion and pepper, topped with fried eggs."
+    "en": "Use whole eggs only. Check the batch size before cooking. Diced sweet potato browned with pork sausage, onion and pepper, topped with fried eggs."
   },
   "mealType": "BREAKFAST",
   "cuisine": "American",
@@ -81,7 +81,7 @@
       "required": true
     },
     {
-      "id": "egg",
+      "id": "whole-egg-1",
       "food": {
         "key": "food:egg",
         "revision": 1
@@ -91,7 +91,7 @@
       "role": "MAIN",
       "required": true,
       "display": {
-        "amount": 4,
+        "amount": 4.0,
         "unit": "large"
       }
     },
@@ -156,7 +156,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["pork-sausage", "onion", "bell-pepper"],
       "text": {
-        "en": "Push the sweet potato aside, crumble in the sausage and add the onion and the pepper. Cook, stirring, until no pink is left in the sausage and a food thermometer reads 160°F (71°C). Wash your hands and anything that touched the raw sausage."
+        "en": "Push the sweet potato aside, crumble in the sausage and add the onion and the pepper. Cook, stirring, until no pink is left in the sausage and a food thermometer reads 165°F (74°C). Wash your hands and anything that touched the raw sausage."
       }
     },
     {
@@ -167,9 +167,9 @@
       "durationMinutes": 5,
       "after": ["s3"],
       "uses": ["skillet", "burner", "food-thermometer"],
-      "ingredients": ["egg"],
+      "ingredients": ["whole-egg-1"],
       "text": {
-        "en": "Make one well for each egg in the hash, crack an egg into each, cover and cook until the whites and the yolks are firm and the eggs read 160°F (71°C). Wash your hands afterwards."
+        "en": "Make one well for each egg in the hash, crack an egg into each, cover and cook until the whites and the yolks are firm and the eggs read 165°F (74°C). Wash your hands afterwards."
       }
     },
     {
@@ -199,14 +199,14 @@
       }
     },
     {
-      "ingredientId": "egg",
+      "ingredientId": "whole-egg-1",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "slug": "tomato-basil-scrambled-eggs-avocado",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Tomato and Basil Scrambled Eggs with Avocado"
@@ -121,7 +121,7 @@
       "uses": ["skillet", "burner", "spatula", "food-thermometer"],
       "ingredients": ["veg-oil", "tomato", "egg"],
       "text": {
-        "en": "Heat the oil in a skillet over medium heat, cook the tomato for one minute, pour in the eggs and stir gently until firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again."
+        "en": "Heat the oil in a skillet over medium heat, cook the tomato for one minute, pour in the eggs and stir gently until firm and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again."
       }
     },
     {
@@ -142,12 +142,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

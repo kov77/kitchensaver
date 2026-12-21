@@ -1,7 +1,7 @@
 {
   "slug": "steak-fajitas",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Steak Fajitas"
@@ -133,7 +133,7 @@
       "grams": 100,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     },
     {
       "id": "salsa",
@@ -144,7 +144,7 @@
       "grams": 100,
       "form": "READY",
       "role": "SAUCE",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -159,7 +159,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["bell-pepper", "onion", "lime", "avocado"],
       "text": {
-        "en": "Slice the peppers and the onion into strips, juice the lime and slice the avocado if you are using it. Do this before the raw beef."
+        "en": "Slice the peppers and the onion into strips, juice the lime and slice the avocado. Do this before the raw beef."
       }
     },
     {

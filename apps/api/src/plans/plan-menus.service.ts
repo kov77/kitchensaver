@@ -1,4 +1,4 @@
-import { planMenus } from '@kitchensaver/nutrition'
+import { planMenus, type MenuSlot } from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
 import { CatalogService } from '../catalog/catalog.service.js'
@@ -10,9 +10,13 @@ import { ProductConfirmationsService } from '../product-confirmations/product-co
 import { PARTICIPANT_ORDER } from './constants.js'
 import { storedPlanConfigSchema } from './plan-config.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
-import { toPlanMenus } from './plan-menu-presenter.js'
+import { toPlanMenus, toPlanReplacements } from './plan-menu-presenter.js'
 import { chooseMenuMeals } from './plan-menu-selection.js'
-import type { ListMenusQuery, SelectMenuRequest } from './plan-menus.dto.js'
+import type {
+  ListMenusQuery,
+  PreviewReplacementsRequest,
+  SelectMenuRequest,
+} from './plan-menus.dto.js'
 import { writePlanMeal } from './plan-meal-write.js'
 import {
   findDislikedVersionIds,
@@ -25,6 +29,10 @@ import {
   planNotFound,
   planRevisionConflict,
 } from './plans.errors.js'
+
+function toSlotKey({ date, mealType }: MenuSlot) {
+  return `${date}|${mealType}`
+}
 
 @Injectable()
 export class PlanMenusService {
@@ -41,50 +49,73 @@ export class PlanMenusService {
     planId: string,
     { variants, keepMeals }: ListMenusQuery,
   ) {
-    const plan = await this.prisma.mealPlan.findFirst({
-      where: { id: planId, accountId },
-      include: { participants: { orderBy: PARTICIPANT_ORDER } },
-    })
-    if (!plan) throw planNotFound()
-    if (plan.status === 'ARCHIVED') throw planArchived()
-    const { mealTypes } = storedPlanConfigSchema.parse(plan.config)
-    const planningRecipes = confirmPlanningRecipes(
-      (
-        await Promise.all(
-          mealTypes.map((mealType) =>
-            this.catalog.findPlanningRecipes(mealType),
-          ),
-        )
-      ).flat(),
-      await this.productConfirmations.findAll(this.prisma, accountId),
-      new Date(),
-    )
-    const { participants, names, maxMinutes } = await loadPlanParticipants(
-      this.people,
-      this.prisma,
+    const { plan, request, recipesById, names } = await this.loadPlanning(
       accountId,
-      plan,
+      planId,
     )
     const result = planMenus({
+      ...request,
       slots: listPlanSlots(plan),
-      participants,
-      extraPortions: plan.extraPortions,
-      recipes: planningRecipes.map(({ recipe }) => recipe),
-      dislikedRecipeIds: await findDislikedVersionIds(
-        this.prisma,
-        accountId,
-        planningRecipes,
-      ),
-      maxMinutes,
       lockedMeals: keepMeals
         ? await this.findLockedMeals(accountId, planId)
         : [],
       variants,
     })
-    return toPlanMenus(
+    return toPlanMenus(plan.currentRevision, result, recipesById, names)
+  }
+
+  async previewReplacements(
+    accountId: string,
+    planId: string,
+    { revision, targetSlots }: PreviewReplacementsRequest,
+  ) {
+    const { plan, request, recipesById, names } = await this.loadPlanning(
+      accountId,
+      planId,
+    )
+    if (plan.currentRevision !== revision) {
+      throw planRevisionConflict(plan.currentRevision)
+    }
+    for (const { mealDate, mealType } of targetSlots) {
+      assertSlotInPlan(plan, mealDate, mealType)
+    }
+    const targets = targetSlots.map(
+      ({ mealDate, mealType, excludedCandidateIds }) => ({
+        date: mealDate,
+        mealType,
+        excludedCandidateIds,
+      }),
+    )
+    const targetKeys = new Set(targets.map(toSlotKey))
+    const storedMeals = await this.findLockedMeals(accountId, planId)
+    const keptMeals = storedMeals.filter(
+      (meal) => !targetKeys.has(toSlotKey(meal)),
+    )
+    const [variant] = planMenus({
+      ...request,
+      slots: [...targets, ...keptMeals].map(({ date, mealType }) => ({
+        date,
+        mealType,
+      })),
+      lockedMeals: keptMeals,
+      excludedMeals: [
+        ...targets.flatMap(({ date, mealType, excludedCandidateIds }) =>
+          excludedCandidateIds.map((recipeId) => ({
+            date,
+            mealType,
+            recipeId,
+          })),
+        ),
+        ...storedMeals.filter((meal) => targetKeys.has(toSlotKey(meal))),
+      ],
+      variants: 1,
+    }).variants
+    return toPlanReplacements(
       plan.currentRevision,
-      result,
-      new Map(planningRecipes.map((entry) => [entry.recipe.id, entry])),
+      (variant?.slots ?? []).filter((result) =>
+        targetKeys.has(toSlotKey(result)),
+      ),
+      recipesById,
       names,
     )
   }
@@ -136,6 +167,51 @@ export class PlanMenusService {
       return this.plans.findDetail(tx, accountId, planId)
     })
     return this.plans.present(stored)
+  }
+
+  private async loadPlanning(accountId: string, planId: string) {
+    const plan = await this.prisma.mealPlan.findFirst({
+      where: { id: planId, accountId },
+      include: { participants: { orderBy: PARTICIPANT_ORDER } },
+    })
+    if (!plan) throw planNotFound()
+    if (plan.status === 'ARCHIVED') throw planArchived()
+    const { mealTypes } = storedPlanConfigSchema.parse(plan.config)
+    const planningRecipes = confirmPlanningRecipes(
+      (
+        await Promise.all(
+          mealTypes.map((mealType) =>
+            this.catalog.findPlanningRecipes(mealType),
+          ),
+        )
+      ).flat(),
+      await this.productConfirmations.findAll(this.prisma, accountId),
+      new Date(),
+    )
+    const { participants, names, maxMinutes } = await loadPlanParticipants(
+      this.people,
+      this.prisma,
+      accountId,
+      plan,
+    )
+    return {
+      plan,
+      names,
+      recipesById: new Map(
+        planningRecipes.map((entry) => [entry.recipe.id, entry]),
+      ),
+      request: {
+        participants,
+        extraPortions: plan.extraPortions,
+        recipes: planningRecipes.map(({ recipe }) => recipe),
+        dislikedRecipeIds: await findDislikedVersionIds(
+          this.prisma,
+          accountId,
+          planningRecipes,
+        ),
+        maxMinutes,
+      },
+    }
   }
 
   private async findLockedMeals(accountId: string, planId: string) {

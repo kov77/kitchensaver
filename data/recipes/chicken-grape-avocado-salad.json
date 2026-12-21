@@ -1,13 +1,13 @@
 {
   "slug": "chicken-grape-avocado-salad",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken, Grape and Avocado Salad in Lettuce Leaves"
   },
   "summary": {
-    "en": "Cooked chicken, grapes, celery and avocado mashed with lemon and olive oil in place of mayonnaise, served in romaine leaves. Nothing to cook."
+    "en": "Requires cooked chicken. Cooked chicken, grapes, celery and avocado mashed with lemon and olive oil in place of mayonnaise, served in romaine leaves. Nothing to cook."
   },
   "mealType": "LUNCH",
   "cuisine": "American",

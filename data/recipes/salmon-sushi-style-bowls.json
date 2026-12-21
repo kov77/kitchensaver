@@ -1,10 +1,10 @@
 {
   "slug": "salmon-sushi-style-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
-    "en": "Salmon Sushi-Style Bowls"
+    "en": "Seared Salmon Rice Bowls with Edamame"
   },
   "summary": {
     "en": "Pan-seared salmon over seasoned rice with edamame, cucumber, avocado, soy sauce and sesame."
@@ -88,7 +88,7 @@
       "grams": 2,
       "form": "DRIED",
       "role": "GARNISH",
-      "required": false,
+      "required": true,
       "component": "salmon"
     },
     {
@@ -205,7 +205,7 @@
       "uses": ["skillet", "burner", "food-thermometer"],
       "ingredients": ["salmon"],
       "text": {
-        "en": "Pat the salmon dry and sear it in a hot skillet for about four minutes per side until a food thermometer reads 145°F (63°C); if it reads lower, keep cooking and check again. Wash your hands and anything that touched the raw fish as soon as it is in the skillet."
+        "en": "Pat the salmon dry and sear it in a hot skillet for about four minutes per side until a food thermometer reads 158°F (70°C); if it reads lower, keep cooking and check again. Wash your hands and anything that touched the raw fish as soon as it is in the skillet."
       }
     },
     {
@@ -228,7 +228,7 @@
         "nori"
       ],
       "text": {
-        "en": "Stir the vinegar into the rice, divide it among bowls and top with the salmon, the edamame, the cucumber, the avocado, the soy sauce, the sesame seeds and the nori if you are using it."
+        "en": "Stir the vinegar into the rice, divide it among bowls and top with the salmon, the edamame, the cucumber, the avocado, the soy sauce, the sesame seeds and the nori."
       }
     }
   ],
@@ -236,12 +236,12 @@
     {
       "ingredientId": "salmon",
       "productClass": "FISH_SEAFOOD",
-      "minInternalTempF": 145,
+      "minInternalTempF": 158,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

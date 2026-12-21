@@ -1,13 +1,13 @@
 {
   "slug": "chicken-broccoli-stir-fry",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken and Broccoli Stir-Fry with Rice"
   },
   "summary": {
-    "en": "Tender chicken and bright broccoli in a glossy soy-ginger sauce, served over rice. One pan, about half an hour."
+    "en": "Soy-ginger chicken and broccoli with separately cooked rice."
   },
   "mealType": "DINNER",
   "cuisine": "Chinese",
@@ -129,18 +129,6 @@
       "form": "RAW",
       "role": "SIDE",
       "required": true,
-      "component": "stir-fry"
-    },
-    {
-      "id": "sesame-oil",
-      "food": {
-        "key": "food:sesame-oil",
-        "revision": 1
-      },
-      "grams": 8,
-      "form": "READY",
-      "role": "FAT",
-      "required": false,
       "component": "stir-fry"
     },
     {
@@ -284,9 +272,9 @@
       "durationMinutes": 2,
       "after": ["s8", "s6", "s3"],
       "uses": ["wok", "burner"],
-      "ingredients": ["soy", "sesame-oil"],
+      "ingredients": ["soy"],
       "text": {
-        "en": "Pour in the soy sauce mixture and the sesame oil and toss until everything is glossy. Serve over the rice."
+        "en": "Toss with the soy sauce mixture. Serve over the rice."
       }
     }
   ],

@@ -1,7 +1,7 @@
 {
   "slug": "korean-style-pork-rice-bowls",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Korean-Style Ground Pork Rice Bowls"
@@ -142,17 +142,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "veg-oil",
       "food": {
         "key": "food:veg-oil",
@@ -206,11 +195,10 @@
         "ginger",
         "garlic",
         "vinegar-rice",
-        "honey",
-        "chili-flakes"
+        "honey"
       ],
       "text": {
-        "en": "Cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey and the chili flakes if you are using them in a small bowl."
+        "en": "Cut the carrot into thin strips, slice the green onion, grate the ginger and mince the garlic. Mix the rice vinegar, the honey in a small bowl."
       }
     },
     {
@@ -234,13 +222,7 @@
       "durationMinutes": 4,
       "after": ["s3", "s4"],
       "uses": ["skillet", "burner", "spatula"],
-      "ingredients": [
-        "carrot",
-        "spinach",
-        "vinegar-rice",
-        "honey",
-        "chili-flakes"
-      ],
+      "ingredients": ["carrot", "spinach", "vinegar-rice", "honey"],
       "text": {
         "en": "Add the carrot and the spinach and the vinegar and honey mixture and cook until the spinach wilts and the carrot is just tender."
       }

@@ -1,11 +1,18 @@
 import {
   PEOPLE_LIST_QUERY_KEY,
   PERSON_QUERY_KEY,
+  PLANS_LIST_QUERY_KEY,
   PLANS_QUERY_KEY,
   PRODUCT_CONFIRMATIONS_QUERY_KEY,
   RECIPE_MARKS_QUERY_KEY,
 } from './constants'
-import type { MealType, PeopleStatus, RecipeMarkValue } from './types'
+import type {
+  MealType,
+  PeopleStatus,
+  PlanListFilter,
+  PreviewReplacementsBody,
+  RecipeMarkValue,
+} from './types'
 
 export function getPeopleListKey(status: PeopleStatus) {
   return [...PEOPLE_LIST_QUERY_KEY, status] as const
@@ -35,6 +42,10 @@ export function getBodyParametersKey(personId: string) {
   return [...getPersonKey(personId), 'body-parameters'] as const
 }
 
+export function getPlansListKey(status: PlanListFilter) {
+  return [...PLANS_LIST_QUERY_KEY, status] as const
+}
+
 export function getPlanKey(planId: string) {
   return [...PLANS_QUERY_KEY, planId] as const
 }
@@ -53,6 +64,13 @@ export function getPlanCandidatesKey(
   mealType: MealType,
 ) {
   return [...getPlanKey(planId), 'candidates', mealDate, mealType] as const
+}
+
+export function getPlanReplacementsKey(
+  planId: string,
+  body: PreviewReplacementsBody,
+) {
+  return [...getPlanKey(planId), 'replacements', body] as const
 }
 
 export function getPlanMealKey(planId: string, mealId: string) {

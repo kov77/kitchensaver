@@ -1,0 +1,129 @@
+{
+  "slug": "coconut-mango-breakfast-rice",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Coconut Mango Breakfast Rice"
+  },
+  "summary": {
+    "en": "Requires pre-cooked rice, thawed ready-to-eat mango. Simmer cooked rice with coconut milk and a splash of water until creamy."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "International",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 4
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "SIMMER",
+    "structure": "BOWL",
+    "flavorBase": "mango",
+    "culinaryFamily": "coconut-mango-breakfast-rice"
+  },
+  "leftovers": null,
+  "origin": "KitchenSaver editorial draft, AI-assisted. Untested in kitchen. Times estimated. 2026-12-20.",
+  "resources": {
+    "burner": 2
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "rice-white-cooked",
+      "food": {
+        "key": "food:rice-white-cooked",
+        "revision": 1
+      },
+      "grams": 340,
+      "form": "COOKED",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "coconut-milk",
+      "food": {
+        "key": "food:coconut-milk",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 240,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": [],
+      "uses": [],
+      "ingredients": ["rice-white-cooked", "coconut-milk", "mango"],
+      "text": {
+        "en": "Requires pre-cooked rice, thawed ready-to-eat mango. Wash produce and measure the ingredients. Use promptly chilled ingredients. If reheating leftovers, heat to 165°F (74°C)."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 3,
+      "after": ["s1"],
+      "uses": ["burner", "pot"],
+      "ingredients": ["rice-white-cooked", "coconut-milk", "mango"],
+      "text": {
+        "en": "Simmer cooked rice with coconut milk and a splash of water until creamy."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "COOK",
+      "attended": true,
+      "durationMinutes": 8,
+      "after": ["s2"],
+      "uses": ["burner", "pot"],
+      "ingredients": ["rice-white-cooked", "coconut-milk", "mango"],
+      "text": {
+        "en": "Heat mango according to package and spoon on top."
+      }
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 1,
+      "after": ["s3"],
+      "uses": [],
+      "ingredients": [],
+      "text": {
+        "en": "Divide into the planned portions. Serve promptly."
+      }
+    }
+  ],
+  "safety": []
+}

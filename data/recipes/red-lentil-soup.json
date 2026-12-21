@@ -1,13 +1,13 @@
 {
   "slug": "red-lentil-soup",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Red Lentil Soup"
   },
   "summary": {
-    "en": "A thick, gently spiced soup of red lentils, carrot and onion. Good for a week of lunches."
+    "en": "A thick soup of red lentils, carrot, onion and cumin."
   },
   "mealType": "LUNCH",
   "cuisine": "Middle Eastern",

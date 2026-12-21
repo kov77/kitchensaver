@@ -1,7 +1,7 @@
 {
   "slug": "chicken-caesar-wraps",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken Caesar Wraps"
@@ -111,7 +111,7 @@
       "grams": 20,
       "form": "RAW",
       "role": "SAUCE",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -172,7 +172,7 @@
         "lemon"
       ],
       "text": {
-        "en": "Toss the chicken with the dressing and a squeeze of lemon if you are using it. Divide it with the romaine and the parmesan among the tortillas, roll them up and cut them in half."
+        "en": "Toss the chicken with the dressing and a squeeze of lemon. Divide it with the romaine and the parmesan among the tortillas, roll them up and cut them in half."
       }
     }
   ],

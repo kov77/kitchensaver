@@ -1,13 +1,13 @@
 {
   "slug": "egg-pea-fried-rice",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Egg and Pea Fried Rice with Ginger"
   },
   "summary": {
-    "en": "Cooked rice stir-fried with scrambled eggs, peas, carrot, green onion and ginger."
+    "en": "Requires pre-cooked rice. Cooked rice stir-fried with scrambled eggs, peas, carrot, green onion and ginger."
   },
   "mealType": "LUNCH",
   "cuisine": "Chinese",
@@ -107,17 +107,6 @@
       "required": true
     },
     {
-      "id": "chili-flakes",
-      "food": {
-        "key": "food:chili-flakes",
-        "revision": 1
-      },
-      "grams": 1,
-      "form": "DRIED",
-      "role": "SEASONING",
-      "required": false
-    },
-    {
       "id": "veg-oil",
       "food": {
         "key": "food:veg-oil",
@@ -154,7 +143,7 @@
       "uses": ["skillet", "burner", "spatula", "food-thermometer"],
       "ingredients": ["veg-oil", "egg"],
       "text": {
-        "en": "Heat half of the oil in a large skillet over medium heat and scramble the eggs until firm and a food thermometer reads 160°F (71°C); if it reads lower, keep cooking and check again. Move them to a plate."
+        "en": "Heat half of the oil in a large skillet over medium heat and scramble the eggs until firm and a food thermometer reads 165°F (74°C); if it reads lower, keep cooking and check again. Move them to a plate."
       }
     },
     {
@@ -170,11 +159,10 @@
         "carrot",
         "peas",
         "ginger",
-        "rice-white-cooked",
-        "chili-flakes"
+        "rice-white-cooked"
       ],
       "text": {
-        "en": "Heat the rest of the oil, cook the carrot and the peas for three minutes, add the ginger, the cooked rice (refrigerated within two hours of cooking) and the chili flakes if you are using them, and stir until the rice is steaming hot."
+        "en": "Heat the rest of the oil, cook the carrot and the peas for three minutes, add the ginger, the cooked rice (refrigerated within two hours of cooking), and stir until the rice is steaming hot."
       }
     },
     {
@@ -195,12 +183,12 @@
     {
       "ingredientId": "egg",
       "productClass": "EGGS",
-      "minInternalTempF": 160,
+      "minInternalTempF": 165,
       "restMinutes": 0,
       "source": {
-        "name": "USDA FSIS, Safe Minimum Internal Temperature Chart (page updated 2025-04-14)",
-        "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart",
-        "retrievedOn": "2026-11-28"
+        "name": "Health Canada, Safe cooking temperatures",
+        "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+        "retrievedOn": "2026-12-20"
       }
     }
   ]

@@ -1,0 +1,138 @@
+{
+  "slug": "coconut-chia-pudding",
+  "kind": "DISH",
+  "version": 1,
+  "status": "DRAFT",
+  "title": {
+    "en": "Coconut Chia Pudding with Mango"
+  },
+  "summary": {
+    "en": "Chia seeds soaked overnight in coconut milk and maple syrup, topped with mango."
+  },
+  "mealType": "BREAKFAST",
+  "cuisine": "American",
+  "difficulty": 1,
+  "servings": {
+    "base": 2,
+    "min": 1,
+    "max": 6
+  },
+  "portioningMode": "WHOLE_DISH",
+  "mealPrep": false,
+  "familyFriendly": false,
+  "isVegetarian": true,
+  "isVegan": true,
+  "classification": {
+    "schemaVersion": 1,
+    "technique": "NO_COOK",
+    "structure": "PUDDING_OR_OATS",
+    "flavorBase": "sweet-coconut",
+    "culinaryFamily": "chia-pudding"
+  },
+  "leftovers": null,
+  "origin": "Original text written for KitchenSaver as a draft; not yet cooked",
+  "resources": {
+    "burner": 1
+  },
+  "components": [],
+  "ingredients": [
+    {
+      "id": "chia",
+      "food": {
+        "key": "food:chia",
+        "revision": 1
+      },
+      "grams": 40,
+      "form": "READY",
+      "role": "MAIN",
+      "required": true
+    },
+    {
+      "id": "coconut-milk",
+      "food": {
+        "key": "food:coconut-milk",
+        "revision": 1
+      },
+      "grams": 300,
+      "form": "CANNED_WITH_LIQUID",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "maple-syrup",
+      "food": {
+        "key": "food:maple-syrup",
+        "revision": 1
+      },
+      "grams": 20,
+      "form": "READY",
+      "role": "SAUCE",
+      "required": true
+    },
+    {
+      "id": "mango",
+      "food": {
+        "key": "food:mango",
+        "revision": 1
+      },
+      "grams": 150,
+      "form": "FROZEN",
+      "role": "SIDE",
+      "required": true
+    },
+    {
+      "id": "vanilla",
+      "food": {
+        "key": "food:vanilla",
+        "revision": 1
+      },
+      "grams": 4,
+      "form": "READY",
+      "role": "SEASONING",
+      "required": true
+    }
+  ],
+  "swaps": [],
+  "steps": [
+    {
+      "id": "s1",
+      "n": 1,
+      "phase": "PREP",
+      "attended": true,
+      "durationMinutes": 5,
+      "after": [],
+      "uses": ["jar", "whisk"],
+      "ingredients": ["chia", "coconut-milk", "maple-syrup", "vanilla"],
+      "text": {
+        "en": "Whisk the chia seeds, the coconut milk, the maple syrup and the vanilla together in a jar. Stir again after five minutes so the seeds do not clump."
+      }
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "phase": "REST",
+      "attended": false,
+      "durationMinutes": 360,
+      "after": ["s1"],
+      "uses": ["refrigerator"],
+      "ingredients": ["mango"],
+      "text": {
+        "en": "Cover the jar and leave it in the refrigerator for at least six hours, or overnight, until it is thick. Put the frozen mango in the refrigerator at the same time to thaw."
+      }
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "phase": "SERVE",
+      "attended": true,
+      "durationMinutes": 2,
+      "after": ["s2"],
+      "uses": ["bowl", "spoon"],
+      "ingredients": ["mango"],
+      "text": {
+        "en": "Stir the pudding and top it with the thawed mango."
+      }
+    }
+  ],
+  "safety": []
+}

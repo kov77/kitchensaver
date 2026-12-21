@@ -36,6 +36,7 @@ interface PlanContext {
   pools: Map<MealType, MealPool>
   requests: Map<MealType, CandidateRequest>
   lockedRecipeIds: Map<string, string>
+  excludedRecipeIds: Map<string, Set<string>>
 }
 
 interface Chosen {
@@ -67,6 +68,7 @@ function isCalendarDate(value: string) {
 function validateMenuRequest({
   slots,
   lockedMeals = [],
+  excludedMeals = [],
   variants = MENU_LIMITS.maxVariants,
 }: MenuPlanRequest) {
   const slotKeys = new Set(slots.map(slotKey))
@@ -82,6 +84,7 @@ function validateMenuRequest({
     ) ||
     lockedKeys.size !== lockedMeals.length ||
     lockedMeals.some((locked) => !slotKeys.has(slotKey(locked))) ||
+    excludedMeals.some((excluded) => !slotKeys.has(slotKey(excluded))) ||
     !Number.isInteger(variants) ||
     variants < 1 ||
     variants > MENU_LIMITS.maxVariants
@@ -132,7 +135,17 @@ function buildContext(
       locked.recipeId,
     ]),
   )
-  return { pools, requests, lockedRecipeIds }
+  const excludedRecipeIds = new Map<string, Set<string>>()
+  for (const excluded of request.excludedMeals ?? []) {
+    const key = slotKey(excluded)
+    const known = excludedRecipeIds.get(key) ?? new Set<string>()
+    excludedRecipeIds.set(key, known.add(excluded.recipeId))
+  }
+  return { pools, requests, lockedRecipeIds, excludedRecipeIds }
+}
+
+function isExcluded(slot: MenuSlot, recipeId: string, context: PlanContext) {
+  return context.excludedRecipeIds.get(slotKey(slot))?.has(recipeId) ?? false
 }
 
 function createCounts(): PlanCounts {
@@ -199,6 +212,7 @@ function chooseBest(
   const mealRequest = context.requests.get(slot.mealType)
   if (!pool || !mealRequest) return undefined
   const ranked = pool.entries
+    .filter(({ recipe }) => !isExcluded(slot, recipe.id, context))
     .slice(0, MENU_LIMITS.maxPoolPerMealType)
     .map((entry) => ({
       entry,
@@ -250,10 +264,19 @@ function toSlotResult(
     date,
     mealType,
     status: 'UNFILLED',
-    reason: context.lockedRecipeIds.has(slotKey(slot))
-      ? 'LOCKED_RECIPE_NOT_ELIGIBLE'
-      : 'NO_ELIGIBLE_RECIPE',
+    reason: findUnfilledReason(slot, context),
   }
+}
+
+function findUnfilledReason(slot: MenuSlot, context: PlanContext) {
+  if (context.lockedRecipeIds.has(slotKey(slot))) {
+    return 'LOCKED_RECIPE_NOT_ELIGIBLE'
+  }
+  const entries = context.pools.get(slot.mealType)?.entries ?? []
+  const isExhausted =
+    entries.length > 0 &&
+    entries.every(({ recipe }) => isExcluded(slot, recipe.id, context))
+  return isExhausted ? 'NO_NEW_RECIPE' : 'NO_ELIGIBLE_RECIPE'
 }
 
 function findRepeats(slots: readonly MenuSlotResult[]): MenuPlanWarning[] {

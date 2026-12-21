@@ -1,13 +1,13 @@
 {
   "slug": "chicken-lettuce-cups-lime-chili",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Chicken Lettuce Cups with Lime and Chili"
   },
   "summary": {
-    "en": "Quick-seared chicken pieces in a lime, ginger and honey sauce, wrapped in romaine leaves with cucumber and carrot, with warm rice on the side."
+    "en": "Requires pre-cooked rice. Quick-seared chicken pieces in a lime, ginger and honey sauce, wrapped in romaine leaves with cucumber and carrot, with warm rice on the side."
   },
   "mealType": "LUNCH",
   "cuisine": "Thai",

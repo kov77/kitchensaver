@@ -1,7 +1,7 @@
 {
   "slug": "turkey-tomato-polenta",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Turkey and Tomato Ragu over Polenta"
@@ -204,7 +204,7 @@
       "uses": ["polenta-pot", "burner", "whisk"],
       "ingredients": [],
       "text": {
-        "en": "Bring three cups (700 ml) of water to a boil in a pot."
+        "en": "Bring water (700 ml per 120 g of cornmeal) to a boil in a pot."
       }
     },
     {

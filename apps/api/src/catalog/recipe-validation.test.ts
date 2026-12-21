@@ -16,7 +16,7 @@ const foods = new Map(
 )
 
 const stirFry = loadRecipeRecords(
-  new URL('../../../../data/recipes/', import.meta.url).pathname,
+  new URL('../../test/fixtures/catalog-recipes/', import.meta.url).pathname,
 ).find(({ slug }) => slug === 'chicken-broccoli-stir-fry')
 
 function baseRecipe(): RecipeRecord {

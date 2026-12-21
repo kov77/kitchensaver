@@ -1,7 +1,7 @@
 {
   "slug": "masala-oats",
   "kind": "DISH",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT",
   "title": {
     "en": "Masala Oats"
@@ -133,7 +133,7 @@
       "grams": 8,
       "form": "RAW",
       "role": "GARNISH",
-      "required": false
+      "required": true
     }
   ],
   "swaps": [],
@@ -148,7 +148,7 @@
       "uses": ["cutting-board", "knife"],
       "ingredients": ["onion", "tomato", "ginger", "cilantro"],
       "text": {
-        "en": "Chop the onion and the tomato, mince the ginger and chop the cilantro if you are using it."
+        "en": "Chop the onion and the tomato, mince the ginger and chop the cilantro."
       }
     },
     {
