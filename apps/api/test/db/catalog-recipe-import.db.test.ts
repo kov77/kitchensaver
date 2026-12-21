@@ -18,7 +18,7 @@ const foodRecords = loadFoodRecords(
   new URL('../../../../data/foods/foods.json', import.meta.url),
 )
 const stirFry = loadRecipeRecords(
-  new URL('../../../../data/recipes/', import.meta.url).pathname,
+  new URL('../fixtures/catalog-recipes/', import.meta.url).pathname,
 ).find(({ slug }) => slug === 'chicken-broccoli-stir-fry')
 
 function isolatedWorld() {
