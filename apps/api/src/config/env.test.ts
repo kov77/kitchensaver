@@ -79,6 +79,13 @@ describe('the public catalog image address', () => {
     ).toBe('https://pub-1.r2.dev')
   })
 
+  it('treats an empty value as not configured', () => {
+    expect(
+      validateEnv({ ...validEnv, CATALOG_IMAGE_BASE_URL: '' })
+        .CATALOG_IMAGE_BASE_URL,
+    ).toBeUndefined()
+  })
+
   it('refuses an address that is not https', () => {
     expect(() =>
       validateEnv({

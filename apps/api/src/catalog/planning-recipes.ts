@@ -153,7 +153,7 @@ export function kcalPerServingOf(computed: unknown) {
 
 export function toPlanningRecipe(
   row: PlanningRecipeInput,
-  images: CatalogImageDto[] = [],
+  images: CatalogImageDto[],
 ): PlanningRecipe {
   const { id: recipeId, slug } = row.recipe
   return {

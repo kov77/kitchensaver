@@ -113,7 +113,7 @@ export function toMealRecipe(
     totalMinutes: row.totalMinutes,
     isVegetarian: row.isVegetarian,
     isVegan: row.isVegan,
-    checked: toPlanningRecipe(row).recipe,
+    checked: toPlanningRecipe(row, []).recipe,
     images: toCatalogImages(row.images, imageBaseUrl),
     ingredients: row.ingredients.map(
       ({

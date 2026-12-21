@@ -9,10 +9,13 @@ const envSchema = zod.object({
   AUTH_JWKS_URL: zod.url({ protocol: /^https$/ }),
   AUTH_ISSUER: zod.string().min(1),
   AUTH_AUDIENCE: zod.string().min(1),
-  CATALOG_IMAGE_BASE_URL: zod
-    .url({ protocol: /^https$/ })
-    .transform((url) => url.replace(/\/+$/, ''))
-    .optional(),
+  CATALOG_IMAGE_BASE_URL: zod.preprocess(
+    (value) => (value === '' ? undefined : value),
+    zod
+      .url({ protocol: /^https$/ })
+      .transform((url) => url.replace(/\/+$/, ''))
+      .optional(),
+  ),
 })
 
 export type Env = zod.infer<typeof envSchema>
