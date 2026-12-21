@@ -12,6 +12,8 @@ export const REMOVAL_OUTCOMES = ['KEEPS_MEALS', 'ARCHIVES_PLAN'] as const
 
 export const MIN_MENU_VARIANTS = 1
 
+export const MAX_EXCLUDED_CANDIDATES_PER_SLOT = 30
+
 export const MAX_TIMEZONE_LENGTH = 64
 
 export const PLAN_CONFIG_SCHEMA_VERSION = 1
