@@ -130,5 +130,15 @@
   "archive-message": "El plan para {{period}} sale de tus planes y de la lista de la compra. Se archiva, no se elimina.",
   "archive-confirm": "Archivar",
   "draft-discarded": "Borrador descartado.",
-  "plan-archived": "Plan archivado."
+  "plan-archived": "Plan archivado.",
+  "replace-day": "Platos nuevos para {{day}}",
+  "replace-week": "Platos nuevos para todo el plan",
+  "replace-change": "{{place}}: {{current}} → {{proposed}}",
+  "replace-nothing": "vacío",
+  "replace-kept": "{{title}} se queda.",
+  "replace-apply": "Aplicar cambios: {{count}}",
+  "replace-others": "Ver otros platos",
+  "replace-applied": "El plan se actualizó.",
+  "pin-add": "Conservar {{title}} al cambiar platos",
+  "pin-remove": "Dejar de conservar {{title}}"
 }

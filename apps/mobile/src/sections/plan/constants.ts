@@ -127,3 +127,5 @@ export const EMPTY_MENU_CHOICE: MenuChoice = {
   day: null,
   swaps: {},
 }
+
+export const MAX_EXCLUDED_CANDIDATES_PER_SLOT = 30
