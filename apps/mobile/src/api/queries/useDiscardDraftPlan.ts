@@ -21,7 +21,7 @@ export function useDiscardDraftPlan() {
           body: { revision },
         }),
       ),
-    onSuccess: () =>
+    onSettled: () =>
       queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
   })
 }

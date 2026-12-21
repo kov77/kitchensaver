@@ -59,7 +59,7 @@
   "list-subtitle": "Vos plans de repas.",
   "list-failure": "Impossible de charger vos plans.",
   "retry": "Réessayer",
-  "list-empty": "Aucun plan pour l’instant. Créez-en un pour commencer.",
+  "list-empty": "Aucun plan enregistré pour le moment. Créez-en un pour commencer.",
   "list-create": "Créer un plan",
   "list-load-more": "Afficher plus",
   "card-hint": "Ouvre le plan",
@@ -118,5 +118,17 @@
   "swap-close": "Fermer",
   "swap-empty": "Aucun autre plat ne convient à ce repas pour tout le monde. Le plat actuel reste.",
   "menu-recipe-missing": "La recette de ce repas n'est plus disponible.",
-  "menu-unfilled-NO_NEW_RECIPE": "Tous les autres plats qui conviennent ont déjà été proposés."
+  "menu-unfilled-NO_NEW_RECIPE": "Tous les autres plats qui conviennent ont déjà été proposés.",
+  "list-saved-title": "Plans enregistrés",
+  "list-drafts-title": "Brouillons",
+  "delete-label": "Supprimer {{title}}",
+  "delete-cancel": "Annuler",
+  "discard-title": "Abandonner ce brouillon ?",
+  "discard-message": "Le brouillon pour {{period}} est fermé et son menu n’est pas conservé.",
+  "discard-confirm": "Abandonner",
+  "archive-title": "Archiver ce plan ?",
+  "archive-message": "Le plan pour {{period}} quitte vos plans et la liste de courses. Il est archivé, pas supprimé.",
+  "archive-confirm": "Archiver",
+  "draft-discarded": "Brouillon abandonné.",
+  "plan-archived": "Plan archivé."
 }
