@@ -58,11 +58,11 @@ export function addDays(date: Date, days: number) {
 }
 
 export function formatPlanPeriod(periodStart: string, days: number) {
-  const { format } = new Intl.DateTimeFormat(
+  const formatter = new Intl.DateTimeFormat(
     DISPLAY_DATE_LOCALE,
     PLAN_PERIOD_DAY_FORMAT,
   )
   const start = parseIsoDate(periodStart)
-  if (days === 1) return format(start)
-  return `${format(start)} – ${format(addDays(start, days - 1))}`
+  if (days === 1) return formatter.format(start)
+  return `${formatter.format(start)} – ${formatter.format(addDays(start, days - 1))}`
 }
