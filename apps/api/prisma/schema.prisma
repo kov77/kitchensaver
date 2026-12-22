@@ -8,11 +8,11 @@ datasource db {
 }
 
 model Account {
-  id                  String              @id @default(uuid(7)) @db.Uuid
-  externalAuthSubject String              @unique
-  createdAt           DateTime            @default(now()) @db.Timestamptz(3)
-  updatedAt           DateTime            @updatedAt @db.Timestamptz(3)
-  deletedAt           DateTime?           @db.Timestamptz(3)
+  id                  String                @id @default(uuid(7)) @db.Uuid
+  externalAuthSubject String                @unique
+  createdAt           DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime              @updatedAt @db.Timestamptz(3)
+  deletedAt           DateTime?             @db.Timestamptz(3)
   consents            AccountConsent[]
   people              PersonProfile[]
   onboardingRequests  OnboardingRequest[]
@@ -310,11 +310,12 @@ enum SwapStatus {
 }
 
 model Food {
-  key       String           @id
-  createdAt DateTime         @default(now()) @db.Timestamptz(3)
-  items     FoodItem[]
-  aliases   FoodAlias[]
-  yieldedBy ComponentYield[]
+  key           String           @id
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+  items         FoodItem[]
+  aliases       FoodAlias[]
+  yieldedBy     ComponentYield[]
+  shoppingMarks ShoppingMark[]
 
   @@map("food")
 }
@@ -400,10 +401,10 @@ model FoodUnitWeight {
 }
 
 model Recipe {
-  id        String          @id @default(uuid(7)) @db.Uuid
-  slug      String          @unique
+  id        String           @id @default(uuid(7)) @db.Uuid
+  slug      String           @unique
   kind      RecipeKind
-  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @db.Timestamptz(3)
   versions  RecipeVersion[]
   favorites FavoriteRecipe[]
   dislikes  DislikedRecipe[]
@@ -609,23 +610,25 @@ enum PlanStatus {
 }
 
 model MealPlan {
-  id              String            @id @default(uuid(7)) @db.Uuid
-  accountId       String            @db.Uuid
+  id              String               @id @default(uuid(7)) @db.Uuid
+  accountId       String               @db.Uuid
   label           String?
-  periodStartDate DateTime          @db.Date
-  periodDays      Int               @db.SmallInt
+  periodStartDate DateTime             @db.Date
+  periodDays      Int                  @db.SmallInt
   timezone        String
-  status          PlanStatus        @default(DRAFT)
-  archivedAt      DateTime?         @db.Timestamptz(3)
+  status          PlanStatus           @default(DRAFT)
+  archivedAt      DateTime?            @db.Timestamptz(3)
   config          Json
-  extraPortions   Int               @default(0) @db.SmallInt
-  currentRevision Int               @default(1)
-  createdAt       DateTime          @default(now()) @db.Timestamptz(3)
-  updatedAt       DateTime          @updatedAt @db.Timestamptz(3)
-  account         Account           @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  extraPortions   Int                  @default(0) @db.SmallInt
+  currentRevision Int                  @default(1)
+  createdAt       DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime             @updatedAt @db.Timestamptz(3)
+  account         Account              @relation(fields: [accountId], references: [id], onDelete: Cascade, onUpdate: Restrict)
   participants    PlanParticipant[]
   meals           PlanMeal[]
   createRequest   PlanCreateRequest?
+  shoppingMarks   ShoppingMark[]
+  shoppingItems   ShoppingManualItem[]
 
   @@unique([id, accountId])
   @@index([accountId, status, periodStartDate])
@@ -706,6 +709,46 @@ model MealParticipantPortion {
   @@id([planMealId, personId])
   @@index([planId, personId])
   @@map("meal_participant_portion")
+}
+
+enum ShoppingMarkState {
+  COLLECTED
+  ALREADY_HAVE
+  EXCLUDED
+}
+
+model ShoppingMark {
+  planId    String            @db.Uuid
+  accountId String            @db.Uuid
+  foodKey   String
+  form      FoodForm
+  state     ShoppingMarkState
+  requiredG Decimal           @db.Decimal(9, 1)
+  optionalG Decimal           @db.Decimal(9, 1)
+  revision  Int               @default(1)
+  markedAt  DateTime          @default(now()) @db.Timestamptz(3)
+  plan      MealPlan          @relation(fields: [planId, accountId], references: [id, accountId], onDelete: Cascade, onUpdate: Restrict)
+  food      Food              @relation(fields: [foodKey], references: [key], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([planId, foodKey, form])
+  @@index([foodKey])
+  @@map("shopping_mark")
+}
+
+model ShoppingManualItem {
+  planId      String    @db.Uuid
+  id          String    @db.Uuid
+  accountId   String    @db.Uuid
+  name        String
+  quantity    String?
+  collectedAt DateTime? @db.Timestamptz(3)
+  revision    Int       @default(1)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
+  plan        MealPlan  @relation(fields: [planId, accountId], references: [id, accountId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@id([planId, id])
+  @@map("shopping_manual_item")
 }
 
 model FavoriteRecipe {
