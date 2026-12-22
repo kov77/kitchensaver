@@ -813,6 +813,26 @@ describe('shopping marks', () => {
     ])
   })
 
+  it('keeps food of a section or state this build does not know on the list', () => {
+    const unknownDepartment = shoppingItem('new-section')
+    const unknownState = shoppingItem('new-state', { mark: settledMark() })
+    Object.assign(unknownDepartment, { department: 'FROZEN_FOODS' })
+    Object.assign(unknownState, {
+      mark: { ...settledMark(), state: 'SAVED_FOR_LATER' },
+    })
+
+    const { departments, done } = groupShoppingItems([
+      unknownDepartment,
+      unknownState,
+    ])
+
+    expect(departments).toEqual([
+      { department: 'PRODUCE', items: [unknownState] },
+      { department: 'OTHER', items: [unknownDepartment] },
+    ])
+    expect(done).toEqual([])
+  })
+
   it('finds a shortfall only for bought or at-home food that falls short', () => {
     expect(findShortfall(shoppingItem('none'))).toBeNull()
     expect(

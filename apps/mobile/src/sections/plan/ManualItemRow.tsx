@@ -7,6 +7,7 @@ import type { ShoppingManualItem } from '@/api/types'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
+import { getErrorMessage } from '@/utils/errors'
 import { useOpen } from '@/utils/useOpen'
 
 import { ManualItemSheet } from './ManualItemSheet'
@@ -59,7 +60,10 @@ export function ManualItemRow({ planId, item }: ManualItemRowProps) {
           icon="edit"
           accessibilityLabel={t('shopping-own-edit-label', { name })}
           isDisabled={isBusy}
-          onPress={startEditing}
+          onPress={() => {
+            save.reset()
+            startEditing()
+          }}
         />
         <IconButton
           icon="delete"
@@ -74,6 +78,7 @@ export function ManualItemRow({ planId, item }: ManualItemRowProps) {
           title={t('shopping-own-edit-title')}
           initialValues={{ name, quantity: quantity ?? '' }}
           isSaving={save.isPending}
+          errorMessage={save.error ? getErrorMessage(save.error) : null}
           onSubmit={(changes) => saveItem(changes, stopEditing)}
           onClose={stopEditing}
         />

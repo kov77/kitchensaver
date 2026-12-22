@@ -471,6 +471,30 @@ describe('ShoppingListScreen marks', () => {
     })
   })
 
+  it('offers to mark a food that fell short as bought with the new amount', async () => {
+    respondWith({
+      items: [
+        itemWith({
+          requiredG: 350,
+          mark: markWith({ requiredG: 200, moreRequiredG: 150 }),
+        }),
+      ],
+    })
+    jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await userEvent.setup().press(
+      await screen.findByRole('button', {
+        name: 'Mark Rice · raw as bought',
+      }),
+    )
+
+    expect(apiClient.PUT).toHaveBeenCalledWith(MARK_PATH, {
+      params: { path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' } },
+      body: { state: 'COLLECTED', requiredG: 350, optionalG: 0, revision: 2 },
+    })
+  })
+
   it('keeps a marked food that needs a review in view', async () => {
     respondWith({
       meals: [reviewMeal()],
@@ -527,6 +551,43 @@ describe('ShoppingListScreen own items', () => {
           revision: null,
         },
       }),
+    )
+  })
+
+  it('says inside the sheet why an item could not be added', async () => {
+    respondWith({ items: [] })
+    jest
+      .mocked(apiClient.PUT)
+      .mockResolvedValue(apiError(409, 'SHOPPING_ITEM_LIMIT_REACHED'))
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await user.press(await screen.findByRole('button', { name: 'Add item' }))
+    await user.type(screen.getByLabelText('Item'), 'Paper towels')
+    await user.press(screen.getByRole('button', { name: 'Save' }))
+
+    expect(
+      await screen.findByText(
+        'The list is full. Remove an item before adding another.',
+      ),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Save' })).toBeTruthy()
+  })
+
+  it('closes the sheet when a repeated save finds the item already added', async () => {
+    respondWith({ items: [] })
+    jest
+      .mocked(apiClient.PUT)
+      .mockResolvedValue(apiError(409, 'SHOPPING_ITEM_CONFLICT'))
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await user.press(await screen.findByRole('button', { name: 'Add item' }))
+    await user.type(screen.getByLabelText('Item'), 'Paper towels')
+    await user.press(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Save' })).toBeNull(),
     )
   })
 
