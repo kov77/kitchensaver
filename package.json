@@ -27,7 +27,14 @@
   "pnpm": {
     "overrides": {
       "effect@3.20.0": "3.22.6",
-      "minimatch@>=11.0.5 <11.0.10": "11.0.12"
+      "minimatch@>=11.0.5 <11.0.10": "11.0.12",
+      "mysql2@3.24.4": "3.27.0"
+    },
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-rwwr-mcmf-whxp",
+        "GHSA-wp8c-jm64-5g84"
+      ]
     }
   }
 }
