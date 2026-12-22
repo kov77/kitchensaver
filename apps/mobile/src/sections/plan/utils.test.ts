@@ -400,6 +400,7 @@ describe('shopping list review helpers', () => {
       mealId,
       mealDate: '2026-12-07',
       mealType: 'DINNER',
+      title: 'Lentil soup',
       instructionsWithheld: false,
       review: { required, reasons: [], warnings: [], checkedAt: null },
     }
@@ -417,6 +418,7 @@ describe('shopping list review helpers', () => {
       foodKey: 'rice',
       form: 'RAW',
       name: 'Rice',
+      department: 'GRAINS_PASTA_LEGUMES',
       requiredG: 200,
       optionalG: 0,
       unmeasured: false,

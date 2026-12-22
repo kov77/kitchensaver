@@ -11,7 +11,7 @@ import { reviewMeal } from './plan-meal-detail.js'
 import { checkMeal, loadCheckableParticipants } from './plan-meal-review.js'
 import type { PlanShoppingListDto } from './plan-shopping.dto.js'
 import {
-  newestFoodImages,
+  newestFoodFacts,
   toShoppingListItems,
   toShoppingListMeal,
 } from './plan-shopping-presenter.js'
@@ -93,7 +93,7 @@ export class PlanShoppingService {
       items: toShoppingListItems(
         items,
         meals,
-        newestFoodImages(cookings.flatMap(({ recipe }) => recipe.ingredients)),
+        newestFoodFacts(cookings.flatMap(({ recipe }) => recipe.ingredients)),
       ),
     }
   }

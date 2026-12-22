@@ -29,6 +29,7 @@ export interface MealIngredient {
   role: IngredientRole
   required: boolean
   form: FoodForm
+  foodGroup: string
   grams: number
   displayAmount: number | null
   displayUnit: string | null
@@ -139,6 +140,7 @@ export function toMealRecipe(
           role,
           required,
           form,
+          foodGroup: foodItem.foodGroup,
           grams: grams.toNumber(),
           displayAmount: displayAmount?.toNumber() ?? null,
           displayUnit,
