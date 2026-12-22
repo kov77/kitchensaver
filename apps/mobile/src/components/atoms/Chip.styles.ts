@@ -5,6 +5,8 @@ import { radius } from '@/theme/radius'
 import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
+import { INACTIVE_OPACITY } from './constants'
+
 export const styles = StyleSheet.create({
   chip: {
     alignItems: 'center',
@@ -19,5 +21,8 @@ export const styles = StyleSheet.create({
   selected: {
     borderColor: colors.brandPrimary,
     backgroundColor: colors.brandSoft,
+  },
+  inactive: {
+    opacity: INACTIVE_OPACITY,
   },
 })

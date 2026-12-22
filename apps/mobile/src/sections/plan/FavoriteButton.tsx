@@ -23,7 +23,8 @@ export function FavoriteButton({ recipeId, title }: FavoriteButtonProps) {
           ? t('favorite-remove', { title })
           : t('favorite-add', { title })
       }
-      isDisabled={favoriteIds === undefined || isPending}
+      isLoading={isPending}
+      isDisabled={favoriteIds === undefined}
       onPress={() => toggle({ recipeId, isFavorite })}
     />
   )

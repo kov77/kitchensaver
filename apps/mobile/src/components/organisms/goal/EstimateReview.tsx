@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
+import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
 import { ChoiceField } from '@/components/molecules/ChoiceField'
 import { FormMessage } from '@/components/molecules/FormMessage'
@@ -99,6 +100,7 @@ export function EstimateReview({
           t(GOAL_TYPE_LABEL_KEYS[option]),
         )}
         value={goalType}
+        isDisabled={isUpdating}
         onChange={changeGoalType}
       />
       {errorMessage ? <FormMessage message={errorMessage} /> : null}
@@ -128,6 +130,7 @@ export function EstimateReview({
         value={targetKcal}
         errorMessage={targetError}
         editable={!isUpdating}
+        accessory={isUpdating ? <Spinner /> : null}
         onChangeText={changeTarget}
       />
       <Button

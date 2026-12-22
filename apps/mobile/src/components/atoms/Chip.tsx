@@ -7,6 +7,7 @@ type ChipProps = {
   label: string
   accessibilityLabel?: string
   isSelected: boolean
+  isDisabled?: boolean
   onPress: () => void
   role?: 'checkbox' | 'radio'
 }
@@ -15,6 +16,7 @@ export function Chip({
   label,
   accessibilityLabel = label,
   isSelected,
+  isDisabled = false,
   onPress,
   role = 'checkbox',
 }: ChipProps) {
@@ -22,9 +24,14 @@ export function Chip({
     <Pressable
       accessibilityRole={role}
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ checked: isSelected }}
+      accessibilityState={{ checked: isSelected, disabled: isDisabled }}
+      disabled={isDisabled}
       onPress={onPress}
-      style={[styles.chip, isSelected && styles.selected]}
+      style={[
+        styles.chip,
+        isSelected && styles.selected,
+        isDisabled && styles.inactive,
+      ]}
     >
       <Text variant="input" color={isSelected ? 'brandPrimary' : 'text'}>
         {label}

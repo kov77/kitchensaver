@@ -306,30 +306,7 @@ describe('GoalEditor estimate mode', () => {
     expect(targetField().props.value).toBe('2275')
   })
 
-  it('ignores an answer that arrives after another goal was chosen', async () => {
-    let finishLose: (estimate: GoalEstimate) => void = () => undefined
-    onEstimate.mockImplementation(({ goalType }) => {
-      if (goalType === 'LOSE') {
-        return new Promise((resolve) => {
-          finishLose = resolve
-        })
-      }
-      return Promise.resolve(ANSWERS[goalType])
-    })
-    await renderEditor()
-    await calculate()
-    await screen.findByText(/2,275/)
-
-    await press('radio', 'Lose weight')
-    await press('radio', 'Gain weight')
-    await waitFor(() => expect(targetField().props.value).toBe('2575'))
-    await act(async () => finishLose(LOSE))
-
-    expect(targetField().props.value).toBe('2575')
-    expect(screen.getByRole('radio', { name: 'Gain weight' })).toBeChecked()
-  })
-
-  it('ignores an answer that arrives after going back to maintain', async () => {
+  it('locks the goal choice and shows a spinner until the new number arrives', async () => {
     let finishLose: (estimate: GoalEstimate) => void = () => undefined
     onEstimate.mockImplementation(({ goalType }) =>
       goalType === 'LOSE'
@@ -343,11 +320,14 @@ describe('GoalEditor estimate mode', () => {
     await screen.findByText(/2,275/)
 
     await press('radio', 'Lose weight')
-    await press('radio', 'Maintain weight')
-    await act(async () => finishLose(LOSE))
 
+    expect(screen.getByLabelText('Loading')).toBeTruthy()
+    expect(screen.getByRole('radio', { name: 'Gain weight' })).toBeDisabled()
     expect(targetField().props.value).toBe('2275')
-    expect(screen.getByRole('radio', { name: 'Maintain weight' })).toBeChecked()
+    await act(async () => finishLose(LOSE))
+    expect(targetField().props.value).toBe('1975')
+    expect(screen.queryByLabelText('Loading')).toBeNull()
+    expect(screen.getByRole('radio', { name: 'Gain weight' })).toBeEnabled()
   })
 
   it('keeps a corrected number when the review is left and opened again', async () => {

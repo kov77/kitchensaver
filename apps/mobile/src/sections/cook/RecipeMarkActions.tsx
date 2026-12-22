@@ -20,6 +20,8 @@ export function RecipeMarkActions({
   const setMark = useSetRecipeMark()
   const clearMark = useClearRecipeMark()
   const isBusy = setMark.isPending || clearMark.isPending
+  const pendingMark = [setMark, clearMark].find(({ isPending }) => isPending)
+    ?.variables?.mark
   const error = setMark.error ?? clearMark.error
 
   const toggle = (mark: RecipeMarkValue) => {
@@ -37,6 +39,7 @@ export function RecipeMarkActions({
           currentMark === 'FAVORITE' ? t('favorite-remove') : t('favorite-add')
         }
         variant="secondary"
+        isLoading={pendingMark === 'FAVORITE'}
         isDisabled={isBusy}
         onPress={() => toggle('FAVORITE')}
       />
@@ -47,6 +50,7 @@ export function RecipeMarkActions({
             : t('not-for-me-add')
         }
         variant="secondary"
+        isLoading={pendingMark === 'NOT_FOR_ME'}
         isDisabled={isBusy}
         onPress={() => toggle('NOT_FOR_ME')}
       />

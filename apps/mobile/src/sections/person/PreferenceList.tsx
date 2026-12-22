@@ -66,6 +66,7 @@ export function PreferenceList({
                 : preference.rating
             }
             isDisabled={isChanging}
+            isSaving={pendingChange?.preferenceId === preference.id}
             onChangeRating={(value) => changeRating(preference.id, value)}
             onRemove={() => askToRemove(preference)}
           />

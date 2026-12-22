@@ -27,4 +27,23 @@ describe('Chip', () => {
 
     expect(screen.getByRole('radio', { name: 'Yes' })).not.toBeChecked()
   })
+
+  it('ignores presses while disabled', async () => {
+    const onPress = jest.fn()
+    await render(
+      <Chip
+        label="Lose weight"
+        isSelected={false}
+        role="radio"
+        isDisabled
+        onPress={onPress}
+      />,
+    )
+    const chip = screen.getByRole('radio', { name: 'Lose weight' })
+
+    await userEvent.setup().press(chip)
+
+    expect(onPress).not.toHaveBeenCalled()
+    expect(chip).toBeDisabled()
+  })
 })
