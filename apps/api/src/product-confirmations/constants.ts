@@ -1,7 +1,5 @@
 import type { CatalogStatus } from '../generated/prisma/client.js'
 
-export const FOOD_KEY_MAX_LENGTH = 100
-
 export const PRODUCT_NAME_MAX_LENGTH = 120
 
 export const INGREDIENTS_TEXT_MAX_LENGTH = 2000

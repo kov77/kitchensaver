@@ -12,7 +12,7 @@ import {
 } from '@nestjs/swagger'
 
 import { CurrentAccount } from '../auth/current-account.decorator.js'
-import { FoodKey } from './food-key.param.js'
+import { FoodKey } from '../catalog/food-key.param.js'
 import {
   ConfirmableFoodListDto,
   ConfirmProductDto,
