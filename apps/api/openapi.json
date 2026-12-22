@@ -6706,6 +6706,33 @@
           "review"
         ]
       },
+      "ShoppingContributionDto": {
+        "type": "object",
+        "properties": {
+          "mealId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requiredG": {
+            "type": "number",
+            "description": "Required grams this meal needs, to 0.1 g; rounded on its own, so the parts can differ from the item total by the rounding"
+          },
+          "optionalG": {
+            "type": "number",
+            "description": "Optional grams this meal needs, to 0.1 g"
+          },
+          "unmeasured": {
+            "type": "boolean",
+            "description": "True when a line of this meal has no usable amount"
+          }
+        },
+        "required": [
+          "mealId",
+          "requiredG",
+          "optionalG",
+          "unmeasured"
+        ]
+      },
       "ShoppingListItemDto": {
         "type": "object",
         "properties": {
@@ -6761,6 +6788,13 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          "contributions": {
+            "description": "What each meal of mealIds adds to the item, in the same order",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShoppingContributionDto"
+            }
           }
         },
         "required": [
@@ -6772,7 +6806,8 @@
           "optionalG",
           "unmeasured",
           "mealIds",
-          "reviewMealIds"
+          "reviewMealIds",
+          "contributions"
         ]
       },
       "PlanShoppingListDto": {

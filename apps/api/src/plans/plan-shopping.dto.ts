@@ -4,6 +4,21 @@ import { ApiProperty } from '@nestjs/swagger'
 import { PlanMealReviewDto } from './plan-meal-detail.dto.js'
 import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
+export class ShoppingContributionDto {
+  @ApiProperty({ format: 'uuid' }) mealId: string
+  @ApiProperty({
+    description:
+      'Required grams this meal needs, to 0.1 g; rounded on its own, so the parts can differ from the item total by the rounding',
+  })
+  requiredG: number
+  @ApiProperty({ description: 'Optional grams this meal needs, to 0.1 g' })
+  optionalG: number
+  @ApiProperty({
+    description: 'True when a line of this meal has no usable amount',
+  })
+  unmeasured: boolean
+}
+
 export class ShoppingListItemDto {
   @ApiProperty() foodKey: string
   @ApiProperty({
@@ -43,6 +58,13 @@ export class ShoppingListItemDto {
       'The meals among mealIds whose review is required; the app must not present the item as a plain recommendation to buy while this list is not empty',
   })
   reviewMealIds: string[]
+  @ApiProperty({
+    type: ShoppingContributionDto,
+    isArray: true,
+    description:
+      'What each meal of mealIds adds to the item, in the same order',
+  })
+  contributions: ShoppingContributionDto[]
 }
 
 export class ShoppingListMealDto {

@@ -7,9 +7,15 @@ import {
 import { compareText } from './compare-text.js'
 import { NutritionInputError } from './errors.js'
 import { roundTo } from './rounding.js'
-import type { ShoppingIngredient, ShoppingItem, ShoppingMeal } from './types.js'
+import type {
+  ShoppingAmount,
+  ShoppingContribution,
+  ShoppingIngredient,
+  ShoppingItem,
+  ShoppingMeal,
+} from './types.js'
 
-interface Contribution extends ShoppingIngredient {
+interface ScaledLine extends ShoppingIngredient {
   mealId: string
 }
 
@@ -77,12 +83,12 @@ function assertMeal(
   )
 }
 
-function toContributions({
+function toScaledLines({
   mealId,
   servingsNeeded,
   recipeServings,
   ingredients,
-}: ShoppingMeal): Contribution[] {
+}: ShoppingMeal): ScaledLine[] {
   return ingredients.map(
     ({ localId, foodKey, foodRevision, name, form, grams, required }) => ({
       mealId,
@@ -97,18 +103,18 @@ function toContributions({
   )
 }
 
-function byMealThenIngredient(first: Contribution, second: Contribution) {
+function byMealThenIngredient(first: ScaledLine, second: ScaledLine) {
   return (
     compareText(first.mealId, second.mealId) ||
     compareText(first.localId, second.localId)
   )
 }
 
-function sumGrams(contributions: readonly Contribution[]) {
-  return contributions.reduce((total, { grams }) => total + grams, 0)
+function sumGrams(lines: readonly ScaledLine[]) {
+  return lines.reduce((total, { grams }) => total + grams, 0)
 }
 
-function isPreferredName(candidate: Contribution, current: Contribution) {
+function isPreferredName(candidate: ScaledLine, current: ScaledLine) {
   return (
     candidate.foodRevision > current.foodRevision ||
     (candidate.foodRevision === current.foodRevision &&
@@ -120,29 +126,41 @@ function vanishesWhenRounded(sum: number, rounded: number) {
   return sum > 0 && rounded === 0
 }
 
-function toItem(contributions: readonly Contribution[]): ShoppingItem {
-  const [first] = contributions
-  if (!first) throw new NutritionInputError('SHOPPING_INPUT_INVALID')
-  const { name } = contributions.reduce((current, candidate) =>
-    isPreferredName(candidate, current) ? candidate : current,
-  )
-  const requiredSum = sumGrams(contributions.filter(({ required }) => required))
-  const optionalSum = sumGrams(
-    contributions.filter(({ required }) => !required),
-  )
+function measure(lines: readonly ScaledLine[]): ShoppingAmount {
+  const requiredSum = sumGrams(lines.filter(({ required }) => required))
+  const optionalSum = sumGrams(lines.filter(({ required }) => !required))
   const requiredG = roundTo(requiredSum, OUTPUT_DECIMALS.grams)
   const optionalG = roundTo(optionalSum, OUTPUT_DECIMALS.grams)
+  return {
+    requiredG,
+    optionalG,
+    unmeasured:
+      lines.some(({ grams }) => grams === 0) ||
+      vanishesWhenRounded(requiredSum, requiredG) ||
+      vanishesWhenRounded(optionalSum, optionalG),
+  }
+}
+
+function toContributions(lines: readonly ScaledLine[]): ShoppingContribution[] {
+  return [...groupLines(lines, ({ mealId }) => mealId)].map(
+    ([mealId, mealLines]) => ({ mealId, ...measure(mealLines) }),
+  )
+}
+
+function toItem(lines: readonly ScaledLine[]): ShoppingItem {
+  const [first] = lines
+  if (!first) throw new NutritionInputError('SHOPPING_INPUT_INVALID')
+  const { name } = lines.reduce((current, candidate) =>
+    isPreferredName(candidate, current) ? candidate : current,
+  )
+  const contributions = toContributions(lines)
   return {
     foodKey: first.foodKey,
     form: first.form,
     name,
-    requiredG,
-    optionalG,
-    unmeasured:
-      contributions.some(({ grams }) => grams === 0) ||
-      vanishesWhenRounded(requiredSum, requiredG) ||
-      vanishesWhenRounded(optionalSum, optionalG),
-    mealIds: [...new Set(contributions.map(({ mealId }) => mealId))],
+    ...measure(lines),
+    mealIds: contributions.map(({ mealId }) => mealId),
+    contributions,
   }
 }
 
@@ -154,22 +172,34 @@ function byNameThenKeyThenForm(first: ShoppingItem, second: ShoppingItem) {
   )
 }
 
-function groupByFood(contributions: readonly Contribution[]) {
-  const groups = new Map<string, Contribution[]>()
-  contributions.forEach((contribution) => {
-    const key = JSON.stringify([contribution.foodKey, contribution.form])
+function groupLines(
+  lines: readonly ScaledLine[],
+  keyOf: (line: ScaledLine) => string,
+) {
+  const groups = new Map<string, ScaledLine[]>()
+  lines.forEach((line) => {
+    const key = keyOf(line)
     const group = groups.get(key)
-    if (group) group.push(contribution)
-    else groups.set(key, [contribution])
+    if (group) group.push(line)
+    else groups.set(key, [line])
   })
-  return [...groups.values()]
+  return groups
+}
+
+function foodKeyOf({ foodKey, form }: ScaledLine) {
+  return JSON.stringify([foodKey, form])
 }
 
 export function buildShoppingList(meals: readonly ShoppingMeal[]) {
   const seenMealIds = new Set<string>()
   meals.forEach((meal) => assertMeal(meal, seenMealIds))
 
-  return groupByFood(meals.flatMap(toContributions).sort(byMealThenIngredient))
+  return [
+    ...groupLines(
+      meals.flatMap(toScaledLines).sort(byMealThenIngredient),
+      foodKeyOf,
+    ).values(),
+  ]
     .map(toItem)
     .sort(byNameThenKeyThenForm)
 }

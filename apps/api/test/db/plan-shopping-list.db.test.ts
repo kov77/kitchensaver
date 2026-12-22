@@ -122,6 +122,14 @@ describe('GET /plans/:id/shopping-list', () => {
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
         images: [],
+        contributions: [
+          {
+            mealId: meals[0]?.id,
+            requiredG: 50,
+            optionalG: 0,
+            unmeasured: false,
+          },
+        ],
       },
       {
         foodKey: expect.any(String),
@@ -133,6 +141,14 @@ describe('GET /plans/:id/shopping-list', () => {
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
         images: [],
+        contributions: [
+          {
+            mealId: meals[0]?.id,
+            requiredG: 100,
+            optionalG: 0,
+            unmeasured: false,
+          },
+        ],
       },
     ])
   })
@@ -177,6 +193,10 @@ describe('GET /plans/:id/shopping-list', () => {
         name: rice.name,
         requiredG: 200,
         mealIds: meals.map(({ id }) => id).sort(),
+        contributions: meals
+          .map(({ id }) => id)
+          .sort()
+          .map((mealId) => expect.objectContaining({ mealId, requiredG: 100 })),
       }),
     ])
   })
