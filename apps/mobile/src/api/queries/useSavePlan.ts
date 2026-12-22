@@ -21,8 +21,7 @@ export function useSavePlan() {
           body: { revision, status: 'SAVED' },
         }),
       ),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
-    },
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
   })
 }

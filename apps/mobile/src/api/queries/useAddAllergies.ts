@@ -18,9 +18,10 @@ export function useAddAllergies(personId: string) {
           body: { items },
         }),
       ),
-    onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
-      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
-    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+      ]),
   })
 }

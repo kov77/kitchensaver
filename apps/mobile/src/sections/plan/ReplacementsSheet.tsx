@@ -103,7 +103,6 @@ export function ReplacementsSheet({
       {
         onSuccess: () => {
           showToast({ message: t('replace-applied') })
-          onPlanChanged()
           onClose()
         },
         onError: (applyError) => {
