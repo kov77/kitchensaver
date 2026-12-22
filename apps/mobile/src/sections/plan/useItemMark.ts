@@ -25,6 +25,7 @@ export function useItemMark(planId: string, item: ShoppingListItem) {
 
   return {
     isBusy: setMark.isPending || clearMark.isPending,
+    error: setMark.error ?? clearMark.error,
     pendingState: setMark.isPending ? setMark.variables.body.state : null,
     isPuttingBack: clearMark.isPending,
     markAs,

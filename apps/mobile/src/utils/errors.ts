@@ -8,6 +8,7 @@ import {
   PLAN_NOT_DRAFT_ERROR_CODE,
   PLAN_REVISION_CONFLICT_ERROR_CODE,
   RESPONSE_STATUS_CODE,
+  SHOPPING_ITEM_CONFLICT_ERROR_CODE,
 } from '@/core/constants'
 
 export class ApiRequestError extends Error {
@@ -37,6 +38,13 @@ export function isRevisionConflictError(error: unknown) {
   return (
     error instanceof ApiRequestError &&
     error.code === PLAN_REVISION_CONFLICT_ERROR_CODE
+  )
+}
+
+export function isShoppingItemConflictError(error: unknown) {
+  return (
+    error instanceof ApiRequestError &&
+    error.code === SHOPPING_ITEM_CONFLICT_ERROR_CODE
   )
 }
 

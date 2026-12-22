@@ -6,6 +6,7 @@ import { useSaveShoppingItem } from '@/api/queries/useSaveShoppingItem'
 import type { ShoppingManualItem } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
+import { getErrorMessage, isShoppingItemConflictError } from '@/utils/errors'
 import { useOpenValue } from '@/utils/useOpen'
 
 import { ManualItemRow } from './ManualItemRow'
@@ -39,20 +40,33 @@ export function ManualItemsSection({ planId, items }: ManualItemsSectionProps) {
       <Button
         title={t('shopping-own-add')}
         variant="secondary"
-        onPress={() => startAdding(randomUUID())}
+        onPress={() => {
+          save.reset()
+          startAdding(randomUUID())
+        }}
       />
       {newItemId ? (
         <ManualItemSheet
           title={t('shopping-own-add')}
           initialValues={{ name: '', quantity: '' }}
           isSaving={save.isPending}
+          errorMessage={
+            save.error && !isShoppingItemConflictError(save.error)
+              ? getErrorMessage(save.error)
+              : null
+          }
           onSubmit={({ name, quantity }) =>
             save.mutate(
               {
                 itemId: newItemId,
                 body: { name, quantity, collected: false, revision: null },
               },
-              { onSuccess: stopAdding },
+              {
+                onSuccess: stopAdding,
+                onError: (error) => {
+                  if (isShoppingItemConflictError(error)) stopAdding()
+                },
+              },
             )
           }
           onClose={stopAdding}

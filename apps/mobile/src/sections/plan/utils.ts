@@ -407,7 +407,16 @@ export function findShortfall({ mark }: ShoppingListItem) {
 }
 
 function isStillToBuy({ mark, reviewMealIds }: ShoppingListItem) {
-  return !mark || reviewMealIds.length > 0 || !isMarkSettled(mark)
+  return (
+    !mark ||
+    reviewMealIds.length > 0 ||
+    !isMarkSettled(mark) ||
+    !SHOPPING_MARK_STATES.includes(mark.state)
+  )
+}
+
+function shownDepartment({ department }: ShoppingListItem) {
+  return SHOPPING_DEPARTMENTS.includes(department) ? department : 'OTHER'
 }
 
 export function groupShoppingItems(items: readonly ShoppingListItem[]) {
@@ -416,7 +425,7 @@ export function groupShoppingItems(items: readonly ShoppingListItem[]) {
   return {
     departments: SHOPPING_DEPARTMENTS.map((department) => ({
       department,
-      items: toBuy.filter((item) => item.department === department),
+      items: toBuy.filter((item) => shownDepartment(item) === department),
     })).filter(({ items: departmentItems }) => departmentItems.length > 0),
     done: SHOPPING_MARK_STATES.map((state) => ({
       state,
@@ -433,7 +442,7 @@ export function toMarkBody(
 }
 
 export function sortManualItems(items: readonly ShoppingManualItem[]) {
-  return items.toSorted(
+  return [...items].sort(
     (first, second) => Number(first.collected) - Number(second.collected),
   )
 }

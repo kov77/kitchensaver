@@ -5,6 +5,8 @@ import type { ShoppingListItem, ShoppingListMeal } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
+import { FormMessage } from '@/components/molecules/FormMessage'
+import { getErrorMessage } from '@/utils/errors'
 
 import { SHOPPING_MARK_ACTION_KEYS, SHOPPING_MARK_STATES } from './constants'
 import { styles } from './ShoppingList.styles'
@@ -30,12 +32,11 @@ export function ShoppingItemSheet({
   const { t } = useTranslation('plan')
   const labelSlot = useSlotLabel()
   const amountText = useShoppingAmountText()
-  const { isBusy, pendingState, isPuttingBack, markAs, putBack } = useItemMark(
-    planId,
-    item,
-  )
+  const { isBusy, error, pendingState, isPuttingBack, markAs, putBack } =
+    useItemMark(planId, item)
   const { requiredG, optionalG, unmeasured, contributions, mark } = item
   const mealsById = new Map(meals.map((meal) => [meal.mealId, meal]))
+  const amount = amountText(requiredG, optionalG)
 
   return (
     <BottomSheet
@@ -45,6 +46,7 @@ export function ShoppingItemSheet({
       onClose={onClose}
       footer={
         <>
+          {error ? <FormMessage message={getErrorMessage(error)} /> : null}
           {SHOPPING_MARK_STATES.filter((state) => state !== mark?.state).map(
             (state) => (
               <Button
@@ -69,7 +71,7 @@ export function ShoppingItemSheet({
         </>
       }
     >
-      <Text variant="body">{amountText(requiredG, optionalG)}</Text>
+      {amount ? <Text variant="body">{amount}</Text> : null}
       {unmeasured ? (
         <Text variant="subtitle" color="textMuted">
           {t('shopping-unmeasured')}

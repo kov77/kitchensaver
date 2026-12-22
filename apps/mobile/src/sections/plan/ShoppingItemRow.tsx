@@ -14,7 +14,7 @@ import { ShoppingItemSheet } from './ShoppingItemSheet'
 import { useItemMark } from './useItemMark'
 import { useShoppingAmountText } from './useShoppingAmountText'
 import { useSlotLabel } from './useSlotLabel'
-import { findItemReviewMeals, findShortfall } from './utils'
+import { findItemReviewMeals, findShortfall, isMarkSettled } from './utils'
 
 type ShoppingItemRowProps = {
   planId: string
@@ -42,6 +42,7 @@ export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
         })
       : null
   const shortfallMark = findShortfall(item)
+  const isTicked = mark !== null && isMarkSettled(mark)
   const shortfall = shortfallMark
     ? t(SHOPPING_SHORTFALL_KEYS[shortfallMark.state], {
         marked: amountText(shortfallMark.requiredG, shortfallMark.optionalG),
@@ -56,14 +57,14 @@ export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
     <View style={[styles.item, check ? styles.itemToCheck : null]}>
       <View style={styles.itemRow}>
         <IconButton
-          icon={mark ? 'checked' : 'unchecked'}
+          icon={isTicked ? 'checked' : 'unchecked'}
           accessibilityLabel={
-            mark
+            isTicked
               ? t('shopping-unmark-item', { name: title })
               : t('shopping-mark-item', { name: title })
           }
           isLoading={isBusy}
-          onPress={() => (mark ? putBack() : markAs('COLLECTED'))}
+          onPress={() => (isTicked ? putBack() : markAs('COLLECTED'))}
         />
         <Pressable
           accessibilityRole="button"

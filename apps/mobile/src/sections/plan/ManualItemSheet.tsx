@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
+import { FormMessage } from '@/components/molecules/FormMessage'
 import { FormTextField } from '@/components/molecules/FormTextField'
 
 import { manualItemSchema, type ManualItemValues } from './schemas'
@@ -12,6 +13,7 @@ type ManualItemSheetProps = {
   title: string
   initialValues: ManualItemValues
   isSaving: boolean
+  errorMessage: string | null
   onSubmit: (values: { name: string; quantity: string | null }) => void
   onClose: () => void
 }
@@ -20,6 +22,7 @@ export function ManualItemSheet({
   title,
   initialValues,
   isSaving,
+  errorMessage,
   onSubmit,
   onClose,
 }: ManualItemSheetProps) {
@@ -40,11 +43,14 @@ export function ManualItemSheet({
       isBusy={isSaving}
       onClose={onClose}
       footer={
-        <Button
-          title={t('shopping-own-save')}
-          isLoading={isSaving}
-          onPress={() => void submit()}
-        />
+        <>
+          {errorMessage ? <FormMessage message={errorMessage} /> : null}
+          <Button
+            title={t('shopping-own-save')}
+            isLoading={isSaving}
+            onPress={() => void submit()}
+          />
+        </>
       }
     >
       <FormTextField
