@@ -42,7 +42,12 @@ export function ProfileHeader({
             updatePerson(values, { onSuccess: stopEditing })
           }
         />
-        <Button title={t('cancel')} variant="secondary" onPress={stopEditing} />
+        <Button
+          title={t('cancel')}
+          variant="secondary"
+          isDisabled={isPending}
+          onPress={stopEditing}
+        />
       </>
     )
   }

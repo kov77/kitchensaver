@@ -49,8 +49,11 @@ export function PlanScreen() {
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
   const [swapMeal, { open: openSwap, close: closeSwap }] =
     useOpenValue<PlanMeal>()
-  const { mutate: selectCandidate, isPending: isSwapping } =
-    useSelectCandidate()
+  const {
+    mutate: selectCandidate,
+    isPending: isSwapping,
+    variables: swapRequest,
+  } = useSelectCandidate()
   const [pinnedKeys, setPinnedKeys] = useState<ReadonlySet<string>>(new Set())
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
@@ -199,16 +202,19 @@ export function PlanScreen() {
           planId={planId}
           slot={swapMeal}
           currentCandidateId={swapMeal.recipe.recipeVersionId}
-          onChoose={({ candidateId }) => {
-            selectCandidate({
-              planId,
-              revision: planQuery.data.revision,
-              mealDate: swapMeal.mealDate,
-              mealType: swapMeal.mealType,
-              candidateId,
-            })
-            closeSwap()
-          }}
+          choosingId={isSwapping ? swapRequest?.candidateId : undefined}
+          onChoose={({ candidateId }) =>
+            selectCandidate(
+              {
+                planId,
+                revision: planQuery.data.revision,
+                mealDate: swapMeal.mealDate,
+                mealType: swapMeal.mealType,
+                candidateId,
+              },
+              { onSettled: closeSwap },
+            )
+          }
           onClose={closeSwap}
         />
       ) : null}

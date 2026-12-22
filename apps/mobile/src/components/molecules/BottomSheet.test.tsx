@@ -63,4 +63,22 @@ describe('BottomSheet', () => {
 
     expect(onClose).not.toHaveBeenCalled()
   })
+
+  it('cannot be closed while its request runs', async () => {
+    const onClose = jest.fn()
+    await render(
+      <BottomSheet
+        title="Other dishes"
+        closeLabel="Close"
+        isBusy
+        onClose={onClose}
+      >
+        <Text>Bean stew</Text>
+      </BottomSheet>,
+    )
+
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Close' }))
+
+    expect(onClose).not.toHaveBeenCalled()
+  })
 })

@@ -18,6 +18,7 @@ type BottomSheetProps = {
   title: string
   closeLabel: string
   onClose: () => void
+  isBusy?: boolean
   footer?: ReactNode
   children: ReactNode
 }
@@ -26,17 +27,18 @@ export function BottomSheet({
   title,
   closeLabel,
   onClose,
+  isBusy = false,
   footer,
   children,
 }: BottomSheetProps) {
+  const close = () => {
+    if (!isBusy) onClose()
+  }
+
   return (
-    <Modal animationType="slide" transparent visible onRequestClose={onClose}>
+    <Modal animationType="slide" transparent visible onRequestClose={close}>
       <View accessibilityViewIsModal style={styles.overlay}>
-        <Pressable
-          accessible={false}
-          style={styles.backdrop}
-          onPress={onClose}
-        />
+        <Pressable accessible={false} style={styles.backdrop} onPress={close} />
         <SafeAreaView
           edges={['top']}
           pointerEvents="box-none"
@@ -58,7 +60,8 @@ export function BottomSheet({
                 <IconButton
                   icon="close"
                   accessibilityLabel={closeLabel}
-                  onPress={onClose}
+                  isDisabled={isBusy}
+                  onPress={close}
                 />
               </View>
               <ScrollView

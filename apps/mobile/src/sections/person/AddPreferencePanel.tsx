@@ -37,6 +37,7 @@ export function AddPreferencePanel({ personId }: AddPreferencePanelProps) {
         <BottomSheet
           title={t('preference-add')}
           closeLabel={t('close')}
+          isBusy={isPending}
           onClose={stopAdding}
         >
           <PreferenceForm

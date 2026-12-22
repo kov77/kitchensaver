@@ -36,6 +36,7 @@ export function AllergyStatus({
   const setStatus = useSetAllergyStatus(personId)
 
   const error = setStatus.error ?? addAllergies.error
+  const isSaving = addAllergies.isPending || setStatus.isPending
 
   const startEditing = () => {
     addAllergies.reset()
@@ -79,11 +80,16 @@ export function AllergyStatus({
     <>
       <AllergyAnswerForm
         submitLabel={t('save')}
-        isSubmitting={addAllergies.isPending || setStatus.isPending}
+        isSubmitting={isSaving}
         errorMessage={error ? getErrorMessage(error) : null}
         onSubmit={submit}
       />
-      <Button title={t('cancel')} variant="secondary" onPress={stopEditing} />
+      <Button
+        title={t('cancel')}
+        variant="secondary"
+        isDisabled={isSaving}
+        onPress={stopEditing}
+      />
     </>
   )
 }

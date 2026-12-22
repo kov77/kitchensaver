@@ -41,6 +41,7 @@ export function AddAllergiesPanel({
       isOpen={isAdding}
       openLabel={t('allergy-add')}
       cancelLabel={t('cancel')}
+      isBusy={addAllergies.isPending}
       onOpen={startAdding}
       onCancel={stopAdding}
     >
