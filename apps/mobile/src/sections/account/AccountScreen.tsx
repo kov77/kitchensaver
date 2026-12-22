@@ -2,7 +2,6 @@ import { useRouter } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useSession } from '@/core/auth/SessionProvider'
@@ -16,8 +15,10 @@ export function AccountScreen() {
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={goBack} />
-      <ScreenHeader title={t('account-title')} />
+      <ScreenHeader
+        title={t('account-title')}
+        back={{ label: t('back'), onPress: goBack }}
+      />
       <Button
         title={t('my-products')}
         variant="secondary"

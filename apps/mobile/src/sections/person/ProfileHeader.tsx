@@ -5,7 +5,7 @@ import { useUpdatePerson } from '@/api/queries/useUpdatePerson'
 import type { PersonDetail } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { IconButton } from '@/components/atoms/IconButton'
-import { ScreenHeader } from '@/components/molecules/ScreenHeader'
+import { Text } from '@/components/atoms/Text'
 import { ProfileForm } from '@/components/organisms/ProfileForm'
 import { formatDisplayDate, parseIsoDate } from '@/utils/dates'
 import { getErrorMessage } from '@/utils/errors'
@@ -53,16 +53,10 @@ export function ProfileHeader({
   }
 
   return (
-    <View style={styles.header}>
-      <View style={styles.name}>
-        <ScreenHeader
-          title={name}
-          subtitle={t('profile-summary', {
-            age,
-            date: formatDisplayDate(birthDate),
-          })}
-        />
-      </View>
+    <View style={styles.row}>
+      <Text variant="subtitle" color="textMuted" style={styles.name}>
+        {t('profile-summary', { age, date: formatDisplayDate(birthDate) })}
+      </Text>
       <IconButton
         icon="edit"
         accessibilityLabel={t('profile-edit')}

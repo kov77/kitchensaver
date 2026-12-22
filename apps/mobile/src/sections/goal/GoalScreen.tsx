@@ -9,7 +9,6 @@ import { useSaveGoal } from '@/api/queries/useSaveGoal'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { GoalEditor } from '@/components/organisms/GoalEditor'
@@ -72,8 +71,11 @@ export function GoalScreen() {
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} isDisabled={isPending} onBack={goBack} />
-      <ScreenHeader title={t('screen-title')} subtitle={t('screen-subtitle')} />
+      <ScreenHeader
+        title={t('screen-title')}
+        subtitle={t('screen-subtitle')}
+        back={{ label: t('back'), onPress: goBack, isDisabled: isPending }}
+      />
       {arePrefillUnavailable ? (
         <Text variant="body" color="textMuted">
           {t('screen-parameters-unavailable')}

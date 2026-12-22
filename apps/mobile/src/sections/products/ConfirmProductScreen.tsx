@@ -5,7 +5,6 @@ import { useConfirmableFoods } from '@/api/queries/useConfirmableFoods'
 import { useConfirmProduct } from '@/api/queries/useConfirmProduct'
 import { useProductConfirmations } from '@/api/queries/useProductConfirmations'
 import { Text } from '@/components/atoms/Text'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
@@ -25,29 +24,33 @@ export function ConfirmProductScreen() {
   const { goBack, leave } = useLeaveScreen('/my-products', {
     isBlocked: confirmProduct.isPending,
   })
+  const food = foods.data?.items.find(
+    ({ foodKey: itemKey }) => itemKey === foodKey,
+  )
 
   return (
     <AppScreen>
-      <BackHeader
-        label={t('back')}
-        isDisabled={confirmProduct.isPending}
-        onBack={goBack}
+      <ScreenHeader
+        title={food ? t('form-title', { title: food.name }) : undefined}
+        subtitle={food ? t('form-intro') : undefined}
+        back={{
+          label: t('back'),
+          onPress: goBack,
+          isDisabled: confirmProduct.isPending,
+        }}
       />
       <QueryContent
         query={foods}
         failureMessage={t('failure')}
         retryLabel={t('retry')}
       >
-        {({ items: foodItems }) => (
+        {() => (
           <QueryContent
             query={confirmations}
             failureMessage={t('failure')}
             retryLabel={t('retry')}
           >
             {({ items: confirmationItems }) => {
-              const food = foodItems.find(
-                ({ foodKey: itemKey }) => itemKey === foodKey,
-              )
               const confirmation = confirmationItems.find(
                 ({ foodKey: itemKey }) => itemKey === foodKey,
               )
@@ -59,27 +62,21 @@ export function ConfirmProductScreen() {
                 )
               }
               return (
-                <>
-                  <ScreenHeader
-                    title={t('form-title', { title: food.name })}
-                    subtitle={t('form-intro')}
-                  />
-                  <ConfirmProductForm
-                    defaultValues={toFormValues(confirmation)}
-                    isSubmitting={confirmProduct.isPending}
-                    errorMessage={
-                      confirmProduct.error
-                        ? getErrorMessage(confirmProduct.error)
-                        : null
-                    }
-                    onSubmit={(values) =>
-                      confirmProduct.mutate(
-                        buildConfirmProductBody(food.foodKey, values),
-                        { onSuccess: leave },
-                      )
-                    }
-                  />
-                </>
+                <ConfirmProductForm
+                  defaultValues={toFormValues(confirmation)}
+                  isSubmitting={confirmProduct.isPending}
+                  errorMessage={
+                    confirmProduct.error
+                      ? getErrorMessage(confirmProduct.error)
+                      : null
+                  }
+                  onSubmit={(values) =>
+                    confirmProduct.mutate(
+                      buildConfirmProductBody(food.foodKey, values),
+                      { onSuccess: leave },
+                    )
+                  }
+                />
               )
             }}
           </QueryContent>

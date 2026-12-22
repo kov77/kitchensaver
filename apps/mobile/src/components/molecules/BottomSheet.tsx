@@ -53,6 +53,7 @@ export function BottomSheet({
                 <Text
                   variant="title"
                   accessibilityRole="header"
+                  numberOfLines={1}
                   style={styles.title}
                 >
                   {title}

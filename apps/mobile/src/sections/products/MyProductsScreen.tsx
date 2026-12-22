@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { useConfirmableFoods } from '@/api/queries/useConfirmableFoods'
 import { useProductConfirmations } from '@/api/queries/useProductConfirmations'
 import { Text } from '@/components/atoms/Text'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
@@ -29,8 +28,11 @@ export function MyProductsScreen() {
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={goBack} />
-      <ScreenHeader title={t('title')} subtitle={t('subtitle')} />
+      <ScreenHeader
+        title={t('title')}
+        subtitle={t('subtitle')}
+        back={{ label: t('back'), onPress: goBack }}
+      />
       <Text variant="body" color="textMuted">
         {t('notice')}
       </Text>

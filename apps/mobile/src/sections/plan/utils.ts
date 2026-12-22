@@ -14,7 +14,12 @@ import type {
   ShoppingListItem,
   ShoppingListMeal,
 } from '@/api/types'
-import { addDays, parseIsoDate, toIsoDate } from '@/utils/dates'
+import {
+  addDays,
+  formatPlanPeriod,
+  parseIsoDate,
+  toIsoDate,
+} from '@/utils/dates'
 import { parseDecimal } from '@/utils/numbers'
 
 import {
@@ -361,4 +366,17 @@ export function toChoiceKey({
   ...slot
 }: Pick<FilledMenuSlot, 'mealDate' | 'mealType' | 'candidateId'>) {
   return `${toSlotKey(slot)}|${candidateId}`
+}
+
+export function getPlanHeading(
+  {
+    label,
+    periodStart,
+    days,
+  }: Pick<PlanSummary, 'label' | 'periodStart' | 'days'>,
+  statusLabel: string,
+) {
+  const period = formatPlanPeriod(periodStart, days)
+  if (label === null) return { title: period, subtitle: statusLabel }
+  return { title: label, subtitle: `${period} · ${statusLabel}` }
 }

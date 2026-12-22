@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Text } from '@/components/atoms/Text'
@@ -10,9 +11,10 @@ type StepHeaderProps = {
   step: PlanStep
   title: string
   subtitle: string
+  back: ComponentProps<typeof ScreenHeader>['back']
 }
 
-export function StepHeader({ step, title, subtitle }: StepHeaderProps) {
+export function StepHeader({ step, title, subtitle, back }: StepHeaderProps) {
   const { t } = useTranslation('plan')
 
   return (
@@ -23,7 +25,7 @@ export function StepHeader({ step, title, subtitle }: StepHeaderProps) {
           total: PLAN_STEPS.length,
         })}
       </Text>
-      <ScreenHeader title={title} subtitle={subtitle} />
+      <ScreenHeader title={title} subtitle={subtitle} back={back} />
     </>
   )
 }

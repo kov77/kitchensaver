@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { usePerson } from '@/api/queries/usePerson'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormMessage } from '@/components/molecules/FormMessage'
+import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { usePersonRemoval } from '@/core/usePersonRemoval'
@@ -32,7 +32,10 @@ export function PersonScreen() {
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} isDisabled={isBusy} onBack={goBack} />
+      <ScreenHeader
+        title={person?.name}
+        back={{ label: t('back'), onPress: goBack, isDisabled: isBusy }}
+      />
       {isPending && !error ? <Spinner /> : null}
       {error && !person ? (
         <>

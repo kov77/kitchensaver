@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { requestGoalPreview } from '@/api/goalRequests'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { GoalEditor } from '@/components/organisms/GoalEditor'
 import type { GoalEditorDraft } from '@/components/organisms/goal/types'
@@ -32,8 +31,11 @@ export function GoalStep({
 
   return (
     <>
-      <BackHeader label={t('back')} onBack={onBack} />
-      <ScreenHeader title={t('goal-title')} subtitle={t('goal-subtitle')} />
+      <ScreenHeader
+        title={t('goal-title')}
+        subtitle={t('goal-subtitle')}
+        back={{ label: t('back'), onPress: onBack }}
+      />
       <GoalEditor
         draft={draft}
         submitLabel={t('next')}
