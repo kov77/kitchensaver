@@ -1,10 +1,20 @@
-import type { ShoppingItem } from '@kitchensaver/nutrition'
+import {
+  OUTPUT_DECIMALS,
+  roundTo,
+  type ShoppingAmount,
+  type ShoppingItem,
+} from '@kitchensaver/nutrition'
 
 import type { MealRecipe } from '../catalog/meal-recipe.js'
+import type { ShoppingMark } from '../generated/prisma/client.js'
 import { toIsoDate } from '../common/dates.js'
 import type { MealReview } from './plan-meal-detail.js'
 import { FOOD_GROUP_DEPARTMENTS } from './constants.js'
 import { isWithheld } from './plan-meal-presenter.js'
+import type {
+  ShoppingItemMarkDto,
+  ShoppingMarkDto,
+} from './plan-shopping-marks.dto.js'
 import type {
   ShoppingListItemDto,
   ShoppingListMealDto,
@@ -76,21 +86,61 @@ export function newestFoodFacts(
   return new Map([...newest].map(([key, { facts }]) => [key, facts]))
 }
 
+export function toShoppingMark({
+  foodKey,
+  form,
+  state,
+  requiredG,
+  optionalG,
+  markedAt,
+  revision,
+}: ShoppingMark): ShoppingMarkDto {
+  return {
+    foodKey,
+    form,
+    state,
+    requiredG: requiredG.toNumber(),
+    optionalG: optionalG.toNumber(),
+    markedAt: markedAt.toISOString(),
+    revision,
+  }
+}
+
+function missingGrams(neededG: number, markedG: number) {
+  return Math.max(0, roundTo(neededG - markedG, OUTPUT_DECIMALS.grams))
+}
+
+export function toItemMark(
+  { requiredG, optionalG, unmeasured }: ShoppingAmount,
+  mark: ShoppingMark | undefined,
+): ShoppingItemMarkDto | null {
+  if (!mark) return null
+  const { foodKey: _foodKey, form: _form, ...marked } = toShoppingMark(mark)
+  const canFallShort = marked.state !== 'EXCLUDED' && !unmeasured
+  return {
+    ...marked,
+    moreRequiredG: canFallShort ? missingGrams(requiredG, marked.requiredG) : 0,
+    moreOptionalG: canFallShort ? missingGrams(optionalG, marked.optionalG) : 0,
+  }
+}
+
 export function toShoppingListItems(
   items: readonly ShoppingItem[],
   meals: readonly ShoppingListMealDto[],
   facts: ReadonlyMap<string, FoodFacts>,
+  marks: ReadonlyMap<string, ShoppingMark>,
 ): ShoppingListItemDto[] {
   const reviewMealIds = new Set(
     meals.filter(({ review }) => review.required).map(({ mealId }) => mealId),
   )
   return items.map((item) => {
-    const { images = [], department = 'OTHER' } =
-      facts.get(foodImageKey(item.foodKey, item.form)) ?? {}
+    const key = foodImageKey(item.foodKey, item.form)
+    const { images = [], department = 'OTHER' } = facts.get(key) ?? {}
     return {
       ...item,
       images,
       department,
+      mark: toItemMark(item, marks.get(key)),
       reviewMealIds: item.mealIds.filter((mealId) => reviewMealIds.has(mealId)),
     }
   })

@@ -425,6 +425,7 @@ describe('shopping list review helpers', () => {
       mealIds: ['meal-1', 'meal-2', 'meal-3'],
       reviewMealIds,
       contributions: [],
+      mark: null,
     }
   }
 

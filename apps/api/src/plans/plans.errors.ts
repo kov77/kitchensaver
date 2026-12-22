@@ -1,5 +1,6 @@
 import { ApiException } from '../common/api-exception.js'
 import type { PersonRemovalPreviewDto } from './person-removal.dto.js'
+import type { ShoppingMarkDto } from './plan-shopping-marks.dto.js'
 
 export function personRemovalChanged(preview: PersonRemovalPreviewDto) {
   return new ApiException(
@@ -75,4 +76,13 @@ export function candidateNotAvailable(
 
 export function planMealNotFound() {
   return new ApiException(404, 'PLAN_MEAL_NOT_FOUND', 'Meal not found')
+}
+
+export function shoppingMarkConflict(mark: ShoppingMarkDto | null) {
+  return new ApiException(
+    409,
+    'SHOPPING_MARK_CONFLICT',
+    'The shopping mark was changed by another request; reload the list and try again',
+    { mark },
+  )
 }

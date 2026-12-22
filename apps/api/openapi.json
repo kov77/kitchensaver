@@ -3117,6 +3117,182 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/shopping-marks/{foodKey}/{form}": {
+      "put": {
+        "operationId": "PlanShoppingController_putMark",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "foodKey",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "form",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "COLLECTED",
+                      "ALREADY_HAVE",
+                      "EXCLUDED"
+                    ]
+                  },
+                  "requiredG": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "optionalG": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  },
+                  "revision": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "state",
+                  "requiredG",
+                  "optionalG",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoppingMarkDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND or FOOD_NOT_FOUND"
+          },
+          "409": {
+            "description": "SHOPPING_MARK_CONFLICT with the current mark (or null) in the details, or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      },
+      "delete": {
+        "operationId": "PlanShoppingController_removeMark",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "foodKey",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "form",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed, or there was no mark"
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND or FOOD_NOT_FOUND"
+          },
+          "409": {
+            "description": "SHOPPING_MARK_CONFLICT with the current mark in the details, or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/people/{id}/removal-preview": {
       "get": {
         "operationId": "PersonRemovalController_preview",
@@ -6738,6 +6914,49 @@
           "unmeasured"
         ]
       },
+      "ShoppingItemMarkDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "COLLECTED",
+              "ALREADY_HAVE",
+              "EXCLUDED"
+            ]
+          },
+          "requiredG": {
+            "type": "number"
+          },
+          "optionalG": {
+            "type": "number"
+          },
+          "markedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "number"
+          },
+          "moreRequiredG": {
+            "type": "number",
+            "description": "Required grams the plan needs now beyond the marked amount, to 0.1 g; above 0 asks the person to check the rest, always 0 for EXCLUDED or an unmeasured item"
+          },
+          "moreOptionalG": {
+            "type": "number",
+            "description": "Optional grams the plan needs now beyond the marked amount, to 0.1 g"
+          }
+        },
+        "required": [
+          "state",
+          "requiredG",
+          "optionalG",
+          "markedAt",
+          "revision",
+          "moreRequiredG",
+          "moreOptionalG"
+        ]
+      },
       "ShoppingListItemDto": {
         "type": "object",
         "properties": {
@@ -6813,6 +7032,16 @@
             "items": {
               "$ref": "#/components/schemas/ShoppingContributionDto"
             }
+          },
+          "mark": {
+            "nullable": true,
+            "description": "The mark of this food and form in the plan, or null; a mark of a food that left the list is kept and shows again when the food comes back",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ShoppingItemMarkDto"
+              }
+            ]
           }
         },
         "required": [
@@ -6826,7 +7055,8 @@
           "unmeasured",
           "mealIds",
           "reviewMealIds",
-          "contributions"
+          "contributions",
+          "mark"
         ]
       },
       "PlanShoppingListDto": {
@@ -6854,6 +7084,59 @@
           "revision",
           "meals",
           "items"
+        ]
+      },
+      "ShoppingMarkDto": {
+        "type": "object",
+        "properties": {
+          "foodKey": {
+            "type": "string"
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "RAW",
+              "COOKED",
+              "DRIED",
+              "CANNED_DRAINED",
+              "CANNED_WITH_LIQUID",
+              "FROZEN",
+              "READY"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "COLLECTED",
+              "ALREADY_HAVE",
+              "EXCLUDED"
+            ]
+          },
+          "requiredG": {
+            "type": "number",
+            "description": "Required grams the list showed when the mark was made"
+          },
+          "optionalG": {
+            "type": "number",
+            "description": "Optional grams the list showed when the mark was made"
+          },
+          "markedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "number",
+            "description": "Starts at 1 and grows with every change; send it back to change or remove the mark"
+          }
+        },
+        "required": [
+          "foodKey",
+          "form",
+          "state",
+          "requiredG",
+          "optionalG",
+          "markedAt",
+          "revision"
         ]
       },
       "PersonRemovalPlanDto": {
