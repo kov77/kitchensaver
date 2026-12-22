@@ -77,7 +77,7 @@ describe('PersonRow', () => {
     )
     expect(
       screen.getByText(
-        '21 December 2026 – 27 December 2026: the portions of Anna are removed, the meals stay.',
+        'Dec 21 – Dec 27: the portions of Anna are removed, the meals stay.',
       ),
     ).toBeTruthy()
   })

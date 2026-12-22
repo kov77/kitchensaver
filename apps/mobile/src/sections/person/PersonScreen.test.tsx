@@ -131,7 +131,7 @@ describe('PersonScreen', () => {
     await renderPerson()
 
     expect(await screen.findByRole('header', { name: 'Max' })).toBeTruthy()
-    expect(screen.getByText('34 years old · born 4 March 1992')).toBeTruthy()
+    expect(screen.getByText('34 years old · born Mar 4, 1992')).toBeTruthy()
     expect(screen.getByText('Lose weight · 2,100 kcal/day')).toBeTruthy()
   })
 
@@ -417,12 +417,12 @@ describe('PersonScreen deleting the person', () => {
     ).toBeTruthy()
     expect(
       screen.getByText(
-        '21 December 2026 – 27 December 2026: the portions of Max are removed, the meals stay.',
+        'Dec 21 – Dec 27: the portions of Max are removed, the meals stay.',
       ),
     ).toBeTruthy()
     expect(
       screen.getByText(
-        '28 December 2026: Max is the only person, so the plan moves to the archive with its meals.',
+        'Dec 28: Max is the only person, so the plan moves to the archive with its meals.',
       ),
     ).toBeTruthy()
     expect(screen.getByText(/This is the last profile/)).toBeTruthy()

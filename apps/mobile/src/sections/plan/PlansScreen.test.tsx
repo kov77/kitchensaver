@@ -105,9 +105,7 @@ describe('PlansScreen', () => {
 
     await renderPlans()
 
-    expect(
-      await screen.findByText('7 December 2026 – 9 December 2026'),
-    ).toBeTruthy()
+    expect(await screen.findByText('Dec 7 – Dec 9')).toBeTruthy()
     expect(screen.getByText('Saved · Meals chosen: 3 · People: 2')).toBeTruthy()
   })
 
@@ -160,7 +158,7 @@ describe('PlansScreen', () => {
     )
     expect(
       screen.getByText(
-        'The draft for 7 December 2026 – 9 December 2026 is closed and its menu is not kept.',
+        'The draft for Dec 7 – Dec 9 is closed and its menu is not kept.',
       ),
     ).toBeTruthy()
     await user.press(screen.getByRole('button', { name: 'Discard' }))
@@ -185,7 +183,7 @@ describe('PlansScreen', () => {
     )
     expect(
       screen.getByText(
-        'The plan for 7 December 2026 – 9 December 2026 leaves your plans and the shopping list. It is archived, not deleted.',
+        'The plan for Dec 7 – Dec 9 leaves your plans and the shopping list. It is archived, not deleted.',
       ),
     ).toBeTruthy()
     await user.press(screen.getByRole('button', { name: 'Archive' }))

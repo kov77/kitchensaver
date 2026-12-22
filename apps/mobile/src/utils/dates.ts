@@ -6,6 +6,7 @@ import {
   EMPTY_DATE_PARTS,
   MONTH_FIRST_LANGUAGES,
   MONTH_FIRST_ORDER,
+  PLAN_PERIOD_DAY_FORMAT,
 } from '@/core/constants'
 import type { DateParts } from './types'
 
@@ -106,7 +107,11 @@ export function getDatePartOrder(language: string) {
 }
 
 export function formatPlanPeriod(periodStart: string, days: number) {
+  const { format } = new Intl.DateTimeFormat(
+    DISPLAY_DATE_LOCALE,
+    PLAN_PERIOD_DAY_FORMAT,
+  )
   const start = parseIsoDate(periodStart)
-  if (days === 1) return formatDisplayDate(start)
-  return `${formatDisplayDate(start)} – ${formatDisplayDate(addDays(start, days - 1))}`
+  if (days === 1) return format(start)
+  return `${format(start)} – ${format(addDays(start, days - 1))}`
 }

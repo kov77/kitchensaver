@@ -174,13 +174,13 @@ describe('PlanScreen', () => {
     await renderWithQuery(<PlanScreen />)
 
     const monday = await screen.findByRole('radio', {
-      name: /^Monday,? 7 December$/,
+      name: /^Mon, Dec 7$/,
     })
     expect(monday.props.accessibilityState).toMatchObject({ checked: true })
     expect(screen.getByText('Lentil soup')).toBeTruthy()
     await userEvent
       .setup()
-      .press(screen.getByRole('radio', { name: /^Tuesday,? 8 December$/ }))
+      .press(screen.getByRole('radio', { name: /^Tue, Dec 8$/ }))
 
     expect(screen.getByText('No meal chosen for this day.')).toBeTruthy()
     expect(screen.queryByText('Lentil soup')).toBeNull()
@@ -317,9 +317,7 @@ describe('PlanScreen', () => {
     await renderWithQuery(<PlanScreen />)
 
     expect(await screen.findByText('Week 50')).toBeTruthy()
-    expect(
-      screen.getByText('7 December 2026 – 8 December 2026 · Saved'),
-    ).toBeTruthy()
+    expect(screen.getByText('Dec 7 – Dec 8 · Saved')).toBeTruthy()
   })
 
   it('opens Cook Mode for the meal that was pressed', async () => {
@@ -459,7 +457,7 @@ describe('PlanScreen', () => {
       )
       await user.press(
         screen.getByRole('button', {
-          name: /^New dishes for Monday,? 7 December$/,
+          name: /^New dishes for Mon, Dec 7$/,
         }),
       )
 

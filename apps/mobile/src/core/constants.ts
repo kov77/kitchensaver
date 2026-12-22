@@ -35,7 +35,7 @@ export const MAX_VISIBLE_TOASTS = 3
 
 export const NETWORK_ERROR_PATTERN = /network request failed|failed to fetch/i
 
-export const DISPLAY_DATE_LOCALE = 'en-GB'
+export const DISPLAY_DATE_LOCALE = 'en-US'
 
 export const EMPTY_DATE_PARTS: DateParts = { day: '', month: '', year: '' }
 
@@ -44,11 +44,15 @@ export const MONTH_FIRST_LANGUAGES: readonly string[] = ['en']
 export const MONTH_FIRST_ORDER: readonly DatePart[] = ['month', 'day', 'year']
 
 export const DAY_FIRST_ORDER: readonly DatePart[] = ['day', 'month', 'year']
-export const DISPLAY_DATE_FORMAT = { dateStyle: 'long' } as const
+export const DISPLAY_DATE_FORMAT = { dateStyle: 'medium' } as const
 export const DISPLAY_DAY_FORMAT = {
-  weekday: 'long',
+  weekday: 'short',
+  month: 'short',
   day: 'numeric',
-  month: 'long',
+} as const
+export const PLAN_PERIOD_DAY_FORMAT = {
+  month: 'short',
+  day: 'numeric',
 } as const
 
 export const MIN_PROFILE_AGE = 18
