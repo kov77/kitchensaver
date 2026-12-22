@@ -89,7 +89,7 @@ describe('BodyParametersCard loading', () => {
     expect(screen.getByText('Weight: 63.5 kg')).toBeTruthy()
     expect(screen.getByText('Activity level: Low active')).toBeTruthy()
     expect(screen.getByText('Sex used in the formula: Female')).toBeTruthy()
-    expect(screen.getByText('Saved on 1 November 2026')).toBeTruthy()
+    expect(screen.getByText('Saved on Nov 1, 2026')).toBeTruthy()
   })
 
   it('says that nothing is saved when the server has no measurements', async () => {

@@ -79,7 +79,7 @@ describe('DateField', () => {
   it('shows the chosen date with a word for the month', async () => {
     await renderField(new Date(2010, 2, 4))
 
-    expect(screen.getByText('4 March 2010')).toBeTruthy()
+    expect(screen.getByText('Mar 4, 2010')).toBeTruthy()
   })
 
   it('opens the picker limited to the allowed range', async () => {

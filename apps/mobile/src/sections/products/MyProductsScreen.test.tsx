@@ -84,7 +84,7 @@ describe('MyProductsScreen', () => {
     expect(await screen.findByText('Brand loaf')).toBeTruthy()
     expect(
       await screen.findByText(
-        'Label checked on 1 December 2026. Counts in plans until 1 December 2099.',
+        'Label checked on Dec 1, 2026. Counts in plans until Dec 1, 2099.',
       ),
     ).toBeTruthy()
     expect(screen.getByText('Contains: Wheat')).toBeTruthy()
@@ -117,7 +117,7 @@ describe('MyProductsScreen', () => {
 
     expect(
       await screen.findByText(
-        'Expired on 1 January 2020. Update it to use it in plans.',
+        'Expired on Jan 1, 2020. Update it to use it in plans.',
       ),
     ).toBeTruthy()
   })

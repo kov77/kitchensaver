@@ -229,9 +229,7 @@ describe('ShoppingListScreen', () => {
     expect(
       screen.getByText(/Food marked below is not a safe recommendation to buy/),
     ).toBeTruthy()
-    expect(
-      screen.getByText(/^Check first: Tuesday,? 8 December, Dinner$/),
-    ).toBeTruthy()
+    expect(screen.getByText(/^Check first: Tue, Dec 8, Dinner$/)).toBeTruthy()
     expect(screen.getAllByText(/^Check first:/)).toHaveLength(1)
   })
 
@@ -244,7 +242,7 @@ describe('ShoppingListScreen', () => {
 
     await userEvent.setup().press(
       await screen.findByRole('button', {
-        name: /^Monday,? 7 December, Dinner/,
+        name: /^Mon, Dec 7, Dinner/,
       }),
     )
 

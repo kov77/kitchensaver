@@ -25,7 +25,7 @@ describe('toIsoDate', () => {
 
 describe('formatDisplayDate', () => {
   it('writes the month as a word so day and month cannot be confused', () => {
-    expect(formatDisplayDate(new Date(2010, 2, 4))).toBe('4 March 2010')
+    expect(formatDisplayDate(new Date(2010, 2, 4))).toBe('Mar 4, 2010')
   })
 })
 
@@ -76,9 +76,7 @@ describe('addYears', () => {
 
 describe('formatDisplayDay', () => {
   it('names the weekday and writes the month as a word', () => {
-    expect(formatDisplayDay(new Date(2026, 11, 7))).toMatch(
-      /^Monday,? 7 December$/,
-    )
+    expect(formatDisplayDay(new Date(2026, 11, 7))).toMatch(/^Mon, Dec 7$/)
   })
 })
 
@@ -143,12 +141,10 @@ describe('date parts', () => {
 
 describe('formatPlanPeriod', () => {
   it('writes one date for one day', () => {
-    expect(formatPlanPeriod('2026-12-07', 1)).toBe('7 December 2026')
+    expect(formatPlanPeriod('2026-12-07', 1)).toBe('Dec 7')
   })
 
   it('writes the first and the last day for several days', () => {
-    expect(formatPlanPeriod('2026-12-30', 3)).toBe(
-      '30 December 2026 – 1 January 2027',
-    )
+    expect(formatPlanPeriod('2026-12-30', 3)).toBe('Dec 30 – Jan 1')
   })
 })

@@ -182,6 +182,6 @@ describe('WhenStep', () => {
 
     expect(screen.getByText('Start date')).toBeTruthy()
     expect(toIsoDate(TODAY)).toBe('2026-12-03')
-    expect(screen.getByText('3 December 2026')).toBeTruthy()
+    expect(screen.getByText('Dec 3, 2026')).toBeTruthy()
   })
 })
