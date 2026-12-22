@@ -52,14 +52,18 @@ export function ReplacementsSheet({
     Readonly<Record<string, readonly string[]>>
   >({})
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set())
+  const selectMenu = useSelectMenu()
+  const previewRevision =
+    selectMenu.isPending || selectMenu.isSuccess
+      ? selectMenu.variables.body.revision
+      : revision
   const { data, error, isFetching, refetch } = usePlanReplacements(planId, {
-    revision,
+    revision: previewRevision,
     targetSlots: targets.map((slot) => ({
       ...slot,
       excludedCandidateIds: [...(excludedBySlot[toSlotKey(slot)] ?? [])],
     })),
   })
-  const selectMenu = useSelectMenu()
   const recipesById = new Map(
     (data?.recipes ?? []).map((recipe) => [recipe.recipeVersionId, recipe]),
   )
