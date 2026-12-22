@@ -82,5 +82,9 @@
   "errors-codes-FOOD_NOT_CONFIRMABLE": "Cet aliment n'a pas besoin de confirmation de produit.",
   "tabs-shopping": "Courses",
   "errors-codes-PERSON_REMOVAL_CHANGED": "Les plans de cette personne ont changé. Vérifiez ce qui va changer et réessayez.",
-  "errors-codes-PLAN_NOT_DRAFT": "Ce plan n'est plus un brouillon, il n'a donc pas été abandonné."
+  "errors-codes-PLAN_NOT_DRAFT": "Ce plan n'est plus un brouillon, il n'a donc pas été abandonné.",
+  "errors-codes-SHOPPING_MARK_CONFLICT": "Cet article a été modifié sur un autre appareil. La liste affiche maintenant l'état le plus récent.",
+  "errors-codes-SHOPPING_ITEM_CONFLICT": "Cet article a été modifié sur un autre appareil. La liste affiche maintenant l'état le plus récent.",
+  "errors-codes-SHOPPING_ITEM_LIMIT_REACHED": "La liste est pleine. Retirez un article avant d’en ajouter un autre.",
+  "errors-codes-SHOPPING_ITEM_NOT_FOUND": "Cet article n'est plus sur la liste."
 }

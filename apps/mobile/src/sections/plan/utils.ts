@@ -11,8 +11,11 @@ import type {
   PlanMeal,
   PlanStatus,
   PlanSummary,
+  PutShoppingMarkBody,
+  ShoppingItemMark,
   ShoppingListItem,
   ShoppingListMeal,
+  ShoppingMarkState,
 } from '@/api/types'
 import {
   addDays,
@@ -31,6 +34,8 @@ import {
   MEAL_TYPES,
   NEUTRAL_MODES,
   PLAN_STEP,
+  SHOPPING_DEPARTMENTS,
+  SHOPPING_MARK_STATES,
 } from './constants'
 import type { PeopleValues, WhenValues } from './schemas'
 import type {
@@ -379,4 +384,49 @@ export function getPlanHeading(
   const period = formatPlanPeriod(periodStart, days)
   if (label === null) return { title: period, subtitle: statusLabel }
   return { title: label, subtitle: `${period} · ${statusLabel}` }
+}
+
+export function isMarkSettled({
+  moreRequiredG,
+  moreOptionalG,
+}: ShoppingItemMark) {
+  return moreRequiredG === 0 && moreOptionalG === 0
+}
+
+type ShortfallMark = ShoppingItemMark & {
+  state: Exclude<ShoppingMarkState, 'EXCLUDED'>
+}
+
+function isShortfall(mark: ShoppingItemMark): mark is ShortfallMark {
+  return mark.state !== 'EXCLUDED' && !isMarkSettled(mark)
+}
+
+export function findShortfall({ mark }: ShoppingListItem) {
+  return mark && isShortfall(mark) ? mark : null
+}
+
+function isStillToBuy({ mark, reviewMealIds }: ShoppingListItem) {
+  return !mark || reviewMealIds.length > 0 || !isMarkSettled(mark)
+}
+
+export function groupShoppingItems(items: readonly ShoppingListItem[]) {
+  const toBuy = items.filter(isStillToBuy)
+  const done = items.filter((item) => !isStillToBuy(item))
+  return {
+    departments: SHOPPING_DEPARTMENTS.map((department) => ({
+      department,
+      items: toBuy.filter((item) => item.department === department),
+    })).filter(({ items: departmentItems }) => departmentItems.length > 0),
+    done: SHOPPING_MARK_STATES.map((state) => ({
+      state,
+      items: done.filter(({ mark }) => mark?.state === state),
+    })).filter(({ items: doneItems }) => doneItems.length > 0),
+  }
+}
+
+export function toMarkBody(
+  { requiredG, optionalG, mark }: ShoppingListItem,
+  state: ShoppingMarkState,
+): PutShoppingMarkBody {
+  return { state, requiredG, optionalG, revision: mark?.revision ?? null }
 }

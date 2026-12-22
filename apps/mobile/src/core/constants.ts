@@ -146,4 +146,11 @@ export const ERROR_CODE_MESSAGE_KEYS = new Map<string, CommonKey>([
   ['PLAN_SLOT_NOT_IN_PLAN', 'common:errors-codes-PLAN_SLOT_NOT_IN_PLAN'],
   ['PLAN_MEAL_NOT_FOUND', 'common:errors-codes-PLAN_MEAL_NOT_FOUND'],
   ['RECIPE_NOT_FOUND', 'common:errors-codes-RECIPE_NOT_FOUND'],
+  ['SHOPPING_MARK_CONFLICT', 'common:errors-codes-SHOPPING_MARK_CONFLICT'],
+  ['SHOPPING_ITEM_CONFLICT', 'common:errors-codes-SHOPPING_ITEM_CONFLICT'],
+  [
+    'SHOPPING_ITEM_LIMIT_REACHED',
+    'common:errors-codes-SHOPPING_ITEM_LIMIT_REACHED',
+  ],
+  ['SHOPPING_ITEM_NOT_FOUND', 'common:errors-codes-SHOPPING_ITEM_NOT_FOUND'],
 ])

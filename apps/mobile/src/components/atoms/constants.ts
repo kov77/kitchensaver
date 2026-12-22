@@ -21,6 +21,10 @@ export const ICON_NAMES = {
   pinOn: 'pin',
   refresh: 'refresh',
   shuffle: 'shuffle',
+  unchecked: 'ellipse-outline',
+  checked: 'checkmark-circle',
+  expand: 'chevron-down',
+  collapse: 'chevron-up',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
 
 export const IMAGE_TRANSITION_MS = 150

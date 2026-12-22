@@ -60,6 +60,20 @@ export type ShoppingListMeal = ShoppingList['meals'][number]
 
 export type FoodForm = ShoppingListItem['form']
 
+export type ShoppingItemMark = NonNullable<ShoppingListItem['mark']>
+
+export type ShoppingMarkState = ShoppingItemMark['state']
+
+export type ShoppingDepartment = ShoppingListItem['department']
+
+export type ShoppingManualItem = ShoppingList['manualItems'][number]
+
+export type PutShoppingMarkBody =
+  paths['/api/v1/plans/{id}/shopping-marks/{foodKey}/{form}']['put']['requestBody']['content']['application/json']
+
+export type PutShoppingItemBody =
+  paths['/api/v1/plans/{id}/shopping-items/{itemId}']['put']['requestBody']['content']['application/json']
+
 export type PlanMenus = Schemas['PlanMenusDto']
 
 export type MenuVariant = PlanMenus['variants'][number]

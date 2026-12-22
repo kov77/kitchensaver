@@ -55,8 +55,12 @@ function answer(plans: PlanSummary[]) {
               unmeasured: false,
               mealIds: [],
               reviewMealIds: [],
+              department: 'GRAINS_PASTA_LEGUMES',
+              contributions: [],
+              mark: null,
             },
           ],
+          manualItems: [],
         })) as never)
 }
 
