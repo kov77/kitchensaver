@@ -8,14 +8,12 @@ import type { Env } from '../config/env.js'
 import type { Prisma } from '../generated/prisma/client.js'
 import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
+import { foodNotFound } from '../catalog/catalog.errors.js'
 import { PLANNING_LANGUAGE } from '../catalog/constants.js'
 import { USABLE_FOOD_STATUSES } from './constants.js'
 import { toConfirmableFoods } from './confirmable-foods.js'
 import type { ConfirmProductRequest } from './product-confirmations.dto.js'
-import {
-  foodNotConfirmable,
-  foodNotFound,
-} from './product-confirmations.errors.js'
+import { foodNotConfirmable } from './product-confirmations.errors.js'
 import { allergensWith } from './declarations.js'
 import { toProductConfirmation } from './product-confirmations.presenter.js'
 

@@ -1,8 +1,7 @@
 import { Param, type PipeTransform } from '@nestjs/common'
 
-import { FOOD_KEY_PATTERN } from '../catalog/constants.js'
-import { FOOD_KEY_MAX_LENGTH } from './constants.js'
-import { foodNotFound } from './product-confirmations.errors.js'
+import { foodNotFound } from './catalog.errors.js'
+import { FOOD_KEY_MAX_LENGTH, FOOD_KEY_PATTERN } from './constants.js'
 
 class FoodKeyPipe implements PipeTransform<string, string> {
   transform(value: string) {

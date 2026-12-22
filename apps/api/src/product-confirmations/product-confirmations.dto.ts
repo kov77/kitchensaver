@@ -2,12 +2,11 @@ import { hasLetterOrDigit } from '@kitchensaver/nutrition'
 import { ApiProperty } from '@nestjs/swagger'
 import * as zod from 'zod'
 
-import { FOOD_KEY_PATTERN } from '../catalog/constants.js'
+import { FOOD_KEY_MAX_LENGTH, FOOD_KEY_PATTERN } from '../catalog/constants.js'
 import { AllergenCode } from '../generated/prisma/client.js'
 import {
   BARCODE_PATTERN,
   DECLARATION_STATUSES,
-  FOOD_KEY_MAX_LENGTH,
   INGREDIENTS_TEXT_MAX_LENGTH,
   PRODUCT_NAME_MAX_LENGTH,
 } from './constants.js'
