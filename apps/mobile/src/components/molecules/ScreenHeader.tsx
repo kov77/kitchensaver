@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
 
+import { TITLE_MAX_LINES } from './constants'
 import { styles } from './ScreenHeader.styles'
 
 type ScreenHeaderProps = {
@@ -31,7 +32,7 @@ export function ScreenHeader({ title, subtitle, back }: ScreenHeaderProps) {
           <Text
             variant="title"
             accessibilityRole="header"
-            numberOfLines={1}
+            numberOfLines={TITLE_MAX_LINES}
             style={styles.title}
           >
             {title}

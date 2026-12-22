@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
 
+import { TITLE_MAX_LINES } from './constants'
 import { styles } from './BottomSheet.styles'
 
 type BottomSheetProps = {
@@ -53,7 +54,7 @@ export function BottomSheet({
                 <Text
                   variant="title"
                   accessibilityRole="header"
-                  numberOfLines={1}
+                  numberOfLines={TITLE_MAX_LINES}
                   style={styles.title}
                 >
                   {title}
