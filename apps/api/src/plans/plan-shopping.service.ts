@@ -13,6 +13,7 @@ import type { PlanShoppingListDto } from './plan-shopping.dto.js'
 import {
   foodImageKey,
   newestFoodFacts,
+  toShoppingManualItem,
   toShoppingListItems,
   toShoppingListMeal,
 } from './plan-shopping-presenter.js'
@@ -52,8 +53,11 @@ export class PlanShoppingService {
       this.prisma,
       accountId,
     )
-    const marks = await this.prisma.shoppingMark.findMany({
+    const { shoppingMark, shoppingManualItem } = this.prisma
+    const marks = await shoppingMark.findMany({ where: { planId, accountId } })
+    const manualItems = await shoppingManualItem.findMany({
       where: { planId, accountId },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     })
     const now = new Date()
     const checkedAt = plan.status === 'ARCHIVED' ? null : now
@@ -102,6 +106,7 @@ export class PlanShoppingService {
           marks.map((mark) => [foodImageKey(mark.foodKey, mark.form), mark]),
         ),
       ),
+      manualItems: manualItems.map(toShoppingManualItem),
     }
   }
 }

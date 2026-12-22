@@ -35,6 +35,10 @@ export function createPlansClient(
       { foodKey, form }: { foodKey: string; form: string },
       body: object,
     ) => send('put', `/${id}/shopping-marks/${foodKey}/${form}`).send(body),
+    putShoppingItem: (id: string, itemId: string, body: object) =>
+      send('put', `/${id}/shopping-items/${itemId}`).send(body),
+    deleteShoppingItem: (id: string, itemId: string, query = '') =>
+      send('delete', `/${id}/shopping-items/${itemId}${query}`),
     deleteShoppingMark: (
       id: string,
       { foodKey, form }: { foodKey: string; form: string },

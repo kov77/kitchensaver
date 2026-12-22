@@ -111,6 +111,10 @@ const SHOPPING_MARKS = tenant(
   'db/plan-shopping-marks.db.test.ts',
   'answers 404 for the plan of another account and 401 without a token',
 )
+const SHOPPING_ITEMS = tenant(
+  'db/plan-shopping-items.db.test.ts',
+  'answers 404 for the plan of another account and 401 without a token',
+)
 const PLAN_MEAL = tenant(
   'db/plan-meal-detail.db.test.ts',
   'keeps accounts apart: another account gets 404 for the plan and the meal',
@@ -184,6 +188,8 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'GET /api/v1/plans/{id}/shopping-list': PLAN_SHOPPING_LIST,
   'PUT /api/v1/plans/{id}/shopping-marks/{foodKey}/{form}': SHOPPING_MARKS,
   'DELETE /api/v1/plans/{id}/shopping-marks/{foodKey}/{form}': SHOPPING_MARKS,
+  'PUT /api/v1/plans/{id}/shopping-items/{itemId}': SHOPPING_ITEMS,
+  'DELETE /api/v1/plans/{id}/shopping-items/{itemId}': SHOPPING_ITEMS,
   'GET /api/v1/plans/{id}/meals/{mealId}': PLAN_MEAL,
   'GET /api/v1/favorites': RECIPE_MARKS,
   'GET /api/v1/favorites/ids': FAVORITE_IDS,
