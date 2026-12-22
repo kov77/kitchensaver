@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import {
   ScrollView,
   View,
@@ -28,6 +28,11 @@ export function DayStrip({ days, selectedDay, onSelect }: DayStripProps) {
     width: 0,
     contentWidth: 0,
   })
+  const [selectedChip, setSelectedChip] = useState<{
+    day: string
+    x: number
+    width: number
+  } | null>(null)
   const { offset, width, contentWidth } = viewport
   const maxOffset = contentWidth - width
   const isScrollable = maxOffset > DAY_STRIP.edgeTolerance
@@ -41,10 +46,28 @@ export function DayStrip({ days, selectedDay, onSelect }: DayStripProps) {
       animated: true,
     })
 
-  const revealSelected = (day: string, { nativeEvent }: LayoutChangeEvent) => {
-    if (day !== selectedDay) return
-    scrollRef.current?.scrollTo({ x: nativeEvent.layout.x, animated: false })
+  const rememberSelected = (
+    day: string,
+    { nativeEvent: { layout } }: LayoutChangeEvent,
+  ) => {
+    if (day === selectedDay) setSelectedChip({ day, ...layout })
   }
+
+  const revealSelected = useEffectEvent(() => {
+    if (!selectedChip || selectedChip.day !== selectedDay || width === 0) {
+      return
+    }
+    const chipEnd = selectedChip.x + selectedChip.width
+    if (selectedChip.x >= offset && chipEnd <= offset + width) return
+    scrollRef.current?.scrollTo({
+      x: Math.max(0, Math.min(selectedChip.x, maxOffset)),
+      animated: false,
+    })
+  })
+
+  useEffect(() => {
+    revealSelected()
+  }, [selectedChip, width, maxOffset])
 
   return (
     <View style={styles.strip}>
@@ -84,7 +107,7 @@ export function DayStrip({ days, selectedDay, onSelect }: DayStripProps) {
         }
       >
         {days.map((day) => (
-          <View key={day} onLayout={(event) => revealSelected(day, event)}>
+          <View key={day} onLayout={(event) => rememberSelected(day, event)}>
             <Chip
               label={formatDisplayDay(parseIsoDate(day))}
               role="radio"
