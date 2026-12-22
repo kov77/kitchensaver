@@ -118,6 +118,20 @@ describe('DateField', () => {
     expect(screen.queryByTestId('date-picker')).toBeNull()
   })
 
+  it('waits for the wheel to move before Done can fill an empty field', async () => {
+    await renderField()
+    await openPicker()
+
+    expect(screen.getByRole('button', { name: 'Done' })).toBeDisabled()
+    await fireEvent(
+      screen.getByTestId('date-picker'),
+      'onChange',
+      { type: 'set' },
+      new Date(2005, 5, 15),
+    )
+    expect(screen.getByRole('button', { name: 'Done' })).toBeEnabled()
+  })
+
   it('keeps the old date when the iOS sheet is closed', async () => {
     const onChange = await renderField(new Date(2001, 0, 1))
     await openPicker()
