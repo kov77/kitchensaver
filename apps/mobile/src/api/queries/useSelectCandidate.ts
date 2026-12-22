@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
-import { PLANS_QUERY_KEY } from '../constants'
+import { PLANS_LIST_QUERY_KEY } from '../constants'
+import { getPlanKey } from '../queryKeys'
 import type { MealType } from '../types'
 import { unwrapResponse } from '../unwrapResponse'
 
@@ -24,7 +25,18 @@ export function useSelectCandidate() {
           body,
         }),
       ),
-    onSettled: () =>
-      queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+    onSettled: async (_meal, _error, { planId }) => {
+      await queryClient.invalidateQueries({
+        queryKey: getPlanKey(planId),
+        refetchType: 'none',
+      })
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getPlanKey(planId),
+          exact: true,
+        }),
+        queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
+      ])
+    },
   })
 }

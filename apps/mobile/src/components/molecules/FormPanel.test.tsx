@@ -51,4 +51,26 @@ describe('FormPanel', () => {
 
     expect(onCancel).toHaveBeenCalledTimes(1)
   })
+
+  it('cannot be cancelled while the form is being saved', async () => {
+    const onCancel = jest.fn()
+    await render(
+      <FormPanel
+        isOpen
+        openLabel="Add food"
+        cancelLabel="Cancel"
+        isBusy
+        onOpen={jest.fn()}
+        onCancel={onCancel}
+      >
+        <Text>The form</Text>
+      </FormPanel>,
+    )
+
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: 'Cancel' }))
+
+    expect(onCancel).not.toHaveBeenCalled()
+  })
 })

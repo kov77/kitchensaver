@@ -213,6 +213,32 @@ describe('PlanScreen', () => {
     )
   })
 
+  it('keeps the swap sheet open and busy until the meal is replaced', async () => {
+    respondWith(planWith())
+    const answer: { send: (result: never) => void } = { send: () => undefined }
+    jest.mocked(apiClient.POST).mockReturnValue(
+      new Promise((resolve) => {
+        answer.send = resolve
+      }),
+    )
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: 'Other dishes for Dinner' }),
+    )
+
+    await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
+    await user.press(screen.getByRole('button', { name: 'Close' }))
+
+    expect(
+      screen.getByRole('button', { name: /^Bean stew/, busy: true }),
+    ).toBeDisabled()
+    answer.send(apiResult(200, planWith({ revision: 4 })))
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: /^Bean stew/ })).toBeNull(),
+    )
+  })
+
   it('offers no swap in an archived plan', async () => {
     respondWith(planWith({ status: 'ARCHIVED' }))
     await renderWithQuery(<PlanScreen />)

@@ -18,6 +18,7 @@ type AlternativesSheetProps = {
   planId: string
   slot: Pick<MenuSlot, 'mealDate' | 'mealType'>
   currentCandidateId: string | undefined
+  choosingId?: string
   onChoose: (candidate: PlanCandidate) => void
   onClose: () => void
 }
@@ -26,6 +27,7 @@ export function AlternativesSheet({
   planId,
   slot,
   currentCandidateId,
+  choosingId,
   onChoose,
   onClose,
 }: AlternativesSheetProps) {
@@ -39,6 +41,7 @@ export function AlternativesSheet({
     <BottomSheet
       title={t('swap-title', { meal: t(MEAL_LABEL_KEYS[slot.mealType]) })}
       closeLabel={t('swap-close')}
+      isBusy={choosingId !== undefined}
       onClose={onClose}
     >
       {!data && error ? (
@@ -67,6 +70,11 @@ export function AlternativesSheet({
               <Pressable
                 key={candidateId}
                 accessibilityRole="button"
+                accessibilityState={{
+                  disabled: choosingId !== undefined,
+                  busy: choosingId === candidateId,
+                }}
+                disabled={choosingId !== undefined}
                 onPress={() => onChoose(candidate)}
                 style={styles.option}
               >
@@ -78,6 +86,7 @@ export function AlternativesSheet({
                   </Text>
                   <CandidateWarnings portions={portions} warnings={warnings} />
                 </View>
+                {choosingId === candidateId ? <Spinner /> : null}
               </Pressable>
             )
           })}

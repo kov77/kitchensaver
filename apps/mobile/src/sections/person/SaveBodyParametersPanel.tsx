@@ -35,6 +35,7 @@ export function SaveBodyParametersPanel({
       isOpen={isEditing}
       openLabel={parameters ? t('body-edit') : t('body-add')}
       cancelLabel={t('cancel')}
+      isBusy={isPending}
       onOpen={startEditing}
       onCancel={stopEditing}
     >

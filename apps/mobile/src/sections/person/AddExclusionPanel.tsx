@@ -37,6 +37,7 @@ export function AddExclusionPanel({ personId }: AddExclusionPanelProps) {
         <BottomSheet
           title={t('exclusion-add')}
           closeLabel={t('close')}
+          isBusy={isPending}
           onClose={stopAdding}
         >
           <ExclusionForm

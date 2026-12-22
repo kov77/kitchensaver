@@ -116,6 +116,7 @@ export function ReplacementsSheet({
     <BottomSheet
       title={title}
       closeLabel={t('swap-close')}
+      isBusy={selectMenu.isPending}
       onClose={onClose}
       footer={
         <>
