@@ -17,11 +17,10 @@ export function useAddExclusion(personId: string) {
           body: { ingredientName },
         }),
       ),
-    onSettled: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: getExclusionsKey(personId),
-      })
-      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
-    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: getExclusionsKey(personId) }),
+        queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+      ]),
   })
 }

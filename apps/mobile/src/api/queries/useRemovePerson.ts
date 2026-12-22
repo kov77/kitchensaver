@@ -22,8 +22,10 @@ export function useRemovePerson(personId: string) {
       ),
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: getPersonKey(personId) })
-      void queryClient.invalidateQueries({ queryKey: PEOPLE_LIST_QUERY_KEY })
-      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: PEOPLE_LIST_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+      ])
     },
   })
 }

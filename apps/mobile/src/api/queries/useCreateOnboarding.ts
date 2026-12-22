@@ -28,12 +28,9 @@ export function useCreateOnboarding() {
         getPeopleListKey('all'),
         (people = []) => [...people, person],
       )
-      void queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
+      return queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
     },
-    onSettled: (_data, error) => {
-      if (error) {
-        void queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
-      }
-    },
+    onError: () =>
+      queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY }),
   })
 }

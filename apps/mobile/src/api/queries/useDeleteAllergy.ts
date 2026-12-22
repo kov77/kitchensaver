@@ -16,16 +16,15 @@ export function useDeleteAllergy(personId: string) {
           params: { path: { id: personId, allergyId } },
         }),
       ),
-    onSettled: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: getPersonKey(personId),
-        exact: true,
-      })
-      await queryClient.invalidateQueries({
-        queryKey: getAllergiesKey(personId),
-      })
-      void queryClient.invalidateQueries({ queryKey: PEOPLE_LIST_QUERY_KEY })
-      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
-    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getPersonKey(personId),
+          exact: true,
+        }),
+        queryClient.invalidateQueries({ queryKey: getAllergiesKey(personId) }),
+        queryClient.invalidateQueries({ queryKey: PEOPLE_LIST_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+      ]),
   })
 }

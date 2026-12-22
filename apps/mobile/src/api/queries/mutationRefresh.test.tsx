@@ -1,0 +1,152 @@
+import { QueryClientProvider } from '@tanstack/react-query'
+import { renderHook, waitFor } from '@testing-library/react-native'
+import type { ReactNode } from 'react'
+
+import { apiClient } from '@/api/apiClient'
+import { apiResult } from '@/test-utils/apiResult'
+import { createTestQueryClient } from '@/test-utils/renderWithQuery'
+
+import { useAddAllergies } from './useAddAllergies'
+import { useAddExclusion } from './useAddExclusion'
+import { useCreateOnboarding } from './useCreateOnboarding'
+import { useCreatePlan } from './useCreatePlan'
+import { useDeleteAllergy } from './useDeleteAllergy'
+import { useDeleteExclusion } from './useDeleteExclusion'
+import { useRemovePerson } from './useRemovePerson'
+import { useSavePlan } from './useSavePlan'
+import { useSelectMenu } from './useSelectMenu'
+import { useSetAllergyStatus } from './useSetAllergyStatus'
+
+jest.mock('@/api/apiClient', () => ({
+  apiClient: {
+    POST: jest.fn(),
+    PUT: jest.fn(),
+    PATCH: jest.fn(),
+    DELETE: jest.fn(),
+  },
+}))
+
+const PERSON_ID = 'person-1'
+const PLAN_ID = 'plan-1'
+
+type Mutation<Variables> = {
+  mutate: (variables: Variables) => void
+  isPending: boolean
+  isSuccess: boolean
+}
+
+function withVariables<Variables>(
+  useMutationHook: () => Mutation<Variables>,
+  variables: Variables,
+) {
+  return () => {
+    const { mutate, isPending, isSuccess } = useMutationHook()
+    return { start: () => mutate(variables), isPending, isSuccess }
+  }
+}
+
+const CASES = [
+  {
+    name: 'adding allergies',
+    useStartable: withVariables(
+      () => useAddAllergies(PERSON_ID),
+      [{ allergenCode: 'MILK' as const }],
+    ),
+  },
+  {
+    name: 'setting the allergy status',
+    useStartable: withVariables(
+      () => useSetAllergyStatus(PERSON_ID),
+      'NONE' as const,
+    ),
+  },
+  {
+    name: 'deleting an allergy',
+    useStartable: withVariables(() => useDeleteAllergy(PERSON_ID), 'a-1'),
+  },
+  {
+    name: 'adding an exclusion',
+    useStartable: withVariables(() => useAddExclusion(PERSON_ID), 'Kiwi'),
+  },
+  {
+    name: 'deleting an exclusion',
+    useStartable: withVariables(() => useDeleteExclusion(PERSON_ID), 'e-1'),
+  },
+  {
+    name: 'removing a person',
+    useStartable: withVariables(() => useRemovePerson(PERSON_ID), {
+      personId: PERSON_ID,
+      name: 'Ann',
+      isLastProfile: false,
+      plans: [],
+    }),
+  },
+  {
+    name: 'creating a person',
+    useStartable: withVariables(useCreateOnboarding, {
+      idempotencyKey: 'key-1',
+      body: {} as never,
+    }),
+  },
+  {
+    name: 'creating a plan',
+    useStartable: withVariables(useCreatePlan, {
+      idempotencyKey: 'key-2',
+      body: {} as never,
+    }),
+  },
+  {
+    name: 'saving a plan',
+    useStartable: withVariables(useSavePlan, { planId: PLAN_ID, revision: 2 }),
+  },
+  {
+    name: 'selecting a menu',
+    useStartable: withVariables(useSelectMenu, {
+      planId: PLAN_ID,
+      body: { revision: 2, meals: [] },
+    }),
+  },
+]
+
+function setup() {
+  const queryClient = createTestQueryClient()
+  const refresh: { finish: () => void } = { finish: () => undefined }
+  const invalidate = jest.spyOn(queryClient, 'invalidateQueries')
+  invalidate.mockReturnValue(
+    new Promise<void>((resolve) => {
+      refresh.finish = resolve
+    }),
+  )
+  function wrapper({ children }: { children: ReactNode }) {
+    return (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
+  }
+  return { invalidate, refresh, wrapper }
+}
+
+beforeEach(() => {
+  jest.clearAllMocks()
+  const answer = apiResult(200, { person: { id: PERSON_ID }, id: PLAN_ID })
+  jest.mocked(apiClient.POST).mockResolvedValue(answer)
+  jest.mocked(apiClient.PUT).mockResolvedValue(answer)
+  jest.mocked(apiClient.PATCH).mockResolvedValue(answer)
+  jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+})
+
+describe('writes that change data on screen', () => {
+  it.each(CASES)(
+    '$name stays pending until the changed data is fresh',
+    async ({ useStartable }) => {
+      const { invalidate, refresh, wrapper } = setup()
+      const { result } = await renderHook(useStartable, { wrapper })
+
+      result.current.start()
+
+      await waitFor(() => expect(invalidate).toHaveBeenCalled())
+      expect(result.current.isPending).toBe(true)
+      refresh.finish()
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    },
+  )
+})

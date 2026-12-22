@@ -16,11 +16,10 @@ export function useDeleteExclusion(personId: string) {
           params: { path: { id: personId, exclusionId } },
         }),
       ),
-    onSettled: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: getExclusionsKey(personId),
-      })
-      void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY })
-    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: getExclusionsKey(personId) }),
+        queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+      ]),
   })
 }
