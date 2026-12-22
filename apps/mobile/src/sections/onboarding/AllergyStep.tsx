@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AllergyAnswerForm } from '@/components/organisms/AllergyAnswerForm'
 import type { AllergyAnswerValues } from '@/components/organisms/allergy/schemas'
@@ -26,8 +25,10 @@ export function AllergyStep({
 
   return (
     <>
-      <BackHeader label={t('back')} isDisabled={isSubmitting} onBack={onBack} />
-      <ScreenHeader title={t('allergy-title')} />
+      <ScreenHeader
+        title={t('allergy-title')}
+        back={{ label: t('back'), onPress: onBack, isDisabled: isSubmitting }}
+      />
       <AllergyAnswerForm
         initialValues={initialValues}
         submitLabel={t('finish')}

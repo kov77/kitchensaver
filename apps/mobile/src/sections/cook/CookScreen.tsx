@@ -6,7 +6,6 @@ import { usePlanMeal } from '@/api/queries/usePlanMeal'
 import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
@@ -33,10 +32,22 @@ export function CookScreen() {
     pathname: '/plan/[planId]',
     params: { planId },
   })
+  const { data: loadedMeal } = mealQuery
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={goBack} />
+      <ScreenHeader
+        title={loadedMeal?.recipe.title}
+        subtitle={
+          loadedMeal
+            ? t('meta', {
+                cuisine: loadedMeal.recipe.cuisine,
+                minutes: loadedMeal.recipe.totalMinutes,
+              })
+            : undefined
+        }
+        back={{ label: t('back'), onPress: goBack }}
+      />
       <QueryContent
         query={mealQuery}
         failureMessage={t('failure')}
@@ -44,13 +55,6 @@ export function CookScreen() {
       >
         {(meal) => (
           <>
-            <ScreenHeader
-              title={meal.recipe.title}
-              subtitle={t('meta', {
-                cuisine: meal.recipe.cuisine,
-                minutes: meal.recipe.totalMinutes,
-              })}
-            />
             <CatalogImage images={meal.recipe.images} size="hero" />
             <Text variant="subtitle" color="textMuted">
               {t('meta-active', { minutes: meal.recipe.activeMinutes })} ·{' '}

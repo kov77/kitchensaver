@@ -4,11 +4,6 @@ import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.md,
-  },
   list: {
     gap: spacing.md,
   },

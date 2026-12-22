@@ -1,7 +1,6 @@
 import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
@@ -18,10 +17,10 @@ export function ShoppingListScreen() {
 
   return (
     <AppScreen>
-      <BackHeader label={t('back')} onBack={goBack} />
       <ScreenHeader
         title={t('shopping-title')}
         subtitle={t('shopping-subtitle')}
+        back={{ label: t('back'), onPress: goBack }}
       />
       <ShoppingListContent planId={planId} />
     </AppScreen>

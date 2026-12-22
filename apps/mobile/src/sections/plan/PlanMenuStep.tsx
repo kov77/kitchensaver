@@ -8,7 +8,6 @@ import { useSelectMenu } from '@/api/queries/useSelectMenu'
 import { Button } from '@/components/atoms/Button'
 import { Chip } from '@/components/atoms/Chip'
 import { Text } from '@/components/atoms/Text'
-import { BackHeader } from '@/components/molecules/BackHeader'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
@@ -158,14 +157,14 @@ export function PlanMenuStep({
 
   return (
     <>
-      <BackHeader
-        label={t('change-settings')}
-        isDisabled={isBusy}
-        onBack={onChangeSettings}
-      />
       <ScreenHeader
         title={t('options-title')}
         subtitle={t('options-subtitle')}
+        back={{
+          label: t('change-settings'),
+          onPress: onChangeSettings,
+          isDisabled: isBusy,
+        }}
       />
       <QueryContent
         query={menusQuery}
