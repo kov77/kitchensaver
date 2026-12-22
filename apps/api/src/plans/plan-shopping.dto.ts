@@ -1,6 +1,7 @@
 import { FOOD_STATES, MEAL_TYPES } from '@kitchensaver/nutrition'
 import { ApiProperty } from '@nestjs/swagger'
 
+import { SHOPPING_DEPARTMENTS } from './constants.js'
 import { PlanMealReviewDto } from './plan-meal-detail.dto.js'
 import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
@@ -30,6 +31,12 @@ export class ShoppingListItemDto {
   images: CatalogImageDto[]
   @ApiProperty({ enum: FOOD_STATES }) form: string
   @ApiProperty() name: string
+  @ApiProperty({
+    enum: SHOPPING_DEPARTMENTS,
+    description:
+      'The store section of the newest food revision the lines use; a food group the API does not know is OTHER',
+  })
+  department: string
   @ApiProperty({
     description: 'Grams of the lines the recipes require, to 0.1 g',
   })
@@ -71,6 +78,8 @@ export class ShoppingListMealDto {
   @ApiProperty({ format: 'uuid' }) mealId: string
   @ApiProperty({ format: 'date' }) mealDate: string
   @ApiProperty({ enum: MEAL_TYPES }) mealType: string
+  @ApiProperty({ description: 'The title of the recipe the meal uses' })
+  title: string
   @ApiProperty({
     description:
       'True when the recipe was retired for a safety defect (the same fact as in the meal detail)',

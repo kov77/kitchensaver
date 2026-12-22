@@ -1,4 +1,5 @@
 import type { Prisma, PlanStatus } from '../generated/prisma/client.js'
+import type { ShoppingDepartment } from './types.js'
 
 export const MAX_PLAN_PARTICIPANTS = 12
 
@@ -86,3 +87,37 @@ export const MEAL_WARNING_CODES = [
 ] as const
 
 export const MEAL_CHECK_STATUSES = ['CHECKED', 'NOT_CHECKED'] as const
+
+export const SHOPPING_DEPARTMENTS = [
+  'PRODUCE',
+  'MEAT_FISH',
+  'DAIRY_EGGS',
+  'BAKERY',
+  'GRAINS_PASTA_LEGUMES',
+  'PANTRY',
+  'OTHER',
+] as const
+
+export const FOOD_GROUP_DEPARTMENTS: ReadonlyMap<string, ShoppingDepartment> =
+  new Map([
+    ['veg', 'PRODUCE'],
+    ['vegetable', 'PRODUCE'],
+    ['fruit', 'PRODUCE'],
+    ['herb', 'PRODUCE'],
+    ['soy', 'PRODUCE'],
+    ['meat', 'MEAT_FISH'],
+    ['poultry', 'MEAT_FISH'],
+    ['fish', 'MEAT_FISH'],
+    ['shellfish', 'MEAT_FISH'],
+    ['processed', 'MEAT_FISH'],
+    ['dairy', 'DAIRY_EGGS'],
+    ['egg', 'DAIRY_EGGS'],
+    ['bread', 'BAKERY'],
+    ['grain', 'GRAINS_PASTA_LEGUMES'],
+    ['pasta', 'GRAINS_PASTA_LEGUMES'],
+    ['legume', 'GRAINS_PASTA_LEGUMES'],
+    ['pantry', 'PANTRY'],
+    ['sauce', 'PANTRY'],
+    ['spice', 'PANTRY'],
+    ['nut_seed', 'PANTRY'],
+  ])

@@ -67,7 +67,7 @@ async function chooseDish(
   expect(response.status).toBe(200)
   return response.body as {
     revision: number
-    meals: { id: string; mealDate: string }[]
+    meals: { id: string; mealDate: string; recipe: { title: string } }[]
   }
 }
 
@@ -102,6 +102,7 @@ describe('GET /plans/:id/shopping-list', () => {
         mealId: meals[0]?.id,
         mealDate: FIRST_DAY,
         mealType: 'SNACK',
+        title: meals[0]?.recipe.title,
         instructionsWithheld: false,
         review: {
           required: false,
@@ -116,6 +117,7 @@ describe('GET /plans/:id/shopping-list', () => {
         foodKey: expect.any(String),
         form: 'RAW',
         name: chicken.name,
+        department: 'PRODUCE',
         requiredG: 50,
         optionalG: 0,
         unmeasured: false,
@@ -135,6 +137,7 @@ describe('GET /plans/:id/shopping-list', () => {
         foodKey: expect.any(String),
         form: 'RAW',
         name: rice.name,
+        department: 'PRODUCE',
         requiredG: 100,
         optionalG: 0,
         unmeasured: false,

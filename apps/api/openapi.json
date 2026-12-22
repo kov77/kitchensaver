@@ -6685,6 +6685,10 @@
               "SNACK"
             ]
           },
+          "title": {
+            "type": "string",
+            "description": "The title of the recipe the meal uses"
+          },
           "instructionsWithheld": {
             "type": "boolean",
             "description": "True when the recipe was retired for a safety defect (the same fact as in the meal detail)"
@@ -6702,6 +6706,7 @@
           "mealId",
           "mealDate",
           "mealType",
+          "title",
           "instructionsWithheld",
           "review"
         ]
@@ -6761,6 +6766,19 @@
           "name": {
             "type": "string"
           },
+          "department": {
+            "type": "string",
+            "enum": [
+              "PRODUCE",
+              "MEAT_FISH",
+              "DAIRY_EGGS",
+              "BAKERY",
+              "GRAINS_PASTA_LEGUMES",
+              "PANTRY",
+              "OTHER"
+            ],
+            "description": "The store section of the newest food revision the lines use; a food group the API does not know is OTHER"
+          },
           "requiredG": {
             "type": "number",
             "description": "Grams of the lines the recipes require, to 0.1 g"
@@ -6802,6 +6820,7 @@
           "images",
           "form",
           "name",
+          "department",
           "requiredG",
           "optionalG",
           "unmeasured",
