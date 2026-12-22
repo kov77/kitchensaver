@@ -7,20 +7,38 @@ function perServingOf(kcal: number | null) {
   return { kcal, proteinG: 1, fatG: 1, carbsG: 1 }
 }
 
-function computedWith(kcal: number | null, differenceRatio: number | null) {
+function computedWith(
+  kcal: number | null,
+  differenceRatio: number | null,
+  energy: { statedKcal?: number | null; macroKcal?: number | null } = {},
+) {
   return {
     nutrition: {
       perServing: perServingOf(kcal),
       missing: [],
-      energyCheck: { differenceRatio },
+      energyCheck: { ...energy, differenceRatio },
     },
   }
 }
 
+const SHORTFALL = { statedKcal: 900, macroKcal: 1000 }
+
+const EXCESS = { statedKcal: 1000, macroKcal: 900 }
+
 const plainFood = { sourceDescription: 'USDA', allergenKnowledge: 'KNOWN' }
 
-function flags(computed: unknown, foods = [plainFood], unverified = false) {
-  return flagsOf({ computed, compositionUnverified: unverified, foods })
+function flags(
+  computed: unknown,
+  foods = [plainFood],
+  unverified = false,
+  mealType: 'DINNER' | 'SNACK' = 'DINNER',
+) {
+  return flagsOf({
+    mealType,
+    computed,
+    compositionUnverified: unverified,
+    foods,
+  })
 }
 
 describe('flagsOf', () => {
@@ -39,11 +57,33 @@ describe('flagsOf', () => {
   })
 
   it.each([
-    [0.05, []],
-    [0.0501, ['ENERGY_MISMATCH']],
-    [null, ['ENERGY_MISMATCH']],
-  ])('flags an energy difference of %s as %j', (ratio, expected) => {
-    expect(flags(computedWith(500, ratio))).toEqual(expected)
+    [79, ['KCAL_OUTLIER']],
+    [80, []],
+  ])('flags a snack of %s kcal per serving as %j', (kcal, expected) => {
+    expect(
+      flags(computedWith(kcal, 0.01), [plainFood], false, 'SNACK'),
+    ).toEqual(expected)
+  })
+
+  it.each([
+    ['above the macros by 5%', EXCESS, 0.05, []],
+    ['above the macros by more than 5%', EXCESS, 0.0501, ['ENERGY_MISMATCH']],
+    ['below the macros by 15%', SHORTFALL, 0.15, []],
+    [
+      'below the macros by more than 15%',
+      SHORTFALL,
+      0.1501,
+      ['ENERGY_MISMATCH'],
+    ],
+    [
+      'of an unknown direction by more than 5%',
+      {},
+      0.0501,
+      ['ENERGY_MISMATCH'],
+    ],
+    ['that was not measured', SHORTFALL, null, ['ENERGY_MISMATCH']],
+  ])('flags an energy %s as %j', (_name, energy, ratio, expected) => {
+    expect(flags(computedWith(500, ratio, energy))).toEqual(expected)
   })
 
   it('flags a missing energy check', () => {

@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto'
 
-import type { Prisma, PrismaClient } from '../generated/prisma/client.js'
+import type {
+  MealType,
+  Prisma,
+  PrismaClient,
+} from '../generated/prisma/client.js'
 import {
   approveRecipe,
   computedSchema,
@@ -10,8 +14,10 @@ import { ESTIMATE_SOURCE_PREFIX } from './constants.js'
 
 const BATCH_HASH_LENGTH = 16
 const MIN_BATCH_HASH_PREFIX = 12
-const MAX_ENERGY_DIFFERENCE_RATIO = 0.05
+const MAX_ENERGY_EXCESS_RATIO = 0.05
+const MAX_ENERGY_SHORTFALL_RATIO = 0.15
 const MIN_KCAL_PER_SERVING = 100
+const MIN_SNACK_KCAL_PER_SERVING = 80
 const MAX_KCAL_PER_SERVING = 1200
 
 export const ATTENTION_FLAGS = [
@@ -70,12 +76,37 @@ export interface BatchApprovalResult {
 }
 
 interface FlagInput {
+  mealType: MealType
   computed: unknown
   compositionUnverified: boolean
   foods: readonly { sourceDescription: string; allergenKnowledge: string }[]
 }
 
-export function flagsOf({ computed, compositionUnverified, foods }: FlagInput) {
+function isEnergyPlausible(
+  energyCheck: {
+    statedKcal?: number | null | undefined
+    macroKcal?: number | null | undefined
+    differenceRatio: number | null
+  } | null,
+) {
+  if (!energyCheck || energyCheck.differenceRatio === null) return false
+  const { statedKcal, macroKcal, differenceRatio } = energyCheck
+  const isShortfall =
+    typeof statedKcal === 'number' &&
+    typeof macroKcal === 'number' &&
+    statedKcal < macroKcal
+  return (
+    differenceRatio <=
+    (isShortfall ? MAX_ENERGY_SHORTFALL_RATIO : MAX_ENERGY_EXCESS_RATIO)
+  )
+}
+
+export function flagsOf({
+  mealType,
+  computed,
+  compositionUnverified,
+  foods,
+}: FlagInput) {
   const flags: AttentionFlag[] = []
   if (
     foods.some(({ sourceDescription }) =>
@@ -96,16 +127,11 @@ export function flagsOf({ computed, compositionUnverified, foods }: FlagInput) {
     flags.push('NUTRITION_INCOMPLETE')
     return flags
   }
-  const difference = nutrition.energyCheck?.differenceRatio ?? null
-  if (difference === null || difference > MAX_ENERGY_DIFFERENCE_RATIO) {
-    flags.push('ENERGY_MISMATCH')
-  }
+  if (!isEnergyPlausible(nutrition.energyCheck)) flags.push('ENERGY_MISMATCH')
   const { kcal } = nutrition.perServing
-  if (
-    kcal === null ||
-    kcal < MIN_KCAL_PER_SERVING ||
-    kcal > MAX_KCAL_PER_SERVING
-  ) {
+  const minimum =
+    mealType === 'SNACK' ? MIN_SNACK_KCAL_PER_SERVING : MIN_KCAL_PER_SERVING
+  if (kcal === null || kcal < minimum || kcal > MAX_KCAL_PER_SERVING) {
     flags.push('KCAL_OUTLIER')
   }
   return flags
@@ -141,6 +167,7 @@ export function toBatchRow({
   recipe,
   version,
   inputHash,
+  mealType,
   computed,
   totalMinutes,
   containsAllergens,
@@ -164,7 +191,7 @@ export function toBatchRow({
     kcalPerServing: kcal,
     totalMinutes,
     contains: containsAllergens,
-    flags: flagsOf({ computed, compositionUnverified, foods }),
+    flags: flagsOf({ mealType, computed, compositionUnverified, foods }),
     estimatedFoods: foods
       .filter(({ sourceDescription }) =>
         sourceDescription.startsWith(ESTIMATE_SOURCE_PREFIX),
