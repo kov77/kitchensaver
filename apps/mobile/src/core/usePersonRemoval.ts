@@ -18,13 +18,16 @@ export function usePersonRemoval(personId: string) {
 
   const confirm = (onRemoved: () => void) => {
     if (!preview.data || removal.isPending) return
-    cancel()
-    removal.mutate(preview.data, { onSuccess: onRemoved })
+    void removal.mutateAsync(preview.data).then(() => {
+      cancel()
+      onRemoved()
+    }, cancel)
   }
 
   return {
     preview: isAsking && !preview.isFetching ? preview.data : undefined,
     isBusy: (isAsking && preview.isFetching) || removal.isPending,
+    isRemoving: removal.isPending,
     error: removal.error ?? (isAsking ? preview.error : null),
     isRemoved: removal.isSuccess,
     ask,

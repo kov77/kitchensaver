@@ -39,8 +39,7 @@ export function ConfirmedProductsSection({
   const remove = () => {
     if (!removing || removal.isPending) return
     removal.reset()
-    removal.mutate(removing.foodKey)
-    closeRemoval()
+    removal.mutate(removing.foodKey, { onSettled: closeRemoval })
   }
 
   return (
@@ -81,6 +80,7 @@ export function ConfirmedProductsSection({
           confirmLabel={t('remove')}
           cancelLabel={t('remove-cancel')}
           confirmVariant="danger"
+          isConfirming={removal.isPending}
           onConfirm={remove}
           onCancel={closeRemoval}
         />

@@ -33,9 +33,8 @@ export function ExclusionList({
   } = useDeleteExclusion(personId)
 
   const confirmRemoval = () => {
-    if (!exclusionToRemove) return
-    deleteExclusion(exclusionToRemove.id)
-    closeRemoval()
+    if (!exclusionToRemove || isPending) return
+    deleteExclusion(exclusionToRemove.id, { onSettled: closeRemoval })
   }
 
   if (exclusions.length === 0) {
@@ -70,6 +69,7 @@ export function ExclusionList({
           confirmLabel={t('exclusion-remove-confirm')}
           cancelLabel={t('cancel')}
           confirmVariant="danger"
+          isConfirming={isPending}
           onConfirm={confirmRemoval}
           onCancel={closeRemoval}
         />

@@ -17,7 +17,7 @@ export function DeleteBodyParameters({
   personName,
 }: DeleteBodyParametersProps) {
   const { t } = useTranslation('person')
-  const [isConfirming, { open: openConfirmation, close: closeConfirmation }] =
+  const [isAsking, { open: openConfirmation, close: closeConfirmation }] =
     useOpen()
   const {
     mutate: deleteParameters,
@@ -26,8 +26,8 @@ export function DeleteBodyParameters({
   } = useDeleteBodyParameters(personId)
 
   const confirm = () => {
-    closeConfirmation()
-    deleteParameters()
+    if (isPending) return
+    deleteParameters(undefined, { onSettled: closeConfirmation })
   }
 
   return (
@@ -39,13 +39,14 @@ export function DeleteBodyParameters({
         isLoading={isPending}
         onPress={openConfirmation}
       />
-      {isConfirming ? (
+      {isAsking ? (
         <ConfirmDialog
           title={t('body-delete-title')}
           message={t('body-delete-message', { name: personName })}
           confirmLabel={t('body-delete-confirm')}
           cancelLabel={t('cancel')}
           confirmVariant="danger"
+          isConfirming={isPending}
           onConfirm={confirm}
           onCancel={closeConfirmation}
         />

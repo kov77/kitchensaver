@@ -16,9 +16,8 @@ type PersonRowProps = {
 
 export function PersonRow({ person, onOpen }: PersonRowProps) {
   const { t } = useTranslation('people')
-  const { preview, isBusy, error, ask, cancel, confirm } = usePersonRemoval(
-    person.id,
-  )
+  const { preview, isBusy, isRemoving, error, ask, cancel, confirm } =
+    usePersonRemoval(person.id)
 
   return (
     <>
@@ -34,6 +33,7 @@ export function PersonRow({ person, onOpen }: PersonRowProps) {
           name={preview.name}
           isLastProfile={preview.isLastProfile}
           plans={preview.plans}
+          isRemoving={isRemoving}
           onConfirm={() =>
             confirm(() =>
               showToast({ message: t('deleted', { name: person.name }) }),

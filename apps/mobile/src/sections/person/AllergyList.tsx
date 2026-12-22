@@ -33,9 +33,8 @@ export function AllergyList({
     customLabel ?? t(ALLERGEN_LABEL_KEYS[allergenCode])
 
   const confirmRemoval = () => {
-    if (!allergyToRemove) return
-    deleteAllergy(allergyToRemove.id)
-    closeRemoval()
+    if (!allergyToRemove || isPending) return
+    deleteAllergy(allergyToRemove.id, { onSettled: closeRemoval })
   }
 
   return (
@@ -72,6 +71,7 @@ export function AllergyList({
           confirmLabel={t('allergy-remove-confirm')}
           cancelLabel={t('cancel')}
           confirmVariant="danger"
+          isConfirming={isPending}
           onConfirm={confirmRemoval}
           onCancel={closeRemoval}
         />

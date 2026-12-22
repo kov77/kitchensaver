@@ -52,4 +52,30 @@ describe('ConfirmDialog', () => {
     expect(onCancel).toHaveBeenCalledTimes(1)
     expect(onConfirm).not.toHaveBeenCalled()
   })
+
+  it('stays open and busy while the confirmed request runs', async () => {
+    const onConfirm = jest.fn()
+    const onCancel = jest.fn()
+    await render(
+      <ConfirmDialog
+        title="Delete Ann?"
+        message="Details"
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        isConfirming
+        onConfirm={onConfirm}
+        onCancel={onCancel}
+      />,
+    )
+    const user = userEvent.setup()
+
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
+    await user.press(screen.getByRole('button', { name: 'Cancel' }))
+
+    expect(
+      screen.getByRole('button', { name: 'Delete', busy: true }),
+    ).toBeTruthy()
+    expect(onConfirm).not.toHaveBeenCalled()
+    expect(onCancel).not.toHaveBeenCalled()
+  })
 })
