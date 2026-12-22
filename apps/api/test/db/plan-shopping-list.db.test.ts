@@ -250,7 +250,12 @@ describe('GET /plans/:id/shopping-list', () => {
     const response = await plansApi.shoppingList(plan.id)
 
     expect(response.status).toBe(200)
-    expect(response.body).toEqual({ revision: 1, meals: [], items: [] })
+    expect(response.body).toEqual({
+      revision: 1,
+      meals: [],
+      items: [],
+      manualItems: [],
+    })
   })
 
   test('keeps listing the recipe version of a meal after it was retired', async () => {

@@ -3293,6 +3293,162 @@
         ]
       }
     },
+    "/api/v1/plans/{id}/shopping-items/{itemId}": {
+      "put": {
+        "operationId": "PlanShoppingController_putItem",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "quantity": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "collected": {
+                    "type": "boolean"
+                  },
+                  "revision": {
+                    "nullable": true,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "name",
+                  "quantity",
+                  "collected",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoppingManualItemDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND, or SHOPPING_ITEM_NOT_FOUND for a malformed id"
+          },
+          "409": {
+            "description": "SHOPPING_ITEM_CONFLICT with the current item (or null) in the details, SHOPPING_ITEM_LIMIT_REACHED or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      },
+      "delete": {
+        "operationId": "PlanShoppingController_removeItem",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Removed, or there was no such item"
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "PLAN_NOT_FOUND, or SHOPPING_ITEM_NOT_FOUND for a malformed id"
+          },
+          "409": {
+            "description": "SHOPPING_ITEM_CONFLICT with the current item in the details, or PLAN_ARCHIVED"
+          },
+          "422": {
+            "description": "VALIDATION_FAILED"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "plans"
+        ]
+      }
+    },
     "/api/v1/people/{id}/removal-preview": {
       "get": {
         "operationId": "PersonRemovalController_preview",
@@ -7059,6 +7215,42 @@
           "mark"
         ]
       },
+      "ShoppingManualItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Chosen by the app, so a repeated request does not add twice"
+          },
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string",
+            "nullable": true,
+            "description": "Free text such as 2 packs; not used in any calculation"
+          },
+          "collected": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "quantity",
+          "collected",
+          "revision",
+          "createdAt"
+        ]
+      },
       "PlanShoppingListDto": {
         "type": "object",
         "properties": {
@@ -7078,12 +7270,20 @@
             "items": {
               "$ref": "#/components/schemas/ShoppingListItemDto"
             }
+          },
+          "manualItems": {
+            "description": "The own items of the person, oldest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShoppingManualItemDto"
+            }
           }
         },
         "required": [
           "revision",
           "meals",
-          "items"
+          "items",
+          "manualItems"
         ]
       },
       "ShoppingMarkDto": {

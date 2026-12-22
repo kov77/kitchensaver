@@ -3,6 +3,7 @@ import { ApiProperty } from '@nestjs/swagger'
 
 import { SHOPPING_DEPARTMENTS } from './constants.js'
 import { PlanMealReviewDto } from './plan-meal-detail.dto.js'
+import { ShoppingManualItemDto } from './plan-shopping-items.dto.js'
 import { ShoppingItemMarkDto } from './plan-shopping-marks.dto.js'
 import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
@@ -114,4 +115,10 @@ export class PlanShoppingListDto {
   meals: ShoppingListMealDto[]
   @ApiProperty({ type: ShoppingListItemDto, isArray: true })
   items: ShoppingListItemDto[]
+  @ApiProperty({
+    type: ShoppingManualItemDto,
+    isArray: true,
+    description: 'The own items of the person, oldest first',
+  })
+  manualItems: ShoppingManualItemDto[]
 }

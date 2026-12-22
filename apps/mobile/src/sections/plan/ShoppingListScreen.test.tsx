@@ -76,11 +76,15 @@ function itemWith(changes: Partial<ShoppingListItem> = {}): ShoppingListItem {
 }
 
 function respondWith(list: Partial<ShoppingList>) {
-  jest
-    .mocked(apiClient.GET)
-    .mockResolvedValue(
-      apiResult(200, { revision: 2, meals: [mealWith()], items: [], ...list }),
-    )
+  jest.mocked(apiClient.GET).mockResolvedValue(
+    apiResult(200, {
+      revision: 2,
+      meals: [mealWith()],
+      items: [],
+      manualItems: [],
+      ...list,
+    }),
+  )
 }
 
 beforeEach(() => {

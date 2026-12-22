@@ -133,3 +133,9 @@ export const SHOPPING_MARK_STATES = [
 ] as const satisfies readonly ShoppingMarkState[]
 
 export const SHOPPING_MARK_MAX_GRAMS = 10_000_000
+
+export const SHOPPING_ITEM_LIMITS = {
+  perPlan: 100,
+  nameMaxLength: 80,
+  quantityMaxLength: 40,
+} as const

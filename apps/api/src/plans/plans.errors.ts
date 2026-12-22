@@ -1,5 +1,6 @@
 import { ApiException } from '../common/api-exception.js'
 import type { PersonRemovalPreviewDto } from './person-removal.dto.js'
+import type { ShoppingManualItemDto } from './plan-shopping-items.dto.js'
 import type { ShoppingMarkDto } from './plan-shopping-marks.dto.js'
 
 export function personRemovalChanged(preview: PersonRemovalPreviewDto) {
@@ -84,5 +85,31 @@ export function shoppingMarkConflict(mark: ShoppingMarkDto | null) {
     'SHOPPING_MARK_CONFLICT',
     'The shopping mark was changed by another request; reload the list and try again',
     { mark },
+  )
+}
+
+export function shoppingItemNotFound() {
+  return new ApiException(
+    404,
+    'SHOPPING_ITEM_NOT_FOUND',
+    'Shopping item not found',
+  )
+}
+
+export function shoppingItemConflict(item: ShoppingManualItemDto | null) {
+  return new ApiException(
+    409,
+    'SHOPPING_ITEM_CONFLICT',
+    'The shopping item was changed by another request; reload the list and try again',
+    { item },
+  )
+}
+
+export function shoppingItemLimitReached(limit: number) {
+  return new ApiException(
+    409,
+    'SHOPPING_ITEM_LIMIT_REACHED',
+    'The plan holds as many own shopping items as allowed',
+    { limit },
   )
 }

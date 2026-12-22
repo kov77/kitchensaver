@@ -6,11 +6,15 @@ import {
 } from '@kitchensaver/nutrition'
 
 import type { MealRecipe } from '../catalog/meal-recipe.js'
-import type { ShoppingMark } from '../generated/prisma/client.js'
+import type {
+  ShoppingManualItem,
+  ShoppingMark,
+} from '../generated/prisma/client.js'
 import { toIsoDate } from '../common/dates.js'
 import type { MealReview } from './plan-meal-detail.js'
 import { FOOD_GROUP_DEPARTMENTS } from './constants.js'
 import { isWithheld } from './plan-meal-presenter.js'
+import type { ShoppingManualItemDto } from './plan-shopping-items.dto.js'
 import type {
   ShoppingItemMarkDto,
   ShoppingMarkDto,
@@ -84,6 +88,24 @@ export function newestFoodFacts(
     }
   }
   return new Map([...newest].map(([key, { facts }]) => [key, facts]))
+}
+
+export function toShoppingManualItem({
+  id,
+  name,
+  quantity,
+  collectedAt,
+  revision,
+  createdAt,
+}: ShoppingManualItem): ShoppingManualItemDto {
+  return {
+    id,
+    name,
+    quantity,
+    collected: collectedAt !== null,
+    revision,
+    createdAt: createdAt.toISOString(),
+  }
 }
 
 export function toShoppingMark({
