@@ -30,7 +30,9 @@ export function useCreateOnboarding() {
       )
       return queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
     },
-    onError: () =>
-      queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY }),
+    onSettled: (_data, error) =>
+      error
+        ? queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })
+        : undefined,
   })
 }
