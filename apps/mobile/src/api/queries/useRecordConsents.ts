@@ -17,6 +17,9 @@ export function useRecordConsents() {
         me ? { ...me, onboarding } : me,
       )
     },
-    onError: () => queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY }),
+    onSettled: (_data, error) =>
+      error
+        ? queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY })
+        : undefined,
   })
 }
