@@ -20,12 +20,12 @@ export function useRemovePerson(personId: string) {
           },
         }),
       ),
-    onSuccess: () => {
-      queryClient.removeQueries({ queryKey: getPersonKey(personId) })
-      return Promise.all([
+    onSuccess: async () => {
+      await Promise.all([
         queryClient.invalidateQueries({ queryKey: PEOPLE_LIST_QUERY_KEY }),
         queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
       ])
+      queryClient.removeQueries({ queryKey: getPersonKey(personId) })
     },
   })
 }

@@ -12,6 +12,7 @@ type ConfirmDialogProps = {
   confirmLabel: string
   cancelLabel: string
   confirmVariant?: 'primary' | 'danger'
+  isConfirming?: boolean
   children?: ReactNode
   onConfirm: () => void
   onCancel: () => void
@@ -23,12 +24,17 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel,
   confirmVariant = 'primary',
+  isConfirming = false,
   children,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const cancel = () => {
+    if (!isConfirming) onCancel()
+  }
+
   return (
-    <Modal animationType="fade" transparent visible onRequestClose={onCancel}>
+    <Modal animationType="fade" transparent visible onRequestClose={cancel}>
       <View accessibilityViewIsModal style={styles.overlay}>
         <View style={styles.dialog}>
           <Text variant="title" accessibilityRole="header">
@@ -46,9 +52,15 @@ export function ConfirmDialog({
           <Button
             title={confirmLabel}
             variant={confirmVariant}
+            isLoading={isConfirming}
             onPress={onConfirm}
           />
-          <Button title={cancelLabel} variant="secondary" onPress={onCancel} />
+          <Button
+            title={cancelLabel}
+            variant="secondary"
+            isDisabled={isConfirming}
+            onPress={cancel}
+          />
         </View>
       </View>
     </Modal>

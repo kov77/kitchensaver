@@ -44,10 +44,9 @@ export function PreferenceList({
   }
 
   const confirmRemoval = () => {
-    if (!preferenceToRemove) return
-    closeRemoval()
+    if (!preferenceToRemove || isChanging) return
     updatePreference.reset()
-    deletePreference.mutate(preferenceToRemove.id)
+    deletePreference.mutate(preferenceToRemove.id, { onSettled: closeRemoval })
   }
 
   if (preferences.length === 0) {
@@ -82,6 +81,7 @@ export function PreferenceList({
           confirmLabel={t('preference-remove-confirm')}
           cancelLabel={t('cancel')}
           confirmVariant="danger"
+          isConfirming={deletePreference.isPending}
           onConfirm={confirmRemoval}
           onCancel={closeRemoval}
         />

@@ -28,17 +28,16 @@ export function PlanRow({ plan, onOpen }: PlanRowProps) {
   const period = formatPlanPeriod(periodStart, days)
 
   const confirm = () => {
-    cancel()
-    if (isDraft) {
-      discard.mutate(
-        { planId, revision },
-        { onSuccess: () => showToast({ message: t('draft-discarded') }) },
-      )
-      return
-    }
-    archive.mutate(planId, {
-      onSuccess: () => showToast({ message: t('plan-archived') }),
-    })
+    if (isPending) return
+    const removal = isDraft
+      ? discard.mutateAsync({ planId, revision })
+      : archive.mutateAsync(planId)
+    void removal.then(() => {
+      cancel()
+      showToast({
+        message: isDraft ? t('draft-discarded') : t('plan-archived'),
+      })
+    }, cancel)
   }
 
   return (
@@ -61,6 +60,7 @@ export function PlanRow({ plan, onOpen }: PlanRowProps) {
           confirmLabel={isDraft ? t('discard-confirm') : t('archive-confirm')}
           cancelLabel={t('delete-cancel')}
           confirmVariant="danger"
+          isConfirming={isPending}
           onConfirm={confirm}
           onCancel={cancel}
         />

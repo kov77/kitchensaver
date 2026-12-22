@@ -99,6 +99,28 @@ describe('PersonRow', () => {
     })
   })
 
+  it('keeps the dialog busy until the removal has finished', async () => {
+    const answer: { send: (result: never) => void } = { send: () => undefined }
+    jest.mocked(apiClient.POST).mockReturnValue(
+      new Promise((resolve) => {
+        answer.send = resolve
+      }),
+    )
+    const user = await renderRow()
+    await user.press(screen.getByRole('button', { name: 'Delete Anna' }))
+    await screen.findByText('Delete “Anna”?')
+
+    await user.press(screen.getByRole('button', { name: 'Delete permanently' }))
+
+    expect(
+      screen.getByRole('button', { name: 'Delete permanently', busy: true }),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled()
+    answer.send(apiResult(204))
+    await waitFor(() => expect(screen.queryByText('Delete “Anna”?')).toBeNull())
+    expect(showToast).toHaveBeenCalledWith({ message: 'Anna was deleted.' })
+  })
+
   it('writes nothing when the dialog is cancelled', async () => {
     const user = await renderRow()
     await user.press(screen.getByRole('button', { name: 'Delete Anna' }))
