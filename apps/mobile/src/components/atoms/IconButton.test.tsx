@@ -67,4 +67,25 @@ describe('IconButton', () => {
     expect(onPress).not.toHaveBeenCalled()
     expect(button.props.accessibilityState).toMatchObject({ disabled: true })
   })
+
+  it('shows a spinner and ignores presses while loading', async () => {
+    const onPress = jest.fn()
+    await render(
+      <IconButton
+        icon="favorite"
+        accessibilityLabel="Save to favorites"
+        isLoading
+        onPress={onPress}
+      />,
+    )
+    const button = screen.getByRole('button', { name: 'Save to favorites' })
+
+    await userEvent.setup().press(button)
+
+    expect(onPress).not.toHaveBeenCalled()
+    expect(button.props.accessibilityState).toMatchObject({
+      busy: true,
+      disabled: true,
+    })
+  })
 })

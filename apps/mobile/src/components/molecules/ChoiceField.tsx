@@ -11,6 +11,7 @@ type ChoiceFieldProps<Value extends string> = {
   value: Value | null
   onChange: (value: Value) => void
   errorMessage?: string
+  isDisabled?: boolean
   labelColor?: 'text' | 'textMuted'
 }
 
@@ -20,6 +21,7 @@ export function ChoiceField<Value extends string>({
   value,
   onChange,
   errorMessage,
+  isDisabled = false,
   labelColor = 'textMuted',
 }: ChoiceFieldProps<Value>) {
   return (
@@ -34,6 +36,7 @@ export function ChoiceField<Value extends string>({
             label={option.label}
             role="radio"
             isSelected={value === option.value}
+            isDisabled={isDisabled}
             onPress={() => onChange(option.value)}
           />
         ))}

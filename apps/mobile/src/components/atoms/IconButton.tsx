@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
-import { Pressable } from 'react-native'
+import { ActivityIndicator, Pressable } from 'react-native'
 
 import { colors } from '@/theme/colors'
 import { sizes } from '@/theme/sizes'
@@ -14,6 +14,7 @@ type IconButtonProps = {
   accessibilityLabel: string
   onPress: () => void
   variant?: IconButtonVariant
+  isLoading?: boolean
   isDisabled?: boolean
 }
 
@@ -27,14 +28,17 @@ export function IconButton({
   accessibilityLabel,
   onPress,
   variant = 'neutral',
+  isLoading = false,
   isDisabled = false,
 }: IconButtonProps) {
+  const isInactive = isLoading || isDisabled
+
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: isDisabled }}
-      disabled={isDisabled}
+      accessibilityState={{ disabled: isInactive, busy: isLoading }}
+      disabled={isInactive}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
@@ -42,11 +46,15 @@ export function IconButton({
         (pressed || isDisabled) && styles.inactive,
       ]}
     >
-      <Ionicons
-        name={ICON_NAMES[icon]}
-        size={sizes.icon}
-        color={ICON_COLORS[variant]}
-      />
+      {isLoading ? (
+        <ActivityIndicator color={ICON_COLORS[variant]} />
+      ) : (
+        <Ionicons
+          name={ICON_NAMES[icon]}
+          size={sizes.icon}
+          color={ICON_COLORS[variant]}
+        />
+      )}
     </Pressable>
   )
 }
