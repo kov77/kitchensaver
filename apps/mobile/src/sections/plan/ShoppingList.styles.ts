@@ -18,6 +18,31 @@ export const styles = StyleSheet.create({
   itemToCheck: {
     backgroundColor: colors.warningSoft,
   },
+  itemRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  itemMain: {
+    flex: 1,
+    minWidth: 0,
+    gap: spacing.xs,
+  },
+  section: {
+    gap: spacing.sm,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  sources: {
+    gap: spacing.sm,
+  },
+  source: {
+    gap: spacing.xs,
+  },
   notice: {
     gap: spacing.sm,
     padding: spacing.lg,

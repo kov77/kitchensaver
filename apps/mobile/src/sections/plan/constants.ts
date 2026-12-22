@@ -8,6 +8,8 @@ import type {
   MenuVariant,
   PlanStatus,
   QuickMinutes,
+  ShoppingDepartment,
+  ShoppingMarkState,
   UnfilledMenuSlot,
 } from '@/api/types'
 
@@ -135,3 +137,52 @@ export const DAY_STRIP = {
   scrollThrottleMs: 16,
   edgeTolerance: 1,
 } as const
+
+export const SHOPPING_DEPARTMENTS: readonly ShoppingDepartment[] = [
+  'PRODUCE',
+  'MEAT_FISH',
+  'DAIRY_EGGS',
+  'BAKERY',
+  'GRAINS_PASTA_LEGUMES',
+  'PANTRY',
+  'OTHER',
+]
+
+export const SHOPPING_DEPARTMENT_LABEL_KEYS: Record<
+  ShoppingDepartment,
+  PlanKey
+> = {
+  PRODUCE: 'shopping-department-PRODUCE',
+  MEAT_FISH: 'shopping-department-MEAT_FISH',
+  DAIRY_EGGS: 'shopping-department-DAIRY_EGGS',
+  BAKERY: 'shopping-department-BAKERY',
+  GRAINS_PASTA_LEGUMES: 'shopping-department-GRAINS_PASTA_LEGUMES',
+  PANTRY: 'shopping-department-PANTRY',
+  OTHER: 'shopping-department-OTHER',
+}
+
+export const SHOPPING_MARK_STATES: readonly ShoppingMarkState[] = [
+  'COLLECTED',
+  'ALREADY_HAVE',
+  'EXCLUDED',
+]
+
+export const SHOPPING_MARK_ACTION_KEYS: Record<ShoppingMarkState, PlanKey> = {
+  COLLECTED: 'shopping-mark-COLLECTED',
+  ALREADY_HAVE: 'shopping-mark-ALREADY_HAVE',
+  EXCLUDED: 'shopping-mark-EXCLUDED',
+}
+
+export const SHOPPING_DONE_TITLE_KEYS: Record<ShoppingMarkState, PlanKey> = {
+  COLLECTED: 'shopping-done-COLLECTED',
+  ALREADY_HAVE: 'shopping-done-ALREADY_HAVE',
+  EXCLUDED: 'shopping-done-EXCLUDED',
+}
+
+export const SHOPPING_SHORTFALL_KEYS: Record<
+  Exclude<ShoppingMarkState, 'EXCLUDED'>,
+  PlanKey
+> = {
+  COLLECTED: 'shopping-shortfall-COLLECTED',
+  ALREADY_HAVE: 'shopping-shortfall-ALREADY_HAVE',
+}

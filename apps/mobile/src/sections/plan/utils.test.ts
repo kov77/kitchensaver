@@ -6,6 +6,7 @@ import type {
   MenuVariant,
   PlanCandidate,
   PlanMeal,
+  ShoppingItemMark,
   ShoppingListItem,
   ShoppingListMeal,
 } from '@/api/types'
@@ -29,15 +30,18 @@ import {
   findCurrentPlan,
   findItemReviewMeals,
   findMealsToReview,
+  findShortfall,
   getFilledSlots,
   getMealsOfDay,
   getSelectedPersonIds,
+  groupShoppingItems,
   groupSlotsByDay,
   hasEmptyMeal,
   hasStoredMealThatNoLongerFits,
   hasUnknownRecipe,
   listPlanDays,
   planFlowReducer,
+  toMarkBody,
   toSlotKey,
   toSwap,
 } from './utils'
@@ -724,5 +728,120 @@ describe('findCurrentPlan', () => {
         TODAY_OF_PLANS,
       ),
     ).toBeUndefined()
+  })
+})
+
+describe('shopping marks', () => {
+  function shoppingItem(
+    foodKey: string,
+    changes: Partial<ShoppingListItem> = {},
+  ): ShoppingListItem {
+    return {
+      foodKey,
+      images: [],
+      form: 'RAW',
+      name: foodKey,
+      department: 'PRODUCE',
+      requiredG: 300,
+      optionalG: 0,
+      unmeasured: false,
+      mealIds: ['meal-1'],
+      reviewMealIds: [],
+      contributions: [],
+      mark: null,
+      ...changes,
+    }
+  }
+
+  function settledMark(
+    changes: Partial<ShoppingItemMark> = {},
+  ): ShoppingItemMark {
+    return {
+      state: 'COLLECTED',
+      requiredG: 300,
+      optionalG: 0,
+      markedAt: '2026-12-22T10:00:00.000Z',
+      revision: 1,
+      moreRequiredG: 0,
+      moreOptionalG: 0,
+      ...changes,
+    }
+  }
+
+  it('lists the sections in store order and leaves out empty ones', () => {
+    const { departments } = groupShoppingItems([
+      shoppingItem('oil', { department: 'PANTRY' }),
+      shoppingItem('pear'),
+      shoppingItem('apple'),
+    ])
+
+    expect(
+      departments.map(({ department, items }) => [
+        department,
+        items.map(({ foodKey }) => foodKey),
+      ]),
+    ).toEqual([
+      ['PRODUCE', ['pear', 'apple']],
+      ['PANTRY', ['oil']],
+    ])
+  })
+
+  it('moves only settled marks to their state and keeps short or reviewed food to buy', () => {
+    const { departments, done } = groupShoppingItems([
+      shoppingItem('bought', { mark: settledMark() }),
+      shoppingItem('home', { mark: settledMark({ state: 'ALREADY_HAVE' }) }),
+      shoppingItem('short', { mark: settledMark({ moreOptionalG: 5 }) }),
+      shoppingItem('review', {
+        mark: settledMark(),
+        reviewMealIds: ['meal-1'],
+      }),
+    ])
+
+    expect(
+      departments.flatMap(({ items }) => items).map(({ foodKey }) => foodKey),
+    ).toEqual(['short', 'review'])
+    expect(
+      done.map(({ state, items }) => [
+        state,
+        items.map(({ foodKey }) => foodKey),
+      ]),
+    ).toEqual([
+      ['COLLECTED', ['bought']],
+      ['ALREADY_HAVE', ['home']],
+    ])
+  })
+
+  it('finds a shortfall only for bought or at-home food that falls short', () => {
+    expect(findShortfall(shoppingItem('none'))).toBeNull()
+    expect(
+      findShortfall(shoppingItem('fine', { mark: settledMark() })),
+    ).toBeNull()
+    expect(
+      findShortfall(
+        shoppingItem('skip', {
+          mark: settledMark({ state: 'EXCLUDED', moreRequiredG: 10 }),
+        }),
+      ),
+    ).toBeNull()
+    expect(
+      findShortfall(
+        shoppingItem('short', { mark: settledMark({ moreRequiredG: 10 }) }),
+      ),
+    ).toMatchObject({ moreRequiredG: 10 })
+  })
+
+  it('sends the amounts shown and the revision of the mark', () => {
+    expect(toMarkBody(shoppingItem('new'), 'EXCLUDED')).toEqual({
+      state: 'EXCLUDED',
+      requiredG: 300,
+      optionalG: 0,
+      revision: null,
+    })
+    expect(
+      toMarkBody(
+        shoppingItem('old', { mark: settledMark({ revision: 4 }) }),
+        'COLLECTED',
+      ),
+    ).toMatchObject({ revision: 4 })
   })
 })

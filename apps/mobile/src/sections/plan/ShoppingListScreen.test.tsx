@@ -2,6 +2,7 @@ import { screen, userEvent } from '@testing-library/react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type {
+  ShoppingItemMark,
   ShoppingList,
   ShoppingListItem,
   ShoppingListMeal,
@@ -18,7 +19,7 @@ const mockPush = jest.fn()
 const mockCanGoBack = jest.fn()
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { GET: jest.fn() },
+  apiClient: { GET: jest.fn(), PUT: jest.fn(), DELETE: jest.fn() },
 }))
 
 jest.mock('expo-router', () => ({
@@ -105,14 +106,14 @@ describe('ShoppingListScreen', () => {
     )
   })
 
-  it('says that food already at home is not subtracted yet', async () => {
+  it('explains that marked food leaves the list', async () => {
     respondWith({ items: [itemWith()] })
 
     await renderWithQuery(<ShoppingListScreen />)
 
     expect(
       await screen.findByText(
-        'Everything the chosen meals need. Food you already have is not subtracted yet.',
+        'Everything the chosen meals need. Mark what you bought or already have.',
       ),
     ).toBeTruthy()
   })
@@ -294,6 +295,7 @@ describe('ShoppingListScreen', () => {
           revision: 1,
           meals: [mealWith()],
           items: [itemWith()],
+          manualItems: [],
         }),
       )
     await renderWithQuery(<ShoppingListScreen />)
@@ -322,6 +324,166 @@ describe('ShoppingListScreen', () => {
     expect(mockReplace).toHaveBeenCalledWith({
       pathname: '/plan/[planId]',
       params: { planId: 'plan-1' },
+    })
+  })
+})
+
+function markWith(changes: Partial<ShoppingItemMark> = {}): ShoppingItemMark {
+  return {
+    state: 'COLLECTED',
+    requiredG: 250,
+    optionalG: 0,
+    markedAt: '2026-12-22T10:00:00.000Z',
+    revision: 2,
+    moreRequiredG: 0,
+    moreOptionalG: 0,
+    ...changes,
+  }
+}
+
+const MARK_PATH = '/api/v1/plans/{id}/shopping-marks/{foodKey}/{form}'
+
+function deferredAnswer() {
+  const answer: { send: (result: never) => void } = { send: () => undefined }
+  const promise = new Promise<never>((resolve) => {
+    answer.send = resolve
+  })
+  return { answer, promise }
+}
+
+describe('ShoppingListScreen marks', () => {
+  it('groups the food to buy by store section in a fixed order', async () => {
+    respondWith({
+      items: [
+        itemWith({ foodKey: 'oil', name: 'Olive oil', department: 'PANTRY' }),
+        itemWith({ foodKey: 'pear', name: 'Pear', department: 'PRODUCE' }),
+      ],
+    })
+    await renderWithQuery(<ShoppingListScreen />)
+    await screen.findByText('Pantry')
+
+    const headers = screen.getAllByRole('header')
+
+    expect(headers.map(({ props }) => props.children)).toEqual(
+      expect.arrayContaining(['Fruit and vegetables', 'Pantry']),
+    )
+    expect(
+      headers.findIndex(
+        ({ props }) => props.children === 'Fruit and vegetables',
+      ),
+    ).toBeLessThan(
+      headers.findIndex(({ props }) => props.children === 'Pantry'),
+    )
+  })
+
+  it('marks a food as bought with the amount shown and keeps the spinner until the list is fresh', async () => {
+    respondWith({ items: [itemWith()] })
+    const { answer, promise } = deferredAnswer()
+    jest.mocked(apiClient.PUT).mockReturnValue(promise)
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await userEvent.setup().press(
+      await screen.findByRole('button', {
+        name: 'Mark Rice · raw as bought',
+      }),
+    )
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Mark Rice · raw as bought',
+        busy: true,
+      }),
+    ).toBeTruthy()
+    expect(apiClient.PUT).toHaveBeenCalledWith(MARK_PATH, {
+      params: { path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' } },
+      body: {
+        state: 'COLLECTED',
+        requiredG: 250,
+        optionalG: 0,
+        revision: null,
+      },
+    })
+    respondWith({ items: [itemWith({ mark: markWith() })] })
+    answer.send(apiResult(200, {}))
+    expect(await screen.findByText('Bought · 1')).toBeTruthy()
+  })
+
+  it('moves bought food into a folded section and puts it back at its revision', async () => {
+    respondWith({ items: [itemWith({ mark: markWith() })] })
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+    expect(screen.queryByText('Rice · raw')).toBeNull()
+
+    await user.press(await screen.findByRole('button', { name: 'Bought · 1' }))
+    await user.press(
+      screen.getByRole('button', { name: 'Put Rice · raw back on the list' }),
+    )
+
+    expect(apiClient.DELETE).toHaveBeenCalledWith(MARK_PATH, {
+      params: {
+        path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' },
+        query: { revision: 2 },
+      },
+    })
+  })
+
+  it('asks to check the rest when the plan now needs more than was bought', async () => {
+    respondWith({
+      items: [
+        itemWith({
+          requiredG: 350,
+          mark: markWith({ requiredG: 200, moreRequiredG: 150 }),
+        }),
+      ],
+    })
+    jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
+    await renderWithQuery(<ShoppingListScreen />)
+
+    expect(
+      await screen.findByText('Bought 200 g, 150 g more needed.'),
+    ).toBeTruthy()
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: 'I have enough' }))
+
+    expect(apiClient.PUT).toHaveBeenCalledWith(MARK_PATH, {
+      params: { path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' } },
+      body: { state: 'COLLECTED', requiredG: 350, optionalG: 0, revision: 2 },
+    })
+  })
+
+  it('keeps a marked food that needs a review in view', async () => {
+    respondWith({
+      meals: [reviewMeal()],
+      items: [itemWith({ reviewMealIds: ['meal-1'], mark: markWith() })],
+    })
+    await renderWithQuery(<ShoppingListScreen />)
+
+    expect(await screen.findByText('Rice · raw')).toBeTruthy()
+    expect(screen.queryByText('Bought · 1')).toBeNull()
+  })
+
+  it('shows the meals that need a food and marks it as food at home', async () => {
+    respondWith({ items: [itemWith()] })
+    jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await user.press(
+      await screen.findByRole('button', { name: /^Rice · raw\./ }),
+    )
+
+    expect(screen.getByText(/: Lentil soup$/)).toBeTruthy()
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+    expect(apiClient.PUT).toHaveBeenCalledWith(MARK_PATH, {
+      params: { path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' } },
+      body: {
+        state: 'ALREADY_HAVE',
+        requiredG: 250,
+        optionalG: 0,
+        revision: null,
+      },
     })
   })
 })

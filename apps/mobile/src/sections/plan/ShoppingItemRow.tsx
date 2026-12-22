@@ -1,69 +1,124 @@
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { ShoppingListItem, ShoppingListMeal } from '@/api/types'
+import { Button } from '@/components/atoms/Button'
+import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
 import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
+import { useOpen } from '@/utils/useOpen'
 
-import { FOOD_FORM_LABEL_KEYS } from './constants'
+import { FOOD_FORM_LABEL_KEYS, SHOPPING_SHORTFALL_KEYS } from './constants'
 import { styles } from './ShoppingList.styles'
+import { ShoppingItemSheet } from './ShoppingItemSheet'
+import { useItemMark } from './useItemMark'
+import { useShoppingAmountText } from './useShoppingAmountText'
 import { useSlotLabel } from './useSlotLabel'
-import { findItemReviewMeals } from './utils'
+import { findItemReviewMeals, findShortfall } from './utils'
 
 type ShoppingItemRowProps = {
+  planId: string
   item: ShoppingListItem
   meals: readonly ShoppingListMeal[]
 }
 
-export function ShoppingItemRow({ item, meals }: ShoppingItemRowProps) {
+export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
   const { t } = useTranslation('plan')
   const labelSlot = useSlotLabel()
-  const { images, name, form, requiredG, optionalG, unmeasured } = item
+  const amountText = useShoppingAmountText()
+  const [isOpen, { open, close }] = useOpen()
+  const { isBusy, pendingState, markAs, putBack } = useItemMark(planId, item)
+  const { images, name, form, requiredG, optionalG, unmeasured, mark } = item
   const reviewMeals = findItemReviewMeals(item, meals)
-  const amounts = [
-    requiredG > 0 ? t('shopping-amount', { grams: requiredG }) : null,
-    optionalG > 0 ? t('shopping-amount-optional', { grams: optionalG }) : null,
-  ].filter(Boolean)
   const title = t('shopping-item-name', {
     name,
     form: t(FOOD_FORM_LABEL_KEYS[form]),
   })
+  const amount = amountText(requiredG, optionalG)
   const check =
     reviewMeals.length > 0
       ? t('shopping-item-check', {
           meals: reviewMeals.map(labelSlot).join('; '),
         })
       : null
+  const shortfallMark = findShortfall(item)
+  const shortfall = shortfallMark
+    ? t(SHOPPING_SHORTFALL_KEYS[shortfallMark.state], {
+        marked: amountText(shortfallMark.requiredG, shortfallMark.optionalG),
+        more: amountText(
+          shortfallMark.moreRequiredG,
+          shortfallMark.moreOptionalG,
+        ),
+      })
+    : null
 
   return (
-    <View
-      accessible
-      accessibilityLabel={[
-        title,
-        ...amounts,
-        unmeasured ? t('shopping-unmeasured') : null,
-        check,
-      ]
-        .filter(Boolean)
-        .join('. ')}
-      style={[styles.item, check ? styles.itemToCheck : null]}
-    >
-      <FoodWithThumbnail images={images}>
-        <Text variant="button">{title}</Text>
-        {amounts.length > 0 ? (
-          <Text variant="body">{amounts.join(' + ')}</Text>
-        ) : null}
-        {unmeasured ? (
-          <Text variant="subtitle" color="textMuted">
-            {t('shopping-unmeasured')}
-          </Text>
-        ) : null}
-        {check ? (
-          <Text variant="subtitle" color="warning">
-            {check}
-          </Text>
-        ) : null}
-      </FoodWithThumbnail>
+    <View style={[styles.item, check ? styles.itemToCheck : null]}>
+      <View style={styles.itemRow}>
+        <IconButton
+          icon={mark ? 'checked' : 'unchecked'}
+          accessibilityLabel={
+            mark
+              ? t('shopping-unmark-item', { name: title })
+              : t('shopping-mark-item', { name: title })
+          }
+          isLoading={isBusy}
+          onPress={() => (mark ? putBack() : markAs('COLLECTED'))}
+        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={[
+            title,
+            amount,
+            unmeasured ? t('shopping-unmeasured') : null,
+            check,
+            shortfall,
+          ]
+            .filter(Boolean)
+            .join('. ')}
+          accessibilityHint={t('shopping-item-details')}
+          onPress={open}
+          style={styles.itemMain}
+        >
+          <FoodWithThumbnail images={images}>
+            <Text variant="button">{title}</Text>
+            {amount ? <Text variant="body">{amount}</Text> : null}
+            {unmeasured ? (
+              <Text variant="subtitle" color="textMuted">
+                {t('shopping-unmeasured')}
+              </Text>
+            ) : null}
+            {check ? (
+              <Text variant="subtitle" color="warning">
+                {check}
+              </Text>
+            ) : null}
+            {shortfall ? (
+              <Text variant="subtitle" color="warning">
+                {shortfall}
+              </Text>
+            ) : null}
+          </FoodWithThumbnail>
+        </Pressable>
+      </View>
+      {shortfallMark ? (
+        <Button
+          title={t('shopping-enough')}
+          variant="secondary"
+          isLoading={pendingState === shortfallMark.state}
+          isDisabled={isBusy}
+          onPress={() => markAs(shortfallMark.state)}
+        />
+      ) : null}
+      {isOpen ? (
+        <ShoppingItemSheet
+          planId={planId}
+          item={item}
+          meals={meals}
+          title={title}
+          onClose={close}
+        />
+      ) : null}
     </View>
   )
 }

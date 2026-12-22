@@ -7,10 +7,12 @@ import { Text } from '@/components/atoms/Text'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
+import { SHOPPING_DEPARTMENT_LABEL_KEYS } from './constants'
+import { ShoppingDoneSection } from './ShoppingDoneSection'
 import { ShoppingItemRow } from './ShoppingItemRow'
 import { styles } from './ShoppingList.styles'
 import { ShoppingReviewNotice } from './ShoppingReviewNotice'
-import { findMealsToReview } from './utils'
+import { findMealsToReview, groupShoppingItems } from './utils'
 
 export function ShoppingListContent({ planId }: { planId: string }) {
   const { t } = useTranslation('plan')
@@ -26,6 +28,7 @@ export function ShoppingListContent({ planId }: { planId: string }) {
     >
       {({ meals, items }) => {
         const mealsToReview = findMealsToReview(meals)
+        const { departments, done } = groupShoppingItems(items)
         return (
           <>
             {mealsToReview.length > 0 ? (
@@ -43,17 +46,33 @@ export function ShoppingListContent({ planId }: { planId: string }) {
               <Text variant="body" color="textMuted">
                 {t('shopping-empty')}
               </Text>
-            ) : (
-              <View style={styles.list}>
-                {items.map((item) => (
-                  <ShoppingItemRow
-                    key={`${item.foodKey}-${item.form}`}
-                    item={item}
-                    meals={meals}
-                  />
-                ))}
+            ) : null}
+            {departments.map(({ department, items: departmentItems }) => (
+              <View key={department} style={styles.section}>
+                <Text variant="button" accessibilityRole="header">
+                  {t(SHOPPING_DEPARTMENT_LABEL_KEYS[department])}
+                </Text>
+                <View style={styles.list}>
+                  {departmentItems.map((item) => (
+                    <ShoppingItemRow
+                      key={`${item.foodKey}-${item.form}`}
+                      planId={planId}
+                      item={item}
+                      meals={meals}
+                    />
+                  ))}
+                </View>
               </View>
-            )}
+            ))}
+            {done.map(({ state, items: doneItems }) => (
+              <ShoppingDoneSection
+                key={state}
+                planId={planId}
+                state={state}
+                items={doneItems}
+                meals={meals}
+              />
+            ))}
           </>
         )
       }}

@@ -82,5 +82,9 @@
   "errors-codes-FOOD_NOT_CONFIRMABLE": "This food does not need a product confirmation.",
   "tabs-shopping": "Shopping",
   "errors-codes-PERSON_REMOVAL_CHANGED": "The plans of this person changed. Check what will change and try again.",
-  "errors-codes-PLAN_NOT_DRAFT": "This plan is no longer a draft, so it was not discarded."
+  "errors-codes-PLAN_NOT_DRAFT": "This plan is no longer a draft, so it was not discarded.",
+  "errors-codes-SHOPPING_MARK_CONFLICT": "This item was changed on another device. The list shows the latest state now.",
+  "errors-codes-SHOPPING_ITEM_CONFLICT": "This item was changed on another device. The list shows the latest state now.",
+  "errors-codes-SHOPPING_ITEM_LIMIT_REACHED": "The list is full. Remove an item before adding another.",
+  "errors-codes-SHOPPING_ITEM_NOT_FOUND": "This item is no longer on the list."
 }
