@@ -1,4 +1,9 @@
-import { render, screen, userEvent } from '@testing-library/react-native'
+import {
+  render,
+  screen,
+  userEvent,
+  within,
+} from '@testing-library/react-native'
 import { Text } from 'react-native'
 
 import { BottomSheet } from './BottomSheet'
@@ -30,6 +35,24 @@ describe('BottomSheet', () => {
     await userEvent.setup().press(screen.getByRole('button', { name: 'Close' }))
 
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the footer outside the scrolling content', async () => {
+    await render(
+      <BottomSheet
+        title="New dishes"
+        closeLabel="Close"
+        footer={<Text>Apply</Text>}
+        onClose={jest.fn()}
+      >
+        <Text>A long list</Text>
+      </BottomSheet>,
+    )
+
+    const content = screen.getByTestId('bottom-sheet-content')
+    expect(within(content).getByText('A long list')).toBeTruthy()
+    expect(within(content).queryByText('Apply')).toBeNull()
+    expect(screen.getByText('Apply')).toBeTruthy()
   })
 
   it('does not close by itself', async () => {

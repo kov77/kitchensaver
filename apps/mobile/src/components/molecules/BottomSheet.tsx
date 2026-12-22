@@ -4,8 +4,10 @@ import {
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   View,
 } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
@@ -16,6 +18,7 @@ type BottomSheetProps = {
   title: string
   closeLabel: string
   onClose: () => void
+  footer?: ReactNode
   children: ReactNode
 }
 
@@ -23,6 +26,7 @@ export function BottomSheet({
   title,
   closeLabel,
   onClose,
+  footer,
   children,
 }: BottomSheetProps) {
   return (
@@ -33,27 +37,42 @@ export function BottomSheet({
           style={styles.backdrop}
           onPress={onClose}
         />
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <SafeAreaView
+          edges={['top']}
+          pointerEvents="box-none"
+          style={styles.frame}
         >
-          <View style={styles.sheet}>
-            <View style={styles.header}>
-              <Text
-                variant="title"
-                accessibilityRole="header"
-                style={styles.title}
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            style={styles.keyboard}
+          >
+            <SafeAreaView edges={['bottom']} style={styles.sheet}>
+              <View style={styles.header}>
+                <Text
+                  variant="title"
+                  accessibilityRole="header"
+                  style={styles.title}
+                >
+                  {title}
+                </Text>
+                <IconButton
+                  icon="close"
+                  accessibilityLabel={closeLabel}
+                  onPress={onClose}
+                />
+              </View>
+              <ScrollView
+                testID="bottom-sheet-content"
+                style={styles.content}
+                contentContainerStyle={styles.contentLines}
+                keyboardShouldPersistTaps="handled"
               >
-                {title}
-              </Text>
-              <IconButton
-                icon="close"
-                accessibilityLabel={closeLabel}
-                onPress={onClose}
-              />
-            </View>
-            {children}
-          </View>
-        </KeyboardAvoidingView>
+                {children}
+              </ScrollView>
+              {footer ? <View style={styles.footer}>{footer}</View> : null}
+            </SafeAreaView>
+          </KeyboardAvoidingView>
+        </SafeAreaView>
       </View>
     </Modal>
   )

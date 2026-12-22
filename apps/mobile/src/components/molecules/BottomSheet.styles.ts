@@ -7,13 +7,21 @@ import { spacing } from '@/theme/spacing'
 export const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    justifyContent: 'flex-end',
     backgroundColor: colors.overlay,
   },
   backdrop: {
     ...StyleSheet.absoluteFill,
   },
+  frame: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    paddingTop: spacing.xxl,
+  },
+  keyboard: {
+    flexShrink: 1,
+  },
   sheet: {
+    flexShrink: 1,
     gap: spacing.lg,
     padding: spacing.xxl,
     borderTopLeftRadius: radius.dialog,
@@ -28,5 +36,14 @@ export const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
+  },
+  content: {
+    flexShrink: 1,
+  },
+  contentLines: {
+    gap: spacing.lg,
+  },
+  footer: {
+    gap: spacing.md,
   },
 })
