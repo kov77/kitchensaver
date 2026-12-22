@@ -27,7 +27,6 @@ export function usePersonRemoval(personId: string) {
   return {
     preview: isAsking && !preview.isFetching ? preview.data : undefined,
     isBusy: (isAsking && preview.isFetching) || removal.isPending,
-    isRemoving: removal.isPending,
     error: removal.error ?? (isAsking ? preview.error : null),
     isRemoved: removal.isSuccess,
     ask,
