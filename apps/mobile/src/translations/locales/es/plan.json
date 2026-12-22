@@ -14,6 +14,8 @@
   "start-date-label": "Fecha de inicio",
   "start-date-placeholder": "Elige una fecha",
   "days-label": "Días",
+  "days-earlier": "Días anteriores",
+  "days-later": "Días siguientes",
   "days-1": "1 día",
   "days-3": "3 días",
   "days-7": "7 días",
