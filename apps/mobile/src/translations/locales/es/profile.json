@@ -2,10 +2,7 @@
   "name-label": "Nombre",
   "name-placeholder": "Tu nombre de pila",
   "date-of-birth-label": "Fecha de nacimiento",
-  "date-part-day": "Día",
-  "date-part-month": "Mes",
-  "date-part-year": "Año",
+  "date-of-birth-placeholder": "Seleccionar fecha",
   "errors-name-too-long": "Usa como máximo {{max}} caracteres.",
-  "errors-date-out-of-range": "La edad debe estar entre {{min}} y {{max}}.",
-  "errors-date-invalid": "Escribe una fecha que exista."
+  "errors-date-out-of-range": "La edad debe estar entre {{min}} y {{max}}."
 }

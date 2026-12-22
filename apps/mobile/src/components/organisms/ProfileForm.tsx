@@ -4,16 +4,11 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
-import { FormDatePartsField } from '@/components/molecules/FormDatePartsField'
+import { FormDateField } from '@/components/molecules/FormDateField'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { FormTextField } from '@/components/molecules/FormTextField'
 import { MAX_PROFILE_AGE, MIN_PROFILE_AGE } from '@/core/constants'
-import {
-  fromDateParts,
-  getDatePartOrder,
-  subtractYears,
-  toDateParts,
-} from '@/utils/dates'
+import { subtractYears } from '@/utils/dates'
 
 import { createProfileSchema, type ProfileValues } from './profile/schemas'
 import type { ProfileDraft } from './profile/types'
@@ -33,7 +28,7 @@ export function ProfileForm({
   errorMessage = null,
   onSubmit,
 }: ProfileFormProps) {
-  const { t, i18n } = useTranslation('profile')
+  const { t } = useTranslation('profile')
   const bounds = useMemo(() => {
     const today = new Date()
     return {
@@ -43,14 +38,10 @@ export function ProfileForm({
   }, [])
   const { control, handleSubmit } = useForm<ProfileValues>({
     resolver: zodResolver(createProfileSchema(bounds)),
-    defaultValues: {
-      name: initialValues.name,
-      dateOfBirth: toDateParts(initialValues.dateOfBirth),
-    },
+    defaultValues: initialValues,
   })
 
-  const submit = handleSubmit(({ name, dateOfBirth: parts }) => {
-    const dateOfBirth = fromDateParts(parts)
+  const submit = handleSubmit(({ name, dateOfBirth }) => {
     if (dateOfBirth) onSubmit({ name, dateOfBirth })
   })
 
@@ -64,16 +55,12 @@ export function ProfileForm({
         autoComplete="given-name"
         placeholder={t('name-placeholder')}
       />
-      <FormDatePartsField
+      <FormDateField
         control={control}
         name="dateOfBirth"
         label={t('date-of-birth-label')}
-        partLabels={{
-          day: t('date-part-day'),
-          month: t('date-part-month'),
-          year: t('date-part-year'),
-        }}
-        order={getDatePartOrder(i18n.language)}
+        placeholder={t('date-of-birth-placeholder')}
+        {...bounds}
       />
       {errorMessage ? <FormMessage message={errorMessage} /> : null}
       <Button

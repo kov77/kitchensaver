@@ -13,14 +13,6 @@ import type { WhenDraft } from './types'
 import { WhenStep } from './WhenStep'
 import { createInitialFlowState } from './utils'
 
-jest.mock('@react-native-community/datetimepicker', () => {
-  const { View: MockView } = jest.requireActual('react-native')
-  return {
-    __esModule: true,
-    default: (props: object) => <MockView testID="date-picker" {...props} />,
-  }
-})
-
 const TODAY = new Date(2026, 11, 3)
 
 const INITIAL: WhenDraft = createInitialFlowState(TODAY).draft.when

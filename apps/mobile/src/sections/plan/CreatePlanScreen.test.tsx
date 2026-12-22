@@ -39,14 +39,6 @@ jest.mock('@/core/toast/toastStore', () => ({ showToast: jest.fn() }))
 
 jest.mock('expo-crypto', () => ({ randomUUID: jest.fn() }))
 
-jest.mock('@react-native-community/datetimepicker', () => {
-  const { View: MockView } = jest.requireActual('react-native')
-  return {
-    __esModule: true,
-    default: (props: object) => <MockView testID="date-picker" {...props} />,
-  }
-})
-
 const MAX: PersonListItem = {
   id: 'person-1',
   name: 'Max',

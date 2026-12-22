@@ -4,22 +4,16 @@ import {
   screen,
   userEvent,
 } from '@testing-library/react-native'
-import { StyleSheet } from 'react-native'
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker'
+import { Platform, StyleSheet } from 'react-native'
 
 import { colors } from '@/theme/colors'
 
 import { DateField } from './DateField'
 
-jest.mock('@react-native-community/datetimepicker', () => {
-  const { View: MockView } = jest.requireActual('react-native')
-  return {
-    __esModule: true,
-    default: (props: object) => <MockView testID="date-picker" {...props} />,
-  }
-})
-
 const MINIMUM = new Date(1900, 0, 1)
 const MAXIMUM = new Date(2013, 10, 18)
+const NATIVE_EVENT = { timestamp: 0, utcOffset: 0 }
 
 async function renderField(value: Date | null = null, errorMessage?: string) {
   const onChange = jest.fn()
@@ -42,6 +36,10 @@ async function openPicker() {
     .setup()
     .press(screen.getByRole('button', { name: /Date of birth/ }))
 }
+
+afterEach(() => {
+  jest.restoreAllMocks()
+})
 
 describe('DateField', () => {
   it('marks the field and the message in red when there is an error', async () => {
@@ -102,7 +100,7 @@ describe('DateField', () => {
     expect(picker.props.textColor).toBe(colors.text)
   })
 
-  it('reports the date the user picked', async () => {
+  it('reports the date only after Done in the iOS sheet', async () => {
     const onChange = await renderField()
     await openPicker()
     const picked = new Date(2005, 5, 15)
@@ -113,21 +111,47 @@ describe('DateField', () => {
       { type: 'set' },
       picked,
     )
+    expect(onChange).not.toHaveBeenCalled()
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Done' }))
 
     expect(onChange).toHaveBeenCalledWith(picked)
+    expect(screen.queryByTestId('date-picker')).toBeNull()
   })
 
-  it('ignores a dismissed picker', async () => {
-    const onChange = await renderField()
+  it('keeps the old date when the iOS sheet is closed', async () => {
+    const onChange = await renderField(new Date(2001, 0, 1))
     await openPicker()
 
     await fireEvent(
       screen.getByTestId('date-picker'),
       'onChange',
-      { type: 'dismissed' },
-      undefined,
+      { type: 'set' },
+      new Date(2005, 5, 15),
     )
+    await userEvent.setup().press(screen.getByRole('button', { name: 'Close' }))
 
     expect(onChange).not.toHaveBeenCalled()
+    expect(screen.getByText('Jan 1, 2001')).toBeTruthy()
+  })
+
+  it('opens the system dialog on Android and reports a set date only', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android')
+    const onChange = await renderField()
+    await openPicker()
+    const options = jest.mocked(DateTimePickerAndroid.open).mock.lastCall?.[0]
+    const picked = new Date(2005, 5, 15)
+
+    options?.onChange?.(
+      { type: 'dismissed', nativeEvent: NATIVE_EVENT },
+      undefined,
+    )
+    options?.onChange?.({ type: 'set', nativeEvent: NATIVE_EVENT }, picked)
+
+    expect(options).toMatchObject({
+      minimumDate: MINIMUM,
+      maximumDate: MAXIMUM,
+    })
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange).toHaveBeenCalledWith(picked)
   })
 })

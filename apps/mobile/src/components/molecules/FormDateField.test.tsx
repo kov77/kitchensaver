@@ -1,25 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  fireEvent,
-  render,
-  screen,
-  userEvent,
-} from '@testing-library/react-native'
+import { render, screen, userEvent } from '@testing-library/react-native'
 import { useForm } from 'react-hook-form'
 import * as zod from 'zod'
 
+import { pickDate } from '@/test-utils/pickDate'
 import { SUBMIT_LABEL, SubmitButton } from '@/test-utils/SubmitButton'
 import { formatDisplayDate } from '@/utils/dates'
 
 import { FormDateField } from './FormDateField'
-
-jest.mock('@react-native-community/datetimepicker', () => {
-  const { View: MockView } = jest.requireActual('react-native')
-  return {
-    __esModule: true,
-    default: (props: object) => <MockView testID="date-picker" {...props} />,
-  }
-})
 
 const schema = zod.object({
   birth: zod
@@ -69,15 +57,7 @@ describe('FormDateField', () => {
     await render(<Harness />)
     const picked = new Date(1990, 4, 15)
 
-    await userEvent
-      .setup()
-      .press(screen.getByRole('button', { name: /Date of birth/ }))
-    await fireEvent(
-      screen.getByTestId('date-picker'),
-      'onChange',
-      { type: 'set' },
-      picked,
-    )
+    await pickDate(/Date of birth/, picked)
     await submit()
 
     expect(screen.getByText(formatDisplayDate(picked))).toBeTruthy()

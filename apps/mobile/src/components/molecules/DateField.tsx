@@ -1,14 +1,17 @@
 import DateTimePicker, {
-  type DateTimePickerEvent,
+  DateTimePickerAndroid,
 } from '@react-native-community/datetimepicker'
 import { Platform, Pressable, View } from 'react-native'
+import { useTranslation } from 'react-i18next'
 
+import { Button } from '@/components/atoms/Button'
 import { styles as inputStyles } from '@/components/atoms/Input.styles'
 import { Text } from '@/components/atoms/Text'
 import { colors } from '@/theme/colors'
 import { formatDisplayDate } from '@/utils/dates'
-import { useOpen } from '@/utils/useOpen'
+import { useOpenValue } from '@/utils/useOpen'
 
+import { BottomSheet } from './BottomSheet'
 import { styles } from './DateField.styles'
 
 type DateFieldProps = {
@@ -30,12 +33,30 @@ export function DateField({
   maximumDate,
   errorMessage,
 }: DateFieldProps) {
-  const [isPickerOpen, { close: closePicker, toggle: togglePicker }] = useOpen()
+  const { t } = useTranslation('common')
+  const [draft, { open: showDraft, close: closePicker }] = useOpenValue<Date>()
   const displayValue = value ? formatDisplayDate(value) : placeholder
+  const startDate = value ?? maximumDate
 
-  const handleChange = ({ type }: DateTimePickerEvent, date?: Date) => {
-    if (Platform.OS === 'android') closePicker()
-    if (type === 'set' && date) onChange(date)
+  const openPicker = () => {
+    if (Platform.OS !== 'android') {
+      showDraft(startDate)
+      return
+    }
+    DateTimePickerAndroid.open({
+      mode: 'date',
+      value: startDate,
+      minimumDate,
+      maximumDate,
+      onChange: ({ type }, date) => {
+        if (type === 'set' && date) onChange(date)
+      },
+    })
+  }
+
+  const confirm = (date: Date) => {
+    onChange(date)
+    closePicker()
   }
 
   return (
@@ -46,29 +67,44 @@ export function DateField({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${displayValue}`}
-        onPress={togglePicker}
+        onPress={openPicker}
         style={[inputStyles.row, errorMessage && inputStyles.invalid]}
       >
         <Text variant="input" color={value ? 'text' : 'textMuted'}>
           {displayValue}
         </Text>
       </Pressable>
-      {isPickerOpen ? (
-        <DateTimePicker
-          mode="date"
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          themeVariant="light"
-          textColor={colors.text}
-          value={value ?? maximumDate}
-          minimumDate={minimumDate}
-          maximumDate={maximumDate}
-          onChange={handleChange}
-        />
-      ) : null}
       {errorMessage ? (
         <Text variant="link" color="danger" accessibilityLiveRegion="polite">
           {errorMessage}
         </Text>
+      ) : null}
+      {draft ? (
+        <BottomSheet
+          title={label}
+          closeLabel={t('date-picker-close')}
+          onClose={closePicker}
+          footer={
+            <Button
+              title={t('date-picker-done')}
+              onPress={() => confirm(draft)}
+            />
+          }
+        >
+          <DateTimePicker
+            mode="date"
+            display="spinner"
+            themeVariant="light"
+            textColor={colors.text}
+            value={draft}
+            minimumDate={minimumDate}
+            maximumDate={maximumDate}
+            onChange={(_event, date) => {
+              if (date) showDraft(date)
+            }}
+            style={styles.picker}
+          />
+        </BottomSheet>
       ) : null}
     </View>
   )

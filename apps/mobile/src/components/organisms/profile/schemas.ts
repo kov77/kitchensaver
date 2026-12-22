@@ -6,7 +6,7 @@ import {
   MIN_PROFILE_AGE,
   NAME_MAX_LENGTH,
 } from '@/core/constants'
-import { fromDateParts, hasEmptyDatePart, toIsoDate } from '@/utils/dates'
+import { toIsoDate } from '@/utils/dates'
 import { getRequiredMessage, lazyMessage } from '@/utils/messages'
 import { requiredText } from '@/utils/schemas'
 
@@ -19,20 +19,13 @@ export function createProfileSchema({ minimumDate, maximumDate }: DateBounds) {
       lazyMessage('profile:errors-name-too-long', { max: NAME_MAX_LENGTH }),
     ),
     dateOfBirth: zod
-      .object({ day: zod.string(), month: zod.string(), year: zod.string() })
-      .superRefine((parts, context) => {
-        if (hasEmptyDatePart(parts)) {
+      .date()
+      .nullable()
+      .superRefine((date, context) => {
+        if (date === null) {
           context.addIssue({
             code: 'custom',
             message: getRequiredMessage(),
-          })
-          return
-        }
-        const date = fromDateParts(parts)
-        if (!date) {
-          context.addIssue({
-            code: 'custom',
-            message: i18next.t('profile:errors-date-invalid'),
           })
           return
         }
@@ -53,4 +46,4 @@ export function createProfileSchema({ minimumDate, maximumDate }: DateBounds) {
   })
 }
 
-export type ProfileValues = zod.input<ReturnType<typeof createProfileSchema>>
+export type ProfileValues = zod.infer<ReturnType<typeof createProfileSchema>>
