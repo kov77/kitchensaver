@@ -124,17 +124,46 @@ describe('PUT /plans/:id/shopping-marks/:foodKey/:form', () => {
     expect(response.body.details).toEqual({ mark: null })
   })
 
-  test('accepts a food that is not on the list, which shows when it comes back', async () => {
+  test('keeps the mark of a food that left the list and shows it when the food comes back', async () => {
     const context = await riceWorld()
-    const other = await context.dish({ ingredients: [ingredient('beans', 80)] })
-    await chooseDish(context, context.plan.id, 2, FIRST_DAY, other.id)
-    await context.plansApi.putShoppingMark(context.plan.id, context.key, {
+    const { plansApi, plan, key, prisma } = context
+    const marked = await plansApi.putShoppingMark(plan.id, key, {
       ...COLLECTED,
       requiredG: 100,
       revision: null,
     })
+    const rice = await prisma.planMeal.findFirstOrThrow({
+      where: { planId: plan.id },
+    })
+    const beans = await context.dish({
+      ingredients: [ingredient('beans', 80)],
+    })
 
-    expect(await markOf(context, context.key.foodKey)).toBeUndefined()
+    await chooseDish(context, plan.id, 2, FIRST_DAY, beans.id)
+    const whileGone = await markOf(context, key.foodKey)
+    await chooseDish(context, plan.id, 3, FIRST_DAY, rice.recipeVersionId)
+
+    expect(marked.status).toBe(200)
+    expect(whileGone).toBeUndefined()
+    expect(
+      await prisma.shoppingMark.count({ where: { planId: plan.id } }),
+    ).toBe(1)
+    expect(await markOf(context, key.foodKey)).toMatchObject({
+      requiredG: 100,
+      revision: 1,
+    })
+  })
+
+  test('stores grams to a tenth', async () => {
+    const context = await riceWorld()
+
+    const response = await context.plansApi.putShoppingMark(
+      context.plan.id,
+      context.key,
+      { ...COLLECTED, requiredG: 99.96, revision: null },
+    )
+
+    expect(response.body.requiredG).toBe(100)
   })
 
   test.each([
@@ -246,6 +275,26 @@ describe('DELETE /plans/:id/shopping-marks/:foodKey/:form', () => {
     expect(response.status).toBe(409)
     expect(response.body.code).toBe('SHOPPING_MARK_CONFLICT')
     expect(await markOf(context, key.foodKey)).toMatchObject({ revision: 1 })
+  })
+
+  test('refuses to remove a mark in an archived plan', async () => {
+    const context = await riceWorld()
+    const { plansApi, plan, key } = context
+    await plansApi.putShoppingMark(plan.id, key, {
+      ...COLLECTED,
+      requiredG: 100,
+      revision: null,
+    })
+    await plansApi.archive(plan.id)
+
+    const response = await plansApi.deleteShoppingMark(
+      plan.id,
+      key,
+      '?revision=1',
+    )
+
+    expect(response.status).toBe(409)
+    expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
   test('needs the revision', async () => {

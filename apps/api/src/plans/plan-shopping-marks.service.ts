@@ -1,4 +1,8 @@
-import type { FoodState } from '@kitchensaver/nutrition'
+import {
+  type FoodState,
+  OUTPUT_DECIMALS,
+  roundTo,
+} from '@kitchensaver/nutrition'
 import { Injectable } from '@nestjs/common'
 
 import { foodNotFound } from '../catalog/catalog.errors.js'
@@ -37,7 +41,11 @@ export class PlanShoppingMarksService {
       if ((current?.revision ?? null) !== revision) {
         throw shoppingMarkConflict(current ? toShoppingMark(current) : null)
       }
-      const amounts = { state, requiredG, optionalG }
+      const amounts = {
+        state,
+        requiredG: roundTo(requiredG, OUTPUT_DECIMALS.grams),
+        optionalG: roundTo(optionalG, OUTPUT_DECIMALS.grams),
+      }
       const stored = current
         ? await shoppingMark.update({
             where,

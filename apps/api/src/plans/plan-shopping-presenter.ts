@@ -137,12 +137,17 @@ export function toItemMark(
   mark: ShoppingMark | undefined,
 ): ShoppingItemMarkDto | null {
   if (!mark) return null
-  const { foodKey: _foodKey, form: _form, ...marked } = toShoppingMark(mark)
-  const canFallShort = marked.state !== 'EXCLUDED' && !unmeasured
+  const markedRequiredG = mark.requiredG.toNumber()
+  const markedOptionalG = mark.optionalG.toNumber()
+  const canFallShort = mark.state !== 'EXCLUDED' && !unmeasured
   return {
-    ...marked,
-    moreRequiredG: canFallShort ? missingGrams(requiredG, marked.requiredG) : 0,
-    moreOptionalG: canFallShort ? missingGrams(optionalG, marked.optionalG) : 0,
+    state: mark.state,
+    requiredG: markedRequiredG,
+    optionalG: markedOptionalG,
+    markedAt: mark.markedAt.toISOString(),
+    revision: mark.revision,
+    moreRequiredG: canFallShort ? missingGrams(requiredG, markedRequiredG) : 0,
+    moreOptionalG: canFallShort ? missingGrams(optionalG, markedOptionalG) : 0,
   }
 }
 

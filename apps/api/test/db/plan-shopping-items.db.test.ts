@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
+import { createPlan, createReadyPerson } from '../support/plan-api.js'
 import { shoppingWorld } from '../support/shopping-world.js'
 
 const TOWELS = {
@@ -162,6 +163,27 @@ describe('PUT /plans/:id/shopping-items/:itemId', () => {
     expect(response.body.code).toBe('VALIDATION_FAILED')
   })
 
+  test('lets another account use the same item id in its own plan', async () => {
+    const context = await shoppingWorld()
+    const otherPersonId = await createReadyPerson(context.otherPeopleApi)
+    const otherPlan = await createPlan(context.otherPlansApi, [otherPersonId], {
+      mealTypes: ['SNACK'],
+    })
+    const itemId = randomUUID()
+    await context.plansApi.putShoppingItem(context.plan.id, itemId, TOWELS)
+
+    const response = await context.otherPlansApi.putShoppingItem(
+      otherPlan.id,
+      itemId,
+      { ...TOWELS, name: 'Coffee filters' },
+    )
+
+    expect(response.status).toBe(200)
+    expect(await listedItems(context)).toEqual([
+      expect.objectContaining({ id: itemId, name: 'Paper towels' }),
+    ])
+  })
+
   test('answers 404 for a malformed item id', async () => {
     const context = await shoppingWorld()
 
@@ -245,6 +267,22 @@ describe('DELETE /plans/:id/shopping-items/:itemId', () => {
     expect(response.status).toBe(409)
     expect(response.body.code).toBe('SHOPPING_ITEM_CONFLICT')
     expect(await listedItems(context)).toHaveLength(1)
+  })
+
+  test('refuses to remove an item in an archived plan', async () => {
+    const context = await shoppingWorld()
+    const itemId = randomUUID()
+    await context.plansApi.putShoppingItem(context.plan.id, itemId, TOWELS)
+    await context.plansApi.archive(context.plan.id)
+
+    const response = await context.plansApi.deleteShoppingItem(
+      context.plan.id,
+      itemId,
+      '?revision=1',
+    )
+
+    expect(response.status).toBe(409)
+    expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
   test('answers 404 for the plan of another account', async () => {
