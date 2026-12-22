@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanReplacements } from '@/api/queries/usePlanReplacements'
@@ -114,7 +114,32 @@ export function ReplacementsSheet({
   }
 
   return (
-    <BottomSheet title={title} closeLabel={t('swap-close')} onClose={onClose}>
+    <BottomSheet
+      title={title}
+      closeLabel={t('swap-close')}
+      onClose={onClose}
+      footer={
+        <>
+          {selectMenu.error ? (
+            <FormMessage message={getErrorMessage(selectMenu.error)} />
+          ) : null}
+          <Button
+            title={t('replace-apply', { count: chosen.length })}
+            isDisabled={chosen.length === 0 || isFetching}
+            isLoading={selectMenu.isPending}
+            onPress={apply}
+          />
+          <Button
+            title={t('replace-others')}
+            variant="secondary"
+            isDisabled={
+              changes.length === 0 || isFetching || selectMenu.isPending
+            }
+            onPress={showOthers}
+          />
+        </>
+      }
+    >
       {!data && error ? (
         <LoadFailure
           message={getErrorMessage(error)}
@@ -131,7 +156,7 @@ export function ReplacementsSheet({
       ) : null}
       {!data && !error ? <Spinner /> : null}
       {data ? (
-        <ScrollView contentContainerStyle={styles.list}>
+        <View style={styles.list}>
           {data.slots.map((slot) => {
             const key = toSlotKey(slot)
             const place = `${formatDisplayDay(parseIsoDate(slot.mealDate))} · ${t(MEAL_LABEL_KEYS[slot.mealType])}`
@@ -176,23 +201,8 @@ export function ReplacementsSheet({
               </View>
             )
           })}
-        </ScrollView>
+        </View>
       ) : null}
-      {selectMenu.error ? (
-        <FormMessage message={getErrorMessage(selectMenu.error)} />
-      ) : null}
-      <Button
-        title={t('replace-apply', { count: chosen.length })}
-        isDisabled={chosen.length === 0 || isFetching}
-        isLoading={selectMenu.isPending}
-        onPress={apply}
-      />
-      <Button
-        title={t('replace-others')}
-        variant="secondary"
-        isDisabled={changes.length === 0 || isFetching || selectMenu.isPending}
-        onPress={showOthers}
-      />
     </BottomSheet>
   )
 }

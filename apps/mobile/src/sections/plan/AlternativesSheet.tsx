@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanCandidates } from '@/api/queries/usePlanCandidates'
@@ -56,7 +56,7 @@ export function AlternativesSheet({
         </Text>
       ) : null}
       {options && options.length > 0 ? (
-        <ScrollView contentContainerStyle={styles.list}>
+        <View style={styles.list}>
           {options.map((candidate) => {
             const { candidateId, recipe, portions, warnings } = candidate
             const meta = t('candidate-meta', {
@@ -81,7 +81,7 @@ export function AlternativesSheet({
               </Pressable>
             )
           })}
-        </ScrollView>
+        </View>
       ) : null}
     </BottomSheet>
   )
