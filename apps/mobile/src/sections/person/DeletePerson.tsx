@@ -12,7 +12,7 @@ type DeletePersonProps = {
 }
 
 export function DeletePerson({
-  removal: { preview, isBusy, isRemoving, error, ask, cancel, confirm },
+  removal: { preview, isBusy, error, ask, cancel, confirm },
   onRemoved,
 }: DeletePersonProps) {
   const { t } = useTranslation('person')
@@ -31,7 +31,7 @@ export function DeletePerson({
           name={preview.name}
           isLastProfile={preview.isLastProfile}
           plans={preview.plans}
-          isRemoving={isRemoving}
+          isBusy={isBusy}
           onConfirm={() => confirm(onRemoved)}
           onCancel={cancel}
         />

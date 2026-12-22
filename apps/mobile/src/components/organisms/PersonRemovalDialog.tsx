@@ -15,7 +15,7 @@ type PersonRemovalDialogProps = {
   name: string
   isLastProfile: boolean
   plans: readonly RemovalPlan[]
-  isRemoving: boolean
+  isBusy: boolean
   onConfirm: () => void
   onCancel: () => void
 }
@@ -29,7 +29,7 @@ export function PersonRemovalDialog({
   name,
   isLastProfile,
   plans,
-  isRemoving,
+  isBusy,
   onConfirm,
   onCancel,
 }: PersonRemovalDialogProps) {
@@ -42,7 +42,7 @@ export function PersonRemovalDialog({
       confirmLabel={t('delete-confirm')}
       cancelLabel={t('cancel')}
       confirmVariant="danger"
-      isConfirming={isRemoving}
+      isConfirming={isBusy}
       onConfirm={onConfirm}
       onCancel={onCancel}
     >
