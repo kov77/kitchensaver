@@ -15,6 +15,7 @@ import type {
   ShoppingItemMark,
   ShoppingListItem,
   ShoppingListMeal,
+  ShoppingManualItem,
   ShoppingMarkState,
 } from '@/api/types'
 import {
@@ -429,4 +430,10 @@ export function toMarkBody(
   state: ShoppingMarkState,
 ): PutShoppingMarkBody {
   return { state, requiredG, optionalG, revision: mark?.revision ?? null }
+}
+
+export function sortManualItems(items: readonly ShoppingManualItem[]) {
+  return items.toSorted(
+    (first, second) => Number(first.collected) - Number(second.collected),
+  )
 }

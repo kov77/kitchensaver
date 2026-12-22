@@ -186,3 +186,8 @@ export const SHOPPING_SHORTFALL_KEYS: Record<
   COLLECTED: 'shopping-shortfall-COLLECTED',
   ALREADY_HAVE: 'shopping-shortfall-ALREADY_HAVE',
 }
+
+export const MANUAL_ITEM_LIMITS = {
+  nameMaxLength: 80,
+  quantityMaxLength: 40,
+} as const

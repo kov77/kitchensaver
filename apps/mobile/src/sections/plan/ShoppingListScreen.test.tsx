@@ -1,4 +1,4 @@
-import { screen, userEvent } from '@testing-library/react-native'
+import { screen, userEvent, waitFor } from '@testing-library/react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type {
@@ -6,6 +6,7 @@ import type {
   ShoppingList,
   ShoppingListItem,
   ShoppingListMeal,
+  ShoppingManualItem,
 } from '@/api/types'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
@@ -21,6 +22,8 @@ const mockCanGoBack = jest.fn()
 jest.mock('@/api/apiClient', () => ({
   apiClient: { GET: jest.fn(), PUT: jest.fn(), DELETE: jest.fn() },
 }))
+
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'item-new' }))
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ planId: 'plan-1' }),
@@ -341,7 +344,22 @@ function markWith(changes: Partial<ShoppingItemMark> = {}): ShoppingItemMark {
   }
 }
 
+function ownItem(
+  changes: Partial<ShoppingManualItem> = {},
+): ShoppingManualItem {
+  return {
+    id: 'item-1',
+    name: 'Paper towels',
+    quantity: '2 packs',
+    collected: false,
+    revision: 1,
+    createdAt: '2026-12-22T10:00:00.000Z',
+    ...changes,
+  }
+}
+
 const MARK_PATH = '/api/v1/plans/{id}/shopping-marks/{foodKey}/{form}'
+const ITEM_PATH = '/api/v1/plans/{id}/shopping-items/{itemId}'
 
 function deferredAnswer() {
   const answer: { send: (result: never) => void } = { send: () => undefined }
@@ -485,5 +503,78 @@ describe('ShoppingListScreen marks', () => {
         revision: null,
       },
     })
+  })
+})
+
+describe('ShoppingListScreen own items', () => {
+  it('adds an item with the id chosen when the sheet opened', async () => {
+    respondWith({ items: [] })
+    jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await user.press(await screen.findByRole('button', { name: 'Add item' }))
+    await user.type(screen.getByLabelText('Item'), 'Paper towels')
+    await user.press(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() =>
+      expect(apiClient.PUT).toHaveBeenCalledWith(ITEM_PATH, {
+        params: { path: { id: 'plan-1', itemId: 'item-new' } },
+        body: {
+          name: 'Paper towels',
+          quantity: null,
+          collected: false,
+          revision: null,
+        },
+      }),
+    )
+  })
+
+  it('ticks an item off at its revision', async () => {
+    respondWith({ manualItems: [ownItem()] })
+    jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await userEvent.setup().press(
+      await screen.findByRole('button', {
+        name: 'Mark Paper towels as bought',
+      }),
+    )
+
+    expect(apiClient.PUT).toHaveBeenCalledWith(ITEM_PATH, {
+      params: { path: { id: 'plan-1', itemId: 'item-1' } },
+      body: {
+        name: 'Paper towels',
+        quantity: '2 packs',
+        collected: true,
+        revision: 1,
+      },
+    })
+  })
+
+  it('deletes an item after the confirmation and keeps the dialog busy meanwhile', async () => {
+    respondWith({ manualItems: [ownItem()] })
+    const { answer, promise } = deferredAnswer()
+    jest.mocked(apiClient.DELETE).mockReturnValue(promise)
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Delete Paper towels' }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
+
+    expect(
+      screen.getByRole('button', { name: 'Delete', busy: true }),
+    ).toBeTruthy()
+    expect(apiClient.DELETE).toHaveBeenCalledWith(ITEM_PATH, {
+      params: {
+        path: { id: 'plan-1', itemId: 'item-1' },
+        query: { revision: 1 },
+      },
+    })
+    respondWith({ manualItems: [] })
+    answer.send(apiResult(204))
+    await waitFor(() => expect(screen.queryByText('Paper towels')).toBeNull())
   })
 })
