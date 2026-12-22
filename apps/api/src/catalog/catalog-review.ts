@@ -14,7 +14,11 @@ export const computedSchema = zod.object({
       }),
       missing: zod.array(zod.unknown()),
       energyCheck: zod
-        .object({ differenceRatio: zod.number().nullable() })
+        .object({
+          statedKcal: zod.number().nullable().optional(),
+          macroKcal: zod.number().nullable().optional(),
+          differenceRatio: zod.number().nullable(),
+        })
         .nullable(),
     })
     .nullable(),
