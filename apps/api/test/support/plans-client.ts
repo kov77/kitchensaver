@@ -8,7 +8,10 @@ export function createPlansClient(
   server: Server,
   { authorization }: { authorization: string },
 ) {
-  const send = (method: 'get' | 'post' | 'patch', path: string) =>
+  const send = (
+    method: 'get' | 'post' | 'patch' | 'put' | 'delete',
+    path: string,
+  ) =>
     request(server)
       [method](`/api/v1/plans${path}`)
       .set('Authorization', authorization)
@@ -27,6 +30,16 @@ export function createPlansClient(
     selectCandidate: (id: string, body: object) =>
       send('post', `/${id}/select-candidate`).send(body),
     shoppingList: (id: string) => send('get', `/${id}/shopping-list`),
+    putShoppingMark: (
+      id: string,
+      { foodKey, form }: { foodKey: string; form: string },
+      body: object,
+    ) => send('put', `/${id}/shopping-marks/${foodKey}/${form}`).send(body),
+    deleteShoppingMark: (
+      id: string,
+      { foodKey, form }: { foodKey: string; form: string },
+      query = '',
+    ) => send('delete', `/${id}/shopping-marks/${foodKey}/${form}${query}`),
     menus: (id: string, query = '') => send('get', `/${id}/menus${query}`),
     selectMenu: (id: string, body: object) =>
       send('post', `/${id}/select-menu`).send(body),

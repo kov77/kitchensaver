@@ -11,6 +11,7 @@ import { reviewMeal } from './plan-meal-detail.js'
 import { checkMeal, loadCheckableParticipants } from './plan-meal-review.js'
 import type { PlanShoppingListDto } from './plan-shopping.dto.js'
 import {
+  foodImageKey,
   newestFoodFacts,
   toShoppingListItems,
   toShoppingListMeal,
@@ -51,6 +52,9 @@ export class PlanShoppingService {
       this.prisma,
       accountId,
     )
+    const marks = await this.prisma.shoppingMark.findMany({
+      where: { planId, accountId },
+    })
     const now = new Date()
     const checkedAt = plan.status === 'ARCHIVED' ? null : now
     const participantIds = plan.participants.map(({ personId }) => personId)
@@ -94,6 +98,9 @@ export class PlanShoppingService {
         items,
         meals,
         newestFoodFacts(cookings.flatMap(({ recipe }) => recipe.ingredients)),
+        new Map(
+          marks.map((mark) => [foodImageKey(mark.foodKey, mark.form), mark]),
+        ),
       ),
     }
   }

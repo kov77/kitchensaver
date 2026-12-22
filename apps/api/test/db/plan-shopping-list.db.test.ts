@@ -3,73 +3,20 @@ import { randomUUID } from 'node:crypto'
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
+import { storeCatalogImage } from '../support/catalog.js'
 import {
   createPlan as createDinnerPlan,
   createReadyPerson,
-  setup,
 } from '../support/plan-api.js'
 import {
-  type IngredientSpec,
-  type PlanningRecipeSpec,
-  publishPlanningRecipe,
-} from '../support/planning-recipes.js'
-import { storeCatalogImage } from '../support/catalog.js'
+  chooseDish,
+  FIRST_DAY,
+  ingredient,
+  SECOND_DAY,
+  shoppingWorld as world,
+} from '../support/shopping-world.js'
 
 const PEANUT_ALLERGY = { allergenCode: 'PEANUT' } as const
-
-const [FIRST_DAY, SECOND_DAY] = ['2026-12-07', '2026-12-08'] as const
-
-function slot(mealDate: string) {
-  return { mealDate, mealType: 'SNACK' } as const
-}
-
-function ingredient(
-  name: string,
-  grams: number,
-  rest: Partial<IngredientSpec> = {},
-): IngredientSpec {
-  return { name: `${name} ${randomUUID()}`, grams, ...rest }
-}
-
-async function world(extraPlan: object = {}) {
-  const context = await setup()
-  const { prisma, peopleApi, plansApi } = context
-  const dish = (changes: Partial<PlanningRecipeSpec> = {}) =>
-    publishPlanningRecipe(prisma, {
-      mealType: 'SNACK',
-      kcalPerServing: 200,
-      totalMinutes: 1,
-      ingredients: [ingredient('rice', 200), ingredient('chicken', 100)],
-      ...changes,
-    })
-  const personId = await createReadyPerson(peopleApi)
-  const plan = await createDinnerPlan(plansApi, [personId], {
-    mealTypes: ['SNACK'],
-    ...extraPlan,
-  })
-  return { ...context, dish, personId, plan }
-}
-
-type World = Awaited<ReturnType<typeof world>>
-
-async function chooseDish(
-  { plansApi }: World,
-  planId: string,
-  revision: number,
-  mealDate: string,
-  candidateId: string,
-) {
-  const response = await plansApi.selectCandidate(planId, {
-    revision,
-    ...slot(mealDate),
-    candidateId,
-  })
-  expect(response.status).toBe(200)
-  return response.body as {
-    revision: number
-    meals: { id: string; mealDate: string; recipe: { title: string } }[]
-  }
-}
 
 function amounts(body: {
   items: { name: string; requiredG: number }[]
@@ -124,6 +71,7 @@ describe('GET /plans/:id/shopping-list', () => {
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
         images: [],
+        mark: null,
         contributions: [
           {
             mealId: meals[0]?.id,
@@ -144,6 +92,7 @@ describe('GET /plans/:id/shopping-list', () => {
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
         images: [],
+        mark: null,
         contributions: [
           {
             mealId: meals[0]?.id,

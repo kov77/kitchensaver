@@ -70,6 +70,7 @@ function itemWith(changes: Partial<ShoppingListItem> = {}): ShoppingListItem {
     contributions: [
       { mealId: 'meal-1', requiredG: 250, optionalG: 0, unmeasured: false },
     ],
+    mark: null,
     ...changes,
   }
 }

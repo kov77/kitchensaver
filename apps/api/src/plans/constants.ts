@@ -1,4 +1,8 @@
-import type { Prisma, PlanStatus } from '../generated/prisma/client.js'
+import type {
+  Prisma,
+  PlanStatus,
+  ShoppingMarkState,
+} from '../generated/prisma/client.js'
 import type { ShoppingDepartment } from './types.js'
 
 export const MAX_PLAN_PARTICIPANTS = 12
@@ -121,3 +125,11 @@ export const FOOD_GROUP_DEPARTMENTS: ReadonlyMap<string, ShoppingDepartment> =
     ['spice', 'PANTRY'],
     ['nut_seed', 'PANTRY'],
   ])
+
+export const SHOPPING_MARK_STATES = [
+  'COLLECTED',
+  'ALREADY_HAVE',
+  'EXCLUDED',
+] as const satisfies readonly ShoppingMarkState[]
+
+export const SHOPPING_MARK_MAX_GRAMS = 10_000_000

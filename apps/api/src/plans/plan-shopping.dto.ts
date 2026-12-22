@@ -3,6 +3,7 @@ import { ApiProperty } from '@nestjs/swagger'
 
 import { SHOPPING_DEPARTMENTS } from './constants.js'
 import { PlanMealReviewDto } from './plan-meal-detail.dto.js'
+import { ShoppingItemMarkDto } from './plan-shopping-marks.dto.js'
 import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 
 export class ShoppingContributionDto {
@@ -72,6 +73,13 @@ export class ShoppingListItemDto {
       'What each meal of mealIds adds to the item, in the same order',
   })
   contributions: ShoppingContributionDto[]
+  @ApiProperty({
+    type: ShoppingItemMarkDto,
+    nullable: true,
+    description:
+      'The mark of this food and form in the plan, or null; a mark of a food that left the list is kept and shows again when the food comes back',
+  })
+  mark: ShoppingItemMarkDto | null
 }
 
 export class ShoppingListMealDto {

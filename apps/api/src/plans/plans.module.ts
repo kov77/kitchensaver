@@ -12,6 +12,7 @@ import { PlanMealsController } from './plan-meals.controller.js'
 import { PlanMealsService } from './plan-meals.service.js'
 import { PersonRemovalController } from './person-removal.controller.js'
 import { PersonRemovalService } from './person-removal.service.js'
+import { PlanShoppingMarksService } from './plan-shopping-marks.service.js'
 import { PlanShoppingController } from './plan-shopping.controller.js'
 import { PlanShoppingService } from './plan-shopping.service.js'
 import { PlansController } from './plans.controller.js'
@@ -38,6 +39,7 @@ import { PlansService } from './plans.service.js'
     PlanMenusService,
     PlanMealsService,
     PlanShoppingService,
+    PlanShoppingMarksService,
     PersonRemovalService,
   ],
 })
