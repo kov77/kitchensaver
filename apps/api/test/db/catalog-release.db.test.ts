@@ -75,7 +75,7 @@ async function statusOf(
 describe('publishing a catalog release', () => {
   test('publishes the release recipes whose flags are accepted and holds the others', async () => {
     const { prisma, tag, foods, recipes, manifest } = releaseWorld([
-      'coconut-chia-pudding',
+      'tiny-spinach-cheddar-omelet',
       'spinach-cheddar-omelet',
     ])
 
@@ -91,14 +91,16 @@ describe('publishing a catalog release', () => {
       { slug: `${tag}-spinach-cheddar-omelet`, version: 1 },
     ])
     expect(report.held).toEqual([
-      expect.objectContaining({ slug: `${tag}-coconut-chia-pudding` }),
+      expect.objectContaining({ slug: `${tag}-tiny-spinach-cheddar-omelet` }),
     ])
-    expect(report.held[0]?.flags).toContain('ENERGY_MISMATCH')
+    expect(report.held[0]?.flags).toContain('KCAL_OUTLIER')
     expect(report.failed).toEqual([])
     expect(await statusOf(prisma, `${tag}-spinach-cheddar-omelet`)).toBe(
       'PUBLISHED',
     )
-    expect(await statusOf(prisma, `${tag}-coconut-chia-pudding`)).toBe('DRAFT')
+    expect(await statusOf(prisma, `${tag}-tiny-spinach-cheddar-omelet`)).toBe(
+      'DRAFT',
+    )
   })
 
   test('never touches a draft that is not part of the release', async () => {
@@ -123,7 +125,7 @@ describe('publishing a catalog release', () => {
 
   test('can run again and changes nothing the second time', async () => {
     const { prisma, tag, foods, recipes, manifest } = releaseWorld([
-      'coconut-chia-pudding',
+      'tiny-spinach-cheddar-omelet',
       'spinach-cheddar-omelet',
     ])
     const request = {
