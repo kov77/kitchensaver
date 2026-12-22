@@ -19,6 +19,8 @@
   "password-toggle-show": "Afficher",
   "password-toggle-hide": "Masquer",
   "toast-dismiss": "Fermer le message",
+  "date-picker-done": "OK",
+  "date-picker-close": "Fermer",
   "spinner-label": "Chargement",
   "goal-types-LOSE": "Perdre du poids",
   "goal-types-MAINTAIN": "Maintenir son poids",

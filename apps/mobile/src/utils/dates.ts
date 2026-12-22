@@ -1,19 +1,12 @@
 import {
-  DAY_FIRST_ORDER,
   DISPLAY_DATE_FORMAT,
   DISPLAY_DATE_LOCALE,
   DISPLAY_DAY_FORMAT,
-  EMPTY_DATE_PARTS,
-  MONTH_FIRST_LANGUAGES,
-  MONTH_FIRST_ORDER,
   PLAN_PERIOD_DAY_FORMAT,
 } from '@/core/constants'
-import type { DateParts } from './types'
 
 const MONTH_NUMBER_OFFSET = 1
 const DATE_PART_LENGTH = 2
-const DAY_OR_MONTH_PATTERN = /^\d{1,2}$/
-const YEAR_PATTERN = /^\d{4}$/
 
 export function toIsoDate(date: Date) {
   const year = String(date.getFullYear())
@@ -62,48 +55,6 @@ export function parseIsoDate(isoDate: string) {
 
 export function addDays(date: Date, days: number) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
-}
-
-export function toDateParts(date: Date | null): DateParts {
-  if (!date) return EMPTY_DATE_PARTS
-  return {
-    day: String(date.getDate()),
-    month: String(date.getMonth() + MONTH_NUMBER_OFFSET),
-    year: String(date.getFullYear()),
-  }
-}
-
-export function hasEmptyDatePart(parts: DateParts) {
-  return Object.values(parts).some((part) => part.trim() === '')
-}
-
-export function fromDateParts({ day, month, year }: DateParts) {
-  const dayText = day.trim()
-  const monthText = month.trim()
-  const yearText = year.trim()
-  if (
-    !DAY_OR_MONTH_PATTERN.test(dayText) ||
-    !DAY_OR_MONTH_PATTERN.test(monthText) ||
-    !YEAR_PATTERN.test(yearText)
-  ) {
-    return null
-  }
-  const dayNumber = Number(dayText)
-  const monthIndex = Number(monthText) - MONTH_NUMBER_OFFSET
-  const yearNumber = Number(yearText)
-  const date = new Date(yearNumber, monthIndex, dayNumber)
-  const isSameDay =
-    date.getFullYear() === yearNumber &&
-    date.getMonth() === monthIndex &&
-    date.getDate() === dayNumber
-  return isSameDay ? date : null
-}
-
-export function getDatePartOrder(language: string) {
-  const isMonthFirst = MONTH_FIRST_LANGUAGES.some((prefix) =>
-    language.startsWith(prefix),
-  )
-  return isMonthFirst ? MONTH_FIRST_ORDER : DAY_FIRST_ORDER
 }
 
 export function formatPlanPeriod(periodStart: string, days: number) {

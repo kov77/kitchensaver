@@ -6,6 +6,7 @@ import { getPeopleListKey } from '@/api/queryKeys'
 import type { PersonListItem } from '@/api/types'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
+import { pickDate } from '@/test-utils/pickDate'
 import {
   createTestQueryClient,
   renderWithQuery,
@@ -59,9 +60,7 @@ async function renderOnboarding() {
 async function fillProfile(name = 'Alex') {
   const user = userEvent.setup()
   await user.type(screen.getByLabelText('Name'), name)
-  await user.type(screen.getByLabelText('Date of birth, Month'), '5')
-  await user.type(screen.getByLabelText('Date of birth, Day'), '15')
-  await user.type(screen.getByLabelText('Date of birth, Year'), '1990')
+  await pickDate(/Date of birth/, new Date(1990, 4, 15))
   await user.press(screen.getByRole('button', { name: 'Continue' }))
 }
 
