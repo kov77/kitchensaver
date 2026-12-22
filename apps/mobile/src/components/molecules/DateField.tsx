@@ -34,13 +34,16 @@ export function DateField({
   errorMessage,
 }: DateFieldProps) {
   const { t } = useTranslation('common')
-  const [draft, { open: showDraft, close: closePicker }] = useOpenValue<Date>()
+  const [draft, { open: showDraft, close: closePicker }] = useOpenValue<{
+    date: Date
+    isPicked: boolean
+  }>()
   const displayValue = value ? formatDisplayDate(value) : placeholder
   const startDate = value ?? maximumDate
 
   const openPicker = () => {
     if (Platform.OS !== 'android') {
-      showDraft(startDate)
+      showDraft({ date: startDate, isPicked: value !== null })
       return
     }
     DateTimePickerAndroid.open({
@@ -87,7 +90,8 @@ export function DateField({
           footer={
             <Button
               title={t('date-picker-done')}
-              onPress={() => confirm(draft)}
+              isDisabled={!draft.isPicked}
+              onPress={() => confirm(draft.date)}
             />
           }
         >
@@ -96,11 +100,11 @@ export function DateField({
             display="spinner"
             themeVariant="light"
             textColor={colors.text}
-            value={draft}
+            value={draft.date}
             minimumDate={minimumDate}
             maximumDate={maximumDate}
             onChange={(_event, date) => {
-              if (date) showDraft(date)
+              if (date) showDraft({ date, isPicked: true })
             }}
             style={styles.picker}
           />
