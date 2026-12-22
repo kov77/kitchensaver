@@ -65,6 +65,9 @@ function itemWith(changes: Partial<ShoppingListItem> = {}): ShoppingListItem {
     unmeasured: false,
     mealIds: ['meal-1'],
     reviewMealIds: [],
+    contributions: [
+      { mealId: 'meal-1', requiredG: 250, optionalG: 0, unmeasured: false },
+    ],
     ...changes,
   }
 }

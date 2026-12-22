@@ -37,7 +37,15 @@
           "requiredG": 15,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 15,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         },
         {
           "foodKey": "food:onion",
@@ -46,7 +54,15 @@
           "requiredG": 100,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -87,7 +103,15 @@
           "requiredG": 600,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 600,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         },
         {
           "foodKey": "food:rice",
@@ -96,7 +120,15 @@
           "requiredG": 300,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 300,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -144,7 +176,21 @@
           "requiredG": 200,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["mA", "mB"]
+          "mealIds": ["mA", "mB"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "mB",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -208,7 +254,27 @@
           "requiredG": 10,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1", "m2", "m3"]
+          "mealIds": ["m1", "m2", "m3"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 3.3,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "m2",
+              "requiredG": 3.3,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "m3",
+              "requiredG": 3.3,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -256,7 +322,15 @@
           "requiredG": 50,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["mB"]
+          "mealIds": ["mB"],
+          "contributions": [
+            {
+              "mealId": "mB",
+              "requiredG": 50,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         },
         {
           "foodKey": "food:onion",
@@ -265,7 +339,15 @@
           "requiredG": 100,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["mA"]
+          "mealIds": ["mA"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -313,7 +395,21 @@
           "requiredG": 30,
           "optionalG": 20,
           "unmeasured": false,
-          "mealIds": ["mA", "mB"]
+          "mealIds": ["mA", "mB"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 30,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "mB",
+              "requiredG": 0,
+              "optionalG": 20,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -345,7 +441,15 @@
           "requiredG": 150,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 150,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -402,7 +506,15 @@
           "requiredG": 0,
           "optionalG": 0,
           "unmeasured": true,
-          "mealIds": ["mA"]
+          "mealIds": ["mA"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 0,
+              "optionalG": 0,
+              "unmeasured": true
+            }
+          ]
         },
         {
           "foodKey": "food:salt",
@@ -411,7 +523,21 @@
           "requiredG": 5,
           "optionalG": 0,
           "unmeasured": true,
-          "mealIds": ["mA", "mB"]
+          "mealIds": ["mA", "mB"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 0,
+              "optionalG": 0,
+              "unmeasured": true
+            },
+            {
+              "mealId": "mB",
+              "requiredG": 5,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -443,7 +569,15 @@
           "requiredG": 0,
           "optionalG": 0,
           "unmeasured": true,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 0,
+              "optionalG": 0,
+              "unmeasured": true
+            }
+          ]
         }
       ]
     },
@@ -493,7 +627,15 @@
           "requiredG": 300,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 300,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         },
         {
           "foodKey": "food:zucchini",
@@ -502,7 +644,15 @@
           "requiredG": 200,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 200,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         },
         {
           "foodKey": "food:apple",
@@ -511,7 +661,15 @@
           "requiredG": 100,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -559,7 +717,21 @@
           "requiredG": 200,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["mA", "mB"]
+          "mealIds": ["mA", "mB"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "mB",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -591,7 +763,15 @@
           "requiredG": 110,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 110,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -632,7 +812,15 @@
           "requiredG": 75,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 75,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -669,7 +857,15 @@
           "requiredG": 1.1,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 1.1,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -701,7 +897,15 @@
           "requiredG": 0.2,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 0.2,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -749,7 +953,21 @@
           "requiredG": 200,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["mA", "mB"]
+          "mealIds": ["mA", "mB"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "mB",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -797,7 +1015,21 @@
           "requiredG": 200,
           "optionalG": 0,
           "unmeasured": false,
-          "mealIds": ["mA", "mB"]
+          "mealIds": ["mA", "mB"],
+          "contributions": [
+            {
+              "mealId": "mA",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            },
+            {
+              "mealId": "mB",
+              "requiredG": 100,
+              "optionalG": 0,
+              "unmeasured": false
+            }
+          ]
         }
       ]
     },
@@ -838,7 +1070,15 @@
           "requiredG": 0,
           "optionalG": 20,
           "unmeasured": true,
-          "mealIds": ["m1"]
+          "mealIds": ["m1"],
+          "contributions": [
+            {
+              "mealId": "m1",
+              "requiredG": 0,
+              "optionalG": 20,
+              "unmeasured": true
+            }
+          ]
         }
       ]
     }

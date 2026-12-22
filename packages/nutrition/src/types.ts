@@ -336,12 +336,20 @@ export interface ShoppingMeal {
   ingredients: readonly ShoppingIngredient[]
 }
 
-export interface ShoppingItem {
-  foodKey: string
-  form: FoodState
-  name: string
+export interface ShoppingAmount {
   requiredG: number
   optionalG: number
   unmeasured: boolean
+}
+
+export interface ShoppingContribution extends ShoppingAmount {
+  mealId: string
+}
+
+export interface ShoppingItem extends ShoppingAmount {
+  foodKey: string
+  form: FoodState
+  name: string
   mealIds: string[]
+  contributions: ShoppingContribution[]
 }

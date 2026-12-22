@@ -38,6 +38,12 @@ interface GoldenItem {
   optionalG: number
   unmeasured: boolean
   mealIds: string[]
+  contributions: {
+    mealId: string
+    requiredG: number
+    optionalG: number
+    unmeasured: boolean
+  }[]
 }
 
 interface GoldenCase {
@@ -300,6 +306,52 @@ describe('buildShoppingList properties', () => {
           })
         },
       ),
+    )
+  })
+
+  test('the meal contributions add up to the line, within rounding', () => {
+    fastCheck.assert(
+      fastCheck.property(shoppingMealsArbitrary, (meals) => {
+        buildShoppingList(meals).forEach(
+          ({ requiredG, optionalG, mealIds, contributions }) => {
+            const tolerance = ROUNDING_STEP_G * (contributions.length + 1)
+            const required = contributions.reduce(
+              (total, part) => total + part.requiredG,
+              0,
+            )
+            const optional = contributions.reduce(
+              (total, part) => total + part.optionalG,
+              0,
+            )
+
+            expect(contributions.map(({ mealId }) => mealId)).toEqual(mealIds)
+            expect(Math.abs(requiredG - required)).toBeLessThanOrEqual(
+              tolerance + 1e-6,
+            )
+            expect(Math.abs(optionalG - optional)).toBeLessThanOrEqual(
+              tolerance + 1e-6,
+            )
+          },
+        )
+      }),
+    )
+  })
+
+  test('a meal contribution is unmeasured when its own line has no amount', () => {
+    fastCheck.assert(
+      fastCheck.property(shoppingMealsArbitrary, (meals) => {
+        buildShoppingList(meals).forEach(({ foodKey, form, contributions }) => {
+          contributions.forEach(({ mealId, unmeasured }) => {
+            const ownLines = meals
+              .filter((meal) => meal.mealId === mealId)
+              .flatMap(({ ingredients }) => ingredients)
+              .filter((line) => line.foodKey === foodKey && line.form === form)
+            if (ownLines.some(({ grams }) => grams === 0)) {
+              expect(unmeasured).toBe(true)
+            }
+          })
+        })
+      }),
     )
   })
 
