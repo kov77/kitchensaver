@@ -237,6 +237,11 @@ describe('PlanScreen', () => {
     await waitFor(() =>
       expect(screen.queryByRole('button', { name: /^Bean stew/ })).toBeNull(),
     )
+    expect(
+      jest
+        .mocked(apiClient.GET)
+        .mock.calls.filter((call: unknown[]) => call[0] === CANDIDATES_PATH),
+    ).toHaveLength(1)
   })
 
   it('offers no swap in an archived plan', async () => {
