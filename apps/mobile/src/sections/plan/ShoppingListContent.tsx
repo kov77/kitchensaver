@@ -8,6 +8,7 @@ import { QueryContent } from '@/components/molecules/QueryContent'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { SHOPPING_DEPARTMENT_LABEL_KEYS } from './constants'
+import { ManualItemsSection } from './ManualItemsSection'
 import { ShoppingDoneSection } from './ShoppingDoneSection'
 import { ShoppingItemRow } from './ShoppingItemRow'
 import { styles } from './ShoppingList.styles'
@@ -26,7 +27,7 @@ export function ShoppingListContent({ planId }: { planId: string }) {
       failureMessage={t('shopping-failure')}
       retryLabel={t('retry')}
     >
-      {({ meals, items }) => {
+      {({ meals, items, manualItems }) => {
         const mealsToReview = findMealsToReview(meals)
         const { departments, done } = groupShoppingItems(items)
         return (
@@ -73,6 +74,7 @@ export function ShoppingListContent({ planId }: { planId: string }) {
                 meals={meals}
               />
             ))}
+            <ManualItemsSection planId={planId} items={manualItems} />
           </>
         )
       }}

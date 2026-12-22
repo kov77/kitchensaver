@@ -9,6 +9,7 @@ import type {
   ShoppingItemMark,
   ShoppingListItem,
   ShoppingListMeal,
+  ShoppingManualItem,
 } from '@/api/types'
 import { toIsoDate } from '@/utils/dates'
 
@@ -41,6 +42,7 @@ import {
   hasUnknownRecipe,
   listPlanDays,
   planFlowReducer,
+  sortManualItems,
   toMarkBody,
   toSlotKey,
   toSwap,
@@ -843,5 +845,22 @@ describe('shopping marks', () => {
         'COLLECTED',
       ),
     ).toMatchObject({ revision: 4 })
+  })
+
+  it('puts own items that are still to buy first', () => {
+    const item = (id: string, collected: boolean): ShoppingManualItem => ({
+      id,
+      name: id,
+      quantity: null,
+      collected,
+      revision: 1,
+      createdAt: '2026-12-22T10:00:00.000Z',
+    })
+
+    expect(
+      sortManualItems([item('a', true), item('b', false), item('c', true)]).map(
+        ({ id }) => id,
+      ),
+    ).toEqual(['b', 'a', 'c'])
   })
 })

@@ -3,11 +3,12 @@ import * as zod from 'zod'
 
 import { GOAL_LIMITS } from '@/core/constants'
 import { isNumberInRange } from '@/utils/numbers'
-import { choice } from '@/utils/schemas'
-import { REQUIRED_MESSAGE } from '@/utils/messages'
+import { choice, requiredText } from '@/utils/schemas'
+import { lazyMessage, REQUIRED_MESSAGE } from '@/utils/messages'
 
 import {
   COOKING_TIMES,
+  MANUAL_ITEM_LIMITS,
   MAX_EXTRA_PORTIONS,
   MEAL_TYPES,
   PLAN_DAYS,
@@ -56,3 +57,23 @@ export const whenSchema = zod.object({
 export type PeopleValues = zod.input<typeof peopleSchema>
 
 export type WhenValues = zod.input<typeof whenSchema>
+
+export const manualItemSchema = zod.object({
+  name: requiredText.max(
+    MANUAL_ITEM_LIMITS.nameMaxLength,
+    lazyMessage('plan:shopping-own-too-long', {
+      max: MANUAL_ITEM_LIMITS.nameMaxLength,
+    }),
+  ),
+  quantity: zod
+    .string()
+    .trim()
+    .max(
+      MANUAL_ITEM_LIMITS.quantityMaxLength,
+      lazyMessage('plan:shopping-own-too-long', {
+        max: MANUAL_ITEM_LIMITS.quantityMaxLength,
+      }),
+    ),
+})
+
+export type ManualItemValues = zod.infer<typeof manualItemSchema>
