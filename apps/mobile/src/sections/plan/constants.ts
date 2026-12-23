@@ -6,6 +6,7 @@ import type {
   FoodForm,
   MealType,
   MenuVariant,
+  PlanListFilter,
   PlanStatus,
   QuickMinutes,
   ShoppingDepartment,
@@ -189,3 +190,11 @@ export const MANUAL_ITEM_LIMITS = {
   nameMaxLength: 80,
   quantityMaxLength: 40,
 } as const
+
+export const PLAN_LIST_TABS = {
+  saved: { labelKey: 'list-saved-title', emptyKey: 'list-empty' },
+  drafts: { labelKey: 'list-drafts-title', emptyKey: 'list-drafts-empty' },
+} as const satisfies Record<
+  Extract<PlanListFilter, 'saved' | 'drafts'>,
+  { labelKey: PlanKey; emptyKey: PlanKey }
+>

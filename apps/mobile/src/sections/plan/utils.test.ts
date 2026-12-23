@@ -28,7 +28,6 @@ import {
   confirmKcalWarning,
   countExcluded,
   createInitialFlowState,
-  findCurrentPlan,
   findItemReviewMeals,
   findMealsToReview,
   findShortfall,
@@ -41,6 +40,7 @@ import {
   hasStoredMealThatNoLongerFits,
   hasUnknownRecipe,
   listPlanDays,
+  listShoppablePlans,
   planFlowReducer,
   sortManualItems,
   toMarkBody,
@@ -678,7 +678,7 @@ describe('menu variant helpers', () => {
   })
 })
 
-describe('findCurrentPlan', () => {
+describe('listShoppablePlans', () => {
   const TODAY_OF_PLANS = new Date(2026, 11, 8)
   function planWith(changes: Partial<PlanSummary> = {}): PlanSummary {
     return {
@@ -699,29 +699,27 @@ describe('findCurrentPlan', () => {
     }
   }
 
-  it('takes the saved plan whose days include today', () => {
+  it('puts the saved plan whose days include today first, then the later ones by date', () => {
     const current = planWith({ id: 'now', periodStart: '2026-12-07' })
     const later = planWith({ id: 'later', periodStart: '2026-12-14' })
-
-    expect(findCurrentPlan([later, current], TODAY_OF_PLANS)).toBe(current)
-  })
-
-  it('takes the nearest plan ahead when none covers today', () => {
     const soon = planWith({ id: 'soon', periodStart: '2026-12-10' })
-    const later = planWith({ id: 'later', periodStart: '2026-12-20' })
 
-    expect(findCurrentPlan([later, soon], TODAY_OF_PLANS)).toBe(soon)
+    expect(listShoppablePlans([later, current, soon], TODAY_OF_PLANS)).toEqual([
+      current,
+      soon,
+      later,
+    ])
   })
 
   it('counts the last day of a plan as current', () => {
     const endsToday = planWith({ periodStart: '2026-12-06', days: 3 })
 
-    expect(findCurrentPlan([endsToday], TODAY_OF_PLANS)).toBe(endsToday)
+    expect(listShoppablePlans([endsToday], TODAY_OF_PLANS)).toEqual([endsToday])
   })
 
   it('skips drafts, archived and past plans', () => {
     expect(
-      findCurrentPlan(
+      listShoppablePlans(
         [
           planWith({ status: 'DRAFT', periodStart: '2026-12-08' }),
           planWith({ status: 'ARCHIVED', periodStart: '2026-12-08' }),
@@ -729,7 +727,7 @@ describe('findCurrentPlan', () => {
         ],
         TODAY_OF_PLANS,
       ),
-    ).toBeUndefined()
+    ).toEqual([])
   })
 })
 

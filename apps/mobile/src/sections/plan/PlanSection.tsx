@@ -14,11 +14,10 @@ import { styles } from './PlansScreen.styles'
 
 type PlanSectionProps = {
   status: PlanListFilter
-  title: string
-  emptyText?: string
+  emptyText: string
 }
 
-export function PlanSection({ status, title, emptyText }: PlanSectionProps) {
+export function PlanSection({ status, emptyText }: PlanSectionProps) {
   const { t } = useTranslation('plan')
   const router = useRouter()
   const {
@@ -32,13 +31,8 @@ export function PlanSection({ status, title, emptyText }: PlanSectionProps) {
   } = usePlans(status)
   const plans = data?.pages.flatMap(({ items }) => items)
 
-  if (!emptyText && !isError && !plans?.length) return null
-
   return (
     <View style={styles.section}>
-      <Text variant="label" accessibilityRole="header">
-        {title}
-      </Text>
       {!plans && isError ? (
         <LoadFailure
           message={t('list-failure')}

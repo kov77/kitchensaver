@@ -108,7 +108,6 @@
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "The meal already in the plan no longer fits.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} comes up {{count}} times.",
   "menu-locked-blocked": "A meal stored in this plan no longer fits. Change settings to start the plan again.",
-  "shopping-tab-title": "Shopping for {{period}}",
   "shopping-tab-empty": "There is no saved plan for today or the days ahead. Save a plan to see what to buy.",
   "shopping-tab-open-plans": "Open plans",
   "kcal-per-serving": "{{kcal}} kcal per serving",
@@ -119,7 +118,7 @@
   "swap-empty": "No other dish fits this meal for everyone. The current dish stays.",
   "menu-recipe-missing": "The recipe of this meal is no longer available.",
   "menu-unfilled-NO_NEW_RECIPE": "Every other dish that fits was already shown.",
-  "list-saved-title": "Saved plans",
+  "list-saved-title": "Saved",
   "list-drafts-title": "Drafts",
   "delete-label": "Remove {{title}}",
   "delete-cancel": "Cancel",
@@ -196,5 +195,8 @@
   "meal-state-kept": "Kept when dishes are replaced",
   "recipe-portions": "Portions",
   "swap-choose": "Choose",
-  "swap-choose-label": "Choose {{title}}"
+  "swap-choose-label": "Choose {{title}}",
+  "list-drafts-empty": "No drafts. A draft appears when a plan is created and not saved yet.",
+  "shopping-plans-previous": "Earlier plans",
+  "shopping-plans-next": "Later plans"
 }

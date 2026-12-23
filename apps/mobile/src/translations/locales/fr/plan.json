@@ -108,7 +108,6 @@
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "Le repas déjà dans le plan ne convient plus.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} revient {{count}} fois.",
   "menu-locked-blocked": "Un repas enregistré dans ce plan ne convient plus. Modifiez les réglages pour recommencer le plan.",
-  "shopping-tab-title": "Courses pour {{period}}",
   "shopping-tab-empty": "Aucun plan enregistré pour aujourd’hui ou les jours à venir. Enregistrez un plan pour voir quoi acheter.",
   "shopping-tab-open-plans": "Ouvrir les plans",
   "kcal-per-serving": "{{kcal}} kcal par portion",
@@ -119,7 +118,7 @@
   "swap-empty": "Aucun autre plat ne convient à ce repas pour tout le monde. Le plat actuel reste.",
   "menu-recipe-missing": "La recette de ce repas n'est plus disponible.",
   "menu-unfilled-NO_NEW_RECIPE": "Tous les autres plats qui conviennent ont déjà été proposés.",
-  "list-saved-title": "Plans enregistrés",
+  "list-saved-title": "Enregistrés",
   "list-drafts-title": "Brouillons",
   "delete-label": "Retirer {{title}}",
   "delete-cancel": "Annuler",
@@ -196,5 +195,8 @@
   "meal-state-kept": "Gardé lors du remplacement des plats",
   "recipe-portions": "Portions",
   "swap-choose": "Choisir",
-  "swap-choose-label": "Choisir {{title}}"
+  "swap-choose-label": "Choisir {{title}}",
+  "list-drafts-empty": "Aucun brouillon. Un brouillon apparaît quand un plan est créé sans être encore enregistré.",
+  "shopping-plans-previous": "Plans précédents",
+  "shopping-plans-next": "Plans suivants"
 }

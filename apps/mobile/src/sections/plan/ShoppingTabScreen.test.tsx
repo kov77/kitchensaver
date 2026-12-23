@@ -81,6 +81,38 @@ describe('ShoppingTabScreen', () => {
     )
   })
 
+  it('switches between the lists of the plans ahead from the date chips', async () => {
+    const today = new Date()
+    const later = new Date(today)
+    later.setDate(today.getDate() + 7)
+    answer([
+      planWith({ id: 'plan-later', periodStart: toIsoDate(later) }),
+      planWith({
+        id: 'plan-now',
+        label: 'This week',
+        periodStart: toIsoDate(today),
+      }),
+    ])
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingTabScreen />)
+
+    const current = await screen.findByRole('radio', { name: 'This week' })
+    expect(current).toBeChecked()
+    expect(apiClient.GET).toHaveBeenCalledWith(
+      '/api/v1/plans/{id}/shopping-list',
+      { params: { path: { id: 'plan-now' } } },
+    )
+    const chips = screen.getAllByRole('radio')
+    expect(chips).toHaveLength(2)
+    await user.press(chips[1]!)
+
+    expect(chips[1]).toBeChecked()
+    expect(apiClient.GET).toHaveBeenCalledWith(
+      '/api/v1/plans/{id}/shopping-list',
+      { params: { path: { id: 'plan-later' } } },
+    )
+  })
+
   it('offers the plans when there is no saved plan ahead', async () => {
     answer([planWith({ status: 'DRAFT', periodStart: toIsoDate(new Date()) })])
 

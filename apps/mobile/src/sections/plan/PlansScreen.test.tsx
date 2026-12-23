@@ -85,19 +85,25 @@ beforeEach(() => {
 })
 
 describe('PlansScreen', () => {
-  it('asks for the saved plans and the drafts apart', async () => {
+  it('shows the saved plans first and asks for the drafts only on their tab', async () => {
     respondWith({})
-
     await renderPlans()
 
     await screen.findByText('No saved plans yet. Create one to start.')
     expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/plans', {
       params: { query: { status: 'saved', cursor: undefined } },
     })
+    expect(screen.getByRole('tab', { name: 'Saved' })).toBeSelected()
+    await userEvent.setup().press(screen.getByRole('tab', { name: 'Drafts' }))
+
+    expect(
+      await screen.findByText(
+        'No drafts. A draft appears when a plan is created and not saved yet.',
+      ),
+    ).toBeTruthy()
     expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/plans', {
       params: { query: { status: 'drafts', cursor: undefined } },
     })
-    expect(screen.queryByRole('header', { name: 'Drafts' })).toBeNull()
   })
 
   it('names a plan without a label by its dates and tells its state', async () => {
@@ -109,14 +115,15 @@ describe('PlansScreen', () => {
     expect(screen.getByText('Saved · Meals chosen: 3 · People: 2')).toBeTruthy()
   })
 
-  it('shows drafts in their own section with the label first', async () => {
+  it('shows drafts on their own tab with the label first', async () => {
     respondWith({ saved: [planWith()], drafts: [DRAFT] })
-
     await renderPlans()
+    await screen.findByText('Dec 7 – Dec 9')
+
+    await userEvent.setup().press(screen.getByRole('tab', { name: 'Drafts' }))
 
     expect(await screen.findByText('Next week')).toBeTruthy()
-    expect(screen.getByRole('header', { name: 'Saved plans' })).toBeTruthy()
-    expect(screen.getByRole('header', { name: 'Drafts' })).toBeTruthy()
+    expect(screen.queryByText('Saved · Meals chosen: 3 · People: 2')).toBeNull()
     expect(screen.getByText('Draft · Meals chosen: 0 · People: 2')).toBeTruthy()
   })
 
@@ -152,6 +159,7 @@ describe('PlansScreen', () => {
     jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
     const user = userEvent.setup()
     await renderPlans()
+    await user.press(await screen.findByRole('tab', { name: 'Drafts' }))
 
     await user.press(
       await screen.findByRole('button', { name: 'Remove Next week' }),
@@ -231,6 +239,7 @@ describe('PlansScreen', () => {
     respondWith({ drafts: [DRAFT] })
     const user = userEvent.setup()
     await renderPlans()
+    await user.press(await screen.findByRole('tab', { name: 'Drafts' }))
 
     await user.press(
       await screen.findByRole('button', { name: 'Remove Next week' }),
@@ -248,6 +257,7 @@ describe('PlansScreen', () => {
       .mockResolvedValue(apiError(409, 'PLAN_REVISION_CONFLICT'))
     const user = userEvent.setup()
     await renderPlans()
+    await user.press(await screen.findByRole('tab', { name: 'Drafts' }))
 
     await user.press(
       await screen.findByRole('button', { name: 'Remove Next week' }),
