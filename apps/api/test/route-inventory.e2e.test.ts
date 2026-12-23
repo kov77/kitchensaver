@@ -71,6 +71,10 @@ const ALLERGY_STATUS = tenant(
   'db/allergy-status.db.test.ts',
   'hides the profile of another account',
 )
+const RECIPE_PREVIEW: RouteAccess = {
+  access: 'stateless',
+  reason: 'reads published catalog recipes only, no data of an account',
+}
 const PLAN_CREATE = tenant(
   'db/plans.db.test.ts',
   'answers 404 for a person of another account and creates nothing',
@@ -201,6 +205,7 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'GET /api/v1/product-confirmations/foods': CONFIRMABLE_FOODS,
   'POST /api/v1/product-confirmations': PRODUCT_CONFIRMATIONS,
   'DELETE /api/v1/product-confirmations/{foodKey}': PRODUCT_CONFIRMATIONS,
+  'GET /api/v1/recipes/{recipeVersionId}': RECIPE_PREVIEW,
 }
 
 async function documentedOperations() {
