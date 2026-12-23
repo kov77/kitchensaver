@@ -5,6 +5,7 @@ import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 
+import { AddManualItemButton } from './AddManualItemButton'
 import { ShoppingListContent } from './ShoppingListContent'
 
 export function ShoppingListScreen() {
@@ -21,6 +22,7 @@ export function ShoppingListScreen() {
         title={t('shopping-title')}
         info={t('shopping-info')}
         back={{ label: t('back'), onPress: goBack }}
+        actions={<AddManualItemButton planId={planId} />}
       />
       <ShoppingListContent planId={planId} />
     </AppScreen>

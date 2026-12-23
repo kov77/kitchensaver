@@ -179,6 +179,12 @@ export const SHOPPING_SHORTFALL_KEYS: Record<
   ALREADY_HAVE: 'shopping-shortfall-ALREADY_HAVE',
 }
 
+export const SHOPPING_HAVE_GRAMS = {
+  min: 0.1,
+  max: 10_000_000,
+  decimals: 1,
+} as const
+
 export const MANUAL_ITEM_LIMITS = {
   nameMaxLength: 80,
   quantityMaxLength: 40,

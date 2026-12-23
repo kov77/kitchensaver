@@ -509,38 +509,177 @@ describe('ShoppingListScreen marks', () => {
     expect(screen.queryByText('Bought · 1')).toBeNull()
   })
 
-  it('shows the meals that need a food and marks it as food at home', async () => {
+  async function openHaveSheet(item = itemWith()) {
+    respondWith({ items: [item] })
+    jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: /^Rice · raw\./ }),
+    )
+    return user
+  }
+
+  it('shows the meals that need a food and asks how much is at home with the needed amount filled in', async () => {
+    const user = await openHaveSheet()
+
+    expect(screen.getByText(/: Lentil soup$/)).toBeTruthy()
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+    expect(screen.getByLabelText('How much do you have?').props.value).toBe(
+      '250',
+    )
+    await user.press(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() =>
+      expect(apiClient.PUT).toHaveBeenCalledWith(MARK_PATH, {
+        params: { path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' } },
+        body: {
+          state: 'ALREADY_HAVE',
+          requiredG: 250,
+          optionalG: 0,
+          revision: null,
+        },
+      }),
+    )
+  })
+
+  it('keeps the rest to buy when there is less at home than needed', async () => {
+    const user = await openHaveSheet(itemWith({ optionalG: 50 }))
+
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+    const field = screen.getByLabelText('How much do you have?')
+    expect(field.props.value).toBe('300')
+    await user.clear(field)
+    await user.type(field, '120,5')
+    await user.press(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() =>
+      expect(apiClient.PUT).toHaveBeenCalledWith(
+        MARK_PATH,
+        expect.objectContaining({
+          body: {
+            state: 'ALREADY_HAVE',
+            requiredG: 120.5,
+            optionalG: 0,
+            revision: null,
+          },
+        }),
+      ),
+    )
+  })
+
+  it('counts what is at home beyond the required amount as optional', async () => {
+    const user = await openHaveSheet(itemWith({ optionalG: 50 }))
+
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+    const field = screen.getByLabelText('How much do you have?')
+    await user.clear(field)
+    await user.type(field, '270')
+    await user.press(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() =>
+      expect(apiClient.PUT).toHaveBeenCalledWith(
+        MARK_PATH,
+        expect.objectContaining({
+          body: expect.objectContaining({ requiredG: 250, optionalG: 20 }),
+        }),
+      ),
+    )
+  })
+
+  it.each(['', '0', 'a lot'])(
+    'refuses %j as the amount at home and sends nothing',
+    async (text) => {
+      const user = await openHaveSheet()
+
+      await user.press(
+        screen.getByRole('button', { name: 'I already have it' }),
+      )
+      const field = screen.getByLabelText('How much do you have?')
+      await user.clear(field)
+      if (text !== '') await user.type(field, text)
+      await user.press(screen.getByRole('button', { name: 'Save' }))
+
+      expect(
+        await screen.findByText(
+          text === ''
+            ? 'This field is required.'
+            : 'Enter an amount between 0.1 and 10,000,000 g.',
+        ),
+      ).toBeTruthy()
+      expect(apiClient.PUT).not.toHaveBeenCalled()
+    },
+  )
+
+  it('goes back to the food without marking it', async () => {
+    const user = await openHaveSheet()
+
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+    await user.press(screen.getAllByRole('button', { name: 'Back' }).at(-1)!)
+
+    expect(
+      screen.getByRole('button', { name: 'I already have it' }),
+    ).toBeTruthy()
+    expect(apiClient.PUT).not.toHaveBeenCalled()
+  })
+
+  it('marks an unmeasured food as at home without asking how much', async () => {
+    const user = await openHaveSheet(
+      itemWith({ requiredG: 0, unmeasured: true }),
+    )
+
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+
+    expect(screen.queryByLabelText('How much do you have?')).toBeNull()
+    expect(apiClient.PUT).toHaveBeenCalledWith(
+      MARK_PATH,
+      expect.objectContaining({
+        body: expect.objectContaining({ state: 'ALREADY_HAVE', requiredG: 0 }),
+      }),
+    )
+  })
+})
+
+describe('ShoppingListScreen own items', () => {
+  async function findSectionAddButton() {
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Add item' })).toHaveLength(
+        2,
+      ),
+    )
+    return screen.getAllByRole('button', { name: 'Add item' })[1]!
+  }
+
+  it('adds an item from the button beside the title without scrolling down', async () => {
     respondWith({ items: [itemWith()] })
     jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
     const user = userEvent.setup()
     await renderWithQuery(<ShoppingListScreen />)
 
-    await user.press(
-      await screen.findByRole('button', { name: /^Rice · raw\./ }),
-    )
-
-    expect(screen.getByText(/: Lentil soup$/)).toBeTruthy()
-    await user.press(screen.getByRole('button', { name: 'I already have it' }))
-    expect(apiClient.PUT).toHaveBeenCalledWith(MARK_PATH, {
-      params: { path: { id: 'plan-1', foodKey: 'rice', form: 'RAW' } },
-      body: {
-        state: 'ALREADY_HAVE',
-        requiredG: 250,
-        optionalG: 0,
-        revision: null,
-      },
+    const [headerButton] = await screen.findAllByRole('button', {
+      name: 'Add item',
     })
-  })
-})
+    await user.press(headerButton!)
+    await user.type(screen.getByLabelText('Item'), 'Paper towels')
+    await user.press(screen.getByRole('button', { name: 'Save' }))
 
-describe('ShoppingListScreen own items', () => {
+    await waitFor(() =>
+      expect(apiClient.PUT).toHaveBeenCalledWith(
+        ITEM_PATH,
+        expect.objectContaining({
+          body: expect.objectContaining({ name: 'Paper towels' }),
+        }),
+      ),
+    )
+  })
+
   it('adds an item with the id chosen when the sheet opened', async () => {
     respondWith({ items: [] })
     jest.mocked(apiClient.PUT).mockResolvedValue(apiResult(200, {}))
     const user = userEvent.setup()
     await renderWithQuery(<ShoppingListScreen />)
 
-    await user.press(await screen.findByRole('button', { name: 'Add item' }))
+    await user.press(await findSectionAddButton())
     await user.type(screen.getByLabelText('Item'), 'Paper towels')
     await user.press(screen.getByRole('button', { name: 'Save' }))
 
@@ -565,7 +704,7 @@ describe('ShoppingListScreen own items', () => {
     const user = userEvent.setup()
     await renderWithQuery(<ShoppingListScreen />)
 
-    await user.press(await screen.findByRole('button', { name: 'Add item' }))
+    await user.press(await findSectionAddButton())
     await user.type(screen.getByLabelText('Item'), 'Paper towels')
     await user.press(screen.getByRole('button', { name: 'Save' }))
 
@@ -585,7 +724,7 @@ describe('ShoppingListScreen own items', () => {
     const user = userEvent.setup()
     await renderWithQuery(<ShoppingListScreen />)
 
-    await user.press(await screen.findByRole('button', { name: 'Add item' }))
+    await user.press(await findSectionAddButton())
     await user.type(screen.getByLabelText('Item'), 'Paper towels')
     await user.press(screen.getByRole('button', { name: 'Save' }))
 

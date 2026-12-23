@@ -1,18 +1,25 @@
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
-import type { ShoppingListItem, ShoppingListMeal } from '@/api/types'
+import type {
+  ShoppingListItem,
+  ShoppingListMeal,
+  ShoppingMarkState,
+} from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { getErrorMessage } from '@/utils/errors'
+import { useOpen } from '@/utils/useOpen'
 
 import { SHOPPING_MARK_ACTION_KEYS, SHOPPING_MARK_STATES } from './constants'
+import { HaveAmountSheet } from './HaveAmountSheet'
 import { styles } from './ShoppingList.styles'
 import { useItemMark } from './useItemMark'
 import { useShoppingAmountText } from './useShoppingAmountText'
 import { useSlotLabel } from './useSlotLabel'
+import { formatHaveGrams } from './utils'
 
 type ShoppingItemSheetProps = {
   planId: string
@@ -32,11 +39,42 @@ export function ShoppingItemSheet({
   const { t } = useTranslation('plan')
   const labelSlot = useSlotLabel()
   const amountText = useShoppingAmountText()
-  const { isBusy, error, pendingState, isPuttingBack, markAs, putBack } =
-    useItemMark(planId, item)
+  const {
+    isBusy,
+    error,
+    pendingState,
+    isPuttingBack,
+    markAs,
+    markHave,
+    putBack,
+  } = useItemMark(planId, item)
+  const [isEnteringHave, { open: enterHave, close: leaveHave }] = useOpen()
   const { requiredG, optionalG, unmeasured, contributions, mark } = item
   const mealsById = new Map(meals.map((meal) => [meal.mealId, meal]))
   const amount = amountText(requiredG, optionalG)
+  const asksHowMuch = !unmeasured && requiredG + optionalG > 0
+
+  const choose = (state: ShoppingMarkState) => {
+    if (state === 'ALREADY_HAVE' && asksHowMuch) {
+      enterHave()
+      return
+    }
+    markAs(state, onClose)
+  }
+
+  if (isEnteringHave) {
+    return (
+      <HaveAmountSheet
+        title={title}
+        neededText={amount}
+        initialGrams={formatHaveGrams(item)}
+        isSaving={isBusy}
+        errorMessage={error ? getErrorMessage(error) : null}
+        onSave={(haveG) => markHave(haveG, onClose)}
+        onBack={leaveHave}
+      />
+    )
+  }
 
   return (
     <BottomSheet
@@ -55,7 +93,7 @@ export function ShoppingItemSheet({
                 variant={state === 'COLLECTED' ? 'primary' : 'secondary'}
                 isLoading={pendingState === state}
                 isDisabled={isBusy}
-                onPress={() => markAs(state, onClose)}
+                onPress={() => choose(state)}
               />
             ),
           )}
