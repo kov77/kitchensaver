@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
@@ -19,6 +19,7 @@ import { useOpenValue } from '@/utils/useOpen'
 import { usePrefetchImages } from '@/utils/usePrefetchImages'
 
 import { AlternativesSheet } from './AlternativesSheet'
+import { CHANGED_MEAL_HIGHLIGHT_MS } from './constants'
 import { DayStrip } from './DayStrip'
 import { EmptyMealCard } from './EmptyMealCard'
 import { MealGaps } from './MealGaps'
@@ -59,6 +60,19 @@ export function PlanScreen() {
     variables: swapRequest,
   } = useSelectCandidate()
   const [pinnedKeys, setPinnedKeys] = useState<ReadonlySet<string>>(new Set())
+  const [highlightedKeys, setHighlightedKeys] = useState<ReadonlySet<string>>(
+    new Set(),
+  )
+  useEffect(() => {
+    if (highlightedKeys.size === 0) return
+    const timer = setTimeout(
+      () => setHighlightedKeys(new Set()),
+      CHANGED_MEAL_HIGHLIGHT_MS,
+    )
+    return () => clearTimeout(timer)
+  }, [highlightedKeys])
+  const highlight = (slots: readonly Parameters<typeof toSlotKey>[0][]) =>
+    setHighlightedKeys(new Set(slots.map(toSlotKey)))
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
   const { data: loadedPlan } = planQuery
@@ -149,13 +163,20 @@ export function PlanScreen() {
                 }
                 const isPinned = pinnedKeys.has(key)
                 return (
-                  <View key={meal.id} style={styles.card}>
+                  <View
+                    key={meal.id}
+                    style={[
+                      styles.card,
+                      highlightedKeys.has(key) && styles.highlighted,
+                    ]}
+                  >
                     <MealSummary
                       mealType={meal.mealType}
                       recipe={meal.recipe}
                       servingsNeeded={meal.servingsNeeded}
                       accessibilityHint={t('meal-hint')}
                       isKept={isPinned}
+                      isChanged={highlightedKeys.has(key)}
                       actions={[
                         {
                           key: 'swap',
@@ -209,7 +230,10 @@ export function PlanScreen() {
                 mealType: swapTarget.mealType,
                 candidateId,
               },
-              { onSettled: closeSwap },
+              {
+                onSuccess: () => highlight([swapTarget]),
+                onSettled: closeSwap,
+              },
             )
           }
           onClose={closeSwap}
@@ -223,6 +247,10 @@ export function PlanScreen() {
           targets={replacement.targets}
           meals={planQuery.data.meals}
           onPlanChanged={() => void planQuery.refetch()}
+          onApplied={(slots) => {
+            highlight(slots)
+            closeReplacement()
+          }}
           onClose={closeReplacement}
         />
       ) : null}

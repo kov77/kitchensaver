@@ -13,4 +13,8 @@ export const styles = StyleSheet.create({
     borderColor: colors.surfaceMuted,
     backgroundColor: colors.surface,
   },
+  highlighted: {
+    borderColor: colors.brandPrimary,
+    backgroundColor: colors.brandSoft,
+  },
 })

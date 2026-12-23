@@ -8,6 +8,7 @@ import { apiResult } from '@/test-utils/apiResult'
 import { showToast } from '@/core/toast/toastStore'
 import { renderWithQuery } from '@/test-utils/renderWithQuery'
 
+import { CHANGED_MEAL_HIGHLIGHT_MS } from './constants'
 import { PlanScreen } from './PlanScreen'
 
 const mockBack = jest.fn()
@@ -347,6 +348,33 @@ describe('PlanScreen', () => {
       screen.getByRole('button', { name: 'Show the first dishes again' }),
     )
     expect(await screen.findByText('Bean stew')).toBeTruthy()
+  })
+
+  it('marks the replaced dish for a moment after the swap', async () => {
+    jest.useFakeTimers()
+    respondWith(planWith())
+    jest
+      .mocked(apiClient.POST)
+      .mockResolvedValue(apiResult(200, planWith({ revision: 4 })))
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
+    await renderWithQuery(<PlanScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lentil soup' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Choose Bean stew' }),
+    )
+
+    expect(
+      await screen.findByRole('button', { name: /Just changed$/ }),
+    ).toBeTruthy()
+    await act(async () => {
+      jest.advanceTimersByTime(CHANGED_MEAL_HIGHLIGHT_MS)
+    })
+    expect(screen.queryByRole('button', { name: /Just changed$/ })).toBeNull()
+    jest.useRealTimers()
   })
 
   it('keeps the swap sheet open and busy until the meal is replaced', async () => {

@@ -202,5 +202,6 @@
   "gaps-title": "Comidas sin plato: {{count}}",
   "gap-empty": "Todavía sin plato",
   "gap-find": "Buscar un plato",
-  "gap-find-label": "Buscar un plato para {{meal}}"
+  "gap-find-label": "Buscar un plato para {{meal}}",
+  "meal-state-changed": "Recién cambiado"
 }
