@@ -197,8 +197,6 @@
   "swap-choose": "Elegir",
   "swap-choose-label": "Elegir {{title}}",
   "list-drafts-empty": "No hay borradores. Un borrador aparece cuando se crea un plan y aún no se guarda.",
-  "shopping-plans-previous": "Planes anteriores",
-  "shopping-plans-next": "Planes siguientes",
   "gaps-title": "Comidas sin plato: {{count}}",
   "gap-empty": "Todavía sin plato",
   "gap-find": "Buscar un plato",
@@ -206,5 +204,6 @@
   "meal-state-changed": "Recién cambiado",
   "shopping-tab-all": "Todo",
   "shopping-tabs-previous": "Secciones anteriores",
-  "shopping-tabs-next": "Secciones siguientes"
+  "shopping-tabs-next": "Secciones siguientes",
+  "shopping-choose-plan": "Elegir un plan"
 }

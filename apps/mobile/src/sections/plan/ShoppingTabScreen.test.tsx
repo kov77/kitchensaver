@@ -1,4 +1,4 @@
-import { screen, userEvent, within } from '@testing-library/react-native'
+import { screen, userEvent } from '@testing-library/react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type { PlanSummary } from '@/api/types'
@@ -80,12 +80,16 @@ describe('ShoppingTabScreen', () => {
     )
   })
 
-  it('switches between the lists of the plans ahead from the date chips', async () => {
+  it('switches between the lists of the plans ahead from the title', async () => {
     const today = new Date()
     const later = new Date(today)
     later.setDate(today.getDate() + 7)
     answer([
-      planWith({ id: 'plan-later', periodStart: toIsoDate(later) }),
+      planWith({
+        id: 'plan-later',
+        label: 'Next week',
+        periodStart: toIsoDate(later),
+      }),
       planWith({
         id: 'plan-now',
         label: 'This week',
@@ -95,23 +99,39 @@ describe('ShoppingTabScreen', () => {
     const user = userEvent.setup()
     await renderWithQuery(<ShoppingTabScreen />)
 
-    const current = await screen.findByRole('radio', { name: 'This week' })
-    expect(current).toBeChecked()
+    const title = await screen.findByRole('button', {
+      name: 'This week. Choose a plan',
+    })
     expect(apiClient.GET).toHaveBeenCalledWith(
       '/api/v1/plans/{id}/shopping-list',
       { params: { path: { id: 'plan-now' } } },
     )
-    const chips = within(screen.getByTestId('shopping-plans')).getAllByRole(
-      'radio',
-    )
-    expect(chips).toHaveLength(2)
-    await user.press(chips[1]!)
+    await user.press(title)
+    expect(
+      screen
+        .getAllByRole('menuitem')
+        .map(({ props }) => props.accessibilityLabel),
+    ).toEqual(['This week', 'Next week'])
+    await user.press(screen.getByRole('menuitem', { name: 'Next week' }))
 
-    expect(chips[1]).toBeChecked()
+    expect(
+      await screen.findByRole('button', { name: 'Next week. Choose a plan' }),
+    ).toBeTruthy()
     expect(apiClient.GET).toHaveBeenCalledWith(
       '/api/v1/plans/{id}/shopping-list',
       { params: { path: { id: 'plan-later' } } },
     )
+  })
+
+  it('keeps the plain title when there is only one plan ahead', async () => {
+    answer([planWith({ periodStart: toIsoDate(new Date()) })])
+
+    await renderWithQuery(<ShoppingTabScreen />)
+
+    expect(
+      await screen.findByRole('header', { name: 'Shopping list' }),
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Choose a plan$/ })).toBeNull()
   })
 
   it('offers the plans when there is no saved plan ahead', async () => {

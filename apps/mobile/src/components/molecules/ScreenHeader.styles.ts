@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 
+import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
@@ -10,5 +11,15 @@ export const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
+  },
+  titleButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: spacing.xs,
+    minHeight: sizes.touchTargetMin,
+  },
+  titleText: {
+    flexShrink: 1,
   },
 })
