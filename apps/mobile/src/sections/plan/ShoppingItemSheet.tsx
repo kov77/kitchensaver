@@ -7,6 +7,7 @@ import type {
   ShoppingMarkState,
 } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
+import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
 import { FormMessage } from '@/components/molecules/FormMessage'
@@ -111,6 +112,7 @@ export function ShoppingItemSheet({
         </>
       }
     >
+      <CatalogImage images={item.images} size="hero" />
       {amount ? <Text variant="body">{amount}</Text> : null}
       {unmeasured ? (
         <Text variant="subtitle" color="textMuted">

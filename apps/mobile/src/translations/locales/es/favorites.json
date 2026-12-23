@@ -18,5 +18,5 @@
   "remove-title": "¿Quitar «{{title}}» de favoritos?",
   "remove-message": "Puedes volver a añadirla desde una comida.",
   "not-for-me-remove-title": "¿Quitar «{{title}}» de No es para mí?",
-  "not-for-me-remove-message": "Podrá volver a sugerirse en planes nuevos."
+  "not-for-me-remove-message": "Los planes nuevos dejarán de colocarla más abajo."
 }
