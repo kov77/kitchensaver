@@ -198,7 +198,9 @@ describe('PlanScreen', () => {
       await screen.findByRole('button', { name: 'More for Lentil soup' }),
     )
     await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
-    await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Choose Bean stew' }),
+    )
 
     expect(apiClient.POST).toHaveBeenCalledWith(
       '/api/v1/plans/{id}/select-candidate',
@@ -212,6 +214,26 @@ describe('PlanScreen', () => {
         },
       },
     )
+  })
+
+  it('opens the recipe of another dish from its own button in the swap sheet', async () => {
+    respondWith(planWith())
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lentil soup' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Recipe of Bean stew' }),
+    )
+
+    expect(apiClient.GET).toHaveBeenCalledWith(
+      '/api/v1/recipes/{recipeVersionId}',
+      { params: { path: { recipeVersionId: 'version-2' } } },
+    )
+    expect(apiClient.POST).not.toHaveBeenCalled()
   })
 
   it('keeps the swap sheet open and busy until the meal is replaced', async () => {
@@ -229,15 +251,19 @@ describe('PlanScreen', () => {
     )
     await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
 
-    await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
+    await user.press(
+      await screen.findByRole('button', { name: 'Choose Bean stew' }),
+    )
     await user.press(screen.getByRole('button', { name: 'Close' }))
 
     expect(
-      screen.getByRole('button', { name: /^Bean stew/, busy: true }),
+      screen.getByRole('button', { name: 'Choose Bean stew', busy: true }),
     ).toBeDisabled()
     answer.send(apiResult(200, planWith({ revision: 4 })))
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: /^Bean stew/ })).toBeNull(),
+      expect(
+        screen.queryByRole('button', { name: 'Choose Bean stew' }),
+      ).toBeNull(),
     )
     expect(
       jest
