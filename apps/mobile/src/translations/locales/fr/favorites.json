@@ -1,5 +1,6 @@
 {
   "title": "Favoris",
+  "tab-favorites": "J’aime",
   "info": "Les recettes que vous avez enregistrées.",
   "failure": "Impossible de charger vos recettes.",
   "retry": "Réessayer",

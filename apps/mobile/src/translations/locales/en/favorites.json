@@ -1,5 +1,6 @@
 {
   "title": "Favorites",
+  "tab-favorites": "Liked",
   "info": "Recipes you saved.",
   "failure": "Could not load your recipes.",
   "retry": "Try again",
