@@ -94,10 +94,10 @@ describe('addDays', () => {
 
 describe('formatPlanPeriod', () => {
   it('writes one date for one day', () => {
-    expect(formatPlanPeriod('2026-12-07', 1)).toBe('Dec 7')
+    expect(formatPlanPeriod('2026-12-07', 1)).toBe('Dec\u00a07')
   })
 
-  it('writes the first and the last day for several days', () => {
-    expect(formatPlanPeriod('2026-12-30', 3)).toBe('Dec 30 – Jan 1')
+  it('writes the first and the last day for several days, each kept on one line', () => {
+    expect(formatPlanPeriod('2026-12-30', 3)).toBe('Dec\u00a030 – Jan\u00a01')
   })
 })
