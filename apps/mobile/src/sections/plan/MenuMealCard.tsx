@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import type { MenuRecipe, MenuSlot } from '@/api/types'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
-import { TextLink } from '@/components/molecules/TextLink'
 import { useOpen } from '@/utils/useOpen'
 
 import { CandidateWarnings } from './CandidateWarnings'
@@ -21,17 +20,8 @@ type MenuMealCardProps = {
 
 export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
   const { t } = useTranslation('plan')
-  const [isOpen, { toggle }] = useOpen()
   const [isRecipeOpen, { open: openRecipe, close: closeRecipe }] = useOpen()
-
   const mealLabel = t(MEAL_LABEL_KEYS[slot.mealType])
-  const swapButton = (
-    <IconButton
-      icon="swap"
-      accessibilityLabel={t('swap-title', { meal: mealLabel })}
-      onPress={onSwap}
-    />
-  )
 
   if (slot.status === 'UNFILLED' || !recipe) {
     return (
@@ -46,7 +36,11 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
               : t('menu-recipe-missing')}
           </Text>
         </View>
-        {swapButton}
+        <IconButton
+          icon="swap"
+          accessibilityLabel={t('swap-title', { meal: mealLabel })}
+          onPress={onSwap}
+        />
       </View>
     )
   }
@@ -60,29 +54,28 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         recipe={recipe}
         servingsNeeded={servingsNeeded}
         accessibilityHint={t('menu-meal-hint')}
-        isExpanded={isOpen}
-        actions={swapButton}
-        onPress={toggle}
-      />
-      <TextLink
-        label={t('recipe-open')}
-        accessibilityLabel={t('recipe-open-label', { title: recipe.title })}
+        actions={[
+          {
+            key: 'recipe',
+            label: t('recipe-view'),
+            icon: 'recipe',
+            onPress: openRecipe,
+          },
+          {
+            key: 'swap',
+            label: t('swap-action'),
+            icon: 'swap',
+            onPress: onSwap,
+          },
+        ]}
         onPress={openRecipe}
       />
       <CandidateWarnings portions={portions} warnings={warnings} />
-      {isOpen ? (
-        <View style={styles.details}>
-          {portions.map(({ personId, name, factor, kcal }) => (
-            <Text key={personId} variant="subtitle">
-              {t('menu-portion', { name, factor, kcal: Math.round(kcal) })}
-            </Text>
-          ))}
-        </View>
-      ) : null}
       {isRecipeOpen ? (
         <RecipePreviewSheet
           recipeVersionId={recipe.recipeVersionId}
           title={recipe.title}
+          portions={portions}
           onClose={closeRecipe}
         />
       ) : null}

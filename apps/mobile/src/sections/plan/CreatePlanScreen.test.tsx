@@ -768,8 +768,9 @@ describe('CreatePlanScreen options', () => {
     await screen.findByText('Lemon chicken')
 
     await user.press(
-      screen.getByRole('button', { name: 'Other dishes for Dinner' }),
+      screen.getByRole('button', { name: 'More for Lemon chicken' }),
     )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
     const stew = await screen.findByRole('button', { name: /^Bean stew/ })
     expect(screen.getAllByText('Contains: Milk · details')).toHaveLength(2)
     await user.press(stew)
@@ -785,17 +786,17 @@ describe('CreatePlanScreen options', () => {
     })
   })
 
-  it('names each meal for a screen reader and shows the portions on a tap', async () => {
+  it('names each meal for a screen reader and shows the recipe with the portions on a tap', async () => {
+    getRecipe.mockReturnValue(new Promise(() => undefined))
     const user = await reachOptions()
     const meal = await screen.findByRole('button', {
       name: 'Dinner. Lemon chicken. Mediterranean · 30 min · 500 kcal per serving · Servings: 1',
     })
-    expect(screen.queryByText('Max: 1 × serving, 700 kcal')).toBeNull()
 
     await user.press(meal)
 
-    expect(meal.props.accessibilityState).toMatchObject({ expanded: true })
-    expect(screen.getByText('Max: 1 × serving, 700 kcal')).toBeTruthy()
+    expect(screen.getByRole('header', { name: 'Lemon chicken' })).toBeTruthy()
+    expect(getRecipe).toHaveBeenCalledTimes(1)
   })
 
   it('shows how a dish of the menu is cooked before it is chosen', async () => {
@@ -850,10 +851,12 @@ describe('CreatePlanScreen options', () => {
     const user = await reachOptions()
 
     await user.press(
-      await screen.findByRole('button', { name: 'Recipe of Lemon chicken' }),
+      await screen.findByRole('button', { name: 'More for Lemon chicken' }),
     )
+    await user.press(screen.getByRole('menuitem', { name: 'View recipe' }))
 
     expect(await screen.findByText('Chicken: 300 g')).toBeTruthy()
+    expect(screen.getByText('Max: 1 × serving, 700 kcal')).toBeTruthy()
     expect(screen.getByText(/Roast the chicken with lemon\./)).toBeTruthy()
     expect(
       screen.getByText(

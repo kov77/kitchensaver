@@ -23,7 +23,4 @@ export const styles = StyleSheet.create({
     flex: 1,
     gap: spacing.xs,
   },
-  details: {
-    gap: spacing.xs,
-  },
 })

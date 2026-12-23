@@ -5,3 +5,5 @@ export const CHIP_CAROUSEL = {
   scrollThrottleMs: 16,
   edgeTolerance: 1,
 } as const
+
+export const MENU_SHADOW_OPACITY = 0.16

@@ -19,7 +19,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     gap: spacing.xs,
   },
-  actions: {
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.xs,
   },
 })
