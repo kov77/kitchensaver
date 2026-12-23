@@ -25,8 +25,7 @@
     "catalog:import-recipes": "node dist/catalog/import-recipes.cli.js",
     "catalog:review": "node dist/catalog/review.cli.js",
     "catalog:release": "node dist/catalog/release.cli.js",
-    "catalog:upload-images": "node dist/catalog-images/upload-images.cli.js",
-    "plans:purge-archived": "node dist/plans/purge-archived-plans.cli.js"
+    "catalog:upload-images": "node dist/catalog-images/upload-images.cli.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1194.0",

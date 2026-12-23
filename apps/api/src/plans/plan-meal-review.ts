@@ -5,7 +5,7 @@ import {
 } from '@kitchensaver/nutrition'
 
 import type { MealRecipe } from '../catalog/meal-recipe.js'
-import type { PlanStatus, Prisma } from '../generated/prisma/client.js'
+import type { Prisma } from '../generated/prisma/client.js'
 import type { PeopleService } from '../people/people.service.js'
 import {
   type StoredParticipant,
@@ -13,7 +13,6 @@ import {
 } from './plan-candidate-input.js'
 
 interface ReviewedPlan {
-  status: PlanStatus
   participants: StoredParticipant[]
 }
 
@@ -21,9 +20,8 @@ export async function loadCheckableParticipants(
   people: PeopleService,
   reader: Prisma.TransactionClient,
   accountId: string,
-  { status, participants }: ReviewedPlan,
+  { participants }: ReviewedPlan,
 ): Promise<CandidateParticipant[]> {
-  if (status === 'ARCHIVED') return []
   const live = await people.loadForPlanning(
     reader,
     accountId,

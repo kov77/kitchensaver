@@ -15,7 +15,6 @@ import {
   createPlan,
   GOAL_SNAPSHOT,
   moveTo,
-  PREFERENCES_SNAPSHOT,
   RESTRICTIONS_SNAPSHOT,
 } from '../support/plan-fixtures.js'
 
@@ -38,7 +37,6 @@ describe('a meal plan', () => {
     expect(stored.status).toBe('DRAFT')
     expect(stored.extraPortions).toBe(0)
     expect(stored.currentRevision).toBe(1)
-    expect(stored.archivedAt).toBeNull()
     expect(stored.periodStartDate.toISOString()).toBe(
       '2026-12-05T00:00:00.000Z',
     )
@@ -119,16 +117,6 @@ describe('a meal plan', () => {
       'meal_plan_label_length',
     ],
     ['a timezone of tabs', { timezone: '\t' }, 'meal_plan_timezone_not_empty'],
-    [
-      'an archive date on a draft',
-      { archivedAt: new Date() },
-      'meal_plan_archived_at',
-    ],
-    [
-      'an archived plan without an archive date',
-      { status: 'ARCHIVED' },
-      'meal_plan_archived_at',
-    ],
   ])('refuses %s', async (_name, overrides, constraint) => {
     const { prisma, account } = await world()
 
@@ -189,16 +177,13 @@ describe('the life of a meal plan', () => {
   test.each<[PlanStatus, PlanStatus]>([
     ['DRAFT', 'SAVED'],
     ['SAVED', 'ACTIVE'],
-    ['ACTIVE', 'ARCHIVED'],
-    ['DRAFT', 'ARCHIVED'],
-    ['SAVED', 'ARCHIVED'],
   ])('moves from %s to %s', async (from, to) => {
     const { prisma, plan } = await world()
     await moveTo(prisma, plan.id, from)
 
     const moved = await prisma.mealPlan.update({
       where: { id: plan.id },
-      data: { status: to, archivedAt: to === 'ARCHIVED' ? new Date() : null },
+      data: { status: to },
     })
 
     expect(moved.status).toBe(to)
@@ -209,9 +194,6 @@ describe('the life of a meal plan', () => {
     ['SAVED', 'DRAFT'],
     ['ACTIVE', 'SAVED'],
     ['ACTIVE', 'DRAFT'],
-    ['ARCHIVED', 'DRAFT'],
-    ['ARCHIVED', 'SAVED'],
-    ['ARCHIVED', 'ACTIVE'],
   ])('refuses the move from %s to %s', async (from, to) => {
     const { prisma, plan } = await world()
     await moveTo(prisma, plan.id, from)
@@ -219,7 +201,7 @@ describe('the life of a meal plan', () => {
     await expect(
       prisma.mealPlan.update({
         where: { id: plan.id },
-        data: { status: to, archivedAt: null },
+        data: { status: to },
       }),
     ).rejects.toThrow(/cannot move from/)
   })
@@ -414,46 +396,19 @@ describe('a plan participant', () => {
       }),
     ).rejects.toThrow(/cannot change/)
   })
-
-  test('cannot be added to or changed in an archived plan, and stays readable', async () => {
-    const { prisma, account, person, plan } = await world()
-    const second = await createPerson(prisma, account.id)
-    await addParticipant(prisma, plan.id, person.id, account.id)
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await expect(
-      addParticipant(prisma, plan.id, second.id, account.id),
-    ).rejects.toThrow(/archived meal plan/)
-    await expect(
-      prisma.planParticipant.update({
-        where: { planId_personId: { planId: plan.id, personId: person.id } },
-        data: { dailyKcalOverride: 2000 },
-      }),
-    ).rejects.toThrow(/archived meal plan/)
-    expect(
-      await prisma.planParticipant.count({ where: { planId: plan.id } }),
-    ).toBe(1)
-  })
 })
 
 describe('deleting data that a plan refers to', () => {
-  test('deleting a person removes the participant rows and leaves the plan, even an archived one', async () => {
+  test('deleting a person removes the participant rows and leaves the plan', async () => {
     const { prisma, account, person, plan } = await world()
-    const archived = await createPlan(prisma, account.id)
     await addParticipant(prisma, plan.id, person.id, account.id)
-    await addParticipant(prisma, archived.id, person.id, account.id)
-    await moveTo(prisma, archived.id, 'ARCHIVED')
 
     await prisma.personProfile.delete({ where: { id: person.id } })
 
     expect(
       await prisma.planParticipant.count({ where: { personId: person.id } }),
     ).toBe(0)
-    expect(
-      await prisma.mealPlan.count({
-        where: { id: { in: [plan.id, archived.id] } },
-      }),
-    ).toBe(2)
+    expect(await prisma.mealPlan.count({ where: { id: plan.id } })).toBe(1)
   })
 
   test('deleting a plan removes its participants and keeps the person', async () => {
@@ -499,42 +454,6 @@ describe('deleting data that a plan refers to', () => {
   })
 })
 
-describe('an archived meal plan', () => {
-  test('cannot change any field, but a save that changes nothing is accepted', async () => {
-    const { prisma, plan } = await world()
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await expect(
-      prisma.mealPlan.update({
-        where: { id: plan.id },
-        data: { label: 'renamed' },
-      }),
-    ).rejects.toThrow(/archived meal plan cannot change/)
-    await expect(
-      prisma.mealPlan.update({
-        where: { id: plan.id },
-        data: { archivedAt: new Date('2030-01-01') },
-      }),
-    ).rejects.toThrow(/archived meal plan cannot change/)
-    await expect(
-      prisma.mealPlan.update({ where: { id: plan.id }, data: {} }),
-    ).resolves.toMatchObject({ status: 'ARCHIVED' })
-  })
-
-  test('lets a participant row be deleted but not replaced', async () => {
-    const { prisma, account, person, plan } = await world()
-    await addParticipant(prisma, plan.id, person.id, account.id)
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await prisma.planParticipant.delete({
-      where: { planId_personId: { planId: plan.id, personId: person.id } },
-    })
-    await expect(
-      addParticipant(prisma, plan.id, person.id, account.id),
-    ).rejects.toThrow(/archived meal plan/)
-  })
-})
-
 describe('a participant without a plan', () => {
   test('is refused by the foreign key', async () => {
     const { prisma, account, person } = await world()
@@ -546,59 +465,6 @@ describe('a participant without a plan', () => {
 })
 
 describe('two sessions working on one plan', () => {
-  test('a participant cannot be added while another session archives the plan', async () => {
-    const { prisma, account, person, plan } = await world()
-    const otherSession = createCatalogClient()
-    const archiving = openTransaction(otherSession, (transaction) =>
-      transaction.mealPlan.update({
-        where: { id: plan.id },
-        data: { status: 'ARCHIVED', archivedAt: new Date() },
-      }),
-    )
-    await archiving.ready
-    const adding = addParticipant(prisma, plan.id, person.id, account.id)
-
-    expect(await isStillWaiting(adding)).toBe(true)
-    archiving.release()
-    await archiving.finished
-
-    await expect(adding).rejects.toThrow(/archived meal plan/)
-    expect(
-      await prisma.planParticipant.count({ where: { planId: plan.id } }),
-    ).toBe(0)
-  })
-
-  test('a plan cannot be archived while another session adds a participant', async () => {
-    const { prisma, account, person, plan } = await world()
-    const otherSession = createCatalogClient()
-    const adding = openTransaction(otherSession, (transaction) =>
-      transaction.planParticipant.create({
-        data: {
-          planId: plan.id,
-          personId: person.id,
-          accountId: account.id,
-          goalSnapshot: GOAL_SNAPSHOT,
-          restrictionsSnapshot: RESTRICTIONS_SNAPSHOT,
-          preferencesSnapshot: PREFERENCES_SNAPSHOT,
-        },
-      }),
-    )
-    await adding.ready
-    const archiving = prisma.mealPlan.update({
-      where: { id: plan.id },
-      data: { status: 'ARCHIVED', archivedAt: new Date() },
-    })
-
-    expect(await isStillWaiting(archiving)).toBe(true)
-    adding.release()
-    await adding.finished
-
-    await expect(archiving).resolves.toMatchObject({ status: 'ARCHIVED' })
-    expect(
-      await prisma.planParticipant.count({ where: { planId: plan.id } }),
-    ).toBe(1)
-  })
-
   test('two sessions that edit different participants and raise the revision take turns without a deadlock', async () => {
     const { prisma, account, person, plan } = await world()
     const second = await createPerson(prisma, account.id)

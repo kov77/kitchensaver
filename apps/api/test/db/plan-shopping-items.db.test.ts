@@ -4,7 +4,6 @@ import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
 import { createPlan, createReadyPerson } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 import { shoppingWorld } from '../support/shopping-world.js'
 
 const TOWELS = {
@@ -198,20 +197,6 @@ describe('PUT /plans/:id/shopping-items/:itemId', () => {
     expect(response.body.code).toBe('SHOPPING_ITEM_NOT_FOUND')
   })
 
-  test('refuses an item in an archived plan', async () => {
-    const context = await shoppingWorld()
-    await archivePlan(context.prisma, context.plan.id)
-
-    const response = await context.plansApi.putShoppingItem(
-      context.plan.id,
-      randomUUID(),
-      TOWELS,
-    )
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
-  })
-
   test('answers 404 for the plan of another account and 401 without a token', async () => {
     const context = await shoppingWorld()
     const itemId = randomUUID()
@@ -268,22 +253,6 @@ describe('DELETE /plans/:id/shopping-items/:itemId', () => {
     expect(response.status).toBe(409)
     expect(response.body.code).toBe('SHOPPING_ITEM_CONFLICT')
     expect(await listedItems(context)).toHaveLength(1)
-  })
-
-  test('refuses to remove an item in an archived plan', async () => {
-    const context = await shoppingWorld()
-    const itemId = randomUUID()
-    await context.plansApi.putShoppingItem(context.plan.id, itemId, TOWELS)
-    await archivePlan(context.prisma, context.plan.id)
-
-    const response = await context.plansApi.deleteShoppingItem(
-      context.plan.id,
-      itemId,
-      '?revision=1',
-    )
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
   test('answers 404 for the plan of another account', async () => {

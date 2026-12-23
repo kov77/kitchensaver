@@ -91,7 +91,6 @@ export const PATH_TO: Record<PlanStatus, PlanStatus[]> = {
   DRAFT: [],
   SAVED: ['SAVED'],
   ACTIVE: ['SAVED', 'ACTIVE'],
-  ARCHIVED: ['ARCHIVED'],
 }
 
 export async function moveTo(
@@ -102,23 +101,9 @@ export async function moveTo(
   for (const step of PATH_TO[status]) {
     await prisma.mealPlan.update({
       where: { id: planId },
-      data: {
-        status: step,
-        archivedAt: step === 'ARCHIVED' ? new Date() : null,
-      },
+      data: { status: step },
     })
   }
-}
-
-export function archivePlan(prisma: PrismaClient, planId: string) {
-  return prisma.mealPlan.update({
-    where: { id: planId },
-    data: {
-      status: 'ARCHIVED',
-      archivedAt: new Date(),
-      currentRevision: { increment: 1 },
-    },
-  })
 }
 
 export async function publishedRecipeVersion(

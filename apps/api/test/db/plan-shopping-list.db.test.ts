@@ -8,7 +8,6 @@ import {
   createPlan as createDinnerPlan,
   createReadyPerson,
 } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 import {
   chooseDish,
   FIRST_DAY,
@@ -276,41 +275,6 @@ describe('GET /plans/:id/shopping-list', () => {
     const response = await context.plansApi.shoppingList(context.plan.id)
 
     expect(amounts(response.body)).toEqual({ [rice.name]: 100 })
-  })
-
-  test('works for an archived plan', async () => {
-    const context = await world()
-    const rice = ingredient('rice', 200)
-    const recipe = await context.dish({ ingredients: [rice] })
-    await chooseDish(context, context.plan.id, 1, FIRST_DAY, recipe.id)
-    await archivePlan(context.prisma, context.plan.id)
-
-    const response = await context.plansApi.shoppingList(context.plan.id)
-
-    expect(response.status).toBe(200)
-    expect(amounts(response.body)).toEqual({ [rice.name]: 100 })
-    expect(response.body.meals[0].review).toEqual({
-      required: true,
-      reasons: [{ code: 'PLAN_ARCHIVED', personId: null }],
-      warnings: [],
-      checkedAt: null,
-    })
-    expect(response.body.items[0].reviewMealIds).toEqual(
-      response.body.items[0].mealIds,
-    )
-  })
-
-  test('leaves out a meal that nobody eats any more in an archived plan', async () => {
-    const context = await world()
-    const recipe = await context.dish()
-    await chooseDish(context, context.plan.id, 1, FIRST_DAY, recipe.id)
-    await archivePlan(context.prisma, context.plan.id)
-    await context.peopleApi.remove(context.personId)
-
-    const response = await context.plansApi.shoppingList(context.plan.id)
-
-    expect(response.status).toBe(200)
-    expect(response.body.items).toEqual([])
   })
 
   test('asks for a review of the meal when an allergy was added after the plan was saved', async () => {

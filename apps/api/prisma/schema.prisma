@@ -606,7 +606,6 @@ enum PlanStatus {
   DRAFT
   SAVED
   ACTIVE
-  ARCHIVED
 }
 
 model MealPlan {
@@ -617,7 +616,6 @@ model MealPlan {
   periodDays      Int                  @db.SmallInt
   timezone        String
   status          PlanStatus           @default(DRAFT)
-  archivedAt      DateTime?            @db.Timestamptz(3)
   config          Json
   extraPortions   Int                  @default(0) @db.SmallInt
   currentRevision Int                  @default(1)

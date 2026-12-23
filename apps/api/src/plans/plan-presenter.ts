@@ -47,7 +47,6 @@ function summaryFields(
     timezone,
     extraPortions,
     currentRevision,
-    archivedAt,
     createdAt,
     updatedAt,
   }: Omit<PlanSummaryRow, '_count'>,
@@ -64,7 +63,6 @@ function summaryFields(
     mealCount,
     extraPortions,
     revision: currentRevision,
-    archivedAt: archivedAt?.toISOString() ?? null,
     createdAt: createdAt.toISOString(),
     updatedAt: updatedAt.toISOString(),
   }

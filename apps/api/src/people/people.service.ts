@@ -209,7 +209,6 @@ export class PeopleService {
         where: { id, accountId },
         select: {
           planParticipations: {
-            where: { plan: { status: { not: 'ARCHIVED' } } },
             select: { planId: true },
             orderBy: { planId: 'asc' },
           },

@@ -692,7 +692,6 @@ describe('listShoppablePlans', () => {
       mealCount: 3,
       extraPortions: 0,
       revision: 4,
-      archivedAt: null,
       createdAt: '2026-12-06T10:00:00.000Z',
       updatedAt: '2026-12-06T10:00:00.000Z',
       ...changes,
@@ -717,12 +716,11 @@ describe('listShoppablePlans', () => {
     expect(listShoppablePlans([endsToday], TODAY_OF_PLANS)).toEqual([endsToday])
   })
 
-  it('skips drafts, archived and past plans', () => {
+  it('skips drafts and past plans', () => {
     expect(
       listShoppablePlans(
         [
           planWith({ status: 'DRAFT', periodStart: '2026-12-08' }),
-          planWith({ status: 'ARCHIVED', periodStart: '2026-12-08' }),
           planWith({ periodStart: '2026-12-01', days: 3 }),
         ],
         TODAY_OF_PLANS,

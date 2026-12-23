@@ -89,8 +89,7 @@ export class PlansController {
   @ApiOkResponse({ type: PlanDetailDto })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND or PERSON_NOT_FOUND' })
   @ApiConflictResponse({
-    description:
-      'PLAN_REVISION_CONFLICT, PLAN_ARCHIVED or PLAN_STATUS_TRANSITION_INVALID',
+    description: 'PLAN_REVISION_CONFLICT or PLAN_STATUS_TRANSITION_INVALID',
   })
   @ApiUnprocessableEntityResponse({
     description:

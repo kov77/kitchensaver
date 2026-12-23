@@ -10,7 +10,6 @@ import {
   createReadyPerson,
   setup,
 } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 import {
   type IngredientSpec,
   type PlanningRecipeSpec,
@@ -263,16 +262,6 @@ describe('GET /plans/:id/menus', () => {
     expect(other.body.code).toBe('PLAN_NOT_FOUND')
   })
 
-  test('refuses an archived plan', async () => {
-    const { plansApi, plan, prisma } = await world()
-    await archivePlan(prisma, plan.id)
-
-    const response = await plansApi.menus(plan.id)
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
-  })
-
   test('limits how often one account can ask for a menu', async () => {
     const { plansApi, otherPlansApi, plan } = await world()
     const STRICT_LIMIT = 5
@@ -382,20 +371,6 @@ describe('POST /plans/:id/select-menu', () => {
       details: { currentRevision: 2 },
     })
     expect(await prisma.planMeal.count({ where: { planId: plan.id } })).toBe(0)
-  })
-
-  test('refuses an archived plan', async () => {
-    const { plansApi, dish, plan, prisma } = await world()
-    const recipe = await dish()
-    await archivePlan(prisma, plan.id)
-
-    const response = await plansApi.selectMenu(plan.id, {
-      revision: 2,
-      meals: [{ ...slot(FIRST_DAY), candidateId: recipe.id }],
-    })
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
   test('answers 404 for the plan of another account and 401 without a token when a menu is selected', async () => {
@@ -702,6 +677,25 @@ describe('POST /plans/:id/preview-replacements', () => {
     )
   })
 
+  test('refuses a stale revision and a slot outside the plan', async () => {
+    const { plansApi, plan } = await plannedWorld()
+
+    const stale = await plansApi.previewReplacements(plan.id, {
+      revision: 1,
+      targetSlots: [slot(FIRST_DAY)],
+    })
+    const outside = await plansApi.previewReplacements(plan.id, {
+      revision: 2,
+      targetSlots: [{ mealDate: FIRST_DAY, mealType: 'DINNER' }],
+    })
+
+    expect([stale.status, outside.status]).toEqual([409, 422])
+    expect([stale.body.code, outside.body.code]).toEqual([
+      'PLAN_REVISION_CONFLICT',
+      'PLAN_SLOT_NOT_IN_PLAN',
+    ])
+  })
+
   test('fills an empty target slot and replaces several slots at once', async () => {
     const { plansApi, plan } = await plannedWorld()
 
@@ -741,33 +735,6 @@ describe('POST /plans/:id/preview-replacements', () => {
     expect(
       response.body.slots.map(({ candidateId }: MenuSlot) => candidateId),
     ).not.toContain(peanutDish.id)
-  })
-
-  test('refuses a stale revision, an archived plan and a slot outside the plan', async () => {
-    const { plansApi, plan, prisma } = await plannedWorld()
-
-    const stale = await plansApi.previewReplacements(plan.id, {
-      revision: 1,
-      targetSlots: [slot(FIRST_DAY)],
-    })
-    const outside = await plansApi.previewReplacements(plan.id, {
-      revision: 2,
-      targetSlots: [{ mealDate: FIRST_DAY, mealType: 'DINNER' }],
-    })
-    await archivePlan(prisma, plan.id)
-    const archived = await plansApi.previewReplacements(plan.id, {
-      revision: 3,
-      targetSlots: [slot(FIRST_DAY)],
-    })
-
-    expect([stale.status, outside.status, archived.status]).toEqual([
-      409, 422, 409,
-    ])
-    expect([stale.body.code, outside.body.code, archived.body.code]).toEqual([
-      'PLAN_REVISION_CONFLICT',
-      'PLAN_SLOT_NOT_IN_PLAN',
-      'PLAN_ARCHIVED',
-    ])
   })
 
   test.each([

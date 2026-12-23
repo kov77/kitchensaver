@@ -8,7 +8,6 @@ import {
   createReadyPerson,
   setup,
 } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 import {
   createRecipeMarksClient,
   RECIPE_MARK_PATHS,
@@ -470,19 +469,6 @@ describe('GET /plans/:id/candidates', () => {
     expect(other.body.code).toBe('PLAN_NOT_FOUND')
   })
 
-  test('refuses an archived plan, also one whose person was deleted', async () => {
-    const { peopleApi, plansApi, prisma } = await world()
-    const personId = await createReadyPerson(peopleApi)
-    const plan = await createPlan(plansApi, [personId])
-    await archivePlan(prisma, plan.id)
-    await peopleApi.remove(personId)
-
-    const response = await plansApi.candidates(plan.id, SLOT_QUERY)
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
-  })
-
   test('does not change the plan', async () => {
     const { peopleApi, plansApi, dish } = await world()
     await dish()
@@ -616,20 +602,6 @@ describe('POST /plans/:id/select-candidate', () => {
       details: { currentRevision: 2 },
     })
     expect(await prisma.planMeal.count({ where: { planId: plan.id } })).toBe(0)
-  })
-
-  test('refuses an archived plan', async () => {
-    const { plansApi, recipe, plan, prisma } = await planWithDinner()
-    await archivePlan(prisma, plan.id)
-
-    const response = await plansApi.selectCandidate(plan.id, {
-      revision: 2,
-      ...SLOT,
-      candidateId: recipe.id,
-    })
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
   test('answers 404 for the plan of another account and 401 without a token when a candidate is selected', async () => {

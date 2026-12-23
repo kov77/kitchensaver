@@ -37,7 +37,6 @@ function planWith(changes: Partial<PlanSummary> = {}): PlanSummary {
     mealCount: 3,
     extraPortions: 0,
     revision: 4,
-    archivedAt: null,
     createdAt: '2026-12-06T10:00:00.000Z',
     updatedAt: '2026-12-06T10:00:00.000Z',
     ...changes,

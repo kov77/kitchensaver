@@ -6,7 +6,6 @@ import {
 } from '@kitchensaver/nutrition'
 
 import type { MealRecipe, PerServingNutrition } from '../catalog/meal-recipe.js'
-import type { PlanStatus } from '../generated/prisma/client.js'
 import type {
   PlanMealCheckDto,
   PlanMealReviewReasonDto,
@@ -94,7 +93,6 @@ type ReviewRecipe = Pick<MealRecipe, 'status'> & {
 }
 
 interface ReviewInput {
-  planStatus: PlanStatus
   recipe: ReviewRecipe
   participantIds: readonly string[]
   checks: ReadonlyMap<string, SharedMealParticipantResult>
@@ -125,7 +123,6 @@ function hasUnverifiedIngredient({ checked }: ReviewRecipe) {
 }
 
 export function reviewMeal({
-  planStatus,
   recipe,
   participantIds,
   checks,
@@ -136,10 +133,6 @@ export function reviewMeal({
   const reasons: PlanMealReviewReasonDto[] = []
   if (recipe.status !== 'PUBLISHED') {
     reasons.push({ code: 'RECIPE_NOT_PUBLISHED', personId: null })
-  }
-  if (planStatus === 'ARCHIVED') {
-    reasons.push({ code: 'PLAN_ARCHIVED', personId: null })
-    return { required: true, reasons, warnings }
   }
   if (participantIds.length === 0) {
     warnings.unshift('NO_RESTRICTIONS_CHECKED')

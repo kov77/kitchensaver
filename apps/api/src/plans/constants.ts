@@ -31,13 +31,12 @@ export const BUDGET_TIERS = ['LOW', 'MEDIUM'] as const
 
 export const PANTRY_MODES = ['STRICT', 'FLEXIBLE'] as const
 
-export const PLAN_LIST_FILTERS = ['open', 'saved', 'drafts', 'all'] as const
+export const PLAN_LIST_FILTERS = ['all', 'saved', 'drafts'] as const
 
 export const ALLOWED_STATUS_MOVES: Record<PlanStatus, readonly PlanStatus[]> = {
-  DRAFT: ['SAVED', 'ARCHIVED'],
-  SAVED: ['ACTIVE', 'ARCHIVED'],
-  ACTIVE: ['ARCHIVED'],
-  ARCHIVED: [],
+  DRAFT: ['SAVED'],
+  SAVED: ['ACTIVE'],
+  ACTIVE: [],
 }
 
 export const PARTICIPANT_ORDER = [
@@ -65,7 +64,6 @@ export const PLAN_SUMMARY_SELECT = {
   timezone: true,
   extraPortions: true,
   currentRevision: true,
-  archivedAt: true,
   createdAt: true,
   updatedAt: true,
   _count: { select: { participants: true, meals: true } },
@@ -75,7 +73,6 @@ export const MEAL_REVIEW_REASON_CODES = [
   'BLOCKED_BY_RESTRICTION',
   'NEEDS_VERIFICATION',
   'PERSON_NOT_CHECKED',
-  'PLAN_ARCHIVED',
   'RECIPE_NOT_PUBLISHED',
 ] as const
 

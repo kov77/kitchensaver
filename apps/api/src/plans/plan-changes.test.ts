@@ -18,10 +18,7 @@ function operations(changes: Partial<UpdatePlanRequest>): UpdatePlanRequest {
 describe('assertStatusMove', () => {
   test.each([
     ['DRAFT', 'SAVED'],
-    ['DRAFT', 'ARCHIVED'],
     ['SAVED', 'ACTIVE'],
-    ['SAVED', 'ARCHIVED'],
-    ['ACTIVE', 'ARCHIVED'],
     ['SAVED', 'SAVED'],
   ] as const)('allows %s to %s', (from, to) => {
     expect(() => assertStatusMove(from, to)).not.toThrow()
@@ -32,8 +29,6 @@ describe('assertStatusMove', () => {
     ['ACTIVE', 'SAVED'],
     ['ACTIVE', 'DRAFT'],
     ['DRAFT', 'ACTIVE'],
-    ['ARCHIVED', 'ACTIVE'],
-    ['ARCHIVED', 'DRAFT'],
   ] as const)('rejects %s to %s', (from, to) => {
     expect(() => assertStatusMove(from, to)).toThrowError(
       expect.objectContaining({ code: 'PLAN_STATUS_TRANSITION_INVALID' }),

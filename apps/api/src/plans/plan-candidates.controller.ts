@@ -49,7 +49,7 @@ export class PlanCandidatesController {
   @ApiOkResponse({ type: PlanDetailDto })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
   @ApiConflictResponse({
-    description: 'PLAN_REVISION_CONFLICT or PLAN_ARCHIVED',
+    description: 'PLAN_REVISION_CONFLICT',
   })
   @ApiUnprocessableEntityResponse({
     description:

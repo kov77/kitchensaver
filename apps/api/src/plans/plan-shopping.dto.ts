@@ -97,7 +97,7 @@ export class ShoppingListMealDto {
   @ApiProperty({
     type: PlanMealReviewDto,
     description:
-      'The live review of the meal, the same rules as the meal detail (D067, D070); an archived plan always asks for a review',
+      'The live review of the meal, the same rules as the meal detail (D067, D070)',
   })
   review: PlanMealReviewDto
 }

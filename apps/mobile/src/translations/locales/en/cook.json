@@ -11,7 +11,6 @@
   "review-NEEDS_VERIFICATION": "{{name}}: some ingredients cannot be verified against the allergy information.",
   "review-NEEDS_VERIFICATION-nobody": "Some ingredients are not verified for allergens.",
   "review-PERSON_NOT_CHECKED": "{{name}}’s profile could not be checked.",
-  "review-PLAN_ARCHIVED": "This plan is archived, so the profiles were not checked.",
   "review-RECIPE_NOT_PUBLISHED": "This version of the recipe was withdrawn.",
   "warning-NO_RESTRICTIONS_CHECKED": "There were no allergies or exclusions to check.",
   "warning-EXTRA_PORTIONS_NOT_CHECKED": "Extra portions are plain portions and are not checked for allergens.",

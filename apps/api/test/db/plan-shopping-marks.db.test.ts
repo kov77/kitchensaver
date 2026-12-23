@@ -1,7 +1,6 @@
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
-import { archivePlan } from '../support/plan-fixtures.js'
 import {
   chooseDish,
   FIRST_DAY,
@@ -204,20 +203,6 @@ describe('PUT /plans/:id/shopping-marks/:foodKey/:form', () => {
     expect(response.body.code).toBe('VALIDATION_FAILED')
   })
 
-  test('refuses a mark in an archived plan', async () => {
-    const { plansApi, plan, key, prisma } = await riceWorld()
-    await archivePlan(prisma, plan.id)
-
-    const response = await plansApi.putShoppingMark(plan.id, key, {
-      ...COLLECTED,
-      requiredG: 100,
-      revision: null,
-    })
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
-  })
-
   test('answers 404 for the plan of another account and 401 without a token', async () => {
     const { otherPlansApi, server, prisma, plan, key } = await riceWorld()
     const body = { ...COLLECTED, requiredG: 100, revision: null }
@@ -276,26 +261,6 @@ describe('DELETE /plans/:id/shopping-marks/:foodKey/:form', () => {
     expect(response.status).toBe(409)
     expect(response.body.code).toBe('SHOPPING_MARK_CONFLICT')
     expect(await markOf(context, key.foodKey)).toMatchObject({ revision: 1 })
-  })
-
-  test('refuses to remove a mark in an archived plan', async () => {
-    const context = await riceWorld()
-    const { plansApi, plan, key, prisma } = context
-    await plansApi.putShoppingMark(plan.id, key, {
-      ...COLLECTED,
-      requiredG: 100,
-      revision: null,
-    })
-    await archivePlan(prisma, plan.id)
-
-    const response = await plansApi.deleteShoppingMark(
-      plan.id,
-      key,
-      '?revision=1',
-    )
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PLAN_ARCHIVED')
   })
 
   test('needs the revision', async () => {

@@ -11,7 +11,6 @@
   "review-NEEDS_VERIFICATION": "{{name}}: algunos ingredientes no se pueden verificar con la información de alergias.",
   "review-NEEDS_VERIFICATION-nobody": "Algunos ingredientes no están verificados en cuanto a alérgenos.",
   "review-PERSON_NOT_CHECKED": "No se pudo comprobar el perfil de {{name}}.",
-  "review-PLAN_ARCHIVED": "Este plan está archivado, así que no se comprobaron los perfiles.",
   "review-RECIPE_NOT_PUBLISHED": "Esta versión de la receta fue retirada.",
   "warning-NO_RESTRICTIONS_CHECKED": "No había alergias ni exclusiones que comprobar.",
   "warning-EXTRA_PORTIONS_NOT_CHECKED": "Las raciones extra son raciones simples y no se comprueban en cuanto a alérgenos.",

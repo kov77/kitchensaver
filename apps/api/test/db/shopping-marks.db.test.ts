@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 
 import type { Prisma, PrismaClient } from '../../src/generated/prisma/client.js'
 import { createCatalogClient, createFoodItem } from '../support/catalog.js'
-import { createAccount, createPlan, moveTo } from '../support/plan-fixtures.js'
+import { createAccount, createPlan } from '../support/plan-fixtures.js'
 
 async function world() {
   const prisma = createCatalogClient()
@@ -106,25 +106,6 @@ describe('a shopping mark', () => {
     ).rejects.toThrow(/identity of a shopping mark/)
   })
 
-  test('cannot be added to or changed in an archived plan', async () => {
-    const { prisma, account, plan, foodKey } = await world()
-    const mark = await addMark(prisma, {
-      planId: plan.id,
-      accountId: account.id,
-      foodKey,
-    })
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await expect(
-      prisma.shoppingMark.update({
-        where: {
-          planId_foodKey_form: { planId: plan.id, foodKey, form: mark.form },
-        },
-        data: { state: 'ALREADY_HAVE' },
-      }),
-    ).rejects.toThrow(/archived meal plan/)
-  })
-
   test('goes away with its plan', async () => {
     const { prisma, account, plan, foodKey } = await world()
     await addMark(prisma, { planId: plan.id, accountId: account.id, foodKey })
@@ -187,19 +168,5 @@ describe('a manual shopping item', () => {
     await expect(
       addItem(prisma, { planId: plan.id, accountId: other.id }),
     ).rejects.toMatchObject({ code: 'P2003' })
-  })
-
-  test('cannot be added to an archived plan and goes away with its plan', async () => {
-    const { prisma, account, plan } = await world()
-    await addItem(prisma, { planId: plan.id, accountId: account.id })
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await expect(
-      addItem(prisma, { planId: plan.id, accountId: account.id }),
-    ).rejects.toThrow(/archived meal plan/)
-    await prisma.mealPlan.delete({ where: { id: plan.id } })
-    expect(
-      await prisma.shoppingManualItem.count({ where: { planId: plan.id } }),
-    ).toBe(0)
   })
 })

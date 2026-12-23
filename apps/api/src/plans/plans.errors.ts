@@ -16,14 +16,6 @@ export function planNotFound() {
   return new ApiException(404, 'PLAN_NOT_FOUND', 'Plan not found')
 }
 
-export function planArchived() {
-  return new ApiException(
-    409,
-    'PLAN_ARCHIVED',
-    'An archived plan cannot be changed',
-  )
-}
-
 export function planRevisionConflict(currentRevision: number) {
   return new ApiException(
     409,

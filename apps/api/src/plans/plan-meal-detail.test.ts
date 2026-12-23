@@ -38,7 +38,6 @@ function recipeWith(status: MealRecipe['status'] = 'PUBLISHED') {
 
 function review(overrides: Partial<Parameters<typeof reviewMeal>[0]> = {}) {
   return reviewMeal({
-    planStatus: 'SAVED',
     recipe: recipeWith(),
     participantIds: [PERSON_ID],
     checks: new Map([[PERSON_ID, checkOf('NO_KNOWN_CONFLICT')]]),
@@ -112,14 +111,6 @@ describe('reviewMeal', () => {
     expect(review({ checks: new Map() }).reasons).toEqual([
       { code: 'PERSON_NOT_CHECKED', personId: PERSON_ID },
     ])
-  })
-
-  test('an archived plan always asks for a review and ignores the checks', () => {
-    expect(review({ planStatus: 'ARCHIVED', checks: new Map() })).toEqual({
-      required: true,
-      reasons: [{ code: 'PLAN_ARCHIVED', personId: null }],
-      warnings: [],
-    })
   })
 
   test('a recipe that is not published asks for a review', () => {

@@ -68,7 +68,7 @@ export class PlanShoppingController {
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND or FOOD_NOT_FOUND' })
   @ApiConflictResponse({
     description:
-      'SHOPPING_MARK_CONFLICT with the current mark (or null) in the details, or PLAN_ARCHIVED',
+      'SHOPPING_MARK_CONFLICT with the current mark (or null) in the details',
   })
   @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
   putMark(
@@ -86,8 +86,7 @@ export class PlanShoppingController {
   @ApiNoContentResponse({ description: 'Removed, or there was no mark' })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND or FOOD_NOT_FOUND' })
   @ApiConflictResponse({
-    description:
-      'SHOPPING_MARK_CONFLICT with the current mark in the details, or PLAN_ARCHIVED',
+    description: 'SHOPPING_MARK_CONFLICT with the current mark in the details',
   })
   @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
   async removeMark(
@@ -109,7 +108,7 @@ export class PlanShoppingController {
   })
   @ApiConflictResponse({
     description:
-      'SHOPPING_ITEM_CONFLICT with the current item (or null) in the details, SHOPPING_ITEM_LIMIT_REACHED or PLAN_ARCHIVED',
+      'SHOPPING_ITEM_CONFLICT with the current item (or null) in the details or SHOPPING_ITEM_LIMIT_REACHED',
   })
   @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
   putItem(
@@ -129,8 +128,7 @@ export class PlanShoppingController {
       'PLAN_NOT_FOUND, or SHOPPING_ITEM_NOT_FOUND for a malformed id',
   })
   @ApiConflictResponse({
-    description:
-      'SHOPPING_ITEM_CONFLICT with the current item in the details, or PLAN_ARCHIVED',
+    description: 'SHOPPING_ITEM_CONFLICT with the current item in the details',
   })
   @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
   async removeItem(

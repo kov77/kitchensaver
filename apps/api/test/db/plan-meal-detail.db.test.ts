@@ -7,7 +7,7 @@ import type {
   PrismaClient,
   RetiredReason,
 } from '../../src/generated/prisma/client.js'
-import { archivePlan, MEAL_TOTALS } from '../support/plan-fixtures.js'
+import { MEAL_TOTALS } from '../support/plan-fixtures.js'
 import {
   createPlan as createDinnerPlan,
   createReadyPerson,
@@ -464,35 +464,6 @@ describe('GET /plans/:id/meals/:mealId', () => {
       required: true,
       reasons: [{ code: 'NEEDS_VERIFICATION', personId: null }],
     })
-  })
-
-  test('still reads an archived plan, marks it as not checked and survives a deleted person', async () => {
-    const { plansApi, peopleApi, personId, plan, mealId, prisma } =
-      await world().then(async (context) => ({
-        ...context,
-        ...(await context.personWithMeal()),
-      }))
-    await archivePlan(prisma, plan.id)
-
-    const archived = await plansApi.meal(plan.id, mealId)
-
-    expect(archived.status).toBe(200)
-    expect(archived.body.planStatus).toBe('ARCHIVED')
-    expect(archived.body.portions[0].check).toEqual({
-      status: 'NOT_CHECKED',
-      verdict: null,
-      badge: null,
-    })
-    expect(archived.body.review).toMatchObject({
-      required: true,
-      reasons: [{ code: 'PLAN_ARCHIVED', personId: null }],
-      checkedAt: null,
-    })
-
-    expect((await peopleApi.remove(personId)).status).toBe(204)
-    const afterDeletion = await plansApi.meal(plan.id, mealId)
-    expect(afterDeletion.status).toBe(200)
-    expect(afterDeletion.body.portions).toEqual([])
   })
 
   test('keeps accounts apart: another account gets 404 for the plan and the meal', async () => {

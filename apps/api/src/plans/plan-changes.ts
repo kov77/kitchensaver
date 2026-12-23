@@ -15,7 +15,7 @@ export function assertStatusMove(from: PlanStatus, to: PlanStatus) {
   throw new ApiException(
     409,
     'PLAN_STATUS_TRANSITION_INVALID',
-    'A plan can only move forward: draft, saved, active, archived',
+    'A plan can only move forward: draft, saved, active',
     { from, to },
   )
 }

@@ -9,7 +9,6 @@ import type {
 } from './plan-shopping-items.dto.js'
 import { toShoppingManualItem } from './plan-shopping-presenter.js'
 import {
-  planArchived,
   shoppingItemConflict,
   shoppingItemLimitReached,
 } from './plans.errors.js'
@@ -29,8 +28,7 @@ export class PlanShoppingItemsService {
     { name, quantity, collected, revision }: PutShoppingItemRequest,
   ) {
     return this.prisma.$transaction(async (tx) => {
-      const plan = await lockPlan(tx, accountId, planId)
-      if (plan.status === 'ARCHIVED') throw planArchived()
+      await lockPlan(tx, accountId, planId)
       const { shoppingManualItem } = tx
       const where = { planId_id: { planId, id: itemId } }
       const current = await shoppingManualItem.findUnique({ where })
@@ -66,8 +64,7 @@ export class PlanShoppingItemsService {
     { revision }: DeleteShoppingItemQuery,
   ) {
     return this.prisma.$transaction(async (tx) => {
-      const plan = await lockPlan(tx, accountId, planId)
-      if (plan.status === 'ARCHIVED') throw planArchived()
+      await lockPlan(tx, accountId, planId)
       const { shoppingManualItem } = tx
       const where = { planId_id: { planId, id: itemId } }
       const current = await shoppingManualItem.findUnique({ where })

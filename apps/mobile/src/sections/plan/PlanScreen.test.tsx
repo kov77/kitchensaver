@@ -66,7 +66,6 @@ function planWith(changes: Partial<PlanDetail> = {}): PlanDetail {
     mealCount: 1,
     extraPortions: 0,
     revision: 3,
-    archivedAt: null,
     createdAt: '2026-12-06T10:00:00.000Z',
     updatedAt: '2026-12-06T10:00:00.000Z',
     mealTypes: ['BREAKFAST', 'DINNER'],
@@ -272,19 +271,6 @@ describe('PlanScreen', () => {
     ).toHaveLength(1)
   })
 
-  it('offers no swap in an archived plan', async () => {
-    respondWith(planWith({ status: 'ARCHIVED' }))
-    await renderWithQuery(<PlanScreen />)
-
-    await userEvent
-      .setup()
-      .press(
-        await screen.findByRole('button', { name: 'More for Lentil soup' }),
-      )
-
-    expect(screen.queryByRole('menuitem', { name: 'Other dishes' })).toBeNull()
-  })
-
   it('shows the meals of a day from breakfast to dinner with their facts', async () => {
     respondWith(
       planWith({
@@ -392,18 +378,6 @@ describe('PlanScreen', () => {
 
     await screen.findByText('No meal chosen for this day.')
     expect(screen.queryByRole('button', { name: 'Shopping list' })).toBeNull()
-  })
-
-  it('warns that an archived plan is not checked against the profiles', async () => {
-    respondWith(planWith({ status: 'ARCHIVED' }))
-
-    await renderWithQuery(<PlanScreen />)
-
-    expect(
-      await screen.findByText(
-        'This plan is archived. Its meals are not checked against the profiles.',
-      ),
-    ).toBeTruthy()
   })
 
   it('does not warn about an ordinary plan and shows extra portions only when there are some', async () => {
@@ -716,23 +690,6 @@ describe('PlanScreen', () => {
         ),
       ).toBeTruthy()
       expect(screen.getByText('Lentil soup stays.')).toBeTruthy()
-    })
-
-    it('offers no changes in an archived plan', async () => {
-      respondWith(planWith({ status: 'ARCHIVED' }))
-      await renderWithQuery(<PlanScreen />)
-
-      await screen.findByText('Lentil soup')
-
-      expect(
-        screen.queryByRole('button', { name: 'New dishes for the whole plan' }),
-      ).toBeNull()
-      await userEvent
-        .setup()
-        .press(screen.getByRole('button', { name: 'More for Lentil soup' }))
-      expect(
-        screen.queryByRole('menuitem', { name: 'Keep when replacing' }),
-      ).toBeNull()
     })
   })
 })

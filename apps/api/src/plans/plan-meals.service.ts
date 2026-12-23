@@ -50,7 +50,6 @@ export class PlanMealsService {
     const recipe = confirmMealRecipe(storedRecipe, confirmations, now)
 
     const recipeMark = await this.recipeMarks.markOf(accountId, recipe.recipeId)
-    const isArchived = plan.status === 'ARCHIVED'
     const checkable = await loadCheckableParticipants(
       this.people,
       this.prisma,
@@ -59,7 +58,6 @@ export class PlanMealsService {
     )
     const checks = checkMeal(recipe, checkable)
     const review = reviewMeal({
-      planStatus: plan.status,
       recipe,
       participantIds: plan.participants.map(({ personId }) => personId),
       checks,
@@ -83,7 +81,7 @@ export class PlanMealsService {
       ),
       checks,
       review,
-      checkedAt: isArchived ? null : now,
+      checkedAt: now,
     })
   }
 }
