@@ -5,7 +5,6 @@ import type { MealPortion, PlanMealDetail } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 
 import { styles } from './Card.styles'
-import { WARNING_KEYS } from './constants'
 
 type ReviewNoticeProps = {
   review: PlanMealDetail['review']
@@ -34,17 +33,6 @@ export function ReviewNotice({ review, portions }: ReviewNoticeProps) {
           ))}
         </View>
       ) : null}
-      {!review.required &&
-      !review.warnings.includes('NO_RESTRICTIONS_CHECKED') ? (
-        <Text variant="subtitle" color="textMuted">
-          {t('check-note')}
-        </Text>
-      ) : null}
-      {review.warnings.map((code) => (
-        <Text key={code} variant="subtitle" color="warning">
-          {t(WARNING_KEYS[code])}
-        </Text>
-      ))}
     </>
   )
 }

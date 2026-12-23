@@ -1,4 +1,5 @@
 import type Ionicons from '@expo/vector-icons/Ionicons'
+import type MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import type { ComponentProps } from 'react'
 
 export const CHECK_MARK = '✓'
@@ -30,3 +31,14 @@ export const ICON_NAMES = {
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
 
 export const IMAGE_TRANSITION_MS = 150
+
+export const ILLUSTRATION_NAMES = {
+  prepare: 'knife',
+  cook: 'stove',
+  rest: 'timer-sand',
+  serve: 'silverware-fork-knife',
+  nutrition: 'food-apple-outline',
+} as const satisfies Record<
+  string,
+  ComponentProps<typeof MaterialCommunityIcons>['name']
+>

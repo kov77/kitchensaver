@@ -15,6 +15,7 @@ import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { styles } from './CookScreen.styles'
+import { CookWarnings } from './CookWarnings'
 import { NutritionNote } from './NutritionNote'
 import { PortionCard } from './PortionCard'
 import { RecipeMarkActions } from './RecipeMarkActions'
@@ -38,6 +39,13 @@ export function CookScreen() {
     <AppScreen>
       <ScreenHeader
         title={loadedMeal?.recipe.title}
+        info={
+          loadedMeal &&
+          !loadedMeal.review.required &&
+          !loadedMeal.review.warnings.includes('NO_RESTRICTIONS_CHECKED')
+            ? t('check-note')
+            : undefined
+        }
         back={{ label: t('back'), onPress: goBack }}
       />
       <QueryContent
@@ -58,6 +66,10 @@ export function CookScreen() {
                 t('servings', { count: meal.servingsNeeded }),
               ].join(' · ')}
             </Text>
+            <CookWarnings
+              portions={meal.portions}
+              warnings={meal.review.warnings}
+            />
             <ReviewNotice review={meal.review} portions={meal.portions} />
             <View style={styles.section}>
               <Text variant="button" accessibilityRole="header">

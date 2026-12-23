@@ -21,8 +21,8 @@ export const styles = StyleSheet.create({
     borderRadius: radius.control,
   },
   hero: {
-    width: sizes.dishHero,
-    height: sizes.dishHero,
+    width: '100%',
+    aspectRatio: sizes.dishHeroAspectRatio,
     borderRadius: radius.card,
   },
 })

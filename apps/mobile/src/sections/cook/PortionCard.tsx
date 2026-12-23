@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 
 import type { MealPortion } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
-import { AllergenLines } from '@/components/organisms/AllergenLines'
 
 import { styles } from './Card.styles'
 
@@ -13,8 +12,7 @@ type PortionCardProps = {
 
 export function PortionCard({ portion }: PortionCardProps) {
   const { t } = useTranslation('cook')
-  const { name, factor, kcal, targetKcal, proteinG, fatG, carbsG, check } =
-    portion
+  const { name, factor, kcal, targetKcal, proteinG, fatG, carbsG } = portion
 
   return (
     <View style={styles.card}>
@@ -31,13 +29,6 @@ export function PortionCard({ portion }: PortionCardProps) {
           })}
         </Text>
       ) : null}
-      {check.badge ? (
-        <AllergenLines badges={[check.badge]} />
-      ) : (
-        <Text variant="subtitle" color="warning">
-          {t('portion-not-checked')}
-        </Text>
-      )}
     </View>
   )
 }

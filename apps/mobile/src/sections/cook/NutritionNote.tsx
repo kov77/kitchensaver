@@ -1,9 +1,12 @@
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { PlanMealDetail } from '@/api/types'
+import { Illustration } from '@/components/atoms/Illustration'
 import { Text } from '@/components/atoms/Text'
 import { SectionCard } from '@/components/molecules/SectionCard'
 
+import { styles } from './NutritionNote.styles'
 import { toNutritionLine } from './utils'
 
 type NutritionNoteProps = {
@@ -18,7 +21,14 @@ export function NutritionNote({ nutrition }: NutritionNoteProps) {
 
   return (
     <SectionCard title={t('nutrition-title')}>
-      {line ? <Text variant="body">{t('nutrition-line', line)}</Text> : null}
+      <View style={styles.summary}>
+        <Illustration name="nutrition" />
+        {line ? (
+          <Text variant="body" style={styles.line}>
+            {t('nutrition-line', line)}
+          </Text>
+        ) : null}
+      </View>
       <Text variant="subtitle" color="textMuted">
         {provenance.method === 'RECIPE_COMPUTED'
           ? t('nutrition-calculated')
