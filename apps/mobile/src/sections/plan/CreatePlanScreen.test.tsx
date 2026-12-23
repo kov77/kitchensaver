@@ -168,6 +168,7 @@ function menusResult(
 const getMenus = jest.fn()
 const getCandidates = jest.fn()
 const getPlan = jest.fn()
+const getRecipe = jest.fn()
 
 async function renderScreen(people: PersonListItem[] = [MAX]) {
   getMenus.mockResolvedValue(menusResult([BALANCED_MENU, VARIETY_MENU]))
@@ -176,6 +177,7 @@ async function renderScreen(people: PersonListItem[] = [MAX]) {
       return Promise.resolve(apiResult(200, people))
     if (path === '/api/v1/plans/{id}/menus') return getMenus(path)
     if (path === '/api/v1/plans/{id}/candidates') return getCandidates(path)
+    if (path === '/api/v1/recipes/{recipeVersionId}') return getRecipe(path)
     if (path === '/api/v1/favorites/ids')
       return Promise.resolve(apiResult(200, { recipeIds: [] }))
     return getPlan(path)
@@ -795,6 +797,74 @@ describe('CreatePlanScreen options', () => {
 
     expect(meal.props.accessibilityState).toMatchObject({ expanded: true })
     expect(screen.getByText('Max: 1 × serving, 700 kcal')).toBeTruthy()
+  })
+
+  it('shows how a dish of the menu is cooked before it is chosen', async () => {
+    getRecipe.mockResolvedValue(
+      apiResult(200, {
+        recipe: {
+          ...LEMON_CHICKEN,
+          status: 'PUBLISHED',
+          summary: 'Bright and quick',
+          difficulty: 1,
+          servings: 2,
+          activeMinutes: 20,
+          unattendedMinutes: 10,
+          isVegetarian: false,
+          isVegan: false,
+        },
+        ingredients: [
+          {
+            localId: 'ingredient-0',
+            images: [],
+            foodKey: 'chicken',
+            foodRevision: 1,
+            name: 'Chicken',
+            role: 'MAIN',
+            required: true,
+            form: 'RAW',
+            totalGrams: 300,
+            displayAmount: null,
+            displayUnit: null,
+            source: {
+              kind: 'USDA_FDC',
+              description: 'Chicken',
+              retrievedOn: '2026-11-28',
+              url: null,
+              isEstimate: false,
+            },
+            safety: null,
+          },
+        ],
+        steps: [
+          {
+            n: 1,
+            phase: 'COOK',
+            attended: true,
+            durationMinutes: 15,
+            text: 'Roast the chicken with lemon.',
+            ingredientIds: ['ingredient-0'],
+          },
+        ],
+      }),
+    )
+    const user = await reachOptions()
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Recipe of Lemon chicken' }),
+    )
+
+    expect(await screen.findByText('Chicken: 300 g')).toBeTruthy()
+    expect(screen.getByText(/Roast the chicken with lemon\./)).toBeTruthy()
+    expect(
+      screen.getByText(
+        'Mediterranean · 30 min · amounts for 2 servings as written',
+      ),
+    ).toBeTruthy()
+    expect(apiClient.GET).toHaveBeenCalledWith(
+      '/api/v1/recipes/{recipeVersionId}',
+      { params: { path: { recipeVersionId: 'recipe-version-1' } } },
+    )
   })
 
   it('shows the warnings of a meal behind one link', async () => {

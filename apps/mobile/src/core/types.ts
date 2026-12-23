@@ -1,5 +1,7 @@
 import type {
   Allergy,
+  MealIngredient,
+  MealStep,
   PersonDetail,
   PersonGoal,
   PersonListItem,
@@ -65,3 +67,20 @@ export type AnswerableAllergyStatus = Exclude<
 export type AllergyItem =
   | { allergenCode: Exclude<AllergenCode, 'OTHER'> }
   | { allergenCode: 'OTHER'; customLabel: string }
+
+export type RecipeIngredient = Pick<
+  MealIngredient,
+  | 'localId'
+  | 'images'
+  | 'name'
+  | 'required'
+  | 'totalGrams'
+  | 'displayAmount'
+  | 'displayUnit'
+  | 'safety'
+>
+
+export type RecipeStep = Pick<
+  MealStep,
+  'n' | 'phase' | 'text' | 'durationMinutes' | 'attended' | 'ingredientIds'
+>

@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     minHeight: sizes.touchTargetMin,
   },
-  linkText: {
+  text: {
     fontFamily: fontFamily.bold,
     textDecorationLine: 'underline',
   },

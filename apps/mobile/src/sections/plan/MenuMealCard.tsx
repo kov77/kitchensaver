@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next'
 import type { MenuRecipe, MenuSlot } from '@/api/types'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
+import { TextLink } from '@/components/molecules/TextLink'
 import { useOpen } from '@/utils/useOpen'
 
 import { CandidateWarnings } from './CandidateWarnings'
 import { MEAL_LABEL_KEYS, UNFILLED_REASON_LABEL_KEYS } from './constants'
 import { MealSummary } from './MealSummary'
+import { RecipePreviewSheet } from './RecipePreviewSheet'
 import { styles } from './MenuMealCard.styles'
 
 type MenuMealCardProps = {
@@ -20,6 +22,7 @@ type MenuMealCardProps = {
 export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
   const { t } = useTranslation('plan')
   const [isOpen, { toggle }] = useOpen()
+  const [isRecipeOpen, { open: openRecipe, close: closeRecipe }] = useOpen()
 
   const mealLabel = t(MEAL_LABEL_KEYS[slot.mealType])
   const swapButton = (
@@ -61,6 +64,11 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         actions={swapButton}
         onPress={toggle}
       />
+      <TextLink
+        label={t('recipe-open')}
+        accessibilityLabel={t('recipe-open-label', { title: recipe.title })}
+        onPress={openRecipe}
+      />
       <CandidateWarnings portions={portions} warnings={warnings} />
       {isOpen ? (
         <View style={styles.details}>
@@ -70,6 +78,13 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
             </Text>
           ))}
         </View>
+      ) : null}
+      {isRecipeOpen ? (
+        <RecipePreviewSheet
+          recipeVersionId={recipe.recipeVersionId}
+          title={recipe.title}
+          onClose={closeRecipe}
+        />
       ) : null}
     </View>
   )

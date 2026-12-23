@@ -175,5 +175,10 @@
   "shopping-own-delete-label": "Eliminar {{name}}",
   "shopping-own-delete-title": "¿Eliminar «{{name}}»?",
   "shopping-own-delete-message": "Sale de tu lista de la compra.",
-  "shopping-own-delete-confirm": "Eliminar"
+  "shopping-own-delete-confirm": "Eliminar",
+  "recipe-open": "Receta",
+  "recipe-open-label": "Receta de {{title}}",
+  "recipe-close": "Cerrar",
+  "recipe-failure": "No se pudo cargar la receta.",
+  "recipe-meta": "{{cuisine}} · {{minutes}} min · cantidades para {{count}} raciones según la receta"
 }
