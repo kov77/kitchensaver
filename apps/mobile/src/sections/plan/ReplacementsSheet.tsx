@@ -211,10 +211,12 @@ export function ReplacementsSheet({
                     </Text>
                   </View>
                 </Checkbox>
-                <CandidateWarnings
-                  portions={slot.portions}
-                  warnings={slot.warnings}
-                />
+                <View style={styles.underText}>
+                  <CandidateWarnings
+                    portions={slot.portions}
+                    warnings={slot.warnings}
+                  />
+                </View>
               </View>
             )
           })}

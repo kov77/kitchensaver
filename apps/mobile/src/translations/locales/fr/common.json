@@ -79,6 +79,7 @@
   "dish-warnings-may-contain": "Peut contenir : {{list}}",
   "dish-warnings-notes": "Remarques : {{count}}",
   "dish-warnings-details": "détails",
+  "dish-warnings-more": "{{list}} +{{count}}",
   "dish-warnings-title": "Avertissements de ce plat",
   "dish-warnings-close": "Fermer",
   "tabs-people": "Personnes",
