@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.surfaceMuted,
   },
   danger: {
-    backgroundColor: colors.dangerSoft,
+    backgroundColor: 'transparent',
   },
   inactive: {
     opacity: INACTIVE_OPACITY,
