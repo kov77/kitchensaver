@@ -130,12 +130,6 @@ export const EMPTY_MENU_CHOICE: MenuChoice = {
 
 export const MAX_EXCLUDED_CANDIDATES_PER_SLOT = 30
 
-export const DAY_STRIP = {
-  scrollShare: 0.75,
-  scrollThrottleMs: 16,
-  edgeTolerance: 1,
-} as const
-
 export const SHOPPING_DEPARTMENTS: readonly ShoppingDepartment[] = [
   'PRODUCE',
   'MEAT_FISH',

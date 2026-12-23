@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import type { PlanCandidate } from '@/api/types'
-import { Text } from '@/components/atoms/Text'
-import { AllergenLines } from '@/components/organisms/AllergenLines'
+import { DishWarnings } from '@/components/organisms/DishWarnings'
 
 import { CANDIDATE_WARNING_KEYS } from './constants'
 
@@ -15,20 +14,13 @@ export function CandidateWarnings({
   const { t } = useTranslation('plan')
 
   return (
-    <>
-      <AllergenLines badges={portions.map(({ badge }) => badge)} />
-      {warnings.map(({ code, personId }) => (
-        <Text
-          key={`${code}-${personId ?? ''}`}
-          variant="subtitle"
-          color="warning"
-        >
-          {t(CANDIDATE_WARNING_KEYS[code], {
-            name: portions.find((portion) => portion.personId === personId)
-              ?.name,
-          })}
-        </Text>
-      ))}
-    </>
+    <DishWarnings
+      badges={portions.map(({ badge }) => badge)}
+      notes={warnings.map(({ code, personId }) =>
+        t(CANDIDATE_WARNING_KEYS[code], {
+          name: portions.find((portion) => portion.personId === personId)?.name,
+        }),
+      )}
+    />
   )
 }
