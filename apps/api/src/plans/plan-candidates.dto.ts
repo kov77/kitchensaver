@@ -7,15 +7,23 @@ import {
 import { ApiProperty } from '@nestjs/swagger'
 import * as zod from 'zod'
 
+import { MAX_EXCLUDED_CANDIDATES_PER_SLOT } from './constants.js'
 import { PlanMealRecipeDto } from './plans.dto.js'
 
 export const mealDateSchema = zod.iso.date()
 
 export const mealTypeSchema = zod.enum(MEAL_TYPES)
 
+const excludedCandidateIdsSchema = zod
+  .union([zod.uuid(), zod.array(zod.uuid())])
+  .optional()
+  .transform((value) => (value === undefined ? [] : [value].flat()))
+  .pipe(zod.array(zod.uuid()).max(MAX_EXCLUDED_CANDIDATES_PER_SLOT))
+
 export const listCandidatesQuerySchema = zod.object({
   mealDate: mealDateSchema,
   mealType: mealTypeSchema,
+  excludedCandidateIds: excludedCandidateIdsSchema,
 })
 
 export const selectCandidateSchema = zod.strictObject({

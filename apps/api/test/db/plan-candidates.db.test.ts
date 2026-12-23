@@ -402,6 +402,30 @@ describe('GET /plans/:id/candidates', () => {
     })
   })
 
+  test('leaves out the dishes that were already shown', async () => {
+    const { peopleApi, plansApi, dish } = await world()
+    const soup = await dish()
+    const salad = await dish()
+    const personId = await createReadyPerson(peopleApi)
+    const plan = await createPlan(plansApi, [personId])
+
+    const first = await plansApi.candidates(plan.id, SLOT_QUERY)
+    const withoutSoup = await plansApi.candidates(
+      plan.id,
+      `${SLOT_QUERY}&excludedCandidateIds=${soup.id}`,
+    )
+    const withoutBoth = await plansApi.candidates(
+      plan.id,
+      `${SLOT_QUERY}&excludedCandidateIds=${soup.id}&excludedCandidateIds=${salad.id}`,
+    )
+
+    expect(candidateIds(first.body, [soup])).toEqual([soup.id])
+    expect(withoutSoup.status).toBe(200)
+    expect(candidateIds(withoutSoup.body, [soup, salad])).not.toContain(soup.id)
+    expect(withoutBoth.status).toBe(200)
+    expect(candidateIds(withoutBoth.body, [soup, salad])).toEqual([])
+  })
+
   test('does not consider recipes of another meal type', async () => {
     const { peopleApi, plansApi, dish } = await world()
     const breakfast = await dish({ mealType: 'BREAKFAST' })
@@ -437,6 +461,18 @@ describe('GET /plans/:id/candidates', () => {
     ['a day that does not exist', '?mealDate=2026-02-30&mealType=SNACK'],
     ['an unknown meal type', '?mealDate=2026-12-07&mealType=BRUNCH'],
     ['a day with a time', '?mealDate=2026-12-07T10:00:00Z&mealType=SNACK'],
+    [
+      'an excluded id that is not a uuid',
+      `${SLOT_QUERY}&excludedCandidateIds=not-a-uuid`,
+    ],
+    [
+      'more than thirty excluded ids',
+      SLOT_QUERY +
+        Array.from(
+          { length: 31 },
+          () => `&excludedCandidateIds=${randomUUID()}`,
+        ).join(''),
+    ],
   ])('rejects %s', async (_name, query) => {
     const { peopleApi, plansApi } = await world()
     const personId = await createReadyPerson(peopleApi)

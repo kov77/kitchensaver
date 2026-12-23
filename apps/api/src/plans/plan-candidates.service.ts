@@ -50,7 +50,7 @@ export class PlanCandidatesService {
   async list(
     accountId: string,
     planId: string,
-    { mealDate, mealType }: ListCandidatesQuery,
+    { mealDate, mealType, excludedCandidateIds }: ListCandidatesQuery,
   ) {
     const plan = await this.prisma.mealPlan.findFirst({
       where: { id: planId, accountId },
@@ -58,11 +58,12 @@ export class PlanCandidatesService {
     })
     if (!plan) throw planNotFound()
     assertSlotInPlan(plan, mealDate, mealType)
+    const excluded = new Set(excludedCandidateIds)
     const planningRecipes = confirmPlanningRecipes(
       await this.catalog.findPlanningRecipes(mealType),
       await this.productConfirmations.findAll(this.prisma, accountId),
       new Date(),
-    )
+    ).filter(({ recipe }) => !excluded.has(recipe.id))
     const { request, names } = await this.buildRequest(
       this.prisma,
       accountId,
