@@ -436,7 +436,10 @@ describe('ShoppingListScreen marks', () => {
     await renderWithQuery(<ShoppingListScreen />)
     expect(screen.queryByText('Rice · raw')).toBeNull()
 
-    await user.press(await screen.findByRole('button', { name: 'Bought · 1' }))
+    const header = await screen.findByRole('button', { name: 'Bought · 1' })
+    expect(header).toHaveProp('accessibilityState', { expanded: false })
+    await user.press(header)
+    expect(header).toHaveProp('accessibilityState', { expanded: true })
     await user.press(
       screen.getByRole('button', { name: 'Put Rice · raw back on the list' }),
     )

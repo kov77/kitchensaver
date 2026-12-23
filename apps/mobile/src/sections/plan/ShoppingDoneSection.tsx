@@ -1,4 +1,4 @@
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type {
@@ -6,8 +6,9 @@ import type {
   ShoppingListMeal,
   ShoppingMarkState,
 } from '@/api/types'
-import { IconButton } from '@/components/atoms/IconButton'
+import { Icon } from '@/components/atoms/Icon'
 import { Text } from '@/components/atoms/Text'
+import { sizes } from '@/theme/sizes'
 import { useOpen } from '@/utils/useOpen'
 
 import { SHOPPING_DONE_TITLE_KEYS } from './constants'
@@ -33,16 +34,17 @@ export function ShoppingDoneSection({
 
   return (
     <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <Text variant="button" accessibilityRole="header">
-          {title}
-        </Text>
-        <IconButton
-          icon={isOpen ? 'collapse' : 'expand'}
-          accessibilityLabel={title}
-          onPress={toggle}
-        />
-      </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={title}
+        accessibilityState={{ expanded: isOpen }}
+        hitSlop={sizes.linkHitSlop}
+        onPress={toggle}
+        style={styles.sectionHeader}
+      >
+        <Text variant="button">{title}</Text>
+        <Icon name={isOpen ? 'collapse' : 'expand'} />
+      </Pressable>
       {isOpen ? (
         <View style={styles.list}>
           {items.map((item) => (
