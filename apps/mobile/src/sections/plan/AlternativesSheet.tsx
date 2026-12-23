@@ -16,7 +16,7 @@ import { useOpenValue } from '@/utils/useOpen'
 import { styles } from './AlternativesSheet.styles'
 import { CandidateWarnings } from './CandidateWarnings'
 import { MAX_EXCLUDED_CANDIDATES_PER_SLOT, MEAL_LABEL_KEYS } from './constants'
-import { RecipePreviewSheet } from './RecipePreviewSheet'
+import { DishRecipeSheet } from './DishRecipeSheet'
 
 type AlternativesSheetProps = {
   planId: string
@@ -161,7 +161,7 @@ export function AlternativesSheet({
         </View>
       ) : null}
       {previewed ? (
-        <RecipePreviewSheet
+        <DishRecipeSheet
           recipeVersionId={previewed.recipe.recipeVersionId}
           title={previewed.recipe.title}
           portions={previewed.portions}

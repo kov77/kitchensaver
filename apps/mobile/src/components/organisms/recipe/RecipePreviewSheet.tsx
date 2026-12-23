@@ -1,35 +1,35 @@
+import type { UseQueryResult } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { useRecipePreview } from '@/api/queries/useRecipePreview'
-import type { PlanCandidate } from '@/api/types'
 import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { SectionCard } from '@/components/molecules/SectionCard'
-import { RecipeIngredients } from '@/components/organisms/recipe/RecipeIngredients'
-import { RecipeSteps } from '@/components/organisms/recipe/RecipeSteps'
+import type { PreviewPortion, RecipePreviewData } from '@/core/types'
+
+import { RecipeIngredients } from './RecipeIngredients'
+import { RecipeSteps } from './RecipeSteps'
 
 type RecipePreviewSheetProps = {
-  recipeVersionId: string
   title: string
-  portions: PlanCandidate['portions']
+  query: UseQueryResult<RecipePreviewData>
+  portions?: readonly PreviewPortion[]
   onClose: () => void
 }
 
 export function RecipePreviewSheet({
-  recipeVersionId,
   title,
-  portions,
+  query,
+  portions = [],
   onClose,
 }: RecipePreviewSheetProps) {
   const { t } = useTranslation('plan')
-  const previewQuery = useRecipePreview(recipeVersionId)
 
   return (
     <BottomSheet title={title} closeLabel={t('recipe-close')} onClose={onClose}>
       <QueryContent
-        query={previewQuery}
+        query={query}
         failureMessage={t('recipe-failure')}
         retryLabel={t('retry')}
       >

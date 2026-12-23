@@ -1,11 +1,13 @@
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { RecipeMarkCard as RecipeMarkCardData } from '@/api/types'
-import { Button } from '@/components/atoms/Button'
 import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Text } from '@/components/atoms/Text'
+import { ActionMenu } from '@/components/molecules/ActionMenu'
+import { useOpen } from '@/utils/useOpen'
 
+import { FavoriteRecipeSheet } from './FavoriteRecipeSheet'
 import { styles } from './RecipeMarkCard.styles'
 
 type RecipeMarkCardProps = {
@@ -16,35 +18,59 @@ type RecipeMarkCardProps = {
 }
 
 export function RecipeMarkCard({
-  recipe,
+  recipe: { recipeVersionId, title, images, cuisine, totalMinutes },
   isDisabled,
   isRemoving,
   onRemove,
 }: RecipeMarkCardProps) {
   const { t } = useTranslation('favorites')
+  const [isRecipeOpen, { open: openRecipe, close: closeRecipe }] = useOpen()
+  const meta = t('meta', { cuisine, minutes: totalMinutes })
 
   return (
     <View style={styles.card}>
-      <View style={styles.summary}>
-        <CatalogImage images={recipe.images} size="dish" />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${title}. ${meta}`}
+        accessibilityHint={t('open-hint')}
+        onPress={openRecipe}
+        style={styles.summary}
+      >
+        <CatalogImage images={images} size="dish" />
         <View style={styles.text}>
-          <Text variant="button">{recipe.title}</Text>
+          <Text variant="button">{title}</Text>
           <Text variant="subtitle" color="textMuted">
-            {t('meta', {
-              cuisine: recipe.cuisine,
-              minutes: recipe.totalMinutes,
-            })}
+            {meta}
           </Text>
         </View>
-      </View>
-      <Button
-        title={t('remove')}
-        accessibilityLabel={t('remove-label', { title: recipe.title })}
-        variant="danger"
-        isDisabled={isDisabled}
-        isLoading={isRemoving}
-        onPress={onRemove}
+      </Pressable>
+      <ActionMenu
+        accessibilityLabel={t('actions-label', { title })}
+        isBusy={isRemoving}
+        items={[
+          {
+            key: 'recipe',
+            label: t('view-recipe'),
+            icon: 'recipe',
+            onPress: openRecipe,
+          },
+          {
+            key: 'remove',
+            label: t('remove'),
+            icon: 'delete',
+            isDisabled,
+            isDestructive: true,
+            onPress: onRemove,
+          },
+        ]}
       />
+      {isRecipeOpen ? (
+        <FavoriteRecipeSheet
+          recipeVersionId={recipeVersionId}
+          title={title}
+          onClose={closeRecipe}
+        />
+      ) : null}
     </View>
   )
 }

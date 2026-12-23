@@ -10,6 +10,8 @@
   "not-for-me-empty": "Nothing here.",
   "meta": "{{cuisine}} · {{minutes}} min",
   "remove": "Remove",
-  "remove-label": "Remove {{title}}",
-  "load-more": "Show more"
+  "load-more": "Show more",
+  "view-recipe": "View recipe",
+  "actions-label": "More for {{title}}",
+  "open-hint": "Opens the recipe"
 }

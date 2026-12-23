@@ -131,5 +131,7 @@ export type PersonRemovalPreview = Schemas['PersonRemovalPreviewDto']
 
 export type PlanCandidate = Schemas['CandidateDto']
 
+export type RecipePreview = Schemas['RecipePreviewDto']
+
 export type PreviewReplacementsBody =
   paths['/api/v1/plans/{id}/preview-replacements']['post']['requestBody']['content']['application/json']

@@ -79,24 +79,41 @@ export function ActionMenu({
             accessibilityViewIsModal
             style={[styles.menu, position ?? styles.fallback]}
           >
-            {items.map(({ key, label, icon, isDisabled = false, onPress }) => (
-              <Pressable
-                key={key}
-                accessibilityRole="menuitem"
-                accessibilityLabel={label}
-                accessibilityState={{ disabled: isDisabled }}
-                disabled={isDisabled}
-                onPress={() => choose(onPress)}
-                style={({ pressed }) => [
-                  styles.item,
-                  pressed && styles.pressed,
-                  isDisabled && styles.disabled,
-                ]}
-              >
-                <Icon name={icon} />
-                <Text variant="body">{label}</Text>
-              </Pressable>
-            ))}
+            {items.map(
+              ({
+                key,
+                label,
+                icon,
+                isDisabled = false,
+                isDestructive = false,
+                onPress,
+              }) => (
+                <Pressable
+                  key={key}
+                  accessibilityRole="menuitem"
+                  accessibilityLabel={label}
+                  accessibilityState={{ disabled: isDisabled }}
+                  disabled={isDisabled}
+                  onPress={() => choose(onPress)}
+                  style={({ pressed }) => [
+                    styles.item,
+                    pressed && styles.pressed,
+                    isDisabled && styles.disabled,
+                  ]}
+                >
+                  <Icon
+                    name={icon}
+                    color={isDestructive ? 'danger' : 'brandPrimary'}
+                  />
+                  <Text
+                    variant="body"
+                    color={isDestructive ? 'danger' : 'text'}
+                  >
+                    {label}
+                  </Text>
+                </Pressable>
+              ),
+            )}
           </View>
         </Modal>
       ) : null}
