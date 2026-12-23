@@ -35,7 +35,9 @@ import {
   toSlotKey,
 } from './utils'
 
-type SwapTarget = Pick<PlanMeal, 'mealDate' | 'mealType'> & {
+type SlotRef = Pick<PlanMeal, 'mealDate' | 'mealType'>
+
+type SwapTarget = SlotRef & {
   currentCandidateId?: string
 }
 
@@ -71,7 +73,7 @@ export function PlanScreen() {
     )
     return () => clearTimeout(timer)
   }, [highlightedKeys])
-  const highlight = (slots: readonly Parameters<typeof toSlotKey>[0][]) =>
+  const highlight = (slots: readonly SlotRef[]) =>
     setHighlightedKeys(new Set(slots.map(toSlotKey)))
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
@@ -84,8 +86,7 @@ export function PlanScreen() {
     planDays.find((planDay) => planDay === selectedDay) ??
     planDays.find((planDay) => planDay === today) ??
     planDays[0]
-  const isUnpinned = (slot: Parameters<typeof toSlotKey>[0]) =>
-    !pinnedKeys.has(toSlotKey(slot))
+  const isUnpinned = (slot: SlotRef) => !pinnedKeys.has(toSlotKey(slot))
   const mealTypes = loadedPlan?.mealTypes ?? []
   const dayTargets = day ? listSlots([day], mealTypes).filter(isUnpinned) : []
   const planTargets = listSlots(planDays, mealTypes).filter(isUnpinned)
@@ -162,13 +163,11 @@ export function PlanScreen() {
                   )
                 }
                 const isPinned = pinnedKeys.has(key)
+                const isChanged = highlightedKeys.has(key)
                 return (
                   <View
                     key={meal.id}
-                    style={[
-                      styles.card,
-                      highlightedKeys.has(key) && styles.highlighted,
-                    ]}
+                    style={[styles.card, isChanged && styles.highlighted]}
                   >
                     <MealSummary
                       mealType={meal.mealType}
@@ -176,7 +175,7 @@ export function PlanScreen() {
                       servingsNeeded={meal.servingsNeeded}
                       accessibilityHint={t('meal-hint')}
                       isKept={isPinned}
-                      isChanged={highlightedKeys.has(key)}
+                      isChanged={isChanged}
                       actions={[
                         {
                           key: 'swap',

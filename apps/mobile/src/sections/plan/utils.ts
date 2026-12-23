@@ -272,6 +272,15 @@ export function findSmallPools(
   })
 }
 
+export function findUnavailableSlots(
+  { slots }: MenuVariant,
+  recipesById: ReadonlyMap<string, MenuRecipe>,
+) {
+  return slots.filter(
+    (slot) => slot.status === 'UNFILLED' || !recipesById.has(slot.candidateId),
+  )
+}
+
 export function hasEmptyMeal({ slots }: MenuVariant) {
   return slots.some(
     (slot) =>

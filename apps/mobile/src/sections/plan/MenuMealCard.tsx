@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { MenuRecipe, MenuSlot } from '@/api/types'
 import { IconButton } from '@/components/atoms/IconButton'
 import { Text } from '@/components/atoms/Text'
+import { describeDishWarnings } from '@/core/allergens'
 import { useOpen } from '@/utils/useOpen'
 
 import { CandidateWarnings } from './CandidateWarnings'
@@ -54,7 +55,14 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         recipe={recipe}
         servingsNeeded={servingsNeeded}
         accessibilityHint={t('menu-meal-hint')}
-        details={<CandidateWarnings portions={portions} warnings={warnings} />}
+        details={
+          describeDishWarnings(
+            portions.map(({ badge }) => badge),
+            warnings.length,
+          ) === null ? undefined : (
+            <CandidateWarnings portions={portions} warnings={warnings} />
+          )
+        }
         actions={[
           {
             key: 'recipe',

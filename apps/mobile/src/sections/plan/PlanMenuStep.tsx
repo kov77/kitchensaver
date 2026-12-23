@@ -34,6 +34,7 @@ import {
   buildMenuSelection,
   countExcluded,
   findSmallPools,
+  findUnavailableSlots,
   getFilledSlots,
   groupSlotsByDay,
   hasEmptyMeal,
@@ -246,11 +247,7 @@ export function PlanMenuStep({
                 ),
               )}
               <MealGaps
-                gaps={shown.slots.filter(
-                  (slot) =>
-                    slot.status === 'UNFILLED' ||
-                    !recipesById.has(slot.candidateId),
-                )}
+                gaps={findUnavailableSlots(shown, recipesById)}
                 onSelectDay={(mealDate) =>
                   onChoiceChange({ ...choice, day: mealDate })
                 }
