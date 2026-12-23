@@ -13,6 +13,7 @@ import {
   planDefaults,
   setup,
 } from '../support/plan-api.js'
+import { archivePlan, moveTo } from '../support/plan-fixtures.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 describe('POST /plans', () => {
@@ -459,19 +460,20 @@ describe('authorization', () => {
   test('answers 401 without a token on every route', async () => {
     const { server } = await setup()
     const id = randomUUID()
-    const anonymous = (method: 'get' | 'post' | 'patch', path: string) =>
-      request(server)[method](`/api/v1/plans${path}`).send({})
+    const anonymous = (
+      method: 'get' | 'post' | 'patch' | 'delete',
+      path: string,
+    ) => request(server)[method](`/api/v1/plans${path}`).send({})
 
     const statuses = await Promise.all([
       anonymous('post', ''),
       anonymous('get', ''),
       anonymous('get', `/${id}`),
       anonymous('patch', `/${id}`),
-      anonymous('post', `/${id}/archive`),
-      anonymous('post', `/${id}/discard`),
+      anonymous('delete', `/${id}?revision=1`),
     ]).then((responses) => responses.map(({ status }) => status))
 
-    expect(statuses).toEqual([401, 401, 401, 401, 401, 401])
+    expect(statuses).toEqual([401, 401, 401, 401, 401])
   })
 
   test('answers 404 for the plan of another account on every route', async () => {
@@ -482,13 +484,11 @@ describe('authorization', () => {
     const responses = [
       await otherPlansApi.get(plan.id),
       await otherPlansApi.patch(plan.id, { revision: 1, label: 'Mine now' }),
-      await otherPlansApi.archive(plan.id),
-      await otherPlansApi.discard(plan.id, { revision: 1 }),
+      await otherPlansApi.remove(plan.id, '?revision=1'),
     ]
 
-    expect(responses.map(({ status }) => status)).toEqual([404, 404, 404, 404])
+    expect(responses.map(({ status }) => status)).toEqual([404, 404, 404])
     expect(responses.map(({ body }) => body.code)).toEqual([
-      'PLAN_NOT_FOUND',
       'PLAN_NOT_FOUND',
       'PLAN_NOT_FOUND',
       'PLAN_NOT_FOUND',
@@ -637,18 +637,16 @@ describe('GET /plans', () => {
     expect(detail.body.mealCount).toBe(2)
   })
 
-  test('hides archived plans by default and finds them with the filter', async () => {
-    const { plansApi, ids } = await createThreePlans()
-    await plansApi.archive(ids[0] as string)
+  test('hides archived plans by default and no longer offers their filter', async () => {
+    const { plansApi, prisma, ids } = await createThreePlans()
+    await archivePlan(prisma, ids[0] as string)
 
     const open = await plansApi.list()
     const archived = await plansApi.list('?status=archived')
     const all = await plansApi.list('?status=all')
 
     expect(open.body.items).toHaveLength(2)
-    expect(archived.body.items.map(({ id }: { id: string }) => id)).toEqual([
-      ids[0],
-    ])
+    expect(archived.status).toBe(422)
     expect(all.body.items).toHaveLength(3)
   })
 
@@ -1048,137 +1046,99 @@ describe('PATCH /plans/:id', () => {
   })
 })
 
-describe('POST /plans/:id/archive', () => {
-  test('archives, raises the revision once and is idempotent afterwards', async () => {
-    const { plansApi } = await setup()
+describe('DELETE /plans/:id', () => {
+  test.each(['DRAFT', 'SAVED', 'ACTIVE'] as const)(
+    'deletes a %s plan for good',
+    async (status) => {
+      const { plansApi, prisma } = await setup()
+      const plan = await createPlan(plansApi, [], { extraPortions: 1 })
+      await moveTo(prisma, plan.id, status)
+
+      const response = await plansApi.remove(plan.id, '?revision=1')
+
+      expect(response.status).toBe(204)
+      expect((await plansApi.get(plan.id)).status).toBe(404)
+      expect(await prisma.mealPlan.count({ where: { id: plan.id } })).toBe(0)
+    },
+  )
+
+  test('deletes an archived plan left from before', async () => {
+    const { plansApi, prisma } = await setup()
     const plan = await createPlan(plansApi, [], { extraPortions: 1 })
+    await archivePlan(prisma, plan.id)
 
-    const first = await plansApi.archive(plan.id)
-    const second = await plansApi.archive(plan.id)
+    const response = await plansApi.remove(plan.id, '?revision=2')
 
-    expect(first.status).toBe(200)
-    expect(first.body).toMatchObject({ status: 'ARCHIVED', revision: 2 })
-    expect(first.body.archivedAt).toEqual(expect.any(String))
-    expect(second.status).toBe(200)
-    expect(second.body.revision).toBe(2)
-    expect(second.body.archivedAt).toBe(first.body.archivedAt)
+    expect(response.status).toBe(204)
+    expect(await prisma.mealPlan.count({ where: { id: plan.id } })).toBe(0)
   })
 
-  test('is terminal: an archived plan cannot be patched in any way', async () => {
-    const { peopleApi, plansApi } = await setup()
+  test('deletes the participants with the plan and keeps the person', async () => {
+    const { peopleApi, plansApi, prisma } = await setup()
     const personId = await createReadyPerson(peopleApi)
-    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
-    await plansApi.archive(plan.id)
+    const plan = await createPlan(plansApi, [personId])
 
-    const responses = [
-      await plansApi.patch(plan.id, { revision: 2, label: 'Late' }),
-      await plansApi.patch(plan.id, { revision: 2, status: 'ACTIVE' }),
-      await plansApi.patch(plan.id, {
-        revision: 2,
-        addParticipantIds: [personId],
-      }),
-      await plansApi.patch(plan.id, { revision: 1, label: 'Stale' }),
-    ]
+    const response = await plansApi.remove(plan.id, '?revision=1')
 
-    expect(responses.map(({ status }) => status)).toEqual([409, 409, 409, 409])
-    expect(responses.map(({ body }) => body.code)).toEqual([
-      'PLAN_ARCHIVED',
-      'PLAN_ARCHIVED',
-      'PLAN_ARCHIVED',
-      'PLAN_ARCHIVED',
-    ])
+    expect(response.status).toBe(204)
+    expect(
+      await prisma.planParticipant.count({ where: { planId: plan.id } }),
+    ).toBe(0)
+    expect((await peopleApi.get(personId)).status).toBe(200)
   })
 
-  test('archives a plan that is already saved or active', async () => {
-    const { plansApi } = await setup()
-    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
-    await plansApi.patch(plan.id, { revision: 1, status: 'SAVED' })
-    await plansApi.patch(plan.id, { revision: 2, status: 'ACTIVE' })
-
-    const response = await plansApi.archive(plan.id)
-
-    expect(response.body).toMatchObject({ status: 'ARCHIVED', revision: 4 })
-  })
-})
-
-describe('POST /plans/:id/discard', () => {
-  test('archives a draft at its revision', async () => {
-    const { plansApi } = await setup()
-    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
-
-    const response = await plansApi.discard(plan.id, { revision: 1 })
-
-    expect(response.status).toBe(200)
-    expect(response.body).toMatchObject({ status: 'ARCHIVED', revision: 2 })
-    expect(response.body.archivedAt).toEqual(expect.any(String))
-  })
-
-  test('keeps a draft that changed since it was read', async () => {
+  test('keeps a plan that changed since it was read', async () => {
     const { plansApi } = await setup()
     const plan = await createPlan(plansApi, [], { extraPortions: 1 })
     await plansApi.patch(plan.id, { revision: 1, label: 'Changed' })
 
-    const response = await plansApi.discard(plan.id, { revision: 1 })
+    const response = await plansApi.remove(plan.id, '?revision=1')
 
     expect(response.status).toBe(409)
     expect(response.body).toMatchObject({
       code: 'PLAN_REVISION_CONFLICT',
       details: { currentRevision: 2 },
     })
-    expect((await plansApi.get(plan.id)).body.status).toBe('DRAFT')
+    expect((await plansApi.get(plan.id)).body.label).toBe('Changed')
   })
 
-  test('refuses a plan that is no longer a draft and leaves it as it is', async () => {
+  test('answers 404 once the plan is gone', async () => {
     const { plansApi } = await setup()
-    const saved = await createPlan(plansApi, [], { extraPortions: 1 })
-    await plansApi.patch(saved.id, { revision: 1, status: 'SAVED' })
-    const archived = await createPlan(plansApi, [], { extraPortions: 1 })
-    await plansApi.archive(archived.id)
+    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
+    await plansApi.remove(plan.id, '?revision=1')
 
-    const responses = [
-      await plansApi.discard(saved.id, { revision: 2 }),
-      await plansApi.discard(archived.id, { revision: 2 }),
-    ]
+    const again = await plansApi.remove(plan.id, '?revision=1')
 
-    expect(responses.map(({ status }) => status)).toEqual([409, 409])
-    expect(responses.map(({ body }) => body.details)).toEqual([
-      { status: 'SAVED' },
-      { status: 'ARCHIVED' },
-    ])
-    expect(responses.map(({ body }) => body.code)).toEqual([
-      'PLAN_NOT_DRAFT',
-      'PLAN_NOT_DRAFT',
-    ])
-    expect((await plansApi.get(saved.id)).body).toMatchObject({
-      status: 'SAVED',
-      revision: 2,
-    })
+    expect(again.status).toBe(404)
+    expect(again.body.code).toBe('PLAN_NOT_FOUND')
   })
 
   test.each([
-    ['no revision', {}],
-    ['a revision of zero', { revision: 0 }],
-    ['an unknown field', { revision: 1, status: 'ARCHIVED' }],
-  ])('rejects %s', async (_name, body) => {
+    ['no revision', ''],
+    ['a revision of zero', '?revision=0'],
+    ['a revision that is not a number', '?revision=two'],
+    ['an unknown field', '?revision=1&status=ARCHIVED'],
+  ])('rejects %s', async (_name, query) => {
     const { plansApi } = await setup()
     const plan = await createPlan(plansApi, [], { extraPortions: 1 })
 
-    const response = await plansApi.discard(plan.id, body)
+    const response = await plansApi.remove(plan.id, query)
 
     expect(response.status).toBe(422)
     expect(response.body.code).toBe('VALIDATION_FAILED')
+    expect((await plansApi.get(plan.id)).status).toBe(200)
   })
 })
 
 describe('DELETE /people/:id with plans', () => {
   test('is refused with the ids of the plans that are not archived', async () => {
-    const { peopleApi, plansApi } = await setup()
+    const { peopleApi, plansApi, prisma } = await setup()
     const personId = await createReadyPerson(peopleApi)
     const draft = await createPlan(plansApi, [personId])
     const saved = await createPlan(plansApi, [personId])
     await plansApi.patch(saved.id, { revision: 1, status: 'SAVED' })
     const archived = await createPlan(plansApi, [personId])
-    await plansApi.archive(archived.id)
+    await archivePlan(prisma, archived.id)
 
     const response = await peopleApi.remove(personId)
 
@@ -1192,7 +1152,7 @@ describe('DELETE /people/:id with plans', () => {
     const { peopleApi, plansApi, prisma } = await setup()
     const personId = await createReadyPerson(peopleApi)
     const plan = await createPlan(plansApi, [personId], { extraPortions: 1 })
-    await plansApi.archive(plan.id)
+    await archivePlan(prisma, plan.id)
 
     const response = await peopleApi.remove(personId)
 
@@ -1357,40 +1317,34 @@ describe('concurrency', () => {
     expect(stored.label).toBe(winner)
   })
 
-  test('a patch and an archive never lose a revision', async () => {
+  test('a patch and a delete with the same revision: only one wins', async () => {
     const { plansApi, prisma } = await setup()
     const plan = await createPlan(plansApi, [], { extraPortions: 1 })
 
-    const [patched, archived] = await Promise.all([
+    const [patched, deleted] = await Promise.all([
       plansApi.patch(plan.id, { revision: 1, label: 'Racing' }),
-      plansApi.archive(plan.id),
+      plansApi.remove(plan.id, '?revision=1'),
     ])
 
-    const stored = await prisma.mealPlan.findUniqueOrThrow({
-      where: { id: plan.id },
-    })
-    expect(archived.status).toBe(200)
-    expect(stored.status).toBe('ARCHIVED')
-    expect(
-      [[patched.status, stored.currentRevision, stored.label]].map(String),
-    ).toSatisfy(([outcome]) =>
-      ['200,3,Racing', '409,2,'].includes(outcome as string),
+    const remaining = await prisma.mealPlan.count({ where: { id: plan.id } })
+    expect([patched.status, deleted.status, remaining]).toSatisfy(
+      (outcome: number[]) =>
+        [
+          [200, 409, 1],
+          [404, 204, 0],
+        ].some((allowed) => allowed.join() === outcome.join()),
     )
   })
 
-  test('two archives raise the revision once', async () => {
-    const { plansApi, prisma } = await setup()
+  test('two deletes: one deletes, the other finds nothing', async () => {
+    const { plansApi } = await setup()
     const plan = await createPlan(plansApi, [], { extraPortions: 1 })
 
     const responses = await Promise.all([
-      plansApi.archive(plan.id),
-      plansApi.archive(plan.id),
+      plansApi.remove(plan.id, '?revision=1'),
+      plansApi.remove(plan.id, '?revision=1'),
     ])
 
-    expect(responses.map(({ status }) => status)).toEqual([200, 200])
-    const stored = await prisma.mealPlan.findUniqueOrThrow({
-      where: { id: plan.id },
-    })
-    expect(stored.currentRevision).toBe(2)
+    expect(responses.map(({ status }) => status).sort()).toEqual([204, 404])
   })
 })

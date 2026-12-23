@@ -8,6 +8,7 @@ import {
   createReadyPerson,
   setup,
 } from '../support/plan-api.js'
+import { archivePlan } from '../support/plan-fixtures.js'
 import {
   createRecipeMarksClient,
   RECIPE_MARK_PATHS,
@@ -470,10 +471,10 @@ describe('GET /plans/:id/candidates', () => {
   })
 
   test('refuses an archived plan, also one whose person was deleted', async () => {
-    const { peopleApi, plansApi } = await world()
+    const { peopleApi, plansApi, prisma } = await world()
     const personId = await createReadyPerson(peopleApi)
     const plan = await createPlan(plansApi, [personId])
-    await plansApi.archive(plan.id)
+    await archivePlan(prisma, plan.id)
     await peopleApi.remove(personId)
 
     const response = await plansApi.candidates(plan.id, SLOT_QUERY)
@@ -618,8 +619,8 @@ describe('POST /plans/:id/select-candidate', () => {
   })
 
   test('refuses an archived plan', async () => {
-    const { plansApi, recipe, plan } = await planWithDinner()
-    await plansApi.archive(plan.id)
+    const { plansApi, recipe, plan, prisma } = await planWithDinner()
+    await archivePlan(prisma, plan.id)
 
     const response = await plansApi.selectCandidate(plan.id, {
       revision: 2,
@@ -895,14 +896,5 @@ describe('the meals of a plan when the plan changes', () => {
     expect([joined.body.meals, left.body.meals, overridden.body.meals]).toEqual(
       [[], [], []],
     )
-  })
-
-  test('keeps the meals of an archived plan', async () => {
-    const { plansApi, plan } = await planWithMeal()
-
-    const response = await plansApi.archive(plan.id)
-
-    expect(response.body.status).toBe('ARCHIVED')
-    expect(response.body.meals).toHaveLength(1)
   })
 })

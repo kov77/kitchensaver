@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { describe, expect, test } from 'vitest'
 
 import { createReadyPerson, setup } from '../support/plan-api.js'
+import { archivePlan } from '../support/plan-fixtures.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 const PEANUT_ALLERGY = { allergenCode: 'PEANUT' } as const
@@ -189,8 +190,8 @@ describe('the plan journey of the app', () => {
   })
 
   test('asks for a review of every meal once the plan is archived', async () => {
-    const { plansApi, created } = await journey()
-    await plansApi.archive(created.body.id)
+    const { plansApi, created, prisma } = await journey()
+    await archivePlan(prisma, created.body.id)
 
     const response = await plansApi.shoppingList(created.body.id)
 
@@ -214,7 +215,7 @@ describe('the plan journey of the app', () => {
       otherPlansApi.selectMenu(created.body.id, { revision: 3, meals: chosen }),
       otherPlansApi.shoppingList(created.body.id),
       otherPlansApi.meal(created.body.id, mealId),
-      otherPlansApi.archive(created.body.id),
+      otherPlansApi.remove(created.body.id, '?revision=1'),
     ])
     const list = await otherPlansApi.list('?status=all')
 

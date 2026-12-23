@@ -24,7 +24,12 @@ const mockReplace = jest.fn()
 const mockCanGoBack = jest.fn()
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { GET: jest.fn(), POST: jest.fn(), PATCH: jest.fn() },
+  apiClient: {
+    GET: jest.fn(),
+    POST: jest.fn(),
+    PATCH: jest.fn(),
+    DELETE: jest.fn(),
+  },
 }))
 
 jest.mock('expo-router', () => ({
@@ -555,7 +560,6 @@ describe('CreatePlanScreen going back', () => {
 
 describe('CreatePlanScreen options', () => {
   const SELECT_PATH = '/api/v1/plans/{id}/select-menu'
-  const DISCARD_PATH = '/api/v1/plans/{id}/discard'
   const PLAN_ROUTE = {
     pathname: '/plan/[planId]',
     params: { planId: 'plan-1' },
@@ -1203,36 +1207,38 @@ describe('CreatePlanScreen options', () => {
 
     expect(await screen.findByText('Lemon chicken')).toBeTruthy()
     expect(getMenus).toHaveBeenCalledTimes(1)
-    expect(postedPaths()).not.toContain(DISCARD_PATH)
+    expect(apiClient.DELETE).not.toHaveBeenCalled()
   })
 
-  it('discards the previous draft only after the new one is created', async () => {
-    const archive = jest
-      .fn()
-      .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 }))
-    const create = jest
-      .fn()
-      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
-      .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
-    routePost({ '/api/v1/plans': create, [DISCARD_PATH]: archive })
+  function createTwice() {
+    routePost({
+      '/api/v1/plans': jest
+        .fn()
+        .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
+        .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 })),
+    })
+  }
+
+  async function regenerate() {
     const user = await reachOptions()
     await openSettings(user)
     await user.press(screen.getByRole('button', { name: 'Next' }))
-
     await user.press(
       await screen.findByRole('button', { name: 'Generate options' }),
     )
+  }
+
+  it('deletes the previous draft only after the new one is created', async () => {
+    createTwice()
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+
+    await regenerate()
 
     await screen.findByText('Choose a menu')
-    await waitFor(() => expect(archive).toHaveBeenCalledTimes(1))
-    expect(postedPaths()).toEqual([
-      '/api/v1/plans',
-      '/api/v1/plans',
-      DISCARD_PATH,
-    ])
-    expect(apiClient.POST).toHaveBeenLastCalledWith(DISCARD_PATH, {
-      params: { path: { id: 'plan-1' } },
-      body: { revision: 1 },
+    await waitFor(() => expect(apiClient.DELETE).toHaveBeenCalledTimes(1))
+    expect(postedPaths()).toEqual(['/api/v1/plans', '/api/v1/plans'])
+    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-1' }, query: { revision: 1 } },
     })
     expect(apiClient.GET).toHaveBeenCalledWith(
       '/api/v1/plans/{id}/menus',
@@ -1240,51 +1246,39 @@ describe('CreatePlanScreen options', () => {
     )
   })
 
-  it('says nothing when the previous plan was saved elsewhere', async () => {
-    const archive = jest.fn().mockResolvedValue(apiError(409, 'PLAN_NOT_DRAFT'))
-    const create = jest
-      .fn()
-      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
-      .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
-    routePost({ '/api/v1/plans': create, [DISCARD_PATH]: archive })
-    const user = await reachOptions()
-    await openSettings(user)
-    await user.press(screen.getByRole('button', { name: 'Next' }))
+  it('says nothing when the previous draft is already gone', async () => {
+    createTwice()
+    jest
+      .mocked(apiClient.DELETE)
+      .mockResolvedValue(apiError(404, 'PLAN_NOT_FOUND'))
 
-    await user.press(
-      await screen.findByRole('button', { name: 'Generate options' }),
-    )
+    await regenerate()
 
-    await waitFor(() => expect(archive).toHaveBeenCalledTimes(1))
+    await waitFor(() => expect(apiClient.DELETE).toHaveBeenCalledTimes(1))
     expect(screen.getByText('Choose a menu')).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()
   })
 
-  it('keeps the new menu and says so when the previous draft cannot be archived', async () => {
-    const create = jest
-      .fn()
-      .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
-      .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 }))
-    routePost({
-      '/api/v1/plans': create,
-      [DISCARD_PATH]: jest.fn().mockResolvedValue(apiError(500, 'INTERNAL')),
-    })
-    const user = await reachOptions()
-    await openSettings(user)
-    await user.press(screen.getByRole('button', { name: 'Next' }))
+  it.each([
+    ['it changed elsewhere', apiError(409, 'PLAN_REVISION_CONFLICT')],
+    ['the server fails', apiError(500, 'INTERNAL')],
+  ])(
+    'keeps the new menu and the previous draft when %s',
+    async (_name, failure) => {
+      createTwice()
+      jest.mocked(apiClient.DELETE).mockResolvedValue(failure)
 
-    await user.press(
-      await screen.findByRole('button', { name: 'Generate options' }),
-    )
+      await regenerate()
 
-    await waitFor(() =>
-      expect(showToast).toHaveBeenCalledWith({
-        message:
-          'The previous draft could not be archived. It stays in your plans.',
-      }),
-    )
-    expect(screen.getByText('Choose a menu')).toBeTruthy()
-  })
+      await waitFor(() =>
+        expect(showToast).toHaveBeenCalledWith({
+          message:
+            'The previous draft could not be deleted. It stays in your plans.',
+        }),
+      )
+      expect(screen.getByText('Choose a menu')).toBeTruthy()
+    },
+  )
 
   it('ignores hardware Back while the menu is being saved', async () => {
     routePost({ [SELECT_PATH]: jest.fn(() => new Promise(() => undefined)) })
@@ -1296,7 +1290,7 @@ describe('CreatePlanScreen options', () => {
 
     expect(screen.getByText('Choose a menu')).toBeTruthy()
     expect(getPlan).not.toHaveBeenCalled()
-    expect(postedPaths()).not.toContain(DISCARD_PATH)
+    expect(apiClient.DELETE).not.toHaveBeenCalled()
   })
 
   it('goes back to the settings after a conflict when the reloaded plan is archived', async () => {

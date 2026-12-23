@@ -16,7 +16,7 @@ import { PlansScreen } from './PlansScreen'
 const mockPush = jest.fn()
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { GET: jest.fn(), POST: jest.fn() },
+  apiClient: { GET: jest.fn(), DELETE: jest.fn() },
 }))
 
 jest.mock('@/core/toast/toastStore', () => ({ showToast: jest.fn() }))
@@ -147,53 +147,67 @@ describe('PlansScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/create-plan')
   })
 
-  it('discards a draft at its revision after the person confirms', async () => {
+  it('deletes a draft for good at its revision after the person confirms', async () => {
     respondWith({ drafts: [DRAFT] })
-    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(200, DRAFT))
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
     const user = userEvent.setup()
     await renderPlans()
 
     await user.press(
       await screen.findByRole('button', { name: 'Remove Next week' }),
     )
+    expect(screen.getByText('Delete this draft?')).toBeTruthy()
     expect(
       screen.getByText(
-        'The draft for Dec 7 – Dec 9 is closed and its menu is not kept.',
+        'The plan for Dec 7 – Dec 9 is deleted for good with its menu and shopping list. This cannot be undone.',
       ),
     ).toBeTruthy()
-    await user.press(screen.getByRole('button', { name: 'Discard' }))
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
 
     await waitFor(() =>
-      expect(showToast).toHaveBeenCalledWith({ message: 'Draft discarded.' }),
+      expect(showToast).toHaveBeenCalledWith({ message: 'Draft deleted.' }),
     )
-    expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/plans/{id}/discard', {
-      params: { path: { id: 'plan-9' } },
-      body: { revision: 2 },
+    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-9' }, query: { revision: 2 } },
     })
   })
 
-  it('archives a saved plan and says it is not deleted', async () => {
+  it('deletes a saved plan for good', async () => {
     respondWith({ saved: [planWith({ label: 'Week 50' })] })
-    jest.mocked(apiClient.POST).mockResolvedValue(apiResult(200, planWith()))
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
     const user = userEvent.setup()
     await renderPlans()
 
     await user.press(
       await screen.findByRole('button', { name: 'Remove Week 50' }),
     )
-    expect(
-      screen.getByText(
-        'The plan for Dec 7 – Dec 9 leaves your plans and the shopping list. It is archived, not deleted.',
-      ),
-    ).toBeTruthy()
-    await user.press(screen.getByRole('button', { name: 'Archive' }))
+    expect(screen.getByText('Delete this plan?')).toBeTruthy()
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
 
     await waitFor(() =>
-      expect(showToast).toHaveBeenCalledWith({ message: 'Plan archived.' }),
+      expect(showToast).toHaveBeenCalledWith({ message: 'Plan deleted.' }),
     )
-    expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/plans/{id}/archive', {
-      params: { path: { id: 'plan-1' } },
+    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-1' }, query: { revision: 4 } },
     })
+  })
+
+  it('treats a plan that is already gone as deleted', async () => {
+    respondWith({ saved: [planWith({ label: 'Week 50' })] })
+    jest
+      .mocked(apiClient.DELETE)
+      .mockResolvedValue(apiError(404, 'PLAN_NOT_FOUND'))
+    const user = userEvent.setup()
+    await renderPlans()
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Remove Week 50' }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
+
+    await waitFor(() =>
+      expect(showToast).toHaveBeenCalledWith({ message: 'Plan deleted.' }),
+    )
   })
 
   it('sends nothing when the person cancels', async () => {
@@ -206,26 +220,26 @@ describe('PlansScreen', () => {
     )
     await user.press(screen.getByRole('button', { name: 'Cancel' }))
 
-    expect(apiClient.POST).not.toHaveBeenCalled()
-    expect(screen.queryByText('Discard this draft?')).toBeNull()
+    expect(apiClient.DELETE).not.toHaveBeenCalled()
+    expect(screen.queryByText('Delete this draft?')).toBeNull()
   })
 
-  it('says why a draft saved elsewhere was not discarded', async () => {
+  it('keeps a plan that changed elsewhere and says why', async () => {
     respondWith({ drafts: [DRAFT] })
     jest
-      .mocked(apiClient.POST)
-      .mockResolvedValue(apiError(409, 'PLAN_NOT_DRAFT'))
+      .mocked(apiClient.DELETE)
+      .mockResolvedValue(apiError(409, 'PLAN_REVISION_CONFLICT'))
     const user = userEvent.setup()
     await renderPlans()
 
     await user.press(
       await screen.findByRole('button', { name: 'Remove Next week' }),
     )
-    await user.press(screen.getByRole('button', { name: 'Discard' }))
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
 
     expect(
       await screen.findByText(
-        'This plan is no longer a draft, so it was not discarded.',
+        'This plan was changed elsewhere. Reload the options and try again.',
       ),
     ).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()

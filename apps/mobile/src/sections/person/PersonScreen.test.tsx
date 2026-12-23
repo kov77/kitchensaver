@@ -404,7 +404,7 @@ describe('PersonScreen deleting the person', () => {
             status: 'DRAFT',
             revision: 1,
             mealCount: 1,
-            outcome: 'ARCHIVES_PLAN',
+            outcome: 'DELETES_PLAN',
           },
         ],
       }),
@@ -422,7 +422,7 @@ describe('PersonScreen deleting the person', () => {
     ).toBeTruthy()
     expect(
       screen.getByText(
-        'Dec 28: Max is the only person, so the plan moves to the archive with its meals.',
+        'Dec 28: Max is the only person, so the plan is deleted for good with its meals and shopping list.',
       ),
     ).toBeTruthy()
     expect(screen.getByText(/This is the last profile/)).toBeTruthy()

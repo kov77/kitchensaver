@@ -103,8 +103,8 @@ export const updatePlanSchema = zod
     { message: 'Provide at least one field to change' },
   )
 
-export const discardPlanSchema = zod.strictObject({
-  revision: zod.number().int().min(1),
+export const deletePlanQuerySchema = zod.strictObject({
+  revision: zod.coerce.number().int().min(1),
 })
 
 export const listPlansQuerySchema = zod.object({
@@ -115,7 +115,7 @@ export const listPlansQuerySchema = zod.object({
 export type CreatePlanRequest = zod.infer<typeof createPlanSchema>
 export type UpdatePlanRequest = zod.infer<typeof updatePlanSchema>
 export type ListPlansQuery = zod.infer<typeof listPlansQuerySchema>
-export type DiscardPlanRequest = zod.infer<typeof discardPlanSchema>
+export type DeletePlanQuery = zod.infer<typeof deletePlanQuerySchema>
 
 export class PlanModesDto {
   @ApiProperty({ enum: QUICK_MINUTES, nullable: true, type: Number })

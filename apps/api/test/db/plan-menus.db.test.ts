@@ -10,6 +10,7 @@ import {
   createReadyPerson,
   setup,
 } from '../support/plan-api.js'
+import { archivePlan } from '../support/plan-fixtures.js'
 import {
   type IngredientSpec,
   type PlanningRecipeSpec,
@@ -263,8 +264,8 @@ describe('GET /plans/:id/menus', () => {
   })
 
   test('refuses an archived plan', async () => {
-    const { plansApi, plan } = await world()
-    await plansApi.archive(plan.id)
+    const { plansApi, plan, prisma } = await world()
+    await archivePlan(prisma, plan.id)
 
     const response = await plansApi.menus(plan.id)
 
@@ -384,9 +385,9 @@ describe('POST /plans/:id/select-menu', () => {
   })
 
   test('refuses an archived plan', async () => {
-    const { plansApi, dish, plan } = await world()
+    const { plansApi, dish, plan, prisma } = await world()
     const recipe = await dish()
-    await plansApi.archive(plan.id)
+    await archivePlan(prisma, plan.id)
 
     const response = await plansApi.selectMenu(plan.id, {
       revision: 2,
@@ -743,7 +744,7 @@ describe('POST /plans/:id/preview-replacements', () => {
   })
 
   test('refuses a stale revision, an archived plan and a slot outside the plan', async () => {
-    const { plansApi, plan } = await plannedWorld()
+    const { plansApi, plan, prisma } = await plannedWorld()
 
     const stale = await plansApi.previewReplacements(plan.id, {
       revision: 1,
@@ -753,7 +754,7 @@ describe('POST /plans/:id/preview-replacements', () => {
       revision: 2,
       targetSlots: [{ mealDate: FIRST_DAY, mealType: 'DINNER' }],
     })
-    await plansApi.archive(plan.id)
+    await archivePlan(prisma, plan.id)
     const archived = await plansApi.previewReplacements(plan.id, {
       revision: 3,
       targetSlots: [slot(FIRST_DAY)],

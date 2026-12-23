@@ -48,7 +48,7 @@ function toRemovalPlan({
     status,
     revision: currentRevision,
     mealCount: meals,
-    outcome: keepsMeals ? 'KEEPS_MEALS' : 'ARCHIVES_PLAN',
+    outcome: keepsMeals ? 'KEEPS_MEALS' : 'DELETES_PLAN',
   }
 }
 
@@ -132,15 +132,11 @@ export class PersonRemovalService {
       }
       for (const { planId, revision, outcome } of preview.plans) {
         await lockPlan(tx, accountId, planId)
-        await raiseRevision(
-          tx,
-          accountId,
-          planId,
-          revision,
-          outcome === 'ARCHIVES_PLAN'
-            ? { status: 'ARCHIVED', archivedAt: new Date() }
-            : {},
-        )
+        if (outcome === 'DELETES_PLAN') {
+          await tx.mealPlan.deleteMany({ where: { id: planId, accountId } })
+          continue
+        }
+        await raiseRevision(tx, accountId, planId, revision)
       }
       await tx.personProfile.deleteMany({ where: { id: personId, accountId } })
     })

@@ -59,6 +59,6 @@
   "add": "Add",
   "close": "Close",
   "delete-plan-keeps": "{{period}}: the portions of {{name}} are removed, the meals stay.",
-  "delete-plan-archives": "{{period}}: {{name}} is the only person, so the plan moves to the archive with its meals.",
+  "delete-plan-deletes": "{{period}}: {{name}} is the only person, so the plan is deleted for good with its meals and shopping list.",
   "delete-last-profile": "This is the last profile. You will be asked to add one before planning again."
 }

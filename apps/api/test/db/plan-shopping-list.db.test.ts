@@ -8,6 +8,7 @@ import {
   createPlan as createDinnerPlan,
   createReadyPerson,
 } from '../support/plan-api.js'
+import { archivePlan } from '../support/plan-fixtures.js'
 import {
   chooseDish,
   FIRST_DAY,
@@ -282,7 +283,7 @@ describe('GET /plans/:id/shopping-list', () => {
     const rice = ingredient('rice', 200)
     const recipe = await context.dish({ ingredients: [rice] })
     await chooseDish(context, context.plan.id, 1, FIRST_DAY, recipe.id)
-    await context.plansApi.archive(context.plan.id)
+    await archivePlan(context.prisma, context.plan.id)
 
     const response = await context.plansApi.shoppingList(context.plan.id)
 
@@ -303,7 +304,7 @@ describe('GET /plans/:id/shopping-list', () => {
     const context = await world()
     const recipe = await context.dish()
     await chooseDish(context, context.plan.id, 1, FIRST_DAY, recipe.id)
-    await context.plansApi.archive(context.plan.id)
+    await archivePlan(context.prisma, context.plan.id)
     await context.peopleApi.remove(context.personId)
 
     const response = await context.plansApi.shoppingList(context.plan.id)

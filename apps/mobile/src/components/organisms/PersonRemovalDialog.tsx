@@ -8,7 +8,7 @@ type RemovalPlan = {
   planId: string
   periodStart: string
   days: number
-  outcome: 'KEEPS_MEALS' | 'ARCHIVES_PLAN'
+  outcome: 'KEEPS_MEALS' | 'DELETES_PLAN'
 }
 
 type PersonRemovalDialogProps = {
@@ -22,7 +22,7 @@ type PersonRemovalDialogProps = {
 
 const OUTCOME_KEYS = {
   KEEPS_MEALS: 'delete-plan-keeps',
-  ARCHIVES_PLAN: 'delete-plan-archives',
+  DELETES_PLAN: 'delete-plan-deletes',
 } as const
 
 export function PersonRemovalDialog({
