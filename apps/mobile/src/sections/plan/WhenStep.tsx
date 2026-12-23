@@ -68,14 +68,16 @@ export function WhenStep({
         info={t('when-info')}
         back={{ label: t('back'), onPress: goBack, isDisabled: isGenerating }}
       />
-      <FormDateField
-        control={control}
-        name="startDate"
-        label={t('start-date-label')}
-        placeholder={t('start-date-placeholder')}
-        minimumDate={today}
-        maximumDate={addYears(today, START_DATE_YEARS_AHEAD)}
-      />
+      <SectionCard title={t('start-date-label')}>
+        <FormDateField
+          control={control}
+          name="startDate"
+          accessibilityLabel={t('start-date-label')}
+          placeholder={t('start-date-placeholder')}
+          minimumDate={today}
+          maximumDate={addYears(today, START_DATE_YEARS_AHEAD)}
+        />
+      </SectionCard>
       <SectionCard title={t('days-label')}>
         <FormChoiceField
           control={control}

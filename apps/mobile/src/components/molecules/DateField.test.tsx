@@ -168,4 +168,22 @@ describe('DateField', () => {
     expect(onChange).toHaveBeenCalledTimes(1)
     expect(onChange).toHaveBeenCalledWith(picked)
   })
+
+  it('leaves the visible title to its card and still names the field', async () => {
+    await render(
+      <DateField
+        accessibilityLabel="Start date"
+        placeholder="Choose a date"
+        value={null}
+        onChange={jest.fn()}
+        minimumDate={MINIMUM}
+        maximumDate={MAXIMUM}
+      />,
+    )
+
+    expect(screen.queryByText('Start date')).toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'Start date: Choose a date' }),
+    ).toBeTruthy()
+  })
 })
