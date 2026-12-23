@@ -50,7 +50,7 @@ export function PreferenceRow({
         </View>
       ) : (
         <IconButton
-          icon="remove"
+          icon="delete"
           variant="danger"
           accessibilityLabel={t('preference-remove-label', {
             food: ingredientName,

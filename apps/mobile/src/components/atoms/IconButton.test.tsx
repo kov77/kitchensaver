@@ -6,7 +6,7 @@ describe('IconButton', () => {
   it('is a button named by its label, not by its symbol', async () => {
     await render(
       <IconButton
-        icon="remove"
+        icon="delete"
         accessibilityLabel="Remove Kiwi"
         onPress={jest.fn()}
       />,
@@ -19,7 +19,7 @@ describe('IconButton', () => {
     const onPress = jest.fn()
     await render(
       <IconButton
-        icon="remove"
+        icon="delete"
         accessibilityLabel="Remove"
         onPress={onPress}
       />,
@@ -36,7 +36,7 @@ describe('IconButton', () => {
     const onPress = jest.fn()
     await render(
       <IconButton
-        icon="remove"
+        icon="delete"
         accessibilityLabel="Remove"
         variant="danger"
         onPress={onPress}
@@ -54,7 +54,7 @@ describe('IconButton', () => {
     const onPress = jest.fn()
     await render(
       <IconButton
-        icon="remove"
+        icon="delete"
         accessibilityLabel="Remove"
         isDisabled
         onPress={onPress}

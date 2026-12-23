@@ -56,7 +56,7 @@ export function PersonCard({
         </View>
       </Pressable>
       <IconButton
-        icon="remove"
+        icon="delete"
         variant="danger"
         accessibilityLabel={t('delete-label', { name })}
         isDisabled={isBusy}
