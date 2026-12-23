@@ -12,7 +12,7 @@ import { sizes } from '@/theme/sizes'
 
 import { MEAL_LABEL_KEYS } from './constants'
 import { styles } from './MealSummary.styles'
-import { useFavorite } from './useFavorite'
+import { useRecipeMark } from './useRecipeMark'
 
 type MealSummaryProps = {
   mealType: MealType
@@ -38,7 +38,7 @@ export function MealSummary({
   onPress,
 }: MealSummaryProps) {
   const { t } = useTranslation('plan')
-  const favorite = useFavorite(recipeId)
+  const recipeMark = useRecipeMark(recipeId)
   const mealLabel = t(MEAL_LABEL_KEYS[mealType])
   const meta = [
     t('candidate-meta', { cuisine, minutes: totalMinutes }),
@@ -50,7 +50,8 @@ export function MealSummary({
     .filter(Boolean)
     .join(' · ')
   const states = [
-    favorite.isFavorite ? t('meal-state-favorite') : null,
+    recipeMark.isFavorite ? t('meal-state-favorite') : null,
+    recipeMark.isNotForMe ? t('meal-state-not-for-me') : null,
     isKept ? t('meal-state-kept') : null,
     isChanged ? t('meal-state-changed') : null,
   ].filter(Boolean)
@@ -74,8 +75,11 @@ export function MealSummary({
               <Text variant="label" color="textMuted">
                 {mealLabel}
               </Text>
-              {favorite.isFavorite ? (
+              {recipeMark.isFavorite ? (
                 <Icon name="favoriteOn" size={sizes.badgeIcon} />
+              ) : null}
+              {recipeMark.isNotForMe ? (
+                <Icon name="notForMeOn" size={sizes.badgeIcon} />
               ) : null}
               {isKept ? <Icon name="locked" size={sizes.badgeIcon} /> : null}
             </View>
@@ -87,16 +91,25 @@ export function MealSummary({
         </Pressable>
         <ActionMenu
           accessibilityLabel={t('meal-actions', { title })}
-          isBusy={favorite.isPending}
+          isBusy={recipeMark.isPending}
           items={[
             {
               key: 'favorite',
-              label: favorite.isFavorite
+              label: recipeMark.isFavorite
                 ? t('favorite-remove-action')
                 : t('favorite-add-action'),
-              icon: favorite.isFavorite ? 'favoriteOn' : 'favorite',
-              isDisabled: !favorite.isReady || favorite.isPending,
-              onPress: favorite.toggle,
+              icon: recipeMark.isFavorite ? 'favoriteOn' : 'favorite',
+              isDisabled: !recipeMark.canToggleFavorite,
+              onPress: () => recipeMark.toggle('FAVORITE'),
+            },
+            {
+              key: 'not-for-me',
+              label: recipeMark.isNotForMe
+                ? t('not-for-me-remove-action')
+                : t('not-for-me-add-action'),
+              icon: recipeMark.isNotForMe ? 'notForMeOn' : 'notForMe',
+              isDisabled: !recipeMark.canToggleNotForMe,
+              onPress: () => recipeMark.toggle('NOT_FOR_ME'),
             },
             ...actions,
           ]}

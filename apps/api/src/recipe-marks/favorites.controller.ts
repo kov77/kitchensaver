@@ -22,10 +22,10 @@ import { RecipeId } from './recipe-id.param.js'
 import {
   type AddRecipeMarkRequest,
   addRecipeMarkSchema,
-  FavoriteIdsDto,
   type ListRecipeMarksQuery,
   listRecipeMarksQuerySchema,
   RecipeMarkDto,
+  RecipeMarkIdsDto,
   RecipeMarkListDto,
 } from './recipe-marks.dto.js'
 import { RecipeMarksService } from './recipe-marks.service.js'
@@ -48,9 +48,9 @@ export class FavoritesController {
   }
 
   @Get('ids')
-  @ApiOkResponse({ type: FavoriteIdsDto })
+  @ApiOkResponse({ type: RecipeMarkIdsDto })
   ids(@CurrentAccount() accountId: string) {
-    return this.recipeMarks.favoriteIds(accountId)
+    return this.recipeMarks.ids('favorite', accountId)
   }
 
   @Post()

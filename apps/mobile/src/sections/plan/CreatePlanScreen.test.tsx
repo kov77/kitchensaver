@@ -177,7 +177,10 @@ async function renderScreen(people: PersonListItem[] = [MAX]) {
     if (path === '/api/v1/plans/{id}/menus') return getMenus(path)
     if (path === '/api/v1/plans/{id}/candidates') return getCandidates(path)
     if (path === '/api/v1/recipes/{recipeVersionId}') return getRecipe(path)
-    if (path === '/api/v1/favorites/ids')
+    if (
+      path === '/api/v1/favorites/ids' ||
+      path === '/api/v1/disliked-recipes/ids'
+    )
       return Promise.resolve(apiResult(200, { recipeIds: [] }))
     return getPlan(path)
   }) as never)

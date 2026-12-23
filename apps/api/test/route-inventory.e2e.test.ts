@@ -127,6 +127,10 @@ const FAVORITE_IDS = tenant(
   'db/recipe-marks.db.test.ts',
   'lists the favorite recipe ids of the account only, oldest first',
 )
+const DISLIKED_IDS = tenant(
+  'db/recipe-marks.db.test.ts',
+  'lists the Not For Me recipe ids of the account only, oldest first',
+)
 const RECIPE_MARKS = tenant(
   'db/recipe-marks.db.test.ts',
   'keeps the lists of accounts apart',
@@ -197,6 +201,7 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'POST /api/v1/favorites': RECIPE_MARKS,
   'DELETE /api/v1/favorites/{recipeId}': RECIPE_MARKS,
   'GET /api/v1/disliked-recipes': RECIPE_MARKS,
+  'GET /api/v1/disliked-recipes/ids': DISLIKED_IDS,
   'POST /api/v1/disliked-recipes': RECIPE_MARKS,
   'DELETE /api/v1/disliked-recipes/{recipeId}': RECIPE_MARKS,
   'GET /api/v1/product-confirmations': PRODUCT_CONFIRMATIONS,
