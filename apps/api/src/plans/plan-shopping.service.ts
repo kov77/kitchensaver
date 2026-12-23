@@ -60,7 +60,6 @@ export class PlanShoppingService {
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     })
     const now = new Date()
-    const checkedAt = plan.status === 'ARCHIVED' ? null : now
     const participantIds = plan.participants.map(({ personId }) => personId)
 
     const cookings = plan.meals.flatMap((meal) => {
@@ -75,7 +74,6 @@ export class PlanShoppingService {
       }
       const recipe = confirmMealRecipe(storedRecipe, confirmations, now)
       const review = reviewMeal({
-        planStatus: plan.status,
         recipe,
         participantIds,
         checks: checkMeal(recipe, checkable),
@@ -85,7 +83,7 @@ export class PlanShoppingService {
     })
 
     const meals = cookings.map(({ meal, recipe, review }) =>
-      toShoppingListMeal(meal, recipe, review, checkedAt),
+      toShoppingListMeal(meal, recipe, review, now),
     )
     const items = buildShoppingList(
       cookings.map(({ meal, recipe, servingsNeeded }) => ({

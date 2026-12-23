@@ -65,8 +65,6 @@ export function PlanScreen() {
     planDays.find((planDay) => planDay === selectedDay) ??
     planDays.find((planDay) => planDay === today) ??
     planDays[0]
-  const isEditable =
-    loadedPlan !== undefined && loadedPlan.status !== 'ARCHIVED'
   const isUnpinned = (slot: Parameters<typeof toSlotKey>[0]) =>
     !pinnedKeys.has(toSlotKey(slot))
   const mealTypes = loadedPlan?.mealTypes ?? []
@@ -82,7 +80,7 @@ export function PlanScreen() {
         title={loadedPlan ? getPlanTitle(loadedPlan) : undefined}
         back={{ label: t('back'), onPress: goBack }}
         actions={
-          isEditable ? (
+          loadedPlan ? (
             <>
               <IconButton
                 icon="refresh"
@@ -115,16 +113,11 @@ export function PlanScreen() {
         failureMessage={t('detail-failure')}
         retryLabel={t('retry')}
       >
-        {({ status, meals }) => {
+        {({ meals }) => {
           if (!day) return null
           const dayMeals = getMealsOfDay(meals, day)
           return (
             <>
-              {status === 'ARCHIVED' ? (
-                <Text variant="body" color="warning">
-                  {t('detail-archived')}
-                </Text>
-              ) : null}
               <DayStrip
                 days={planDays}
                 selectedDay={day}
@@ -146,30 +139,26 @@ export function PlanScreen() {
                       servingsNeeded={meal.servingsNeeded}
                       accessibilityHint={t('meal-hint')}
                       isKept={isPinned}
-                      actions={
-                        isEditable
-                          ? [
-                              {
-                                key: 'swap',
-                                label: t('swap-action'),
-                                icon: 'swap',
-                                isDisabled: isSwapping,
-                                onPress: () => openSwap(meal),
-                              },
-                              {
-                                key: 'keep',
-                                label: isPinned
-                                  ? t('unkeep-action')
-                                  : t('keep-action'),
-                                icon: isPinned ? 'unlocked' : 'locked',
-                                onPress: () =>
-                                  setPinnedKeys((previous) =>
-                                    toggleInSet(previous, key),
-                                  ),
-                              },
-                            ]
-                          : []
-                      }
+                      actions={[
+                        {
+                          key: 'swap',
+                          label: t('swap-action'),
+                          icon: 'swap',
+                          isDisabled: isSwapping,
+                          onPress: () => openSwap(meal),
+                        },
+                        {
+                          key: 'keep',
+                          label: isPinned
+                            ? t('unkeep-action')
+                            : t('keep-action'),
+                          icon: isPinned ? 'unlocked' : 'locked',
+                          onPress: () =>
+                            setPinnedKeys((previous) =>
+                              toggleInSet(previous, key),
+                            ),
+                        },
+                      ]}
                       onPress={() =>
                         router.push({
                           pathname: '/cook/[planId]/[mealId]',

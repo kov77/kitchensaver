@@ -5,6 +5,7 @@ import {
   KCAL_WARNING_ERROR_CODE,
   MAX_REQUEST_RETRIES,
   NETWORK_ERROR_PATTERN,
+  PLAN_NOT_FOUND_ERROR_CODE,
   PLAN_REVISION_CONFLICT_ERROR_CODE,
   RESPONSE_STATUS_CODE,
   SHOPPING_ITEM_CONFLICT_ERROR_CODE,
@@ -44,6 +45,12 @@ export function isShoppingItemConflictError(error: unknown) {
   return (
     error instanceof ApiRequestError &&
     error.code === SHOPPING_ITEM_CONFLICT_ERROR_CODE
+  )
+}
+
+export function isPlanNotFoundError(error: unknown) {
+  return (
+    error instanceof ApiRequestError && error.code === PLAN_NOT_FOUND_ERROR_CODE
   )
 }
 

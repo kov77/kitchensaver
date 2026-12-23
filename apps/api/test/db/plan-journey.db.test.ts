@@ -3,7 +3,6 @@ import { randomUUID } from 'node:crypto'
 import { describe, expect, test } from 'vitest'
 
 import { createReadyPerson, setup } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 const PEANUT_ALLERGY = { allergenCode: 'PEANUT' } as const
@@ -187,22 +186,6 @@ describe('the plan journey of the app', () => {
     }
     expect(meal.body.review.required).toBe(true)
     expect(detail.body.revision).toBe(saved.body.revision)
-  })
-
-  test('asks for a review of every meal once the plan is archived', async () => {
-    const { plansApi, created, prisma } = await journey()
-    await archivePlan(prisma, created.body.id)
-
-    const response = await plansApi.shoppingList(created.body.id)
-
-    expect(response.status).toBe(200)
-    for (const { review } of response.body.meals) {
-      expect(review).toMatchObject({
-        required: true,
-        reasons: [{ code: 'PLAN_ARCHIVED' }],
-        checkedAt: null,
-      })
-    }
   })
 
   test('shows nothing of the plan to another account', async () => {

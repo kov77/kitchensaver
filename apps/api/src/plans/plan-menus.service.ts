@@ -24,11 +24,7 @@ import {
 } from './plan-request-input.js'
 import { assertSlotInPlan, listPlanSlots } from './plan-slot.js'
 import { PlansService } from './plans.service.js'
-import {
-  planArchived,
-  planNotFound,
-  planRevisionConflict,
-} from './plans.errors.js'
+import { planNotFound, planRevisionConflict } from './plans.errors.js'
 
 function toSlotKey({ date, mealType }: MenuSlot) {
   return `${date}|${mealType}`
@@ -130,7 +126,6 @@ export class PlanMenusService {
     )
     const stored = await this.people.withAccountLock(accountId, async (tx) => {
       const plan = await lockPlan(tx, accountId, planId)
-      if (plan.status === 'ARCHIVED') throw planArchived()
       if (plan.currentRevision !== revision) {
         throw planRevisionConflict(plan.currentRevision)
       }
@@ -175,7 +170,6 @@ export class PlanMenusService {
       include: { participants: { orderBy: PARTICIPANT_ORDER } },
     })
     if (!plan) throw planNotFound()
-    if (plan.status === 'ARCHIVED') throw planArchived()
     const { mealTypes } = storedPlanConfigSchema.parse(plan.config)
     const planningRecipes = confirmPlanningRecipes(
       (

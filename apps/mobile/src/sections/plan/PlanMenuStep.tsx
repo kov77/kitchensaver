@@ -11,7 +11,11 @@ import { FormMessage } from '@/components/molecules/FormMessage'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import type { MenuRecipe, MenuSlot } from '@/api/types'
-import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
+import {
+  getErrorMessage,
+  isPlanNotFoundError,
+  isRevisionConflictError,
+} from '@/utils/errors'
 import { useHardwareBack } from '@/utils/useHardwareBack'
 import { useOpenValue } from '@/utils/useOpen'
 
@@ -141,14 +145,13 @@ export function PlanMenuStep({
           onSaved()
           return
         }
-        if (status === 'ARCHIVED') {
-          onPlanGone()
-          return
-        }
         onChoiceChange(EMPTY_MENU_CHOICE)
         selectMenu.reset()
         savePlan.reset()
         void menusQuery.refetch()
+      },
+      onError: (error) => {
+        if (isPlanNotFoundError(error)) onPlanGone()
       },
     })
   }

@@ -84,7 +84,6 @@ export const PLAN_STATUS_LABEL_KEYS: Record<PlanStatus, PlanKey> = {
   DRAFT: 'status-DRAFT',
   SAVED: 'status-SAVED',
   ACTIVE: 'status-ACTIVE',
-  ARCHIVED: 'status-ARCHIVED',
 }
 
 export const FOOD_FORM_LABEL_KEYS: Record<FoodForm, PlanKey> = {

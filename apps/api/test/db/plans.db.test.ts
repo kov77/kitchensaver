@@ -13,7 +13,7 @@ import {
   planDefaults,
   setup,
 } from '../support/plan-api.js'
-import { archivePlan, moveTo } from '../support/plan-fixtures.js'
+import { moveTo } from '../support/plan-fixtures.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 describe('POST /plans', () => {
@@ -40,7 +40,6 @@ describe('POST /plans', () => {
       mealTypes: ['DINNER'],
       extraPortions: 2,
       participantCount: 1,
-      archivedAt: null,
       modes: {
         maxCookingMinutes: 30,
         budgetTier: null,
@@ -597,7 +596,6 @@ describe('GET /plans', () => {
       mealCount: 0,
       extraPortions: 0,
       revision: 1,
-      archivedAt: null,
       createdAt: expect.any(String),
       updatedAt: expect.any(String),
     })
@@ -635,19 +633,6 @@ describe('GET /plans', () => {
       list.body.items.find((item: { id: string }) => item.id === id).mealCount
     expect([countOf(plan.id), countOf(untouched.id)]).toEqual([2, 0])
     expect(detail.body.mealCount).toBe(2)
-  })
-
-  test('hides archived plans by default and no longer offers their filter', async () => {
-    const { plansApi, prisma, ids } = await createThreePlans()
-    await archivePlan(prisma, ids[0] as string)
-
-    const open = await plansApi.list()
-    const archived = await plansApi.list('?status=archived')
-    const all = await plansApi.list('?status=all')
-
-    expect(open.body.items).toHaveLength(2)
-    expect(archived.status).toBe(422)
-    expect(all.body.items).toHaveLength(3)
   })
 
   test('lists saved and active plans apart from drafts', async () => {
@@ -790,7 +775,7 @@ describe('PATCH /plans/:id', () => {
 
   test.each([
     ['only the revision', { revision: 1 }],
-    ['archiving through the status field', { revision: 1, status: 'ARCHIVED' }],
+    ['a status that does not exist', { revision: 1, status: 'ARCHIVED' }],
     ['an unknown field', { revision: 1, accountId: randomUUID() }],
     ['a missing revision', { label: 'No revision' }],
     ['a zero revision', { revision: 0, label: 'Zero' }],
@@ -1062,17 +1047,6 @@ describe('DELETE /plans/:id', () => {
     },
   )
 
-  test('deletes an archived plan left from before', async () => {
-    const { plansApi, prisma } = await setup()
-    const plan = await createPlan(plansApi, [], { extraPortions: 1 })
-    await archivePlan(prisma, plan.id)
-
-    const response = await plansApi.remove(plan.id, '?revision=2')
-
-    expect(response.status).toBe(204)
-    expect(await prisma.mealPlan.count({ where: { id: plan.id } })).toBe(0)
-  })
-
   test('deletes the participants with the plan and keeps the person', async () => {
     const { peopleApi, plansApi, prisma } = await setup()
     const personId = await createReadyPerson(peopleApi)
@@ -1134,14 +1108,12 @@ describe('DELETE /plans/:id', () => {
 })
 
 describe('DELETE /people/:id with plans', () => {
-  test('is refused with the ids of the plans that are not archived', async () => {
-    const { peopleApi, plansApi, prisma } = await setup()
+  test('is refused with the ids of every plan of the person', async () => {
+    const { peopleApi, plansApi } = await setup()
     const personId = await createReadyPerson(peopleApi)
     const draft = await createPlan(plansApi, [personId])
     const saved = await createPlan(plansApi, [personId])
     await plansApi.patch(saved.id, { revision: 1, status: 'SAVED' })
-    const archived = await createPlan(plansApi, [personId])
-    await archivePlan(prisma, archived.id)
 
     const response = await peopleApi.remove(personId)
 
@@ -1149,27 +1121,6 @@ describe('DELETE /people/:id with plans', () => {
     expect(response.body.code).toBe('PERSON_IN_ACTIVE_PLANS')
     expect(response.body.details.planIds).toEqual([draft.id, saved.id].sort())
     expect((await peopleApi.get(personId)).status).toBe(200)
-  })
-
-  test('removes the person and the snapshots of archived plans only', async () => {
-    const { peopleApi, plansApi, prisma } = await setup()
-    const personId = await createReadyPerson(peopleApi)
-    const plan = await createPlan(plansApi, [personId], { extraPortions: 1 })
-    await archivePlan(prisma, plan.id)
-
-    const response = await peopleApi.remove(personId)
-
-    expect(response.status).toBe(204)
-    expect(
-      await prisma.planParticipant.count({ where: { planId: plan.id } }),
-    ).toBe(0)
-    const archived = await plansApi.get(plan.id)
-    expect(archived.status).toBe(200)
-    expect(archived.body).toMatchObject({
-      status: 'ARCHIVED',
-      participantCount: 0,
-      revision: 2,
-    })
   })
 
   test('is allowed again after the person is removed from the plan', async () => {

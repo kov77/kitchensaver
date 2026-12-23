@@ -1376,15 +1376,13 @@ describe('CreatePlanScreen options', () => {
     expect(apiClient.DELETE).not.toHaveBeenCalled()
   })
 
-  it('goes back to the settings after a conflict when the reloaded plan is archived', async () => {
+  it('goes back to the settings after a conflict when the plan was deleted meanwhile', async () => {
     routePost({
       [SELECT_PATH]: jest
         .fn()
         .mockResolvedValue(apiError(409, 'PLAN_REVISION_CONFLICT')),
     })
-    getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 5, status: 'ARCHIVED' }),
-    )
+    getPlan.mockResolvedValue(apiError(404, 'PLAN_NOT_FOUND'))
     const user = await reachOptions()
     await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
     await user.press(screen.getByRole('button', { name: 'Save plan' }))

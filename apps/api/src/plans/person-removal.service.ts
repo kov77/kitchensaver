@@ -75,7 +75,6 @@ async function loadPreview(
     select: {
       name: true,
       planParticipations: {
-        where: { plan: { status: { not: 'ARCHIVED' } } },
         orderBy: { planId: 'asc' },
         select: {
           plan: {

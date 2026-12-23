@@ -33,7 +33,6 @@ import { assertSlotInPlan } from './plan-slot.js'
 import { PlansService } from './plans.service.js'
 import {
   candidateNotAvailable,
-  planArchived,
   planNotFound,
   planRevisionConflict,
 } from './plans.errors.js'
@@ -58,7 +57,6 @@ export class PlanCandidatesService {
       include: { participants: { orderBy: PARTICIPANT_ORDER } },
     })
     if (!plan) throw planNotFound()
-    if (plan.status === 'ARCHIVED') throw planArchived()
     assertSlotInPlan(plan, mealDate, mealType)
     const planningRecipes = confirmPlanningRecipes(
       await this.catalog.findPlanningRecipes(mealType),
@@ -92,7 +90,6 @@ export class PlanCandidatesService {
     )
     const stored = await this.people.withAccountLock(accountId, async (tx) => {
       const plan = await lockPlan(tx, accountId, planId)
-      if (plan.status === 'ARCHIVED') throw planArchived()
       if (plan.currentRevision !== revision) {
         throw planRevisionConflict(plan.currentRevision)
       }

@@ -20,8 +20,7 @@ import { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 export class PlanMealCheckDto {
   @ApiProperty({
     enum: MEAL_CHECK_STATUSES,
-    description:
-      'NOT_CHECKED when the plan is archived or the profile of the person cannot be read',
+    description: 'NOT_CHECKED when the profile of the person cannot be read',
   })
   status: MealCheckStatus
   @ApiProperty({

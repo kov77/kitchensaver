@@ -14,7 +14,6 @@ import {
   createPerson,
   createPlan,
   MEAL_TOTALS,
-  moveTo,
   publishedRecipeVersion,
 } from '../support/plan-fixtures.js'
 
@@ -78,6 +77,32 @@ async function worldWithMeal() {
 }
 
 describe('a plan meal', () => {
+  test('deleting a plan removes its meals and portions', async () => {
+    const { prisma, plan, meal, person } = await worldWithMeal()
+
+    await prisma.mealPlan.delete({ where: { id: plan.id } })
+
+    expect(await prisma.planMeal.count({ where: { id: meal.id } })).toBe(0)
+    expect(
+      await prisma.mealParticipantPortion.count({
+        where: { personId: person.id },
+      }),
+    ).toBe(0)
+  })
+
+  test('deleting an account that owns a plan removes everything of it', async () => {
+    const { prisma, account, meal } = await worldWithMeal()
+
+    await prisma.account.delete({ where: { id: account.id } })
+
+    expect(await prisma.planMeal.count({ where: { id: meal.id } })).toBe(0)
+    expect(
+      await prisma.mealParticipantPortion.count({
+        where: { planMealId: meal.id },
+      }),
+    ).toBe(0)
+  })
+
   test('is stored as planned with a plain calendar date', async () => {
     const { prisma, account, plan, version } = await world()
 
@@ -289,26 +314,6 @@ describe('a plan meal', () => {
     expect(switched.recipeVersionId).toBe(other.id)
   })
 
-  test('cannot be added to or changed in an archived plan, and stays readable', async () => {
-    const { prisma, account, plan, version, meal } = await worldWithMeal()
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await expect(
-      addMeal(prisma, plan.id, account.id, version.id, {
-        mealDate: new Date('2026-12-06'),
-      }),
-    ).rejects.toThrow(/archived meal plan/)
-    await expect(
-      prisma.planMeal.update({
-        where: { id: meal.id },
-        data: { status: 'ADJUSTED' },
-      }),
-    ).rejects.toThrow(/archived meal plan/)
-    await expect(
-      prisma.planMeal.findUniqueOrThrow({ where: { id: meal.id } }),
-    ).resolves.toMatchObject({ status: 'PLANNED' })
-  })
-
   test('keeps its recipe version from being deleted', async () => {
     const { prisma, version } = await worldWithMeal()
 
@@ -444,30 +449,6 @@ describe('the portion of a participant', () => {
     })
     expect(updated.factor.toNumber()).toBe(1.5)
   })
-
-  test('cannot be added to or changed in an archived plan, and stays readable', async () => {
-    const { prisma, account, plan, person, meal } = await worldWithMeal()
-    const other = await createPerson(prisma, account.id)
-    await addParticipant(prisma, plan.id, other.id, account.id)
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await expect(
-      addPortion(prisma, meal.id, plan.id, other.id),
-    ).rejects.toThrow(/archived meal plan/)
-    await expect(
-      prisma.mealParticipantPortion.update({
-        where: {
-          planMealId_personId: { planMealId: meal.id, personId: person.id },
-        },
-        data: { factor: 2 },
-      }),
-    ).rejects.toThrow(/archived meal plan/)
-    expect(
-      await prisma.mealParticipantPortion.count({
-        where: { planMealId: meal.id },
-      }),
-    ).toBe(1)
-  })
 })
 
 describe('deleting data that meals refer to', () => {
@@ -502,20 +483,6 @@ describe('deleting data that meals refer to', () => {
     expect(await prisma.mealPlan.count({ where: { id: plan.id } })).toBe(1)
   })
 
-  test('deleting a person also clears the portions of an archived plan', async () => {
-    const { prisma, person, plan, meal } = await worldWithMeal()
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await prisma.personProfile.delete({ where: { id: person.id } })
-
-    expect(
-      await prisma.mealParticipantPortion.count({
-        where: { planMealId: meal.id },
-      }),
-    ).toBe(0)
-    expect(await prisma.planMeal.count({ where: { id: meal.id } })).toBe(1)
-  })
-
   test('deleting a plan removes its meals and portions and keeps the recipe', async () => {
     const { prisma, plan, meal, version, person } = await worldWithMeal()
 
@@ -530,34 +497,6 @@ describe('deleting data that meals refer to', () => {
     expect(
       await prisma.recipeVersion.count({ where: { id: version.id } }),
     ).toBe(1)
-  })
-
-  test('deleting an archived plan removes its meals and portions', async () => {
-    const { prisma, plan, meal, person } = await worldWithMeal()
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await prisma.mealPlan.delete({ where: { id: plan.id } })
-
-    expect(await prisma.planMeal.count({ where: { id: meal.id } })).toBe(0)
-    expect(
-      await prisma.mealParticipantPortion.count({
-        where: { personId: person.id },
-      }),
-    ).toBe(0)
-  })
-
-  test('deleting an account that owns an archived plan removes everything of it', async () => {
-    const { prisma, account, plan, meal } = await worldWithMeal()
-    await moveTo(prisma, plan.id, 'ARCHIVED')
-
-    await prisma.account.delete({ where: { id: account.id } })
-
-    expect(await prisma.planMeal.count({ where: { id: meal.id } })).toBe(0)
-    expect(
-      await prisma.mealParticipantPortion.count({
-        where: { planMealId: meal.id },
-      }),
-    ).toBe(0)
   })
 
   test('deleting an account removes plans, meals and portions of that account only', async () => {
@@ -639,54 +578,6 @@ describe('the period of a plan that has meals', () => {
 })
 
 describe('two sessions working on the meals of one plan', () => {
-  test('a meal cannot be added while another session archives the plan', async () => {
-    const { prisma, account, plan, version } = await world()
-    const otherSession = createCatalogClient()
-    const archiving = openTransaction(otherSession, (transaction) =>
-      transaction.mealPlan.update({
-        where: { id: plan.id },
-        data: { status: 'ARCHIVED', archivedAt: new Date() },
-      }),
-    )
-    await archiving.ready
-    const adding = addMeal(prisma, plan.id, account.id, version.id)
-
-    expect(await isStillWaiting(adding)).toBe(true)
-    archiving.release()
-    await archiving.finished
-
-    await expect(adding).rejects.toThrow(/archived meal plan/)
-    expect(await prisma.planMeal.count({ where: { planId: plan.id } })).toBe(0)
-  })
-
-  test('a plan cannot be archived while another session adds a meal', async () => {
-    const { prisma, account, plan, version } = await world()
-    const otherSession = createCatalogClient()
-    const adding = openTransaction(otherSession, (transaction) =>
-      transaction.planMeal.create({
-        data: {
-          planId: plan.id,
-          accountId: account.id,
-          recipeVersionId: version.id,
-          mealDate: FIRST_DAY,
-          mealType: 'DINNER',
-        },
-      }),
-    )
-    await adding.ready
-    const archiving = prisma.mealPlan.update({
-      where: { id: plan.id },
-      data: { status: 'ARCHIVED', archivedAt: new Date() },
-    })
-
-    expect(await isStillWaiting(archiving)).toBe(true)
-    adding.release()
-    await adding.finished
-
-    await expect(archiving).resolves.toMatchObject({ status: 'ARCHIVED' })
-    expect(await prisma.planMeal.count({ where: { planId: plan.id } })).toBe(1)
-  })
-
   test('the period cannot move away from a meal that another session is adding', async () => {
     const { prisma, account, plan, version } = await world()
     const otherSession = createCatalogClient()

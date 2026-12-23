@@ -13,7 +13,7 @@ import type {
   PutShoppingMarkRequest,
 } from './plan-shopping-marks.dto.js'
 import { toShoppingMark } from './plan-shopping-presenter.js'
-import { planArchived, shoppingMarkConflict } from './plans.errors.js'
+import { shoppingMarkConflict } from './plans.errors.js'
 
 interface MarkKey {
   planId: string
@@ -31,8 +31,7 @@ export class PlanShoppingMarksService {
     { state, requiredG, optionalG, revision }: PutShoppingMarkRequest,
   ) {
     return this.prisma.$transaction(async (tx) => {
-      const plan = await lockPlan(tx, accountId, planId)
-      if (plan.status === 'ARCHIVED') throw planArchived()
+      await lockPlan(tx, accountId, planId)
       const { food, shoppingMark } = tx
       const known = await food.findUnique({ where: { key: foodKey } })
       if (!known) throw foodNotFound()
@@ -68,8 +67,7 @@ export class PlanShoppingMarksService {
     { revision }: DeleteShoppingMarkQuery,
   ) {
     return this.prisma.$transaction(async (tx) => {
-      const plan = await lockPlan(tx, accountId, planId)
-      if (plan.status === 'ARCHIVED') throw planArchived()
+      await lockPlan(tx, accountId, planId)
       const { shoppingMark } = tx
       const where = { planId_foodKey_form: { planId, foodKey, form } }
       const current = await shoppingMark.findUnique({ where })

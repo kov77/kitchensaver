@@ -38,7 +38,6 @@ export class PlanMenusController {
   @StrictRateLimit()
   @ApiOkResponse({ type: PlanMenusDto })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
-  @ApiConflictResponse({ description: 'PLAN_ARCHIVED' })
   @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
   list(
     @CurrentAccount() accountId: string,
@@ -53,7 +52,7 @@ export class PlanMenusController {
   @ApiOkResponse({ type: PlanDetailDto })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
   @ApiConflictResponse({
-    description: 'PLAN_REVISION_CONFLICT or PLAN_ARCHIVED',
+    description: 'PLAN_REVISION_CONFLICT',
   })
   @ApiUnprocessableEntityResponse({
     description:
@@ -73,7 +72,7 @@ export class PlanMenusController {
   @ApiOkResponse({ type: PlanReplacementsDto })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
   @ApiConflictResponse({
-    description: 'PLAN_REVISION_CONFLICT or PLAN_ARCHIVED',
+    description: 'PLAN_REVISION_CONFLICT',
   })
   @ApiUnprocessableEntityResponse({
     description: 'VALIDATION_FAILED or PLAN_SLOT_NOT_IN_PLAN',

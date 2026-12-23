@@ -9,7 +9,6 @@ import {
   planDefaults,
   setup,
 } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 
 const CONCURRENT_REQUESTS = 5
 
@@ -66,21 +65,6 @@ describe('POST /plans with an Idempotency-Key', () => {
       id: first.body.id,
       label: 'Changed',
       revision: 2,
-    })
-  })
-
-  test('still answers a repeat after the plan was archived or its person was archived', async () => {
-    const { plansApi, peopleApi, prisma, personId, body, key } = await world()
-    const first = await plansApi.create(body, key)
-    await archivePlan(prisma, first.body.id)
-    await peopleApi.archive(personId)
-
-    const repeated = await plansApi.create(body, key)
-
-    expect(repeated.status).toBe(201)
-    expect(repeated.body).toMatchObject({
-      id: first.body.id,
-      status: 'ARCHIVED',
     })
   })
 

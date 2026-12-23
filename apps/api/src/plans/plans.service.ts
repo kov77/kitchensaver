@@ -37,7 +37,6 @@ import type {
   UpdatePlanRequest,
 } from './plans.dto.js'
 import {
-  planArchived,
   participantNotInPlan,
   planNotFound,
   planRevisionConflict,
@@ -46,7 +45,6 @@ import { lockPlan, raiseRevision } from './plan-locks.js'
 import { toDbDate } from '../common/dates.js'
 
 const LIST_FILTERS = {
-  open: { status: { not: 'ARCHIVED' } },
   saved: { status: { in: ['SAVED', 'ACTIVE'] } },
   drafts: { status: 'DRAFT' },
   all: {},
@@ -166,7 +164,6 @@ export class PlansService {
   async update(accountId: string, id: string, request: UpdatePlanRequest) {
     const plan = await this.people.withAccountLock(accountId, async (tx) => {
       const current = await lockPlan(tx, accountId, id)
-      if (current.status === 'ARCHIVED') throw planArchived()
       if (current.currentRevision !== request.revision) {
         throw planRevisionConflict(current.currentRevision)
       }

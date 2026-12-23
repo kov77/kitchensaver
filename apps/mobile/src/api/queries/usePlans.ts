@@ -7,7 +7,7 @@ import { unwrapResponse } from '../unwrapResponse'
 
 const FIRST_PAGE_CURSOR: string | undefined = undefined
 
-export function usePlans(status: PlanListFilter = 'open') {
+export function usePlans(status: PlanListFilter = 'all') {
   return useInfiniteQuery({
     queryKey: getPlansListKey(status),
     meta: { skipGlobalError: true },

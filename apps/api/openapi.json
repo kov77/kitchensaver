@@ -2136,13 +2136,12 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": "open",
+              "default": "all",
               "type": "string",
               "enum": [
-                "open",
+                "all",
                 "saved",
-                "drafts",
-                "all"
+                "drafts"
               ]
             }
           },
@@ -2433,7 +2432,7 @@
             "description": "PLAN_NOT_FOUND or PERSON_NOT_FOUND"
           },
           "409": {
-            "description": "PLAN_REVISION_CONFLICT, PLAN_ARCHIVED or PLAN_STATUS_TRANSITION_INVALID"
+            "description": "PLAN_REVISION_CONFLICT or PLAN_STATUS_TRANSITION_INVALID"
           },
           "422": {
             "description": "VALIDATION_FAILED, a participant rule (PLAN_PARTICIPANT_*, PERSON_NOT_READY, PERSON_ARCHIVED), a composition rule or a calorie rule"
@@ -2648,7 +2647,7 @@
             "description": "PLAN_NOT_FOUND"
           },
           "409": {
-            "description": "PLAN_REVISION_CONFLICT or PLAN_ARCHIVED"
+            "description": "PLAN_REVISION_CONFLICT"
           },
           "422": {
             "description": "VALIDATION_FAILED, PLAN_SLOT_NOT_IN_PLAN or PLAN_CANDIDATE_NOT_AVAILABLE"
@@ -2720,9 +2719,6 @@
           },
           "404": {
             "description": "PLAN_NOT_FOUND"
-          },
-          "409": {
-            "description": "PLAN_ARCHIVED"
           },
           "422": {
             "description": "VALIDATION_FAILED"
@@ -2829,7 +2825,7 @@
             "description": "PLAN_NOT_FOUND"
           },
           "409": {
-            "description": "PLAN_REVISION_CONFLICT or PLAN_ARCHIVED"
+            "description": "PLAN_REVISION_CONFLICT"
           },
           "422": {
             "description": "VALIDATION_FAILED, PLAN_SLOT_NOT_IN_PLAN or PLAN_CANDIDATE_NOT_AVAILABLE"
@@ -2940,7 +2936,7 @@
             "description": "PLAN_NOT_FOUND"
           },
           "409": {
-            "description": "PLAN_REVISION_CONFLICT or PLAN_ARCHIVED"
+            "description": "PLAN_REVISION_CONFLICT"
           },
           "422": {
             "description": "VALIDATION_FAILED or PLAN_SLOT_NOT_IN_PLAN"
@@ -3145,7 +3141,7 @@
             "description": "PLAN_NOT_FOUND or FOOD_NOT_FOUND"
           },
           "409": {
-            "description": "SHOPPING_MARK_CONFLICT with the current mark (or null) in the details, or PLAN_ARCHIVED"
+            "description": "SHOPPING_MARK_CONFLICT with the current mark (or null) in the details"
           },
           "422": {
             "description": "VALIDATION_FAILED"
@@ -3212,7 +3208,7 @@
             "description": "PLAN_NOT_FOUND or FOOD_NOT_FOUND"
           },
           "409": {
-            "description": "SHOPPING_MARK_CONFLICT with the current mark in the details, or PLAN_ARCHIVED"
+            "description": "SHOPPING_MARK_CONFLICT with the current mark in the details"
           },
           "422": {
             "description": "VALIDATION_FAILED"
@@ -3309,7 +3305,7 @@
             "description": "PLAN_NOT_FOUND, or SHOPPING_ITEM_NOT_FOUND for a malformed id"
           },
           "409": {
-            "description": "SHOPPING_ITEM_CONFLICT with the current item (or null) in the details, SHOPPING_ITEM_LIMIT_REACHED or PLAN_ARCHIVED"
+            "description": "SHOPPING_ITEM_CONFLICT with the current item (or null) in the details or SHOPPING_ITEM_LIMIT_REACHED"
           },
           "422": {
             "description": "VALIDATION_FAILED"
@@ -3368,7 +3364,7 @@
             "description": "PLAN_NOT_FOUND, or SHOPPING_ITEM_NOT_FOUND for a malformed id"
           },
           "409": {
-            "description": "SHOPPING_ITEM_CONFLICT with the current item in the details, or PLAN_ARCHIVED"
+            "description": "SHOPPING_ITEM_CONFLICT with the current item in the details"
           },
           "422": {
             "description": "VALIDATION_FAILED"
@@ -5655,8 +5651,7 @@
             "enum": [
               "DRAFT",
               "SAVED",
-              "ACTIVE",
-              "ARCHIVED"
+              "ACTIVE"
             ]
           },
           "periodStart": {
@@ -5682,11 +5677,6 @@
           "revision": {
             "type": "number",
             "description": "Raised by 1 on every real change"
-          },
-          "archivedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
           },
           "createdAt": {
             "type": "string",
@@ -5735,7 +5725,6 @@
           "mealCount",
           "extraPortions",
           "revision",
-          "archivedAt",
           "createdAt",
           "updatedAt",
           "mealTypes",
@@ -5760,8 +5749,7 @@
             "enum": [
               "DRAFT",
               "SAVED",
-              "ACTIVE",
-              "ARCHIVED"
+              "ACTIVE"
             ]
           },
           "periodStart": {
@@ -5788,11 +5776,6 @@
             "type": "number",
             "description": "Raised by 1 on every real change"
           },
-          "archivedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -5813,7 +5796,6 @@
           "mealCount",
           "extraPortions",
           "revision",
-          "archivedAt",
           "createdAt",
           "updatedAt"
         ]
@@ -6446,7 +6428,7 @@
               "CHECKED",
               "NOT_CHECKED"
             ],
-            "description": "NOT_CHECKED when the plan is archived or the profile of the person cannot be read"
+            "description": "NOT_CHECKED when the profile of the person cannot be read"
           },
           "verdict": {
             "type": "string",
@@ -6807,7 +6789,6 @@
               "BLOCKED_BY_RESTRICTION",
               "NEEDS_VERIFICATION",
               "PERSON_NOT_CHECKED",
-              "PLAN_ARCHIVED",
               "RECIPE_NOT_PUBLISHED"
             ]
           },
@@ -6875,8 +6856,7 @@
             "enum": [
               "DRAFT",
               "SAVED",
-              "ACTIVE",
-              "ARCHIVED"
+              "ACTIVE"
             ]
           },
           "planRevision": {
@@ -7005,7 +6985,7 @@
             "description": "True when the recipe was retired for a safety defect (the same fact as in the meal detail)"
           },
           "review": {
-            "description": "The live review of the meal, the same rules as the meal detail (D067, D070); an archived plan always asks for a review",
+            "description": "The live review of the meal, the same rules as the meal detail (D067, D070)",
             "allOf": [
               {
                 "$ref": "#/components/schemas/PlanMealReviewDto"
@@ -7341,8 +7321,7 @@
             "enum": [
               "DRAFT",
               "SAVED",
-              "ACTIVE",
-              "ARCHIVED"
+              "ACTIVE"
             ]
           },
           "revision": {

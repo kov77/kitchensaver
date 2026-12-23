@@ -9,7 +9,6 @@ import {
   planDefaults,
   setup,
 } from '../support/plan-api.js'
-import { archivePlan } from '../support/plan-fixtures.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 const FIRST_DAY = planDefaults.periodStart
@@ -224,25 +223,6 @@ describe('removing a person who is in plans', () => {
     expect(removed.status).toBe(409)
     expect(removed.body.code).toBe('PERSON_REMOVAL_CHANGED')
     expect((await peopleApi.get(anna)).status).toBe(200)
-  })
-
-  test('removes the person from archived plans too and keeps their meals', async () => {
-    const context = await world()
-    const { peopleApi, plansApi, prisma, anna, ben } = context
-    const archived = await planWithMeal(context, [anna, ben])
-    await archivePlan(prisma, archived.id)
-
-    const removed = await peopleApi.removePerson(anna, { plans: [] })
-
-    expect(removed.status).toBe(204)
-    const plan = await plansApi.get(archived.id)
-    expect(plan.body.status).toBe('ARCHIVED')
-    expect(
-      plan.body.participants.map(
-        ({ personId }: { personId: string }) => personId,
-      ),
-    ).toEqual([ben])
-    expect(plan.body.meals).toHaveLength(1)
   })
 
   test('says when the person is the last profile', async () => {
