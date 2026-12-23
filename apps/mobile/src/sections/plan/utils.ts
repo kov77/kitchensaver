@@ -36,6 +36,7 @@ import {
   NEUTRAL_MODES,
   PLAN_STEP,
   SHOPPING_DEPARTMENTS,
+  SHOPPING_HAVE_GRAMS,
   SHOPPING_MARK_STATES,
 } from './constants'
 import type { PeopleValues, WhenValues } from './schemas'
@@ -434,6 +435,25 @@ export function toMarkBody(
   state: ShoppingMarkState,
 ): PutShoppingMarkBody {
   return { state, requiredG, optionalG, revision: mark?.revision ?? null }
+}
+
+export function toHaveMarkBody(
+  { requiredG, optionalG, mark }: ShoppingListItem,
+  haveG: number,
+): PutShoppingMarkBody {
+  const haveRequiredG = Math.min(haveG, requiredG)
+  return {
+    state: 'ALREADY_HAVE',
+    requiredG: haveRequiredG,
+    optionalG: Math.min(haveG - haveRequiredG, optionalG),
+    revision: mark?.revision ?? null,
+  }
+}
+
+export function formatHaveGrams({ requiredG, optionalG }: ShoppingListItem) {
+  return String(
+    Number((requiredG + optionalG).toFixed(SHOPPING_HAVE_GRAMS.decimals)),
+  )
 }
 
 export function sortManualItems(items: readonly ShoppingManualItem[]) {

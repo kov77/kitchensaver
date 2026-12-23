@@ -10,6 +10,7 @@ import {
   COOKING_TIMES,
   MANUAL_ITEM_LIMITS,
   MAX_EXTRA_PORTIONS,
+  SHOPPING_HAVE_GRAMS,
   MEAL_TYPES,
   PLAN_DAYS,
 } from './constants'
@@ -77,3 +78,14 @@ export const manualItemSchema = zod.object({
 })
 
 export type ManualItemValues = zod.infer<typeof manualItemSchema>
+
+export const haveAmountSchema = zod.object({
+  grams: requiredText.refine(
+    (text) => isNumberInRange(text, SHOPPING_HAVE_GRAMS),
+    lazyMessage('plan:shopping-have-invalid', {
+      max: SHOPPING_HAVE_GRAMS.max.toLocaleString('en-US'),
+    }),
+  ),
+})
+
+export type HaveAmountValues = zod.infer<typeof haveAmountSchema>

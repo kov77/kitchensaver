@@ -10,6 +10,7 @@ import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { formatPlanPeriod } from '@/utils/dates'
 
+import { AddManualItemButton } from './AddManualItemButton'
 import { ShoppingListContent } from './ShoppingListContent'
 import { findCurrentPlan } from './utils'
 
@@ -34,6 +35,9 @@ export function ShoppingTabScreen() {
             : t('shopping-title')
         }
         info={t('shopping-info')}
+        actions={
+          currentPlan ? <AddManualItemButton planId={currentPlan.id} /> : null
+        }
       />
       {!plans && isError ? (
         <LoadFailure
