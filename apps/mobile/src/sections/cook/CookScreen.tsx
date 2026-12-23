@@ -49,20 +49,22 @@ export function CookScreen() {
         {(meal) => (
           <>
             <CatalogImage images={meal.recipe.images} size="hero" />
-            <Text variant="subtitle" color="textMuted">
-              {[
-                t('meta', {
-                  cuisine: meal.recipe.cuisine,
-                  minutes: meal.recipe.totalMinutes,
-                }),
-                t('meta-active', { minutes: meal.recipe.activeMinutes }),
-                t('servings', { count: meal.servingsNeeded }),
-              ].join(' · ')}
-            </Text>
-            <CookWarnings
-              portions={meal.portions}
-              warnings={meal.review.warnings}
-            />
+            <View style={styles.summary}>
+              <Text variant="subtitle" color="textMuted">
+                {[
+                  t('meta', {
+                    cuisine: meal.recipe.cuisine,
+                    minutes: meal.recipe.totalMinutes,
+                  }),
+                  t('meta-active', { minutes: meal.recipe.activeMinutes }),
+                  t('servings', { count: meal.servingsNeeded }),
+                ].join(' · ')}
+              </Text>
+              <CookWarnings
+                portions={meal.portions}
+                warnings={meal.review.warnings}
+              />
+            </View>
             <ReviewNotice review={meal.review} portions={meal.portions} />
             <View style={styles.section}>
               <Text variant="button" accessibilityRole="header">
