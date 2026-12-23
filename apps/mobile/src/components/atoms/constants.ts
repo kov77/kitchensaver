@@ -9,7 +9,6 @@ export const INACTIVE_OPACITY = 0.7
 export const REMOVE_SYMBOL = '✕'
 
 export const ICON_NAMES = {
-  remove: 'close',
   edit: 'create-outline',
   close: 'close',
   previous: 'chevron-back',
