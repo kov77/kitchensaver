@@ -199,11 +199,22 @@ describe('CookScreen', () => {
     ).toBeOnTheScreen()
     expect(screen.getByText('Rice: 0.75 cup (150 g)')).toBeOnTheScreen()
     expect(screen.getByText('Chicken: 225 g (optional)')).toBeOnTheScreen()
-    expect(screen.getByText('1. Chop everything.')).toBeOnTheScreen()
-    expect(screen.getByText('2. Cook it through.')).toBeOnTheScreen()
+    expect(screen.getByText('Step 1 of 2')).toBeOnTheScreen()
+    expect(screen.getByText('Chop everything.')).toBeOnTheScreen()
+    expect(screen.queryByText('Cook it through.')).not.toBeOnTheScreen()
+    expect(
+      screen.getAllByText('Cook Chicken to at least 165 °F inside.'),
+    ).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Previous step' })).toBeDisabled()
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: 'Next step' }))
+    expect(screen.getByText('Step 2 of 2')).toBeOnTheScreen()
+    expect(screen.getByText('Cook it through.')).toBeOnTheScreen()
     expect(
       screen.getAllByText('Cook Chicken to at least 165 °F inside.'),
     ).toHaveLength(2)
+    expect(screen.getByRole('button', { name: 'Next step' })).toBeDisabled()
     expect(
       screen.getByText(
         'Per serving: 500 kcal · Protein 30 g · Fat 15 g · Carbs 50 g',
@@ -219,21 +230,27 @@ describe('CookScreen', () => {
     ).toBeOnTheScreen()
   })
 
-  it('shows the allergens of each portion and never calls the meal safe', async () => {
+  it('names the allergens in one link, keeps the notes behind it and never calls the meal safe', async () => {
+    const user = userEvent.setup()
     await renderWithQuery(<CookScreen />)
+    const extraNote =
+      'Extra portions are plain portions and are not checked for allergens.'
 
-    expect(await screen.findByText('Contains: Milk')).toBeOnTheScreen()
+    const link = await screen.findByRole('button', {
+      name: 'Contains: Milk · details',
+    })
+    expect(screen.queryByText(extraNote)).not.toBeOnTheScreen()
+    await user.press(link)
+    expect(screen.getByText('Contains: Milk')).toBeOnTheScreen()
+    expect(screen.getByText(extraNote)).toBeOnTheScreen()
+    await user.press(screen.getByRole('button', { name: 'Close' }))
+    await user.press(screen.getByRole('button', { name: 'About this screen' }))
     expect(
       screen.getByText(
         'No known conflict with the profiles. This is not a guarantee, always check the labels.',
       ),
     ).toBeOnTheScreen()
     expect(screen.queryByText(/safe/i)).not.toBeOnTheScreen()
-    expect(
-      screen.getByText(
-        'Extra portions are plain portions and are not checked for allergens.',
-      ),
-    ).toBeOnTheScreen()
   })
 
   it('shows the reasons and hides the steps when a review is required', async () => {
@@ -264,7 +281,7 @@ describe('CookScreen', () => {
     expect(
       screen.getByText('The steps are hidden until the check is cleared.'),
     ).toBeOnTheScreen()
-    expect(screen.queryByText('1. Chop everything.')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Chop everything.')).not.toBeOnTheScreen()
     expect(
       screen.queryByText(/No known conflict with the profiles/),
     ).not.toBeOnTheScreen()
@@ -272,7 +289,7 @@ describe('CookScreen', () => {
 
   it('hides the steps when the app returns and the server now asks for a review', async () => {
     await renderWithQuery(<CookScreen />)
-    expect(await screen.findByText('1. Chop everything.')).toBeOnTheScreen()
+    expect(await screen.findByText('Chop everything.')).toBeOnTheScreen()
     jest.mocked(apiClient.GET).mockResolvedValue(
       withChanges({
         review: {
@@ -287,12 +304,12 @@ describe('CookScreen', () => {
     await act(async () => emitAppState('active'))
 
     expect(await screen.findByText('Check before cooking')).toBeOnTheScreen()
-    expect(screen.queryByText('1. Chop everything.')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Chop everything.')).not.toBeOnTheScreen()
   })
 
   it('shows a failure instead of the old meal when the refresh fails', async () => {
     await renderWithQuery(<CookScreen />)
-    expect(await screen.findByText('1. Chop everything.')).toBeOnTheScreen()
+    expect(await screen.findByText('Chop everything.')).toBeOnTheScreen()
     jest
       .mocked(apiClient.GET)
       .mockResolvedValue(apiError(500, 'INTERNAL_ERROR'))
@@ -302,7 +319,7 @@ describe('CookScreen', () => {
     expect(
       await screen.findByText('Could not load this meal.'),
     ).toBeOnTheScreen()
-    expect(screen.queryByText('1. Chop everything.')).not.toBeOnTheScreen()
+    expect(screen.queryByText('Chop everything.')).not.toBeOnTheScreen()
   })
 
   it('names an unverified ingredient when nobody can be checked', async () => {
@@ -323,6 +340,9 @@ describe('CookScreen', () => {
         'Some ingredients are not verified for allergens.',
       ),
     ).toBeOnTheScreen()
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: /details$/ }))
     expect(
       screen.getByText('There were no allergies or exclusions to check.'),
     ).toBeOnTheScreen()
@@ -363,10 +383,14 @@ describe('CookScreen', () => {
     )
     await renderWithQuery(<CookScreen />)
 
-    expect(
-      await screen.findByText('Not checked against the profile.'),
-    ).toBeOnTheScreen()
+    const link = await screen.findByRole('button', {
+      name: 'Notes: 2 · details',
+    })
     expect(screen.queryByText(/Contains/)).not.toBeOnTheScreen()
+    await userEvent.setup().press(link)
+    expect(
+      screen.getByText('Max: not checked against the profile.'),
+    ).toBeOnTheScreen()
   })
 
   it('shows the internal temperature next to the ingredient even when no step names it', async () => {
@@ -405,13 +429,14 @@ describe('CookScreen', () => {
     )
     await renderWithQuery(<CookScreen />)
 
+    await userEvent
+      .setup()
+      .press(await screen.findByRole('button', { name: 'Notes: 1 · details' }))
     expect(
-      await screen.findByText(
-        'There were no allergies or exclusions to check.',
-      ),
+      screen.getByText('There were no allergies or exclusions to check.'),
     ).toBeOnTheScreen()
     expect(
-      screen.queryByText(/No known conflict with the profiles/),
+      screen.queryByRole('button', { name: 'About this screen' }),
     ).not.toBeOnTheScreen()
   })
 
