@@ -5,6 +5,7 @@ import {
   PLANS_QUERY_KEY,
   PRODUCT_CONFIRMATIONS_QUERY_KEY,
   RECIPE_MARKS_QUERY_KEY,
+  RECIPE_PREVIEWS_QUERY_KEY,
 } from './constants'
 import type {
   MealType,
@@ -87,4 +88,8 @@ export function getRecipeMarksKey(mark: RecipeMarkValue) {
 
 export function getConfirmableFoodsKey() {
   return [...PRODUCT_CONFIRMATIONS_QUERY_KEY, 'foods'] as const
+}
+
+export function getRecipePreviewKey(recipeVersionId: string) {
+  return [...RECIPE_PREVIEWS_QUERY_KEY, recipeVersionId] as const
 }

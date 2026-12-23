@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next'
 
-import type { MealIngredient } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
 import { SectionCard } from '@/components/molecules/SectionCard'
+import type { RecipeIngredient } from '@/core/types'
 
-type IngredientListProps = {
-  ingredients: readonly MealIngredient[]
+type RecipeIngredientsProps = {
+  ingredients: readonly RecipeIngredient[]
 }
 
-export function IngredientList({ ingredients }: IngredientListProps) {
+export function RecipeIngredients({ ingredients }: RecipeIngredientsProps) {
   const { t } = useTranslation('cook')
 
   return (

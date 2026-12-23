@@ -1,13 +1,12 @@
-import { Pressable } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
+import { TextLink } from '@/components/molecules/TextLink'
 import { describeDishWarnings } from '@/core/allergens'
 import { useOpen } from '@/utils/useOpen'
 
 import { AllergenLines } from './AllergenLines'
-import { styles } from './DishWarnings.styles'
 
 type DishWarningsProps = {
   badges: Parameters<typeof describeDishWarnings>[0]
@@ -23,16 +22,7 @@ export function DishWarnings({ badges, notes }: DishWarningsProps) {
 
   return (
     <>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        onPress={open}
-        style={styles.link}
-      >
-        <Text variant="link" color="warning" style={styles.linkText}>
-          {label}
-        </Text>
-      </Pressable>
+      <TextLink label={label} color="warning" onPress={open} />
       {isOpen ? (
         <BottomSheet
           title={t('dish-warnings-title')}

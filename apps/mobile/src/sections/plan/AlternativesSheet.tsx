@@ -8,11 +8,14 @@ import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
+import { TextLink } from '@/components/molecules/TextLink'
 import { getErrorMessage } from '@/utils/errors'
+import { useOpenValue } from '@/utils/useOpen'
 
 import { styles } from './AlternativesSheet.styles'
 import { CandidateWarnings } from './CandidateWarnings'
 import { MEAL_LABEL_KEYS } from './constants'
+import { RecipePreviewSheet } from './RecipePreviewSheet'
 
 type AlternativesSheetProps = {
   planId: string
@@ -33,6 +36,8 @@ export function AlternativesSheet({
 }: AlternativesSheetProps) {
   const { t } = useTranslation('plan')
   const { data, error, isFetching, refetch } = usePlanCandidates(planId, slot)
+  const [previewed, { open: openRecipe, close: closeRecipe }] =
+    useOpenValue<PlanCandidate['recipe']>()
   const options = data?.candidates.filter(
     ({ candidateId }) => candidateId !== currentCandidateId,
   )
@@ -67,30 +72,45 @@ export function AlternativesSheet({
               minutes: recipe.totalMinutes,
             })
             return (
-              <Pressable
-                key={candidateId}
-                accessibilityRole="button"
-                accessibilityState={{
-                  disabled: choosingId !== undefined,
-                  busy: choosingId === candidateId,
-                }}
-                disabled={choosingId !== undefined}
-                onPress={() => onChoose(candidate)}
-                style={styles.option}
-              >
-                <CatalogImage images={recipe.images} size="dish" />
-                <View style={styles.optionText}>
-                  <Text variant="button">{recipe.title}</Text>
-                  <Text variant="subtitle" color="textMuted">
-                    {meta}
-                  </Text>
-                  <CandidateWarnings portions={portions} warnings={warnings} />
-                </View>
-                {choosingId === candidateId ? <Spinner /> : null}
-              </Pressable>
+              <View key={candidateId} style={styles.option}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{
+                    disabled: choosingId !== undefined,
+                    busy: choosingId === candidateId,
+                  }}
+                  disabled={choosingId !== undefined}
+                  onPress={() => onChoose(candidate)}
+                  style={styles.choice}
+                >
+                  <CatalogImage images={recipe.images} size="dish" />
+                  <View style={styles.optionText}>
+                    <Text variant="button">{recipe.title}</Text>
+                    <Text variant="subtitle" color="textMuted">
+                      {meta}
+                    </Text>
+                  </View>
+                  {choosingId === candidateId ? <Spinner /> : null}
+                </Pressable>
+                <TextLink
+                  label={t('recipe-open')}
+                  accessibilityLabel={t('recipe-open-label', {
+                    title: recipe.title,
+                  })}
+                  onPress={() => openRecipe(recipe)}
+                />
+                <CandidateWarnings portions={portions} warnings={warnings} />
+              </View>
             )
           })}
         </View>
+      ) : null}
+      {previewed ? (
+        <RecipePreviewSheet
+          recipeVersionId={previewed.recipeVersionId}
+          title={previewed.title}
+          onClose={closeRecipe}
+        />
       ) : null}
     </BottomSheet>
   )

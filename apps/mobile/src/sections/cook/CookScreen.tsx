@@ -8,17 +8,17 @@ import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
+import { RecipeIngredients } from '@/components/organisms/recipe/RecipeIngredients'
+import { RecipeSteps } from '@/components/organisms/recipe/RecipeSteps'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 
 import { styles } from './CookScreen.styles'
-import { IngredientList } from './IngredientList'
 import { NutritionNote } from './NutritionNote'
 import { PortionCard } from './PortionCard'
 import { RecipeMarkActions } from './RecipeMarkActions'
 import { ReviewNotice } from './ReviewNotice'
-import { StepList } from './StepList'
 
 export function CookScreen() {
   const { t } = useTranslation('cook')
@@ -67,7 +67,7 @@ export function CookScreen() {
                 <PortionCard key={portion.personId} portion={portion} />
               ))}
             </View>
-            <IngredientList ingredients={meal.ingredients} />
+            <RecipeIngredients ingredients={meal.ingredients} />
             {meal.review.required || meal.instructionsWithheld ? (
               <Text variant="body" color="warning">
                 {meal.instructionsWithheld
@@ -75,7 +75,7 @@ export function CookScreen() {
                   : t('steps-hidden')}
               </Text>
             ) : (
-              <StepList steps={meal.steps} ingredients={meal.ingredients} />
+              <RecipeSteps steps={meal.steps} ingredients={meal.ingredients} />
             )}
             <NutritionNote nutrition={meal.nutrition} />
             <View style={styles.actions}>

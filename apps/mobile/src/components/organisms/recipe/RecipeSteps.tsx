@@ -1,18 +1,18 @@
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
-import type { MealIngredient, MealStep } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 import { SectionCard } from '@/components/molecules/SectionCard'
+import type { RecipeIngredient, RecipeStep } from '@/core/types'
 
-import { styles } from './Card.styles'
+import { styles } from './RecipeSteps.styles'
 
-type StepListProps = {
-  steps: readonly MealStep[]
-  ingredients: readonly MealIngredient[]
+type RecipeStepsProps = {
+  steps: readonly RecipeStep[]
+  ingredients: readonly RecipeIngredient[]
 }
 
-export function StepList({ steps, ingredients }: StepListProps) {
+export function RecipeSteps({ steps, ingredients }: RecipeStepsProps) {
   const { t } = useTranslation('cook')
 
   return (

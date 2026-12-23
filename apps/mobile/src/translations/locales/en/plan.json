@@ -175,5 +175,10 @@
   "shopping-own-delete-label": "Delete {{name}}",
   "shopping-own-delete-title": "Delete “{{name}}”?",
   "shopping-own-delete-message": "It leaves your shopping list.",
-  "shopping-own-delete-confirm": "Delete"
+  "shopping-own-delete-confirm": "Delete",
+  "recipe-open": "Recipe",
+  "recipe-open-label": "Recipe of {{title}}",
+  "recipe-close": "Close",
+  "recipe-failure": "The recipe could not be loaded.",
+  "recipe-meta": "{{cuisine}} · {{minutes}} min · amounts for {{count}} servings as written"
 }
