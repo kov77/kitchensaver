@@ -42,7 +42,6 @@ export function IconButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        styles[variant],
         (pressed || isDisabled) && styles.inactive,
       ]}
     >

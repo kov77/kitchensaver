@@ -4,7 +4,7 @@ export const colors = {
   brandSoft: '#E8F4E0',
   background: '#F6F7F2',
   surface: '#FFFFFF',
-  surfaceMuted: '#F2F6EE',
+  surfaceMuted: '#E4EBDE',
   border: '#7F927C',
   text: '#172E28',
   textMuted: '#586C65',
