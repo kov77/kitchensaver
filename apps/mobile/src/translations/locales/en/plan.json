@@ -133,6 +133,7 @@
   "replace-day": "New dishes for {{day}}",
   "replace-week": "New dishes for the whole plan",
   "replace-change": "{{place}}: {{proposed}} instead of {{current}}",
+  "replace-instead": "instead of {{title}}",
   "replace-nothing": "empty",
   "replace-kept": "{{title}} stays.",
   "replace-apply": "Apply changes: {{count}}",

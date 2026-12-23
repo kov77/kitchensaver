@@ -524,6 +524,48 @@ describe('PlanScreen', () => {
       ).toBeTruthy()
     })
 
+    it('shows the picture and the name of each new dish', async () => {
+      respondWith(planWith())
+      routePost({
+        [PREVIEW_PATH]: jest.fn().mockResolvedValue(
+          apiResult(200, {
+            revision: 3,
+            slots: [stewSlot()],
+            recipes: [
+              {
+                ...BEAN_STEW_CANDIDATE.recipe,
+                images: [
+                  {
+                    url: 'https://images.test/stew.webp',
+                    width: 320,
+                    height: 320,
+                  },
+                ],
+              },
+            ],
+          }),
+        ),
+      })
+      const user = userEvent.setup()
+      await renderWithQuery(<PlanScreen />)
+
+      await user.press(
+        await screen.findByRole('button', {
+          name: 'New dishes for the whole plan',
+        }),
+      )
+
+      await screen.findByRole('checkbox', { name: /Bean stew instead/ })
+      expect(screen.getByText('instead of Lentil soup')).toBeTruthy()
+      expect(
+        screen
+          .getAllByTestId('catalog-image')
+          .some(({ props }) =>
+            JSON.stringify(props.source).includes('stew.webp'),
+          ),
+      ).toBe(true)
+    })
+
     it('applies the chosen changes at the plan revision', async () => {
       respondWith(planWith())
       const select = jest
