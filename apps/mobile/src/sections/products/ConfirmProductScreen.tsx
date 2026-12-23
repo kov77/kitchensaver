@@ -32,7 +32,6 @@ export function ConfirmProductScreen() {
     <AppScreen>
       <ScreenHeader
         title={food ? t('form-title', { title: food.name }) : undefined}
-        info={t('form-info')}
         back={{
           label: t('back'),
           onPress: goBack,
@@ -62,21 +61,24 @@ export function ConfirmProductScreen() {
                 )
               }
               return (
-                <ConfirmProductForm
-                  defaultValues={toFormValues(confirmation)}
-                  isSubmitting={confirmProduct.isPending}
-                  errorMessage={
-                    confirmProduct.error
-                      ? getErrorMessage(confirmProduct.error)
-                      : null
-                  }
-                  onSubmit={(values) =>
-                    confirmProduct.mutate(
-                      buildConfirmProductBody(food.foodKey, values),
-                      { onSuccess: leave },
-                    )
-                  }
-                />
+                <>
+                  <Text variant="body">{t('form-intro')}</Text>
+                  <ConfirmProductForm
+                    defaultValues={toFormValues(confirmation)}
+                    isSubmitting={confirmProduct.isPending}
+                    errorMessage={
+                      confirmProduct.error
+                        ? getErrorMessage(confirmProduct.error)
+                        : null
+                    }
+                    onSubmit={(values) =>
+                      confirmProduct.mutate(
+                        buildConfirmProductBody(food.foodKey, values),
+                        { onSuccess: leave },
+                      )
+                    }
+                  />
+                </>
               )
             }}
           </QueryContent>

@@ -256,6 +256,9 @@ export function PlanMenuStep({
                   ))}
                 </>
               ) : null}
+              <Text variant="subtitle" color="textMuted">
+                {t('options-note')}
+              </Text>
             </>
           )
         }}

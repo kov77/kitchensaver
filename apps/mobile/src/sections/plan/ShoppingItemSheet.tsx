@@ -85,18 +85,20 @@ export function ShoppingItemSheet({
       footer={
         <>
           {error ? <FormMessage message={getErrorMessage(error)} /> : null}
-          {SHOPPING_MARK_STATES.filter((state) => state !== mark?.state).map(
-            (state) => (
-              <Button
-                key={state}
-                title={t(SHOPPING_MARK_ACTION_KEYS[state])}
-                variant={state === 'COLLECTED' ? 'primary' : 'secondary'}
-                isLoading={pendingState === state}
-                isDisabled={isBusy}
-                onPress={() => choose(state)}
-              />
-            ),
-          )}
+          {SHOPPING_MARK_STATES.filter(
+            (state) =>
+              state !== mark?.state ||
+              (state === 'ALREADY_HAVE' && asksHowMuch),
+          ).map((state) => (
+            <Button
+              key={state}
+              title={t(SHOPPING_MARK_ACTION_KEYS[state])}
+              variant={state === 'COLLECTED' ? 'primary' : 'secondary'}
+              isLoading={pendingState === state}
+              isDisabled={isBusy}
+              onPress={() => choose(state)}
+            />
+          ))}
           {mark ? (
             <Button
               title={t('shopping-put-back')}

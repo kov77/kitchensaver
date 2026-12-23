@@ -55,12 +55,6 @@ export function HaveAmountSheet({
             isLoading={isSaving}
             onPress={() => void save()}
           />
-          <Button
-            title={t('shopping-have-back')}
-            variant="secondary"
-            isDisabled={isSaving}
-            onPress={onBack}
-          />
         </>
       }
     >

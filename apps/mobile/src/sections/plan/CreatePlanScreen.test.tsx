@@ -618,10 +618,9 @@ describe('CreatePlanScreen options', () => {
 
     expect(screen.getByText('Bean stew')).toBeTruthy()
     expect(screen.queryByText('Lemon chicken')).toBeNull()
-    await user.press(screen.getByRole('button', { name: 'About this screen' }))
     expect(
       screen.getByText(
-        'Pick one menu to save it as your plan. No known conflict with the profiles. This is not a guarantee, always check the labels.',
+        'No known conflict with the profiles. This is not a guarantee, always check the labels.',
       ),
     ).toBeTruthy()
   })
@@ -886,7 +885,7 @@ describe('CreatePlanScreen options', () => {
     const notice =
       'Max’s portion is limited to the allowed range, so the calories differ from the goal.'
     const link = await screen.findByRole('button', {
-      name: 'Contains: Milk · details',
+      name: 'Contains: Milk · Notes: 1 · details',
     })
     expect(screen.queryByText(notice)).toBeNull()
 

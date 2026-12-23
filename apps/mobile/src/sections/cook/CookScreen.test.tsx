@@ -237,19 +237,17 @@ describe('CookScreen', () => {
       'Extra portions are plain portions and are not checked for allergens.'
 
     const link = await screen.findByRole('button', {
-      name: 'Contains: Milk · details',
+      name: 'Contains: Milk · Notes: 1 · details',
     })
     expect(screen.queryByText(extraNote)).not.toBeOnTheScreen()
-    await user.press(link)
-    expect(screen.getByText('Contains: Milk')).toBeOnTheScreen()
-    expect(screen.getByText(extraNote)).toBeOnTheScreen()
-    await user.press(screen.getByRole('button', { name: 'Close' }))
-    await user.press(screen.getByRole('button', { name: 'About this screen' }))
     expect(
       screen.getByText(
         'No known conflict with the profiles. This is not a guarantee, always check the labels.',
       ),
     ).toBeOnTheScreen()
+    await user.press(link)
+    expect(screen.getByText('Contains: Milk')).toBeOnTheScreen()
+    expect(screen.getByText(extraNote)).toBeOnTheScreen()
     expect(screen.queryByText(/safe/i)).not.toBeOnTheScreen()
   })
 
@@ -367,6 +365,31 @@ describe('CookScreen', () => {
       await screen.findByText(
         'The steps are hidden because this recipe was withdrawn.',
       ),
+    ).toBeOnTheScreen()
+  })
+
+  it('counts a person who was not checked next to the allergens of another', async () => {
+    jest.mocked(apiClient.GET).mockResolvedValue(
+      withChanges({
+        portions: [
+          PORTION,
+          {
+            ...PORTION,
+            personId: 'person-2',
+            name: 'Ann',
+            check: { status: 'NOT_CHECKED', verdict: null, badge: null },
+          },
+        ],
+      }),
+    )
+    await renderWithQuery(<CookScreen />)
+
+    const link = await screen.findByRole('button', {
+      name: 'Contains: Milk · Notes: 2 · details',
+    })
+    await userEvent.setup().press(link)
+    expect(
+      screen.getByText('Ann: not checked against the profile.'),
     ).toBeOnTheScreen()
   })
 

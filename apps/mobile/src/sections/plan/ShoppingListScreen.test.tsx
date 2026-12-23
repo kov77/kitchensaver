@@ -623,6 +623,28 @@ describe('ShoppingListScreen marks', () => {
     expect(apiClient.PUT).not.toHaveBeenCalled()
   })
 
+  it('lets the amount at home be changed and starts from the stored amount', async () => {
+    const user = await openHaveSheet(
+      itemWith({
+        mark: {
+          state: 'ALREADY_HAVE',
+          requiredG: 100,
+          optionalG: 0,
+          markedAt: '2026-12-22T10:00:00.000Z',
+          revision: 3,
+          moreRequiredG: 150,
+          moreOptionalG: 0,
+        },
+      }),
+    )
+
+    await user.press(screen.getByRole('button', { name: 'I already have it' }))
+
+    expect(screen.getByLabelText('How much do you have?').props.value).toBe(
+      '100',
+    )
+  })
+
   it('marks an unmeasured food as at home without asking how much', async () => {
     const user = await openHaveSheet(
       itemWith({ requiredG: 0, unmeasured: true }),

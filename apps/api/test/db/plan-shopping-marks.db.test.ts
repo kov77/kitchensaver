@@ -319,3 +319,27 @@ describe('DELETE /plans/:id/shopping-marks/:foodKey/:form', () => {
     expect(response.body.code).toBe('PLAN_NOT_FOUND')
   })
 })
+
+describe('DELETE /plans/:id with shopping marks', () => {
+  test('deletes the marks with the plan', async () => {
+    const context = await riceWorld()
+    const { plansApi, plan, key, prisma } = context
+    const marked = await plansApi.putShoppingMark(plan.id, key, {
+      ...COLLECTED,
+      requiredG: 100,
+      revision: null,
+    })
+    expect(marked.status).toBe(200)
+    const { body: current } = await plansApi.get(plan.id)
+
+    const response = await plansApi.remove(
+      plan.id,
+      `?revision=${current.revision}`,
+    )
+
+    expect(response.status).toBe(204)
+    expect(
+      await prisma.shoppingMark.count({ where: { planId: plan.id } }),
+    ).toBe(0)
+  })
+})

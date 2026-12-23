@@ -450,10 +450,16 @@ export function toHaveMarkBody(
   }
 }
 
-export function formatHaveGrams({ requiredG, optionalG }: ShoppingListItem) {
-  return String(
-    Number((requiredG + optionalG).toFixed(SHOPPING_HAVE_GRAMS.decimals)),
-  )
+export function formatHaveGrams({
+  requiredG,
+  optionalG,
+  mark,
+}: ShoppingListItem) {
+  const grams =
+    mark?.state === 'ALREADY_HAVE'
+      ? mark.requiredG + mark.optionalG
+      : requiredG + optionalG
+  return String(Number(grams.toFixed(SHOPPING_HAVE_GRAMS.decimals)))
 }
 
 export function sortManualItems(items: readonly ShoppingManualItem[]) {

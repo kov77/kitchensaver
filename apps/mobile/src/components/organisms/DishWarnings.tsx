@@ -30,8 +30,8 @@ export function DishWarnings({ badges, notes }: DishWarningsProps) {
           onClose={close}
         >
           <AllergenLines badges={badges} />
-          {notes.map((note) => (
-            <Text key={note} variant="body">
+          {notes.map((note, index) => (
+            <Text key={`${index}-${note}`} variant="body">
               {note}
             </Text>
           ))}

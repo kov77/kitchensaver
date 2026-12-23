@@ -6,32 +6,26 @@ import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { Tabs } from '@/components/molecules/Tabs'
 import { AppScreen } from '@/components/templates/AppScreen'
 
-import { RECIPE_MARK_TABS } from './constants'
+import { RECIPE_MARK_ORDER, RECIPE_MARK_TABS } from './constants'
 import { RecipeMarkList } from './RecipeMarkList'
 
 export function FavoritesScreen() {
   const { t } = useTranslation('favorites')
   const [mark, setMark] = useState<RecipeMarkValue>('FAVORITE')
-  const tab =
-    RECIPE_MARK_TABS.find(({ value }) => value === mark) ?? RECIPE_MARK_TABS[0]
+  const { infoKey, emptyKey } = RECIPE_MARK_TABS[mark]
 
   return (
     <AppScreen>
-      <ScreenHeader
-        title={t('title')}
-        info={tab ? t(tab.infoKey) : undefined}
-      />
+      <ScreenHeader title={t('title')} info={t(infoKey)} />
       <Tabs
-        tabs={RECIPE_MARK_TABS.map(({ value, labelKey }) => ({
+        tabs={RECIPE_MARK_ORDER.map((value) => ({
           value,
-          label: t(labelKey),
+          label: t(RECIPE_MARK_TABS[value].labelKey),
         }))}
         value={mark}
         onChange={setMark}
       />
-      {tab ? (
-        <RecipeMarkList key={mark} mark={mark} emptyText={t(tab.emptyKey)} />
-      ) : null}
+      <RecipeMarkList key={mark} mark={mark} emptyText={t(emptyKey)} />
     </AppScreen>
   )
 }

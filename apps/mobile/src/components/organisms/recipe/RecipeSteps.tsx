@@ -20,11 +20,12 @@ export function RecipeSteps({ steps, ingredients }: RecipeStepsProps) {
   const { t } = useTranslation('cook')
   const scrollRef = useRef<ScrollViewInstance>(null)
   const [pageWidth, setPageWidth] = useState(0)
-  const [current, setCurrent] = useState(0)
-  const lastIndex = steps.length - 1
+  const [chosen, setChosen] = useState(0)
+  const lastIndex = Math.max(steps.length - 1, 0)
+  const current = Math.min(chosen, lastIndex)
 
   const goTo = (index: number) => {
-    setCurrent(index)
+    setChosen(index)
     scrollRef.current?.scrollTo({ x: index * pageWidth, animated: true })
   }
 
@@ -36,10 +37,16 @@ export function RecipeSteps({ steps, ingredients }: RecipeStepsProps) {
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onLayout={({ nativeEvent }) => setPageWidth(nativeEvent.layout.width)}
+        onLayout={({ nativeEvent: { layout } }) => {
+          setPageWidth(layout.width)
+          scrollRef.current?.scrollTo({
+            x: current * layout.width,
+            animated: false,
+          })
+        }}
         onMomentumScrollEnd={({ nativeEvent }) => {
           if (pageWidth > 0) {
-            setCurrent(Math.round(nativeEvent.contentOffset.x / pageWidth))
+            setChosen(Math.round(nativeEvent.contentOffset.x / pageWidth))
           }
         }}
       >

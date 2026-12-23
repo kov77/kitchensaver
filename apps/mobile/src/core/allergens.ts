@@ -35,18 +35,29 @@ export function describeDishWarnings(
 ) {
   const { contains, mayContain, possible, hasUnverified } =
     summarizeAllergens(badges)
-  if (contains.length > 0) {
-    return i18next.t('common:dish-warnings-contains', {
-      list: describeAllergens(contains),
-    })
-  }
   const uncertain = [...new Set([...mayContain, ...possible])]
-  if (uncertain.length > 0) {
-    return i18next.t('common:dish-warnings-may-contain', {
-      list: describeAllergens(uncertain),
-    })
-  }
-  const count = noteCount + (hasUnverified ? 1 : 0)
-  if (count === 0) return null
-  return i18next.t('common:dish-warnings-notes', { count })
+  const named =
+    contains.length > 0
+      ? i18next.t('common:dish-warnings-contains', {
+          list: describeAllergens(contains),
+        })
+      : uncertain.length > 0
+        ? i18next.t('common:dish-warnings-may-contain', {
+            list: describeAllergens(uncertain),
+          })
+        : null
+  const hiddenCount =
+    noteCount +
+    (hasUnverified ? 1 : 0) +
+    (contains.length > 0 && uncertain.length > 0 ? 1 : 0)
+  if (named === null && hiddenCount === 0) return null
+  return [
+    named,
+    hiddenCount > 0
+      ? i18next.t('common:dish-warnings-notes', { count: hiddenCount })
+      : null,
+    i18next.t('common:dish-warnings-details'),
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }

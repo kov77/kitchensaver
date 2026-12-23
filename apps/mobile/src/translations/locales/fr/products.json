@@ -25,7 +25,7 @@
   "expired": "Expiré le {{date}}. Mettez-le à jour pour l’utiliser dans les plans.",
   "ingredients-printed": "Ingrédients saisis : {{text}}",
   "form-title": "Confirmer {{title}}",
-  "form-info": "Copiez ce qui est imprimé sur l’emballage du produit que vous achetez. La confirmation ne compte que pour exactement ce produit.",
+  "form-intro": "Copiez ce qui est imprimé sur l’emballage du produit que vous achetez. La confirmation ne compte que pour exactement ce produit.",
   "form-unavailable": "Cet aliment ne peut plus être confirmé.",
   "product-name-label": "Nom du produit",
   "barcode-label": "Code-barres (facultatif)",
