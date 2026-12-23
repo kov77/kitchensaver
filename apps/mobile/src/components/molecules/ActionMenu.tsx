@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import {
   Modal,
   Pressable,
@@ -21,12 +21,14 @@ type ActionMenuProps = {
   accessibilityLabel: string
   items: readonly ActionMenuItem[]
   isBusy?: boolean
+  renderTrigger?: (open: () => void) => ReactNode
 }
 
 export function ActionMenu({
   accessibilityLabel,
   items,
   isBusy = false,
+  renderTrigger,
 }: ActionMenuProps) {
   const triggerRef = useRef<ViewInstance>(null)
   const window = useWindowDimensions()
@@ -49,12 +51,16 @@ export function ActionMenu({
 
   return (
     <View ref={triggerRef} collapsable={false}>
-      <IconButton
-        icon="more"
-        accessibilityLabel={accessibilityLabel}
-        isLoading={isBusy}
-        onPress={show}
-      />
+      {renderTrigger ? (
+        renderTrigger(show)
+      ) : (
+        <IconButton
+          icon="more"
+          accessibilityLabel={accessibilityLabel}
+          isLoading={isBusy}
+          onPress={show}
+        />
+      )}
       {isOpen ? (
         <Modal
           transparent

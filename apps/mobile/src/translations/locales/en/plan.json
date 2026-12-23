@@ -197,8 +197,6 @@
   "swap-choose": "Choose",
   "swap-choose-label": "Choose {{title}}",
   "list-drafts-empty": "No drafts. A draft appears when a plan is created and not saved yet.",
-  "shopping-plans-previous": "Earlier plans",
-  "shopping-plans-next": "Later plans",
   "gaps-title": "Meals without a dish: {{count}}",
   "gap-empty": "No dish yet",
   "gap-find": "Find a dish",
@@ -206,5 +204,6 @@
   "meal-state-changed": "Just changed",
   "shopping-tab-all": "All",
   "shopping-tabs-previous": "Previous sections",
-  "shopping-tabs-next": "Next sections"
+  "shopping-tabs-next": "Next sections",
+  "shopping-choose-plan": "Choose a plan"
 }

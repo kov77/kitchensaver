@@ -6,7 +6,6 @@ import { usePlans } from '@/api/queries/usePlans'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
-import { ChipCarousel } from '@/components/molecules/ChipCarousel'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
@@ -27,7 +26,24 @@ export function ShoppingTabScreen() {
   return (
     <AppScreen>
       <ScreenHeader
-        title={t('shopping-title')}
+        title={
+          plan && shoppable.length > 1
+            ? getPlanTitle(plan)
+            : t('shopping-title')
+        }
+        titleMenu={
+          plan && shoppable.length > 1
+            ? {
+                accessibilityLabel: t('shopping-choose-plan'),
+                items: shoppable.map((shoppablePlan) => ({
+                  key: shoppablePlan.id,
+                  label: getPlanTitle(shoppablePlan),
+                  icon: shoppablePlan.id === plan.id ? 'checked' : 'unchecked',
+                  onPress: () => setChosenPlanId(shoppablePlan.id),
+                })),
+              }
+            : undefined
+        }
         info={t('shopping-info')}
         actions={plan ? <AddManualItemButton planId={plan.id} /> : null}
       />
@@ -52,22 +68,7 @@ export function ShoppingTabScreen() {
           />
         </>
       ) : null}
-      {plan ? (
-        <>
-          <ChipCarousel
-            testID="shopping-plans"
-            options={shoppable.map((shoppablePlan) => ({
-              value: shoppablePlan.id,
-              label: getPlanTitle(shoppablePlan),
-            }))}
-            value={plan.id}
-            previousLabel={t('shopping-plans-previous')}
-            nextLabel={t('shopping-plans-next')}
-            onChange={setChosenPlanId}
-          />
-          <ShoppingListContent key={plan.id} planId={plan.id} />
-        </>
-      ) : null}
+      {plan ? <ShoppingListContent key={plan.id} planId={plan.id} /> : null}
     </AppScreen>
   )
 }

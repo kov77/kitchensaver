@@ -197,8 +197,6 @@
   "swap-choose": "Choisir",
   "swap-choose-label": "Choisir {{title}}",
   "list-drafts-empty": "Aucun brouillon. Un brouillon apparaît quand un plan est créé sans être encore enregistré.",
-  "shopping-plans-previous": "Plans précédents",
-  "shopping-plans-next": "Plans suivants",
   "gaps-title": "Repas sans plat : {{count}}",
   "gap-empty": "Pas encore de plat",
   "gap-find": "Trouver un plat",
@@ -206,5 +204,6 @@
   "meal-state-changed": "Modifié à l’instant",
   "shopping-tab-all": "Tout",
   "shopping-tabs-previous": "Rayons précédents",
-  "shopping-tabs-next": "Rayons suivants"
+  "shopping-tabs-next": "Rayons suivants",
+  "shopping-choose-plan": "Choisir un plan"
 }
