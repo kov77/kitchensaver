@@ -3,8 +3,7 @@ import { View } from 'react-native'
 
 import { useDeleteAllergy } from '@/api/queries/useDeleteAllergy'
 import type { Allergy } from '@/api/types'
-import { IconButton } from '@/components/atoms/IconButton'
-import { Text } from '@/components/atoms/Text'
+import { TagChip } from '@/components/atoms/TagChip'
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { ALLERGEN_LABEL_KEYS } from '@/core/constants'
@@ -39,22 +38,18 @@ export function AllergyList({
 
   return (
     <>
-      <View style={styles.list}>
+      <View style={styles.tags}>
         {allergies.map((allergy) => (
-          <View key={allergy.id} style={styles.row}>
-            <Text variant="body" style={styles.name}>
-              {getLabel(allergy)}
-            </Text>
-            <IconButton
-              icon="remove"
-              variant="danger"
-              accessibilityLabel={t('allergy-remove-label', {
-                allergen: getLabel(allergy),
-              })}
-              isDisabled={isPending}
-              onPress={() => askToRemove(allergy)}
-            />
-          </View>
+          <TagChip
+            key={allergy.id}
+            label={getLabel(allergy)}
+            removeLabel={t('allergy-remove-label', {
+              allergen: getLabel(allergy),
+            })}
+            variant="danger"
+            isDisabled={isPending}
+            onRemove={() => askToRemove(allergy)}
+          />
         ))}
       </View>
       {error ? <FormMessage message={getErrorMessage(error)} /> : null}

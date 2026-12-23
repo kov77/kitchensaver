@@ -11,6 +11,7 @@ import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { usePersonRemoval } from '@/core/usePersonRemoval'
 import { getErrorMessage } from '@/utils/errors'
 
+import { EditProfile } from './EditProfile'
 import { PersonDetails } from './PersonDetails'
 
 export function PersonScreen() {
@@ -35,6 +36,9 @@ export function PersonScreen() {
       <ScreenHeader
         title={person?.name}
         back={{ label: t('back'), onPress: goBack, isDisabled: isBusy }}
+        actions={
+          person ? <EditProfile person={person} isDisabled={isBusy} /> : null
+        }
       />
       {isPending && !error ? <Spinner /> : null}
       {error && !person ? (

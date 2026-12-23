@@ -55,13 +55,13 @@ beforeEach(() => {
 })
 
 describe('PersonRow', () => {
-  it('opens the person from the row and from the pencil', async () => {
+  it('opens the person from the row without a separate pencil', async () => {
     const user = await renderRow()
 
     await user.press(screen.getByRole('button', { name: /^Anna, 34/ }))
-    await user.press(screen.getByRole('button', { name: 'Edit Anna' }))
 
-    expect(onOpen).toHaveBeenCalledTimes(2)
+    expect(onOpen).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('button', { name: /^Edit/ })).toBeNull()
   })
 
   it('asks for the preview only when the trash is pressed', async () => {

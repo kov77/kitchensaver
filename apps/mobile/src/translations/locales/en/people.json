@@ -11,7 +11,6 @@
   "account-prompt": "Labels and sign-out are in",
   "account-link": "Account",
   "back": "Back",
-  "edit-label": "Edit {{name}}",
   "delete-label": "Delete {{name}}",
   "deleted": "{{name}} was deleted."
 }

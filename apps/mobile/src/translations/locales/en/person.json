@@ -54,7 +54,6 @@
   "preference-remove-title": "Remove the rating of “{{food}}”?",
   "preference-remove-message": "Meal plans for {{name}} will no longer take this rating into account.",
   "preference-remove-confirm": "Remove rating",
-  "profile-summary": "{{age}} years old · born {{date}}",
   "profile-edit": "Edit profile",
   "add": "Add",
   "close": "Close",
