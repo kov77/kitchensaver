@@ -203,5 +203,8 @@
   "gap-empty": "Pas encore de plat",
   "gap-find": "Trouver un plat",
   "gap-find-label": "Trouver un plat pour {{meal}}",
-  "meal-state-changed": "Modifié à l’instant"
+  "meal-state-changed": "Modifié à l’instant",
+  "shopping-tab-all": "Tout",
+  "shopping-tabs-previous": "Rayons précédents",
+  "shopping-tabs-next": "Rayons suivants"
 }

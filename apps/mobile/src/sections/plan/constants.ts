@@ -199,3 +199,5 @@ export const PLAN_LIST_TABS = {
 >
 
 export const CHANGED_MEAL_HIGHLIGHT_MS = 4000
+
+export const SHOPPING_TABS = { ALL: 'ALL', OWN: 'OWN' } as const

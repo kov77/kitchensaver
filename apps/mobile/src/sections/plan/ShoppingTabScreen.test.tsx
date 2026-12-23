@@ -1,4 +1,4 @@
-import { screen, userEvent } from '@testing-library/react-native'
+import { screen, userEvent, within } from '@testing-library/react-native'
 
 import { apiClient } from '@/api/apiClient'
 import type { PlanSummary } from '@/api/types'
@@ -101,7 +101,9 @@ describe('ShoppingTabScreen', () => {
       '/api/v1/plans/{id}/shopping-list',
       { params: { path: { id: 'plan-now' } } },
     )
-    const chips = screen.getAllByRole('radio')
+    const chips = within(screen.getByTestId('shopping-plans')).getAllByRole(
+      'radio',
+    )
     expect(chips).toHaveLength(2)
     await user.press(chips[1]!)
 

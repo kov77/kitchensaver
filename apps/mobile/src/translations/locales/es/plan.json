@@ -203,5 +203,8 @@
   "gap-empty": "Todavía sin plato",
   "gap-find": "Buscar un plato",
   "gap-find-label": "Buscar un plato para {{meal}}",
-  "meal-state-changed": "Recién cambiado"
+  "meal-state-changed": "Recién cambiado",
+  "shopping-tab-all": "Todo",
+  "shopping-tabs-previous": "Secciones anteriores",
+  "shopping-tabs-next": "Secciones siguientes"
 }

@@ -4,9 +4,15 @@ import type {
   MenuRecipe,
   MenuSlot,
   MenuVariant,
+  ShoppingDepartment,
 } from '@/api/types'
 
-import type { COOKING_TIMES, PLAN_DAYS, PLAN_STEP } from './constants'
+import type {
+  COOKING_TIMES,
+  PLAN_DAYS,
+  PLAN_STEP,
+  SHOPPING_TABS,
+} from './constants'
 
 type FlowStep = (typeof PLAN_STEP)[keyof typeof PLAN_STEP]
 
@@ -83,3 +89,6 @@ export type Replacement = {
   title: string
   targets: readonly Pick<MenuSlot, 'mealDate' | 'mealType'>[]
 }
+
+export type ShoppingTab =
+  ShoppingDepartment | (typeof SHOPPING_TABS)[keyof typeof SHOPPING_TABS]
