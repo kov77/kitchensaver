@@ -101,6 +101,7 @@
   "menus-next": "Menus suivants",
   "menu-summary": "{{filled}} repas sur {{total}}",
   "menu-unfilled-note": "Les repas sans recette adaptée restent vides. Les allergies et les ingrédients exclus ne sont jamais assouplis.",
+  "menu-small-pool": "{{meal}} : peu de recettes conviennent à tout le monde ({{count}}), certains plats se répètent donc.",
   "menu-unfilled-NO_ELIGIBLE_RECIPE": "Aucune recette ne convient à ce repas.",
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "Le repas déjà dans le plan ne convient plus.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} revient {{count}} fois.",

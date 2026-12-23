@@ -262,6 +262,16 @@ export function hasUnknownRecipe(
   )
 }
 
+export function findSmallPools(
+  pools: readonly MenuPool[],
+  { slots }: MenuVariant,
+) {
+  return pools.filter(({ mealType, eligibleCount }) => {
+    const needed = slots.filter((slot) => slot.mealType === mealType).length
+    return eligibleCount > 0 && eligibleCount < needed
+  })
+}
+
 export function hasEmptyMeal({ slots }: MenuVariant) {
   return slots.some(
     (slot) =>
