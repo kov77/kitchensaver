@@ -4,6 +4,12 @@ import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
+  container: {
+    gap: spacing.xs,
+  },
+  details: {
+    paddingLeft: sizes.dishThumbnail + spacing.md,
+  },
   summary: {
     flexDirection: 'row',
     alignItems: 'flex-start',
