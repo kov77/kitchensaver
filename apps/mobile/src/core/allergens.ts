@@ -1,7 +1,10 @@
 import i18next from 'i18next'
 
 import type { AllergenBadge } from '@/api/types'
-import { ALLERGEN_LABEL_KEY_BY_CODE } from '@/core/constants'
+import {
+  ALLERGEN_LABEL_KEY_BY_CODE,
+  MAX_NAMED_ALLERGENS,
+} from '@/core/constants'
 
 export function describeAllergens(codes: readonly string[]) {
   return codes
@@ -29,6 +32,16 @@ export function summarizeAllergens(badges: readonly AllergenBadge[]) {
   }
 }
 
+function describeFewAllergens(codes: readonly string[]) {
+  const shown = codes.slice(0, MAX_NAMED_ALLERGENS)
+  const hiddenCount = codes.length - shown.length
+  if (hiddenCount === 0) return describeAllergens(shown)
+  return i18next.t('common:dish-warnings-more', {
+    list: describeAllergens(shown),
+    count: hiddenCount,
+  })
+}
+
 export function describeDishWarnings(
   badges: readonly AllergenBadge[],
   noteCount: number,
@@ -39,11 +52,11 @@ export function describeDishWarnings(
   const named =
     contains.length > 0
       ? i18next.t('common:dish-warnings-contains', {
-          list: describeAllergens(contains),
+          list: describeFewAllergens(contains),
         })
       : uncertain.length > 0
         ? i18next.t('common:dish-warnings-may-contain', {
-            list: describeAllergens(uncertain),
+            list: describeFewAllergens(uncertain),
           })
         : null
   const hiddenCount =

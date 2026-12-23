@@ -79,6 +79,7 @@
   "dish-warnings-may-contain": "Puede contener: {{list}}",
   "dish-warnings-notes": "Notas: {{count}}",
   "dish-warnings-details": "detalles",
+  "dish-warnings-more": "{{list}} +{{count}}",
   "dish-warnings-title": "Avisos de este plato",
   "dish-warnings-close": "Cerrar",
   "tabs-people": "Personas",

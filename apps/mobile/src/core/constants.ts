@@ -42,6 +42,8 @@ export const DISPLAY_DAY_FORMAT = {
   month: 'short',
   day: 'numeric',
 } as const
+export const MAX_NAMED_ALLERGENS = 2
+
 export const NO_BREAK_SPACE = '\u00a0'
 
 export const PLAN_PERIOD_DAY_FORMAT = {

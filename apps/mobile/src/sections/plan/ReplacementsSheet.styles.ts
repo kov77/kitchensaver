@@ -24,4 +24,7 @@ export const styles = StyleSheet.create({
     minWidth: 0,
     gap: spacing.xs,
   },
+  underText: {
+    paddingLeft: sizes.checkbox + spacing.md + sizes.dishThumbnail + spacing.md,
+  },
 })
