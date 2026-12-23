@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native'
 
 import { Text } from '@/components/atoms/Text'
+import { sizes } from '@/theme/sizes'
 
 import { styles } from './TextLink.styles'
 
@@ -21,6 +22,7 @@ export function TextLink({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      hitSlop={sizes.linkHitSlop}
       onPress={onPress}
       style={styles.link}
     >
