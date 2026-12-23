@@ -22,6 +22,7 @@ import { useOpenValue } from '@/utils/useOpen'
 import { AlternativesSheet } from './AlternativesSheet'
 import { EMPTY_MENU_CHOICE, VARIANT_EMPHASIS_LABEL_KEYS } from './constants'
 import { DayStrip } from './DayStrip'
+import { MealGaps } from './MealGaps'
 import { MenuMealCard } from './MenuMealCard'
 import type { DraftPlan, MenuChoice } from './types'
 import {
@@ -229,6 +230,16 @@ export function PlanMenuStep({
                   </Text>
                 ),
               )}
+              <MealGaps
+                gaps={shown.slots.filter(
+                  (slot) =>
+                    slot.status === 'UNFILLED' ||
+                    !recipesById.has(slot.candidateId),
+                )}
+                onSelectDay={(mealDate) =>
+                  onChoiceChange({ ...choice, day: mealDate })
+                }
+              />
               {hasEmptyMeal(shown) ? (
                 <Text variant="subtitle" color="warning">
                   {t('menu-unfilled-note')}

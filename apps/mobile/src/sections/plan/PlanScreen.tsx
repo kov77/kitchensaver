@@ -8,7 +8,6 @@ import { useSelectCandidate } from '@/api/queries/useSelectCandidate'
 import type { PlanMeal } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
 import { IconButton } from '@/components/atoms/IconButton'
-import { Text } from '@/components/atoms/Text'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
@@ -21,17 +20,23 @@ import { usePrefetchImages } from '@/utils/usePrefetchImages'
 
 import { AlternativesSheet } from './AlternativesSheet'
 import { DayStrip } from './DayStrip'
+import { EmptyMealCard } from './EmptyMealCard'
+import { MealGaps } from './MealGaps'
 import { MealSummary } from './MealSummary'
 import { styles } from './PlanScreen.styles'
 import { ReplacementsSheet } from './ReplacementsSheet'
 import type { Replacement } from './types'
 import {
-  getMealsOfDay,
+  findMealGaps,
   getPlanTitle,
   listPlanDays,
   listSlots,
   toSlotKey,
 } from './utils'
+
+type SwapTarget = Pick<PlanMeal, 'mealDate' | 'mealType'> & {
+  currentCandidateId?: string
+}
 
 export function PlanScreen() {
   const { t } = useTranslation('plan')
@@ -46,8 +51,8 @@ export function PlanScreen() {
   )
   const { goBack } = useLeaveScreen('/')
   const [selectedDay, setSelectedDay] = useState<string | null>(null)
-  const [swapMeal, { open: openSwap, close: closeSwap }] =
-    useOpenValue<PlanMeal>()
+  const [swapTarget, { open: openSwap, close: closeSwap }] =
+    useOpenValue<SwapTarget>()
   const {
     mutate: selectCandidate,
     isPending: isSwapping,
@@ -115,21 +120,33 @@ export function PlanScreen() {
       >
         {({ meals }) => {
           if (!day) return null
-          const dayMeals = getMealsOfDay(meals, day)
+          const mealsByKey = new Map(
+            meals.map((meal) => [toSlotKey(meal), meal]),
+          )
           return (
             <>
+              <MealGaps
+                gaps={findMealGaps(planDays, mealTypes, meals)}
+                onSelectDay={setSelectedDay}
+              />
               <DayStrip
                 days={planDays}
                 selectedDay={day}
                 onSelect={setSelectedDay}
               />
-              {dayMeals.length === 0 ? (
-                <Text variant="body" color="textMuted">
-                  {t('day-empty')}
-                </Text>
-              ) : null}
-              {dayMeals.map((meal) => {
-                const key = toSlotKey(meal)
+              {listSlots([day], mealTypes).map((slot) => {
+                const key = toSlotKey(slot)
+                const meal = mealsByKey.get(key)
+                if (!meal) {
+                  return (
+                    <EmptyMealCard
+                      key={key}
+                      mealType={slot.mealType}
+                      isDisabled={isSwapping}
+                      onFind={() => openSwap(slot)}
+                    />
+                  )
+                }
                 const isPinned = pinnedKeys.has(key)
                 return (
                   <View key={meal.id} style={styles.card}>
@@ -145,7 +162,11 @@ export function PlanScreen() {
                           label: t('swap-action'),
                           icon: 'swap',
                           isDisabled: isSwapping,
-                          onPress: () => openSwap(meal),
+                          onPress: () =>
+                            openSwap({
+                              ...slot,
+                              currentCandidateId: meal.recipe.recipeVersionId,
+                            }),
                         },
                         {
                           key: 'keep',
@@ -173,19 +194,19 @@ export function PlanScreen() {
           )
         }}
       </QueryContent>
-      {swapMeal && planQuery.data ? (
+      {swapTarget && planQuery.data ? (
         <AlternativesSheet
           planId={planId}
-          slot={swapMeal}
-          currentCandidateId={swapMeal.recipe.recipeVersionId}
+          slot={swapTarget}
+          currentCandidateId={swapTarget.currentCandidateId}
           choosingId={isSwapping ? swapRequest?.candidateId : undefined}
           onChoose={({ candidateId }) =>
             selectCandidate(
               {
                 planId,
                 revision: planQuery.data.revision,
-                mealDate: swapMeal.mealDate,
-                mealType: swapMeal.mealType,
+                mealDate: swapTarget.mealDate,
+                mealType: swapTarget.mealType,
                 candidateId,
               },
               { onSettled: closeSwap },

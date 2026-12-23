@@ -70,7 +70,6 @@
   "status-SAVED": "Saved",
   "status-ACTIVE": "Active",
   "detail-failure": "Could not load this plan.",
-  "day-empty": "No meal chosen for this day.",
   "meal-servings": "Servings: {{count}}",
   "meal-hint": "Opens the recipe",
   "shopping-open": "Shopping list",
@@ -198,5 +197,9 @@
   "swap-choose-label": "Choose {{title}}",
   "list-drafts-empty": "No drafts. A draft appears when a plan is created and not saved yet.",
   "shopping-plans-previous": "Earlier plans",
-  "shopping-plans-next": "Later plans"
+  "shopping-plans-next": "Later plans",
+  "gaps-title": "Meals without a dish: {{count}}",
+  "gap-empty": "No dish yet",
+  "gap-find": "Find a dish",
+  "gap-find-label": "Find a dish for {{meal}}"
 }

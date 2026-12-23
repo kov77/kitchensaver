@@ -8,7 +8,6 @@ import type {
   MenuSlot,
   MenuVariant,
   PlanCandidate,
-  PlanMeal,
   PlanStatus,
   PlanSummary,
   PutShoppingMarkBody,
@@ -197,16 +196,6 @@ export function listPlanDays(periodStart: string, days: number) {
   )
 }
 
-export function getMealsOfDay(meals: readonly PlanMeal[], mealDate: string) {
-  return meals
-    .filter((meal) => meal.mealDate === mealDate)
-    .sort(
-      (first, second) =>
-        MEAL_TYPES.indexOf(first.mealType) -
-        MEAL_TYPES.indexOf(second.mealType),
-    )
-}
-
 export function findMealsToReview(meals: readonly ShoppingListMeal[]) {
   return meals.filter(({ review }) => review.required)
 }
@@ -363,8 +352,20 @@ export function listSlots(
   days: readonly string[],
   mealTypes: readonly MealType[],
 ) {
+  const ordered = MEAL_TYPES.filter((mealType) => mealTypes.includes(mealType))
   return days.flatMap((mealDate) =>
-    mealTypes.map((mealType) => ({ mealDate, mealType })),
+    ordered.map((mealType) => ({ mealDate, mealType })),
+  )
+}
+
+export function findMealGaps(
+  days: readonly string[],
+  mealTypes: readonly MealType[],
+  meals: readonly Pick<MenuSlot, 'mealDate' | 'mealType'>[],
+) {
+  const filled = new Set(meals.map(toSlotKey))
+  return listSlots(days, mealTypes).filter(
+    (slot) => !filled.has(toSlotKey(slot)),
   )
 }
 
