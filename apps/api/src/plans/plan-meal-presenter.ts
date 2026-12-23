@@ -12,7 +12,11 @@ import type {
   PlanMeal,
 } from '../generated/prisma/client.js'
 import type { RecipeMark } from '../recipe-marks/types.js'
-import type { PlanMealDetailDto } from './plan-meal-detail.dto.js'
+import type {
+  MealIngredientDto,
+  MealRecipeDetailDto,
+  PlanMealDetailDto,
+} from './plan-meal-detail.dto.js'
 import {
   type MealReview,
   portionMacros,
@@ -43,6 +47,55 @@ export interface PlanMealDetailSource {
 
 export function isWithheld({ status, retiredReason }: MealRecipe) {
   return status === 'RETIRED' && retiredReason === 'SAFETY_DEFECT'
+}
+
+export function toMealRecipeDetail({
+  recipeId,
+  recipeVersionId,
+  slug,
+  version,
+  status,
+  title,
+  summary,
+  cuisine,
+  difficulty,
+  servings,
+  activeMinutes,
+  unattendedMinutes,
+  totalMinutes,
+  isVegetarian,
+  isVegan,
+  images,
+}: MealRecipe): MealRecipeDetailDto {
+  return {
+    recipeId,
+    recipeVersionId,
+    slug,
+    version,
+    status,
+    title,
+    summary,
+    cuisine,
+    difficulty,
+    servings,
+    activeMinutes,
+    unattendedMinutes,
+    totalMinutes,
+    isVegetarian,
+    isVegan,
+    images,
+  }
+}
+
+export function toMealIngredients(
+  { ingredients }: MealRecipe,
+  scale: number,
+): MealIngredientDto[] {
+  return ingredients.map(({ grams, displayAmount, ...ingredient }) => ({
+    ...ingredient,
+    totalGrams: scaleGrams(grams, scale),
+    displayAmount: scaleAmount(displayAmount, scale),
+  }))
 }
 
 export function toPlanMealDetail({
@@ -78,24 +131,7 @@ export function toPlanMealDetail({
     mealDate: toIsoDate(meal.mealDate),
     mealType: meal.mealType,
     status: meal.status,
-    recipe: {
-      recipeId: recipe.recipeId,
-      recipeVersionId: recipe.recipeVersionId,
-      slug: recipe.slug,
-      version: recipe.version,
-      status: recipe.status,
-      title: recipe.title,
-      summary: recipe.summary,
-      cuisine: recipe.cuisine,
-      difficulty: recipe.difficulty,
-      servings: recipe.servings,
-      activeMinutes: recipe.activeMinutes,
-      unattendedMinutes: recipe.unattendedMinutes,
-      totalMinutes: recipe.totalMinutes,
-      isVegetarian: recipe.isVegetarian,
-      isVegan: recipe.isVegan,
-      images: recipe.images,
-    },
+    recipe: toMealRecipeDetail(recipe),
     recipeMark,
     servingsNeeded,
     extraPortions: plan.extraPortions,
@@ -109,13 +145,7 @@ export function toPlanMealDetail({
       ...portionMacros(recipe.perServing, factor),
       check: toPersonCheck(checks.get(personId)),
     })),
-    ingredients: recipe.ingredients.map(
-      ({ grams, displayAmount, ...ingredient }) => ({
-        ...ingredient,
-        totalGrams: scaleGrams(grams, scale),
-        displayAmount: scaleAmount(displayAmount, scale),
-      }),
-    ),
+    ingredients: toMealIngredients(recipe, scale),
     instructionsWithheld: withheld,
     steps: withheld ? [] : recipe.steps,
     nutrition: {

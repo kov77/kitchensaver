@@ -18,6 +18,8 @@ import { PlanShoppingController } from './plan-shopping.controller.js'
 import { PlanShoppingService } from './plan-shopping.service.js'
 import { PlansController } from './plans.controller.js'
 import { PlansService } from './plans.service.js'
+import { RecipePreviewController } from './recipe-preview.controller.js'
+import { RecipePreviewService } from './recipe-preview.service.js'
 
 @Module({
   imports: [
@@ -33,6 +35,7 @@ import { PlansService } from './plans.service.js'
     PlanMealsController,
     PlanShoppingController,
     PersonRemovalController,
+    RecipePreviewController,
   ],
   providers: [
     PlansService,
@@ -43,6 +46,7 @@ import { PlansService } from './plans.service.js'
     PlanShoppingMarksService,
     PlanShoppingItemsService,
     PersonRemovalService,
+    RecipePreviewService,
   ],
 })
 export class PlansModule {}

@@ -3511,6 +3511,50 @@
         ]
       }
     },
+    "/api/v1/recipes/{recipeVersionId}": {
+      "get": {
+        "operationId": "RecipePreviewController_get",
+        "parameters": [
+          {
+            "name": "recipeVersionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A published recipe version with its ingredients and steps, to look at before it is chosen",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipePreviewDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
+          },
+          "404": {
+            "description": "RECIPE_NOT_FOUND, also for a version that is not published"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "recipes"
+        ]
+      }
+    },
     "/api/v1/product-confirmations/foods": {
       "get": {
         "operationId": "ProductConfirmationsController_listFoods",
@@ -7354,6 +7398,32 @@
           "name",
           "isLastProfile",
           "plans"
+        ]
+      },
+      "RecipePreviewDto": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "$ref": "#/components/schemas/MealRecipeDetailDto"
+          },
+          "ingredients": {
+            "description": "Amounts for the servings of the recipe as written",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MealIngredientDto"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MealStepDto"
+            }
+          }
+        },
+        "required": [
+          "recipe",
+          "ingredients",
+          "steps"
         ]
       },
       "ConfirmableFoodDto": {
