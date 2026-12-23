@@ -6,7 +6,7 @@ import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { showToast } from '@/core/toast/toastStore'
 import { formatPlanPeriod } from '@/utils/dates'
-import { getErrorMessage } from '@/utils/errors'
+import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
 import { useOpen } from '@/utils/useOpen'
 
 import { PlanCard } from './PlanCard'
@@ -42,7 +42,15 @@ export function PlanRow({ plan, onOpen }: PlanRowProps) {
         onPress={onOpen}
         onDelete={ask}
       />
-      {error ? <FormMessage message={getErrorMessage(error)} /> : null}
+      {error ? (
+        <FormMessage
+          message={
+            isRevisionConflictError(error)
+              ? t('delete-plan-changed')
+              : getErrorMessage(error)
+          }
+        />
+      ) : null}
       {isAsking ? (
         <ConfirmDialog
           title={isDraft ? t('delete-draft-title') : t('delete-plan-title')}

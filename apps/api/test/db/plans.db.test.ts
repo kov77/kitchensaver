@@ -1084,6 +1084,9 @@ describe('DELETE /plans/:id', () => {
     expect(
       await prisma.planParticipant.count({ where: { planId: plan.id } }),
     ).toBe(0)
+    expect(
+      await prisma.planCreateRequest.count({ where: { planId: plan.id } }),
+    ).toBe(0)
     expect((await peopleApi.get(personId)).status).toBe(200)
   })
 

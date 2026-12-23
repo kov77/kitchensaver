@@ -25,7 +25,7 @@
   "expired": "Caducó el {{date}}. Actualízalo para usarlo en los planes.",
   "ingredients-printed": "Ingredientes que escribiste: {{text}}",
   "form-title": "Confirmar {{title}}",
-  "form-info": "Copia lo que figura en el envase del producto que compras. La confirmación cuenta solo para exactamente este producto.",
+  "form-intro": "Copia lo que figura en el envase del producto que compras. La confirmación cuenta solo para exactamente este producto.",
   "form-unavailable": "Este alimento ya no se puede confirmar.",
   "product-name-label": "Nombre del producto",
   "barcode-label": "Código de barras (opcional)",

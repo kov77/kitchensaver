@@ -63,7 +63,13 @@ describe('describeDishWarnings', () => {
         [badge({ allergens: ['FISH'], mayContainAllergens: ['SOY'] })],
         2,
       ),
-    ).toBe('Contains: Fish · details')
+    ).toBe('Contains: Fish · Notes: 3 · details')
+  })
+
+  it('names what a dish contains without notes when nothing else is hidden', () => {
+    expect(describeDishWarnings([badge({ allergens: ['FISH'] })], 0)).toBe(
+      'Contains: Fish · details',
+    )
   })
 
   it('names what a dish may contain when it contains nothing', () => {

@@ -210,6 +210,23 @@ describe('PlansScreen', () => {
     )
   })
 
+  it('does not call a plan deleted when the server does not know the route', async () => {
+    respondWith({ saved: [planWith({ label: 'Week 50' })] })
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiError(404, 'NOT_FOUND'))
+    const user = userEvent.setup()
+    await renderPlans()
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Remove Week 50' }),
+    )
+    await user.press(screen.getByRole('button', { name: 'Delete' }))
+
+    expect(
+      await screen.findByText('We could not find what you were looking for.'),
+    ).toBeTruthy()
+    expect(showToast).not.toHaveBeenCalled()
+  })
+
   it('sends nothing when the person cancels', async () => {
     respondWith({ drafts: [DRAFT] })
     const user = userEvent.setup()
@@ -239,7 +256,7 @@ describe('PlansScreen', () => {
 
     expect(
       await screen.findByText(
-        'This plan was changed elsewhere. Reload the options and try again.',
+        'This plan changed on another device. The list shows it as it is now, so you can try again.',
       ),
     ).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()

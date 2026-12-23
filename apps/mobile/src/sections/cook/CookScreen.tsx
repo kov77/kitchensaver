@@ -39,13 +39,6 @@ export function CookScreen() {
     <AppScreen>
       <ScreenHeader
         title={loadedMeal?.recipe.title}
-        info={
-          loadedMeal &&
-          !loadedMeal.review.required &&
-          !loadedMeal.review.warnings.includes('NO_RESTRICTIONS_CHECKED')
-            ? t('check-note')
-            : undefined
-        }
         back={{ label: t('back'), onPress: goBack }}
       />
       <QueryContent
@@ -90,6 +83,12 @@ export function CookScreen() {
               <RecipeSteps steps={meal.steps} ingredients={meal.ingredients} />
             )}
             <NutritionNote nutrition={meal.nutrition} />
+            {!meal.review.required &&
+            !meal.review.warnings.includes('NO_RESTRICTIONS_CHECKED') ? (
+              <Text variant="subtitle" color="textMuted">
+                {t('check-note')}
+              </Text>
+            ) : null}
             <View style={styles.actions}>
               <RecipeMarkActions
                 recipeId={meal.recipe.recipeId}

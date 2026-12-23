@@ -13,7 +13,11 @@ type IllustrationProps = {
 
 export function Illustration({ name }: IllustrationProps) {
   return (
-    <View importantForAccessibility="no-hide-descendants" style={styles.badge}>
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={styles.badge}
+    >
       <MaterialCommunityIcons
         name={ILLUSTRATION_NAMES[name]}
         size={sizes.illustrationIcon}
