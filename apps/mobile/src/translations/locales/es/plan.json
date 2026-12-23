@@ -108,7 +108,6 @@
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "La comida que ya está en el plan ya no encaja.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} aparece {{count}} veces.",
   "menu-locked-blocked": "Una comida guardada en este plan ya no encaja. Cambia los ajustes para empezar el plan de nuevo.",
-  "shopping-tab-title": "Compra para {{period}}",
   "shopping-tab-empty": "No hay un plan guardado para hoy ni para los próximos días. Guarda un plan para ver qué comprar.",
   "shopping-tab-open-plans": "Abrir planes",
   "kcal-per-serving": "{{kcal}} kcal por ración",
@@ -119,7 +118,7 @@
   "swap-empty": "Ningún otro plato encaja con esta comida para todos. Se queda el plato actual.",
   "menu-recipe-missing": "La receta de esta comida ya no está disponible.",
   "menu-unfilled-NO_NEW_RECIPE": "Ya se mostraron todos los demás platos que encajan.",
-  "list-saved-title": "Planes guardados",
+  "list-saved-title": "Guardados",
   "list-drafts-title": "Borradores",
   "delete-label": "Quitar {{title}}",
   "delete-cancel": "Cancelar",
@@ -196,5 +195,8 @@
   "meal-state-kept": "Se mantiene al reemplazar platos",
   "recipe-portions": "Porciones",
   "swap-choose": "Elegir",
-  "swap-choose-label": "Elegir {{title}}"
+  "swap-choose-label": "Elegir {{title}}",
+  "list-drafts-empty": "No hay borradores. Un borrador aparece cuando se crea un plan y aún no se guarda.",
+  "shopping-plans-previous": "Planes anteriores",
+  "shopping-plans-next": "Planes siguientes"
 }

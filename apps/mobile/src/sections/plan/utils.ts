@@ -282,7 +282,7 @@ export function hasEmptyMeal({ slots }: MenuVariant) {
 
 const SHOPPABLE_STATUSES: readonly PlanStatus[] = ['SAVED', 'ACTIVE']
 
-export function findCurrentPlan(plans: readonly PlanSummary[], today: Date) {
+export function listShoppablePlans(plans: readonly PlanSummary[], today: Date) {
   const todayIso = toIsoDate(today)
   const shoppable = plans
     .filter(({ status }) => SHOPPABLE_STATUSES.includes(status))
@@ -296,7 +296,7 @@ export function findCurrentPlan(plans: readonly PlanSummary[], today: Date) {
     .sort((first, second) =>
       first.plan.periodStart.localeCompare(second.plan.periodStart),
     )
-  return shoppable[0]?.plan
+  return shoppable.map(({ plan }) => plan)
 }
 
 export function toSlotKey({
