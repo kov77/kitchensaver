@@ -13,5 +13,10 @@
   "load-more": "Afficher plus",
   "view-recipe": "Voir la recette",
   "actions-label": "Plus d’options pour {{title}}",
-  "open-hint": "Ouvre la recette"
+  "open-hint": "Ouvre la recette",
+  "cancel": "Annuler",
+  "remove-title": "Retirer « {{title}} » des favoris ?",
+  "remove-message": "Vous pourrez l’ajouter à nouveau depuis un repas.",
+  "not-for-me-remove-title": "Retirer « {{title}} » de Pas pour moi ?",
+  "not-for-me-remove-message": "Elle pourra de nouveau être proposée dans de nouveaux plans."
 }
