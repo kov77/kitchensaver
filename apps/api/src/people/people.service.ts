@@ -182,7 +182,7 @@ export class PeopleService {
         throw new ApiException(
           409,
           'PERSON_IN_ACTIVE_PLANS',
-          'The person is in a plan that is not archived; archive those plans first',
+          'The person is in a plan, so the profile cannot be deleted',
           { planIds },
         )
       }

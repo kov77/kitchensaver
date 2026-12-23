@@ -465,6 +465,28 @@ describe('a participant without a plan', () => {
 })
 
 describe('two sessions working on one plan', () => {
+  test('a participant waits while another session changes the plan', async () => {
+    const { prisma, account, person, plan } = await world()
+    const otherSession = createCatalogClient()
+    const saving = openTransaction(otherSession, (transaction) =>
+      transaction.mealPlan.update({
+        where: { id: plan.id },
+        data: { status: 'SAVED', currentRevision: { increment: 1 } },
+      }),
+    )
+    await saving.ready
+    const adding = addParticipant(prisma, plan.id, person.id, account.id)
+
+    expect(await isStillWaiting(adding)).toBe(true)
+    saving.release()
+    await saving.finished
+    await adding
+
+    expect(
+      await prisma.planParticipant.count({ where: { planId: plan.id } }),
+    ).toBe(1)
+  })
+
   test('two sessions that edit different participants and raise the revision take turns without a deadlock', async () => {
     const { prisma, account, person, plan } = await world()
     const second = await createPerson(prisma, account.id)

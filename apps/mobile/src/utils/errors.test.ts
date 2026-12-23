@@ -119,7 +119,9 @@ describe('isRevisionConflictError', () => {
       ),
     ).toBe(true)
     expect(
-      isRevisionConflictError(new ApiRequestError(409, 'PLAN_ARCHIVED')),
+      isRevisionConflictError(
+        new ApiRequestError(409, 'PLAN_STATUS_TRANSITION_INVALID'),
+      ),
     ).toBe(false)
     expect(isRevisionConflictError(new Error('PLAN_REVISION_CONFLICT'))).toBe(
       false,
