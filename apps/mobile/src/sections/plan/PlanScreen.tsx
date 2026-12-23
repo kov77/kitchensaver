@@ -20,7 +20,6 @@ import { useOpenValue } from '@/utils/useOpen'
 import { usePrefetchImages } from '@/utils/usePrefetchImages'
 
 import { AlternativesSheet } from './AlternativesSheet'
-import { MEAL_LABEL_KEYS } from './constants'
 import { DayStrip } from './DayStrip'
 import { MealSummary } from './MealSummary'
 import { styles } from './PlanScreen.styles'
@@ -139,7 +138,6 @@ export function PlanScreen() {
               {dayMeals.map((meal) => {
                 const key = toSlotKey(meal)
                 const isPinned = pinnedKeys.has(key)
-                const { title } = meal.recipe
                 return (
                   <View key={meal.id} style={styles.card}>
                     <MealSummary
@@ -147,32 +145,30 @@ export function PlanScreen() {
                       recipe={meal.recipe}
                       servingsNeeded={meal.servingsNeeded}
                       accessibilityHint={t('meal-hint')}
+                      isKept={isPinned}
                       actions={
-                        isEditable ? (
-                          <>
-                            <IconButton
-                              icon="swap"
-                              accessibilityLabel={t('swap-title', {
-                                meal: t(MEAL_LABEL_KEYS[meal.mealType]),
-                              })}
-                              isDisabled={isSwapping}
-                              onPress={() => openSwap(meal)}
-                            />
-                            <IconButton
-                              icon={isPinned ? 'locked' : 'unlocked'}
-                              accessibilityLabel={
-                                isPinned
-                                  ? t('pin-remove', { title })
-                                  : t('pin-add', { title })
-                              }
-                              onPress={() =>
-                                setPinnedKeys((previous) =>
-                                  toggleInSet(previous, key),
-                                )
-                              }
-                            />
-                          </>
-                        ) : null
+                        isEditable
+                          ? [
+                              {
+                                key: 'swap',
+                                label: t('swap-action'),
+                                icon: 'swap',
+                                isDisabled: isSwapping,
+                                onPress: () => openSwap(meal),
+                              },
+                              {
+                                key: 'keep',
+                                label: isPinned
+                                  ? t('unkeep-action')
+                                  : t('keep-action'),
+                                icon: isPinned ? 'unlocked' : 'locked',
+                                onPress: () =>
+                                  setPinnedKeys((previous) =>
+                                    toggleInSet(previous, key),
+                                  ),
+                              },
+                            ]
+                          : []
                       }
                       onPress={() =>
                         router.push({

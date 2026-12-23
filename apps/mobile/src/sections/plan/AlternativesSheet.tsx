@@ -37,7 +37,7 @@ export function AlternativesSheet({
   const { t } = useTranslation('plan')
   const { data, error, isFetching, refetch } = usePlanCandidates(planId, slot)
   const [previewed, { open: openRecipe, close: closeRecipe }] =
-    useOpenValue<PlanCandidate['recipe']>()
+    useOpenValue<PlanCandidate>()
   const options = data?.candidates.filter(
     ({ candidateId }) => candidateId !== currentCandidateId,
   )
@@ -97,7 +97,7 @@ export function AlternativesSheet({
                   accessibilityLabel={t('recipe-open-label', {
                     title: recipe.title,
                   })}
-                  onPress={() => openRecipe(recipe)}
+                  onPress={() => openRecipe(candidate)}
                 />
                 <CandidateWarnings portions={portions} warnings={warnings} />
               </View>
@@ -107,8 +107,9 @@ export function AlternativesSheet({
       ) : null}
       {previewed ? (
         <RecipePreviewSheet
-          recipeVersionId={previewed.recipeVersionId}
-          title={previewed.title}
+          recipeVersionId={previewed.recipe.recipeVersionId}
+          title={previewed.recipe.title}
+          portions={previewed.portions}
           onClose={closeRecipe}
         />
       ) : null}

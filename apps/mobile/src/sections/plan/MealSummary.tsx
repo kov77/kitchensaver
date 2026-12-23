@@ -1,22 +1,25 @@
-import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { MealType, MenuRecipe } from '@/api/types'
 import { CatalogImage } from '@/components/atoms/CatalogImage'
+import { Icon } from '@/components/atoms/Icon'
 import { Text } from '@/components/atoms/Text'
+import { ActionMenu } from '@/components/molecules/ActionMenu'
+import type { ActionMenuItem } from '@/components/molecules/types'
+import { sizes } from '@/theme/sizes'
 
 import { MEAL_LABEL_KEYS } from './constants'
-import { FavoriteButton } from './FavoriteButton'
 import { styles } from './MealSummary.styles'
+import { useFavorite } from './useFavorite'
 
 type MealSummaryProps = {
   mealType: MealType
   recipe: MenuRecipe
   servingsNeeded: number
   accessibilityHint: string
-  isExpanded?: boolean
-  actions: ReactNode
+  isKept?: boolean
+  actions: readonly ActionMenuItem[]
   onPress: () => void
 }
 
@@ -25,11 +28,12 @@ export function MealSummary({
   recipe: { recipeId, title, cuisine, totalMinutes, kcalPerServing, images },
   servingsNeeded,
   accessibilityHint,
-  isExpanded,
+  isKept = false,
   actions,
   onPress,
 }: MealSummaryProps) {
   const { t } = useTranslation('plan')
+  const favorite = useFavorite(recipeId)
   const mealLabel = t(MEAL_LABEL_KEYS[mealType])
   const meta = [
     t('candidate-meta', { cuisine, minutes: totalMinutes }),
@@ -40,34 +44,55 @@ export function MealSummary({
   ]
     .filter(Boolean)
     .join(' · ')
+  const states = [
+    favorite.isFavorite ? t('meal-state-favorite') : null,
+    isKept ? t('meal-state-kept') : null,
+  ].filter(Boolean)
 
   return (
     <View style={styles.summary}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${mealLabel}. ${title}. ${meta}`}
+        accessibilityLabel={[`${mealLabel}. ${title}. ${meta}`, ...states].join(
+          '. ',
+        )}
         accessibilityHint={accessibilityHint}
-        accessibilityState={
-          isExpanded === undefined ? undefined : { expanded: isExpanded }
-        }
         onPress={onPress}
         style={styles.pressable}
       >
         <CatalogImage images={images} size="dish" />
         <View style={styles.text}>
-          <Text variant="label" color="textMuted">
-            {mealLabel}
-          </Text>
+          <View style={styles.labelRow}>
+            <Text variant="label" color="textMuted">
+              {mealLabel}
+            </Text>
+            {favorite.isFavorite ? (
+              <Icon name="favoriteOn" size={sizes.badgeIcon} />
+            ) : null}
+            {isKept ? <Icon name="locked" size={sizes.badgeIcon} /> : null}
+          </View>
           <Text variant="button">{title}</Text>
           <Text variant="subtitle" color="textMuted">
             {meta}
           </Text>
         </View>
       </Pressable>
-      <View style={styles.actions}>
-        <FavoriteButton recipeId={recipeId} title={title} />
-        {actions}
-      </View>
+      <ActionMenu
+        accessibilityLabel={t('meal-actions', { title })}
+        isBusy={favorite.isPending}
+        items={[
+          {
+            key: 'favorite',
+            label: favorite.isFavorite
+              ? t('favorite-remove-action')
+              : t('favorite-add-action'),
+            icon: favorite.isFavorite ? 'favoriteOn' : 'favorite',
+            isDisabled: !favorite.isReady || favorite.isPending,
+            onPress: favorite.toggle,
+          },
+          ...actions,
+        ]}
+      />
     </View>
   )
 }

@@ -195,8 +195,9 @@ describe('PlanScreen', () => {
     await renderWithQuery(<PlanScreen />)
 
     await user.press(
-      await screen.findByRole('button', { name: 'Other dishes for Dinner' }),
+      await screen.findByRole('button', { name: 'More for Lentil soup' }),
     )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
     await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
 
     expect(apiClient.POST).toHaveBeenCalledWith(
@@ -224,8 +225,9 @@ describe('PlanScreen', () => {
     const user = userEvent.setup()
     await renderWithQuery(<PlanScreen />)
     await user.press(
-      await screen.findByRole('button', { name: 'Other dishes for Dinner' }),
+      await screen.findByRole('button', { name: 'More for Lentil soup' }),
     )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
 
     await user.press(await screen.findByRole('button', { name: /^Bean stew/ }))
     await user.press(screen.getByRole('button', { name: 'Close' }))
@@ -248,11 +250,13 @@ describe('PlanScreen', () => {
     respondWith(planWith({ status: 'ARCHIVED' }))
     await renderWithQuery(<PlanScreen />)
 
-    await screen.findByText('Lentil soup')
+    await userEvent
+      .setup()
+      .press(
+        await screen.findByRole('button', { name: 'More for Lentil soup' }),
+      )
 
-    expect(
-      screen.queryByRole('button', { name: 'Other dishes for Dinner' }),
-    ).toBeNull()
+    expect(screen.queryByRole('menuitem', { name: 'Other dishes' })).toBeNull()
   })
 
   it('shows the meals of a day from breakfast to dinner with their facts', async () => {
@@ -457,10 +461,16 @@ describe('PlanScreen', () => {
       await renderWithQuery(<PlanScreen />)
 
       await user.press(
-        await screen.findByRole('button', {
-          name: 'Keep Lentil soup when dishes are replaced',
-        }),
+        await screen.findByRole('button', { name: 'More for Lentil soup' }),
       )
+      await user.press(
+        screen.getByRole('menuitem', { name: 'Keep when replacing' }),
+      )
+      expect(
+        screen.getByRole('button', {
+          name: /Lentil soup.*Kept when dishes are replaced$/,
+        }),
+      ).toBeTruthy()
       await user.press(
         screen.getByRole('button', {
           name: /^New dishes for Mon, Dec 7$/,
@@ -482,7 +492,9 @@ describe('PlanScreen', () => {
         },
       })
       expect(
-        screen.getByRole('button', { name: 'Stop keeping Lentil soup' }),
+        screen.getByRole('button', {
+          name: /Lentil soup.*Kept when dishes are replaced$/,
+        }),
       ).toBeTruthy()
     })
 
@@ -647,10 +659,11 @@ describe('PlanScreen', () => {
       expect(
         screen.queryByRole('button', { name: 'New dishes for the whole plan' }),
       ).toBeNull()
+      await userEvent
+        .setup()
+        .press(screen.getByRole('button', { name: 'More for Lentil soup' }))
       expect(
-        screen.queryByRole('button', {
-          name: 'Keep Lentil soup when dishes are replaced',
-        }),
+        screen.queryByRole('menuitem', { name: 'Keep when replacing' }),
       ).toBeNull()
     })
   })

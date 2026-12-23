@@ -28,6 +28,8 @@ export const ICON_NAMES = {
   collapse: 'chevron-up',
   info: 'information-circle-outline',
   add: 'add',
+  more: 'ellipsis-horizontal',
+  recipe: 'book-outline',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
 
 export const IMAGE_TRANSITION_MS = 150
