@@ -114,6 +114,8 @@
   "swap-title": "Autres plats pour {{meal}}",
   "swap-close": "Fermer",
   "swap-empty": "Aucun autre plat ne convient à ce repas pour tout le monde. Le plat actuel reste.",
+  "swap-seen-all": "Vous avez vu tous les plats qui conviennent à ce repas pour tout le monde.",
+  "swap-start-over": "Revoir les premiers plats",
   "menu-recipe-missing": "La recette de ce repas n'est plus disponible.",
   "menu-unfilled-NO_NEW_RECIPE": "Tous les autres plats qui conviennent ont déjà été proposés.",
   "list-saved-title": "Enregistrés",

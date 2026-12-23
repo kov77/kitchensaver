@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
@@ -14,7 +15,7 @@ import { useOpenValue } from '@/utils/useOpen'
 
 import { styles } from './AlternativesSheet.styles'
 import { CandidateWarnings } from './CandidateWarnings'
-import { MEAL_LABEL_KEYS } from './constants'
+import { MAX_EXCLUDED_CANDIDATES_PER_SLOT, MEAL_LABEL_KEYS } from './constants'
 import { RecipePreviewSheet } from './RecipePreviewSheet'
 
 type AlternativesSheetProps = {
@@ -35,19 +36,45 @@ export function AlternativesSheet({
   onClose,
 }: AlternativesSheetProps) {
   const { t } = useTranslation('plan')
-  const { data, error, isFetching, refetch } = usePlanCandidates(planId, slot)
+  const firstExcluded = currentCandidateId ? [currentCandidateId] : []
+  const [excludedIds, setExcludedIds] =
+    useState<readonly string[]>(firstExcluded)
+  const { data, error, isFetching, isPlaceholderData, refetch } =
+    usePlanCandidates(planId, slot, excludedIds)
   const [previewed, { open: openRecipe, close: closeRecipe }] =
     useOpenValue<PlanCandidate>()
   const options = data?.candidates.filter(
     ({ candidateId }) => candidateId !== currentCandidateId,
   )
+  const hasPaged = excludedIds.length > firstExcluded.length
+  const isChoosing = choosingId !== undefined
+
+  const showOthers = () => {
+    if (!options) return
+    setExcludedIds(
+      [...excludedIds, ...options.map(({ candidateId }) => candidateId)].slice(
+        -MAX_EXCLUDED_CANDIDATES_PER_SLOT,
+      ),
+    )
+  }
 
   return (
     <BottomSheet
       title={t('swap-title', { meal: t(MEAL_LABEL_KEYS[slot.mealType]) })}
       closeLabel={t('swap-close')}
-      isBusy={choosingId !== undefined}
+      isBusy={isChoosing}
       onClose={onClose}
+      footer={
+        options && options.length > 0 ? (
+          <Button
+            title={t('replace-others')}
+            variant="secondary"
+            isLoading={isPlaceholderData && isFetching}
+            isDisabled={isChoosing}
+            onPress={showOthers}
+          />
+        ) : null
+      }
     >
       {!data && error ? (
         <LoadFailure
@@ -58,10 +85,22 @@ export function AlternativesSheet({
         />
       ) : null}
       {!data && !error ? <Spinner /> : null}
-      {options?.length === 0 ? (
+      {options?.length === 0 && !hasPaged ? (
         <Text variant="body" color="textMuted">
           {t('swap-empty')}
         </Text>
+      ) : null}
+      {options?.length === 0 && hasPaged ? (
+        <>
+          <Text variant="body" color="textMuted">
+            {t('swap-seen-all')}
+          </Text>
+          <Button
+            title={t('swap-start-over')}
+            variant="secondary"
+            onPress={() => setExcludedIds(firstExcluded)}
+          />
+        </>
       ) : null}
       {options && options.length > 0 ? (
         <View style={styles.list}>
