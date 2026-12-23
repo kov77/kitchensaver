@@ -39,9 +39,11 @@ export const styles = StyleSheet.create({
   },
   content: {
     flexShrink: 1,
+    marginHorizontal: -spacing.xxl,
   },
   contentLines: {
     gap: spacing.lg,
+    paddingHorizontal: spacing.xxl,
   },
   footer: {
     gap: spacing.md,
