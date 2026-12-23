@@ -4,6 +4,7 @@ import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
 import { createPlan, createReadyPerson } from '../support/plan-api.js'
+import { archivePlan } from '../support/plan-fixtures.js'
 import { shoppingWorld } from '../support/shopping-world.js'
 
 const TOWELS = {
@@ -199,7 +200,7 @@ describe('PUT /plans/:id/shopping-items/:itemId', () => {
 
   test('refuses an item in an archived plan', async () => {
     const context = await shoppingWorld()
-    await context.plansApi.archive(context.plan.id)
+    await archivePlan(context.prisma, context.plan.id)
 
     const response = await context.plansApi.putShoppingItem(
       context.plan.id,
@@ -273,7 +274,7 @@ describe('DELETE /plans/:id/shopping-items/:itemId', () => {
     const context = await shoppingWorld()
     const itemId = randomUUID()
     await context.plansApi.putShoppingItem(context.plan.id, itemId, TOWELS)
-    await context.plansApi.archive(context.plan.id)
+    await archivePlan(context.prisma, context.plan.id)
 
     const response = await context.plansApi.deleteShoppingItem(
       context.plan.id,

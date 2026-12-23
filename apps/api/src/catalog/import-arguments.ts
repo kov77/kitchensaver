@@ -177,6 +177,25 @@ export function parseImageUploadArguments(
   }
 }
 
+export interface PurgeArguments {
+  isDelete: boolean
+  confirmDatabase: string
+  confirmHost: string
+}
+
+export function parsePurgeArguments(argv: readonly string[]): PurgeArguments {
+  const usage = `Usage: ${CONFIRMATION_USAGE} [--delete]`
+  const { values, flags } = parseOptions(argv, {
+    valueOptions: CONFIRMATION_OPTIONS,
+    flagOptions: ['--delete'],
+    usage,
+  })
+  const confirmDatabase = values.get('--confirm-database')
+  const confirmHost = values.get('--confirm-host')
+  if (!confirmDatabase || !confirmHost) throw new Error(usage)
+  return { isDelete: flags.has('--delete'), confirmDatabase, confirmHost }
+}
+
 export function databaseNameOf(connectionUrl: string) {
   return new URL(connectionUrl).pathname.slice(1)
 }

@@ -13,7 +13,7 @@ export const MAX_PLAN_DAYS = 7
 
 export const MAX_REMOVAL_PLANS = 500
 
-export const REMOVAL_OUTCOMES = ['KEEPS_MEALS', 'ARCHIVES_PLAN'] as const
+export const REMOVAL_OUTCOMES = ['KEEPS_MEALS', 'DELETES_PLAN'] as const
 
 export const MIN_MENU_VARIANTS = 1
 
@@ -31,13 +31,7 @@ export const BUDGET_TIERS = ['LOW', 'MEDIUM'] as const
 
 export const PANTRY_MODES = ['STRICT', 'FLEXIBLE'] as const
 
-export const PLAN_LIST_FILTERS = [
-  'open',
-  'saved',
-  'drafts',
-  'archived',
-  'all',
-] as const
+export const PLAN_LIST_FILTERS = ['open', 'saved', 'drafts', 'all'] as const
 
 export const ALLOWED_STATUS_MOVES: Record<PlanStatus, readonly PlanStatus[]> = {
   DRAFT: ['SAVED', 'ARCHIVED'],

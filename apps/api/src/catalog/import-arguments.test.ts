@@ -5,6 +5,7 @@ import {
   hostOf,
   parseImageUploadArguments,
   parseImportArguments,
+  parsePurgeArguments,
   parseRecipeImportArguments,
   parseReleaseArguments,
   parseReviewArguments,
@@ -291,5 +292,34 @@ describe('parseImageUploadArguments', () => {
     expect(() =>
       parseImageUploadArguments([...base, '--confirm-bucket', 'other']),
     ).toThrow(/Usage/)
+  })
+})
+
+describe('parsePurgeArguments', () => {
+  const confirmation = [
+    '--confirm-database',
+    'dev',
+    '--confirm-host',
+    'localhost:5432',
+  ]
+
+  it('only counts unless the delete flag is given', () => {
+    expect(parsePurgeArguments(confirmation)).toEqual({
+      isDelete: false,
+      confirmDatabase: 'dev',
+      confirmHost: 'localhost:5432',
+    })
+    expect(parsePurgeArguments([...confirmation, '--delete']).isDelete).toBe(
+      true,
+    )
+  })
+
+  it.each([
+    [[]],
+    [['--confirm-database', 'dev']],
+    [['--confirm-host', 'localhost:5432', '--delete']],
+    [[...confirmation, '--force']],
+  ])('refuses %j', (argv) => {
+    expect(() => parsePurgeArguments(argv)).toThrow('Usage:')
   })
 })

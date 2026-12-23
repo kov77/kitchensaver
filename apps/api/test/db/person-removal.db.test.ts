@@ -9,6 +9,7 @@ import {
   planDefaults,
   setup,
 } from '../support/plan-api.js'
+import { archivePlan } from '../support/plan-fixtures.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
 const FIRST_DAY = planDefaults.periodStart
@@ -91,7 +92,7 @@ describe('removing a person who is in plans', () => {
     )
     expect(outcomes).toEqual({
       [shared.id]: 'KEEPS_MEALS',
-      [alone.id]: 'ARCHIVES_PLAN',
+      [alone.id]: 'DELETES_PLAN',
       [withGuests.id]: 'KEEPS_MEALS',
     })
     expect(response.body.plans[0]).toMatchObject({
@@ -129,22 +130,28 @@ describe('removing a person who is in plans', () => {
     expect((await peopleApi.get(anna)).status).toBe(404)
   })
 
-  test('moves a plan the person had alone to the archive with its meals', async () => {
+  test('deletes a plan the person had alone with its meals and list', async () => {
     const context = await world()
-    const { peopleApi, plansApi, anna } = context
+    const { peopleApi, plansApi, prisma, anna } = context
     const alone = await planWithMeal(context, [anna])
+    const item = await plansApi.putShoppingItem(alone.id, randomUUID(), {
+      name: 'Paper towels',
+      quantity: null,
+      collected: false,
+      revision: null,
+    })
+    expect(item.status).toBe(200)
 
     const removed = await peopleApi.removePerson(anna, {
       plans: await previewPlans(context, anna),
     })
 
     expect(removed.status).toBe(204)
-    const plan = await plansApi.get(alone.id)
-    expect(plan.body.status).toBe('ARCHIVED')
-    expect(plan.body.participants).toEqual([])
-    expect(plan.body.meals.map(({ id }: { id: string }) => id)).toEqual(
-      alone.mealIds,
-    )
+    expect((await plansApi.get(alone.id)).status).toBe(404)
+    expect(await prisma.planMeal.count({ where: { planId: alone.id } })).toBe(0)
+    expect(
+      await prisma.shoppingManualItem.count({ where: { planId: alone.id } }),
+    ).toBe(0)
   })
 
   test('keeps a plan open when only extra portions remain', async () => {
@@ -164,7 +171,7 @@ describe('removing a person who is in plans', () => {
     expect(plan.body.meals).toHaveLength(1)
   })
 
-  test('archives a macro fit plan even when extra portions remain', async () => {
+  test('deletes a macro fit plan even when extra portions remain', async () => {
     const context = await world()
     const { peopleApi, plansApi, anna } = context
     const macroPlan = await planWithMeal(context, [anna], {
@@ -177,24 +184,8 @@ describe('removing a person who is in plans', () => {
       plans: await previewPlans(context, anna),
     })
 
-    expect(preview.body.plans[0].outcome).toBe('ARCHIVES_PLAN')
-    expect((await plansApi.get(macroPlan.id)).body.status).toBe('ARCHIVED')
-  })
-
-  test('still opens the meal and the shopping list of a plan archived by the removal', async () => {
-    const context = await world()
-    const { peopleApi, plansApi, anna } = context
-    const alone = await planWithMeal(context, [anna])
-
-    await peopleApi.removePerson(anna, {
-      plans: await previewPlans(context, anna),
-    })
-
-    const meal = await plansApi.meal(alone.id, alone.mealIds[0] ?? '')
-    const shopping = await plansApi.shoppingList(alone.id)
-    expect(meal.status).toBe(200)
-    expect(meal.body.portions).toEqual([])
-    expect(shopping.status).toBe(200)
+    expect(preview.body.plans[0].outcome).toBe('DELETES_PLAN')
+    expect((await plansApi.get(macroPlan.id)).status).toBe(404)
   })
 
   test('changes nothing when a plan changed after the preview', async () => {
@@ -237,9 +228,9 @@ describe('removing a person who is in plans', () => {
 
   test('removes the person from archived plans too and keeps their meals', async () => {
     const context = await world()
-    const { peopleApi, plansApi, anna, ben } = context
+    const { peopleApi, plansApi, prisma, anna, ben } = context
     const archived = await planWithMeal(context, [anna, ben])
-    expect((await plansApi.archive(archived.id)).status).toBe(200)
+    await archivePlan(prisma, archived.id)
 
     const removed = await peopleApi.removePerson(anna, { plans: [] })
 

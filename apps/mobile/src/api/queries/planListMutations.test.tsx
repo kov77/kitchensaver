@@ -4,17 +4,19 @@ import type { ReactNode } from 'react'
 
 import { apiClient } from '@/api/apiClient'
 import type { CreatePlanBody } from '@/api/types'
+import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
 import { createTestQueryClient } from '@/test-utils/renderWithQuery'
 
 import { PLANS_LIST_QUERY_KEY } from '../constants'
+import { getPlanKey } from '../queryKeys'
+import { useDeletePlan } from './useDeletePlan'
 import { useCreatePlan } from './useCreatePlan'
-import { useDiscardDraftPlan } from './useDiscardDraftPlan'
 import { useSavePlan } from './useSavePlan'
 import { useSelectMenu } from './useSelectMenu'
 
 jest.mock('@/api/apiClient', () => ({
-  apiClient: { POST: jest.fn(), PATCH: jest.fn() },
+  apiClient: { POST: jest.fn(), PATCH: jest.fn(), DELETE: jest.fn() },
 }))
 
 const CREATE_BODY: CreatePlanBody = {
@@ -34,7 +36,7 @@ function setup() {
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     )
   }
-  return { invalidate, wrapper }
+  return { invalidate, wrapper, queryClient }
 }
 
 beforeEach(() => {
@@ -86,19 +88,36 @@ describe('plan writes refresh the list of plans', () => {
     expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })
   })
 
-  it('after a draft is discarded', async () => {
-    const { invalidate, wrapper } = setup()
-    const { result } = await renderHook(() => useDiscardDraftPlan(), {
-      wrapper,
-    })
+  it('after a plan is deleted, and forgets the plan', async () => {
+    const { invalidate, wrapper, queryClient } = setup()
+    queryClient.setQueryData(getPlanKey('plan-1'), { id: 'plan-1' })
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+    const { result } = await renderHook(() => useDeletePlan(), { wrapper })
 
     result.current.mutate({ planId: 'plan-1', revision: 3 })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(apiClient.POST).toHaveBeenCalledWith('/api/v1/plans/{id}/discard', {
-      params: { path: { id: 'plan-1' } },
-      body: { revision: 3 },
+    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-1' }, query: { revision: 3 } },
     })
     expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })
+    expect(queryClient.getQueryData(getPlanKey('plan-1'))).toBeUndefined()
+  })
+
+  it('after a delete fails, and keeps the plan', async () => {
+    const { invalidate, wrapper, queryClient } = setup()
+    queryClient.setQueryData(getPlanKey('plan-1'), { id: 'plan-1' })
+    jest
+      .mocked(apiClient.DELETE)
+      .mockResolvedValue(apiError(409, 'PLAN_REVISION_CONFLICT'))
+    const { result } = await renderHook(() => useDeletePlan(), { wrapper })
+
+    result.current.mutate({ planId: 'plan-1', revision: 3 })
+
+    await waitFor(() => expect(result.current.isError).toBe(true))
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })
+    expect(queryClient.getQueryData(getPlanKey('plan-1'))).toEqual({
+      id: 'plan-1',
+    })
   })
 })

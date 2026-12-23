@@ -2142,7 +2142,6 @@
                 "open",
                 "saved",
                 "drafts",
-                "archived",
                 "all"
               ]
             }
@@ -2448,11 +2447,9 @@
         "tags": [
           "plans"
         ]
-      }
-    },
-    "/api/v1/plans/{id}/archive": {
-      "post": {
-        "operationId": "PlansController_archive",
+      },
+      "delete": {
+        "operationId": "PlansController_remove",
         "parameters": [
           {
             "name": "id",
@@ -2461,83 +2458,21 @@
             "schema": {
               "type": "string"
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanDetailDto"
-                }
-              }
-            }
           },
-          "401": {
-            "description": "Missing or invalid access token"
-          },
-          "403": {
-            "description": "CONSENT_REQUIRED"
-          },
-          "404": {
-            "description": "PLAN_NOT_FOUND"
-          }
-        },
-        "security": [
           {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "plans"
-        ]
-      }
-    },
-    "/api/v1/plans/{id}/discard": {
-      "post": {
-        "operationId": "PlansController_discard",
-        "parameters": [
-          {
-            "name": "id",
+            "name": "revision",
             "required": true,
-            "in": "path",
+            "in": "query",
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "revision": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 9007199254740991
-                  }
-                },
-                "required": [
-                  "revision"
-                ],
-                "additionalProperties": false
-              }
-            }
-          }
-        },
         "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlanDetailDto"
-                }
-              }
-            }
+          "204": {
+            "description": "Deleted for good with its meals, portions and shopping list"
           },
           "401": {
             "description": "Missing or invalid access token"
@@ -2549,7 +2484,7 @@
             "description": "PLAN_NOT_FOUND"
           },
           "409": {
-            "description": "PLAN_NOT_DRAFT or PLAN_REVISION_CONFLICT"
+            "description": "PLAN_REVISION_CONFLICT with the current revision"
           },
           "422": {
             "description": "VALIDATION_FAILED"
@@ -7377,9 +7312,9 @@
             "type": "string",
             "enum": [
               "KEEPS_MEALS",
-              "ARCHIVES_PLAN"
+              "DELETES_PLAN"
             ],
-            "description": "KEEPS_MEALS: others remain, or extra portions remain in a plan without macro fit, and the meals stay; ARCHIVES_PLAN: otherwise the plan moves to the archive with its meals"
+            "description": "KEEPS_MEALS: others remain, or extra portions remain in a plan without macro fit, and the meals stay; DELETES_PLAN: otherwise the plan is deleted for good with its meals and shopping list"
           }
         },
         "required": [

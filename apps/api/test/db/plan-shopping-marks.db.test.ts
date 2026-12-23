@@ -1,6 +1,7 @@
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
+import { archivePlan } from '../support/plan-fixtures.js'
 import {
   chooseDish,
   FIRST_DAY,
@@ -204,8 +205,8 @@ describe('PUT /plans/:id/shopping-marks/:foodKey/:form', () => {
   })
 
   test('refuses a mark in an archived plan', async () => {
-    const { plansApi, plan, key } = await riceWorld()
-    await plansApi.archive(plan.id)
+    const { plansApi, plan, key, prisma } = await riceWorld()
+    await archivePlan(prisma, plan.id)
 
     const response = await plansApi.putShoppingMark(plan.id, key, {
       ...COLLECTED,
@@ -279,13 +280,13 @@ describe('DELETE /plans/:id/shopping-marks/:foodKey/:form', () => {
 
   test('refuses to remove a mark in an archived plan', async () => {
     const context = await riceWorld()
-    const { plansApi, plan, key } = context
+    const { plansApi, plan, key, prisma } = context
     await plansApi.putShoppingMark(plan.id, key, {
       ...COLLECTED,
       requiredG: 100,
       revision: null,
     })
-    await plansApi.archive(plan.id)
+    await archivePlan(prisma, plan.id)
 
     const response = await plansApi.deleteShoppingMark(
       plan.id,

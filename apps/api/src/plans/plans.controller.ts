@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Patch,
@@ -13,6 +14,7 @@ import {
   ApiCreatedResponse,
   ApiForbiddenResponse,
   ApiHeader,
+  ApiNoContentResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiTags,
@@ -26,8 +28,8 @@ import { PlanId } from './plan-id.param.js'
 import {
   type CreatePlanRequest,
   createPlanSchema,
-  type DiscardPlanRequest,
-  discardPlanSchema,
+  type DeletePlanQuery,
+  deletePlanQuerySchema,
   type ListPlansQuery,
   listPlansQuerySchema,
   PlanDetailDto,
@@ -102,27 +104,21 @@ export class PlansController {
     return this.plans.update(accountId, id, body)
   }
 
-  @Post(':id/archive')
-  @HttpCode(200)
-  @ApiOkResponse({ type: PlanDetailDto })
-  @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
-  archive(@CurrentAccount() accountId: string, @PlanId() id: string) {
-    return this.plans.archive(accountId, id)
-  }
-
-  @Post(':id/discard')
-  @HttpCode(200)
-  @ApiOkResponse({ type: PlanDetailDto })
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiNoContentResponse({
+    description: 'Deleted for good with its meals, portions and shopping list',
+  })
   @ApiNotFoundResponse({ description: 'PLAN_NOT_FOUND' })
   @ApiConflictResponse({
-    description: 'PLAN_NOT_DRAFT or PLAN_REVISION_CONFLICT',
+    description: 'PLAN_REVISION_CONFLICT with the current revision',
   })
   @ApiUnprocessableEntityResponse({ description: 'VALIDATION_FAILED' })
-  discard(
+  async remove(
     @CurrentAccount() accountId: string,
     @PlanId() id: string,
-    @Body({ schema: discardPlanSchema }) body: DiscardPlanRequest,
+    @Query({ schema: deletePlanQuerySchema }) query: DeletePlanQuery,
   ) {
-    return this.plans.discard(accountId, id, body)
+    await this.plans.remove(accountId, id, query)
   }
 }

@@ -7,7 +7,7 @@ import type {
   PrismaClient,
   RetiredReason,
 } from '../../src/generated/prisma/client.js'
-import { MEAL_TOTALS } from '../support/plan-fixtures.js'
+import { archivePlan, MEAL_TOTALS } from '../support/plan-fixtures.js'
 import {
   createPlan as createDinnerPlan,
   createReadyPerson,
@@ -467,10 +467,12 @@ describe('GET /plans/:id/meals/:mealId', () => {
   })
 
   test('still reads an archived plan, marks it as not checked and survives a deleted person', async () => {
-    const { plansApi, peopleApi, personId, plan, mealId } = await world().then(
-      async (context) => ({ ...context, ...(await context.personWithMeal()) }),
-    )
-    expect((await plansApi.archive(plan.id)).status).toBe(200)
+    const { plansApi, peopleApi, personId, plan, mealId, prisma } =
+      await world().then(async (context) => ({
+        ...context,
+        ...(await context.personWithMeal()),
+      }))
+    await archivePlan(prisma, plan.id)
 
     const archived = await plansApi.meal(plan.id, mealId)
 

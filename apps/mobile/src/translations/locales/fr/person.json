@@ -59,6 +59,6 @@
   "add": "Ajouter",
   "close": "Fermer",
   "delete-plan-keeps": "{{period}} : les portions de {{name}} sont retirées, les repas restent.",
-  "delete-plan-archives": "{{period}} : {{name}} est la seule personne, le plan passe donc aux archives avec ses repas.",
+  "delete-plan-deletes": "{{period}} : {{name}} est la seule personne, le plan est donc supprimé définitivement avec ses repas et sa liste de courses.",
   "delete-last-profile": "C’est le dernier profil. Il faudra en ajouter un avant de planifier à nouveau."
 }

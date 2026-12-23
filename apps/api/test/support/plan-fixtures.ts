@@ -110,6 +110,17 @@ export async function moveTo(
   }
 }
 
+export function archivePlan(prisma: PrismaClient, planId: string) {
+  return prisma.mealPlan.update({
+    where: { id: planId },
+    data: {
+      status: 'ARCHIVED',
+      archivedAt: new Date(),
+      currentRevision: { increment: 1 },
+    },
+  })
+}
+
 export async function publishedRecipeVersion(
   prisma: PrismaClient,
   overrides: Partial<Prisma.RecipeVersionUncheckedCreateInput> = {},

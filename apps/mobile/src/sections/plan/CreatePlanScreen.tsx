@@ -3,18 +3,14 @@ import { useReducer } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useCreatePlan } from '@/api/queries/useCreatePlan'
-import { useDiscardDraftPlan } from '@/api/queries/useDiscardDraftPlan'
+import { useDeletePlan } from '@/api/queries/useDeletePlan'
 import type { CreatePlanBody } from '@/api/types'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { showToast } from '@/core/toast/toastStore'
 import { useAttemptKey } from '@/core/useAttemptKey'
 import { useLeave } from '@/core/useLeave'
-import {
-  getErrorMessage,
-  isKcalWarningError,
-  isPlanNotDraftError,
-} from '@/utils/errors'
+import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
 
 import { PLAN_STEP } from './constants'
 import { PeopleStep } from './PeopleStep'
@@ -44,7 +40,7 @@ export function CreatePlanScreen() {
     reset: resetAttempt,
   } = useCreatePlan()
   const { getAttemptKey, clearAttemptKey } = useAttemptKey()
-  const { mutate: discard } = useDiscardDraftPlan()
+  const { mutate: deletePlan } = useDeletePlan()
   const previousPlan = result && {
     id: result.plan.id,
     revision: result.choice.stored?.revision ?? result.plan.revision,
@@ -52,15 +48,10 @@ export function CreatePlanScreen() {
 
   const leave = useLeave('/')
 
-  const discardPrevious = ({ id: planId, revision }: DraftPlan) =>
-    discard(
+  const deletePrevious = ({ id: planId, revision }: DraftPlan) =>
+    deletePlan(
       { planId, revision },
-      {
-        onError: (discardError) => {
-          if (isPlanNotDraftError(discardError)) return
-          showToast({ message: t('previous-draft-kept') })
-        },
-      },
+      { onError: () => showToast({ message: t('previous-draft-kept') }) },
     )
 
   const send = (body: CreatePlanBody) => {
@@ -71,7 +62,7 @@ export function CreatePlanScreen() {
           clearAttemptKey()
           dispatch({ type: 'planCreated', plan: { id, revision } })
           if (previousPlan && previousPlan.id !== id) {
-            discardPrevious(previousPlan)
+            deletePrevious(previousPlan)
           }
         },
       },
