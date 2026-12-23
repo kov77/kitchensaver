@@ -11,6 +11,7 @@ import { FormMessage } from '@/components/molecules/FormMessage'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
 import { getErrorMessage } from '@/utils/errors'
 
+import { RECIPE_MARK_TABS } from './constants'
 import { styles } from './FavoritesScreen.styles'
 import { RecipeMarkCard } from './RecipeMarkCard'
 
@@ -67,9 +68,13 @@ export function RecipeMarkList({ mark, emptyText }: RecipeMarkListProps) {
             clearMark.isPending &&
             clearMark.variables.recipeId === recipe.recipeId
           }
-          onRemove={() => {
+          removeTitle={t(RECIPE_MARK_TABS[mark].removeTitleKey, {
+            title: recipe.title,
+          })}
+          removeMessage={t(RECIPE_MARK_TABS[mark].removeMessageKey)}
+          onRemove={(onSettled) => {
             clearMark.reset()
-            clearMark.mutate({ mark, recipeId: recipe.recipeId })
+            clearMark.mutate({ mark, recipeId: recipe.recipeId }, { onSettled })
           }}
         />
       ))}

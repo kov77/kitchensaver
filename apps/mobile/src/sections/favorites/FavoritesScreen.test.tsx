@@ -97,12 +97,38 @@ describe('FavoritesScreen', () => {
       await screen.findByRole('button', { name: 'More for Bean stew' }),
     )
     await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
+    expect(
+      await screen.findByRole('header', {
+        name: 'Remove “Bean stew” from Not for me?',
+      }),
+    ).toBeOnTheScreen()
+    await user.press(screen.getByRole('button', { name: 'Remove' }))
 
     expect(apiClient.DELETE).toHaveBeenCalledTimes(1)
     expect(apiClient.DELETE).toHaveBeenCalledWith(
       '/api/v1/disliked-recipes/{recipeId}',
       { params: { path: { recipeId: 'r-2' } } },
     )
+  })
+
+  it('keeps a favorite when its removal is cancelled', async () => {
+    const user = userEvent.setup()
+    answerLists(page([recipe('r-1', 'Lemon chicken')]), page([]))
+    await renderWithQuery(<FavoritesScreen />)
+
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lemon chicken' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
+    await user.press(await screen.findByRole('button', { name: 'Cancel' }))
+
+    expect(
+      screen.queryByRole('header', {
+        name: 'Remove “Lemon chicken” from favorites?',
+      }),
+    ).toBeNull()
+    expect(screen.getByText('Lemon chicken')).toBeOnTheScreen()
+    expect(apiClient.DELETE).not.toHaveBeenCalled()
   })
 
   it('removes a favorite with the favorites endpoint', async () => {
@@ -115,6 +141,12 @@ describe('FavoritesScreen', () => {
       await screen.findByRole('button', { name: 'More for Lemon chicken' }),
     )
     await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
+    expect(
+      await screen.findByRole('header', {
+        name: 'Remove “Lemon chicken” from favorites?',
+      }),
+    ).toBeOnTheScreen()
+    await user.press(screen.getByRole('button', { name: 'Remove' }))
 
     expect(apiClient.DELETE).toHaveBeenCalledWith(
       '/api/v1/favorites/{recipeId}',
@@ -134,6 +166,12 @@ describe('FavoritesScreen', () => {
       await screen.findByRole('button', { name: 'More for Lemon chicken' }),
     )
     await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
+    expect(
+      await screen.findByRole('header', {
+        name: 'Remove “Lemon chicken” from favorites?',
+      }),
+    ).toBeOnTheScreen()
+    await user.press(screen.getByRole('button', { name: 'Remove' }))
 
     await waitFor(() =>
       expect(screen.getByText('Lemon chicken')).toBeOnTheScreen(),
