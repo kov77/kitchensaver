@@ -57,8 +57,15 @@ export function getPlanCandidatesKey(
   planId: string,
   mealDate: string,
   mealType: MealType,
+  excludedCandidateIds: readonly string[],
 ) {
-  return [...getPlanKey(planId), 'candidates', mealDate, mealType] as const
+  return [
+    ...getPlanKey(planId),
+    'candidates',
+    mealDate,
+    mealType,
+    excludedCandidateIds,
+  ] as const
 }
 
 export function getPlanReplacementsKey(

@@ -235,6 +235,64 @@ describe('PlanScreen', () => {
     expect(apiClient.POST).not.toHaveBeenCalled()
   })
 
+  it('shows other dishes without repeating the ones already shown and says when none are left', async () => {
+    const pages: Record<string, object[]> = {
+      'version-1': [BEAN_STEW_CANDIDATE],
+      'version-1,version-2': [
+        {
+          ...BEAN_STEW_CANDIDATE,
+          candidateId: 'version-3',
+          recipe: {
+            ...BEAN_STEW_CANDIDATE.recipe,
+            recipeVersionId: 'version-3',
+            title: 'Rice bowl',
+          },
+        },
+      ],
+    }
+    jest.mocked(apiClient.GET).mockImplementation(((
+      path: string,
+      options: { params: { query?: { excludedCandidateIds?: string[] } } },
+    ) => {
+      if (path === '/api/v1/favorites/ids')
+        return Promise.resolve(apiResult(200, { recipeIds: [] }))
+      if (path !== CANDIDATES_PATH)
+        return Promise.resolve(apiResult(200, planWith()))
+      const shown = (options.params.query?.excludedCandidateIds ?? []).join()
+      return Promise.resolve(
+        apiResult(200, {
+          mealDate: '2026-12-07',
+          mealType: 'DINNER',
+          consideredCount: 3,
+          excluded: [],
+          candidates: pages[shown] ?? [],
+        }),
+      )
+    }) as never)
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lentil soup' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
+    expect(await screen.findByText('Bean stew')).toBeTruthy()
+
+    await user.press(screen.getByRole('button', { name: 'Show other dishes' }))
+
+    expect(await screen.findByText('Rice bowl')).toBeTruthy()
+    expect(screen.queryByText('Bean stew')).toBeNull()
+    await user.press(screen.getByRole('button', { name: 'Show other dishes' }))
+    expect(
+      await screen.findByText(
+        'You have seen every dish that fits this meal for everyone.',
+      ),
+    ).toBeTruthy()
+    await user.press(
+      screen.getByRole('button', { name: 'Show the first dishes again' }),
+    )
+    expect(await screen.findByText('Bean stew')).toBeTruthy()
+  })
+
   it('keeps the swap sheet open and busy until the meal is replaced', async () => {
     respondWith(planWith())
     const answer: { send: (result: never) => void } = { send: () => undefined }

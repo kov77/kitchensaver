@@ -114,6 +114,8 @@
   "swap-title": "Otros platos para {{meal}}",
   "swap-close": "Cerrar",
   "swap-empty": "Ningún otro plato encaja con esta comida para todos. Se queda el plato actual.",
+  "swap-seen-all": "Ya has visto todos los platos que encajan en esta comida para todos.",
+  "swap-start-over": "Volver a mostrar los primeros platos",
   "menu-recipe-missing": "La receta de esta comida ya no está disponible.",
   "menu-unfilled-NO_NEW_RECIPE": "Ya se mostraron todos los demás platos que encajan.",
   "list-saved-title": "Guardados",
