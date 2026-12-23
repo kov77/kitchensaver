@@ -610,15 +610,16 @@ describe('CreatePlanScreen options', () => {
         'Mediterranean · 30 min · 500 kcal per serving · Servings: 1',
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Contains: Milk')).toBeTruthy()
+    expect(screen.getByText('Contains: Milk · details')).toBeTruthy()
 
     await user.press(screen.getByRole('radio', { name: 'More variety' }))
 
     expect(screen.getByText('Bean stew')).toBeTruthy()
     expect(screen.queryByText('Lemon chicken')).toBeNull()
+    await user.press(screen.getByRole('button', { name: 'About this screen' }))
     expect(
       screen.getByText(
-        'No known conflict with the profiles. This is not a guarantee, always check the labels.',
+        'Pick one menu to save it as your plan. No known conflict with the profiles. This is not a guarantee, always check the labels.',
       ),
     ).toBeTruthy()
   })
@@ -663,7 +664,7 @@ describe('CreatePlanScreen options', () => {
       },
     ])
 
-    expect(await screen.findByText('More shared ingredients')).toBeTruthy()
+    expect(await screen.findByText('Shared ingredients')).toBeTruthy()
     expect(screen.getByText('2 of 2 meals')).toBeTruthy()
     expect(screen.getByText('Lemon chicken comes up 2 times.')).toBeTruthy()
     expect(screen.getAllByText('Lemon chicken')).toHaveLength(1)
@@ -671,7 +672,7 @@ describe('CreatePlanScreen options', () => {
       .getAllByRole('radio')
       .filter(
         ({ props }) =>
-          !/^(Balanced|More)/.test(String(props.accessibilityLabel)),
+          !/^(Balanced|More|Shared)/.test(String(props.accessibilityLabel)),
       )
     expect(dayChips).toHaveLength(2)
     expect(dayChips[0]?.props.accessibilityState).toMatchObject({
@@ -769,7 +770,7 @@ describe('CreatePlanScreen options', () => {
       screen.getByRole('button', { name: 'Other dishes for Dinner' }),
     )
     const stew = await screen.findByRole('button', { name: /^Bean stew/ })
-    expect(screen.getAllByText('Contains: Milk')).toHaveLength(2)
+    expect(screen.getAllByText('Contains: Milk · details')).toHaveLength(2)
     await user.press(stew)
 
     expect(screen.getByText('Bean stew')).toBeTruthy()
@@ -796,10 +797,10 @@ describe('CreatePlanScreen options', () => {
     expect(screen.getByText('Max: 1 × serving, 700 kcal')).toBeTruthy()
   })
 
-  it('shows the warnings of a meal', async () => {
+  it('shows the warnings of a meal behind one link', async () => {
     const warned = filledSlot(LEMON_CHICKEN)
     if (warned.status !== 'FILLED') throw new Error('expected a filled slot')
-    await reachOptions([
+    const user = await reachOptions([
       {
         emphasis: 'BALANCED',
         slots: [
@@ -812,11 +813,17 @@ describe('CreatePlanScreen options', () => {
       },
     ])
 
-    expect(
-      await screen.findByText(
-        'Max’s portion is limited to the allowed range, so the calories differ from the goal.',
-      ),
-    ).toBeTruthy()
+    const notice =
+      'Max’s portion is limited to the allowed range, so the calories differ from the goal.'
+    const link = await screen.findByRole('button', {
+      name: 'Contains: Milk · details',
+    })
+    expect(screen.queryByText(notice)).toBeNull()
+
+    await user.press(link)
+
+    expect(screen.getByText(notice)).toBeTruthy()
+    expect(screen.getByText('Contains: Milk')).toBeTruthy()
   })
 
   it('does not save a menu while a meal stored in the plan no longer fits', async () => {

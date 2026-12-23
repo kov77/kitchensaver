@@ -1,4 +1,3 @@
-import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanMenus } from '@/api/queries/usePlanMenus'
@@ -6,8 +5,8 @@ import { useReloadPlan } from '@/api/queries/useReloadPlan'
 import { useSavePlan } from '@/api/queries/useSavePlan'
 import { useSelectMenu } from '@/api/queries/useSelectMenu'
 import { Button } from '@/components/atoms/Button'
-import { Chip } from '@/components/atoms/Chip'
 import { Text } from '@/components/atoms/Text'
+import { ChipCarousel } from '@/components/molecules/ChipCarousel'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
@@ -20,7 +19,6 @@ import { AlternativesSheet } from './AlternativesSheet'
 import { EMPTY_MENU_CHOICE, VARIANT_EMPHASIS_LABEL_KEYS } from './constants'
 import { DayStrip } from './DayStrip'
 import { MenuMealCard } from './MenuMealCard'
-import { styles } from './PlanSteps.styles'
 import type { DraftPlan, MenuChoice } from './types'
 import {
   applySwaps,
@@ -194,25 +192,20 @@ export function PlanMenuStep({
             days.find(({ mealDate }) => mealDate === selectedDay) ?? days[0]
           return (
             <>
-              <View style={styles.options}>
-                {variants.map(({ emphasis }) => (
-                  <Chip
-                    key={emphasis}
-                    label={t(VARIANT_EMPHASIS_LABEL_KEYS[emphasis])}
-                    role="radio"
-                    isSelected={emphasis === shown.emphasis}
-                    onPress={() => {
-                      if (
-                        !isBusy &&
-                        !storedMenu &&
-                        emphasis !== shown.emphasis
-                      ) {
-                        onChoiceChange({ ...choice, emphasis, swaps: {} })
-                      }
-                    }}
-                  />
-                ))}
-              </View>
+              <ChipCarousel
+                options={variants.map(({ emphasis }) => ({
+                  value: emphasis,
+                  label: t(VARIANT_EMPHASIS_LABEL_KEYS[emphasis]),
+                }))}
+                value={shown.emphasis}
+                previousLabel={t('menus-previous')}
+                nextLabel={t('menus-next')}
+                onChange={(emphasis) => {
+                  if (!isBusy && !storedMenu && emphasis !== shown.emphasis) {
+                    onChoiceChange({ ...choice, emphasis, swaps: {} })
+                  }
+                }}
+              />
               <Text variant="subtitle" color="textMuted">
                 {t('menu-summary', {
                   filled: getFilledSlots(shown).length,
@@ -263,9 +256,6 @@ export function PlanMenuStep({
                   ))}
                 </>
               ) : null}
-              <Text variant="subtitle" color="textMuted">
-                {t('options-note')}
-              </Text>
             </>
           )
         }}

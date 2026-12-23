@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   scroll: {
     flex: 1,
   },
-  days: {
+  options: {
     gap: spacing.sm,
   },
 })

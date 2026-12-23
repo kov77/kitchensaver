@@ -28,3 +28,25 @@ export function summarizeAllergens(badges: readonly AllergenBadge[]) {
     ),
   }
 }
+
+export function describeDishWarnings(
+  badges: readonly AllergenBadge[],
+  noteCount: number,
+) {
+  const { contains, mayContain, possible, hasUnverified } =
+    summarizeAllergens(badges)
+  if (contains.length > 0) {
+    return i18next.t('common:dish-warnings-contains', {
+      list: describeAllergens(contains),
+    })
+  }
+  const uncertain = [...new Set([...mayContain, ...possible])]
+  if (uncertain.length > 0) {
+    return i18next.t('common:dish-warnings-may-contain', {
+      list: describeAllergens(uncertain),
+    })
+  }
+  const count = noteCount + (hasUnverified ? 1 : 0)
+  if (count === 0) return null
+  return i18next.t('common:dish-warnings-notes', { count })
+}

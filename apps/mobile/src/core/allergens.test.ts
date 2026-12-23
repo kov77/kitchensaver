@@ -1,6 +1,10 @@
 import type { AllergenBadge } from '@/api/types'
 
-import { describeAllergens, summarizeAllergens } from './allergens'
+import {
+  describeAllergens,
+  describeDishWarnings,
+  summarizeAllergens,
+} from './allergens'
 
 function badge(changes: Partial<AllergenBadge> = {}): AllergenBadge {
   return {
@@ -49,5 +53,38 @@ describe('summarizeAllergens', () => {
 describe('describeAllergens', () => {
   it('names known allergens and keeps an unknown code visible', () => {
     expect(describeAllergens(['MILK', 'NEW_CODE'])).toBe('Milk, NEW_CODE')
+  })
+})
+
+describe('describeDishWarnings', () => {
+  it('names what a dish contains first', () => {
+    expect(
+      describeDishWarnings(
+        [badge({ allergens: ['FISH'], mayContainAllergens: ['SOY'] })],
+        2,
+      ),
+    ).toBe('Contains: Fish · details')
+  })
+
+  it('names what a dish may contain when it contains nothing', () => {
+    expect(
+      describeDishWarnings(
+        [
+          badge({ mayContainAllergens: ['SOY'] }),
+          badge({ possibleAllergens: ['WHEAT', 'SOY'] }),
+        ],
+        0,
+      ),
+    ).toBe('May contain: Soy, Wheat · details')
+  })
+
+  it('counts the notes and an unverified ingredient when no allergen is named', () => {
+    expect(
+      describeDishWarnings([badge({ unverifiedIngredientIds: ['rice'] })], 1),
+    ).toBe('Notes: 2 · details')
+  })
+
+  it('shows no link for a dish without any warning', () => {
+    expect(describeDishWarnings([badge()], 0)).toBeNull()
   })
 })
