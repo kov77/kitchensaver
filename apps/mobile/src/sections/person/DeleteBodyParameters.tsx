@@ -35,7 +35,7 @@ export function DeleteBodyParameters({
       {error ? <FormMessage message={getErrorMessage(error)} /> : null}
       <Button
         title={t('body-delete')}
-        variant="secondary"
+        variant="danger"
         isLoading={isPending}
         onPress={openConfirmation}
       />

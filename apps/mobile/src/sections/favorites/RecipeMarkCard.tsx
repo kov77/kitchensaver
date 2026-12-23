@@ -40,7 +40,7 @@ export function RecipeMarkCard({
       <Button
         title={t('remove')}
         accessibilityLabel={t('remove-label', { title: recipe.title })}
-        variant="secondary"
+        variant="danger"
         isDisabled={isDisabled}
         isLoading={isRemoving}
         onPress={onRemove}
