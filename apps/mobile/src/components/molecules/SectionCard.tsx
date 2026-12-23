@@ -12,11 +12,11 @@ type SectionCardProps = {
 
 export function SectionCard({ title, children }: SectionCardProps) {
   return (
-    <View style={styles.card}>
+    <View style={styles.section}>
       <Text variant="button" accessibilityRole="header">
         {title}
       </Text>
-      {children}
+      <View style={styles.card}>{children}</View>
     </View>
   )
 }

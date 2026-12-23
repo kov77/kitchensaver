@@ -15,6 +15,7 @@ type FormStepperFieldProps<Values extends FieldValues> = {
   control: Control<Values>
   name: FieldPathByValue<Values, number>
   label: string
+  hint?: string
   min: number
   max: number
   decreaseLabel: string
@@ -25,6 +26,7 @@ export function FormStepperField<Values extends FieldValues>({
   control,
   name,
   label,
+  hint,
   min,
   max,
   decreaseLabel,
@@ -48,6 +50,11 @@ export function FormStepperField<Values extends FieldValues>({
         increaseLabel={increaseLabel}
         onChange={onChange}
       />
+      {hint ? (
+        <Text variant="subtitle" color="textMuted">
+          {hint}
+        </Text>
+      ) : null}
     </View>
   )
 }

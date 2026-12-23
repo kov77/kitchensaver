@@ -37,9 +37,6 @@ export function MealTypesField({ control, name }: MealTypesFieldProps) {
 
   return (
     <View style={styles.group}>
-      <Text variant="label" color="textMuted" accessibilityRole="header">
-        {t('meals-label')}
-      </Text>
       <View style={styles.options}>
         {MEAL_TYPES.map((mealType) => (
           <Chip

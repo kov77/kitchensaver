@@ -66,20 +66,16 @@ export function ParticipantCard({
         </View>
       </Pressable>
       {isSelected && goal ? (
-        <View>
-          <FormTextField
-            control={control}
-            name={`people.${index}.kcal`}
-            label={t('kcal-label')}
-            keyboardType="number-pad"
-            placeholder={t('kcal-placeholder', {
-              kcal: goal.dailyKcal.toLocaleString('en-US'),
-            })}
-          />
-          <Text variant="subtitle" color="textMuted">
-            {t('kcal-hint')}
-          </Text>
-        </View>
+        <FormTextField
+          control={control}
+          name={`people.${index}.kcal`}
+          label={t('kcal-label')}
+          hint={t('kcal-hint')}
+          keyboardType="number-pad"
+          placeholder={t('kcal-placeholder', {
+            kcal: goal.dailyKcal.toLocaleString('en-US'),
+          })}
+        />
       ) : null}
     </View>
   )

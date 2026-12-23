@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next'
 import type { ConfirmableFood } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 import { QueryContent } from '@/components/molecules/QueryContent'
-import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 
 import { ConfirmableFoodCard } from './ConfirmableFoodCard'
 import { styles } from './ProductCard.styles'
@@ -25,7 +24,9 @@ export function ConfirmableFoodsSection({
 
   return (
     <>
-      <ScreenHeader title={t('foods-title')} />
+      <Text variant="button" accessibilityRole="header">
+        {t('foods-title')}
+      </Text>
       <QueryContent
         query={query}
         failureMessage={t('failure')}

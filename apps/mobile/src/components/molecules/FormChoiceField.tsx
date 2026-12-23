@@ -10,7 +10,8 @@ import { ChoiceField } from './ChoiceField'
 type FormChoiceFieldProps<Values extends FieldValues, Value extends string> = {
   control: Control<Values>
   name: FieldPathByValue<Values, Value | null>
-  label: string
+  label?: string
+  hint?: string
   options: readonly { value: Value; label: string }[]
   labelColor?: 'text' | 'textMuted'
 }
@@ -22,6 +23,7 @@ export function FormChoiceField<
   control,
   name,
   label,
+  hint,
   options,
   labelColor,
 }: FormChoiceFieldProps<Values, Value>) {
@@ -33,6 +35,7 @@ export function FormChoiceField<
   return (
     <ChoiceField
       label={label}
+      hint={hint}
       options={options}
       value={value}
       onChange={onChange}

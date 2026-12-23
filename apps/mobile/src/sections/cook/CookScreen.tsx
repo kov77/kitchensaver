@@ -67,10 +67,7 @@ export function CookScreen() {
                 <PortionCard key={portion.personId} portion={portion} />
               ))}
             </View>
-            <IngredientList
-              ingredients={meal.ingredients}
-              servings={meal.servingsNeeded}
-            />
+            <IngredientList ingredients={meal.ingredients} />
             {meal.review.required || meal.instructionsWithheld ? (
               <Text variant="body" color="warning">
                 {meal.instructionsWithheld

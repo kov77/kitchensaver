@@ -1,28 +1,19 @@
-import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import type { MealIngredient } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 import { FoodWithThumbnail } from '@/components/molecules/food/FoodWithThumbnail'
-
-import { styles } from './Card.styles'
+import { SectionCard } from '@/components/molecules/SectionCard'
 
 type IngredientListProps = {
   ingredients: readonly MealIngredient[]
-  servings: number
 }
 
-export function IngredientList({ ingredients, servings }: IngredientListProps) {
+export function IngredientList({ ingredients }: IngredientListProps) {
   const { t } = useTranslation('cook')
 
   return (
-    <View style={styles.card}>
-      <Text variant="button" accessibilityRole="header">
-        {t('ingredients-title')}
-      </Text>
-      <Text variant="subtitle" color="textMuted">
-        {t('ingredients-subtitle', { count: servings })}
-      </Text>
+    <SectionCard title={t('ingredients-title')}>
       {ingredients.map(
         ({
           localId,
@@ -60,6 +51,6 @@ export function IngredientList({ ingredients, servings }: IngredientListProps) {
           )
         },
       )}
-    </View>
+    </SectionCard>
   )
 }
