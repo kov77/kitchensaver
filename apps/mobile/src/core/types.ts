@@ -2,6 +2,8 @@ import type {
   Allergy,
   MealIngredient,
   MealStep,
+  PlanCandidate,
+  RecipePreview,
   PersonDetail,
   PersonGoal,
   PersonListItem,
@@ -83,4 +85,11 @@ export type RecipeIngredient = Pick<
 export type RecipeStep = Pick<
   MealStep,
   'n' | 'phase' | 'text' | 'durationMinutes' | 'attended' | 'ingredientIds'
+>
+
+export type RecipePreviewData = RecipePreview
+
+export type PreviewPortion = Pick<
+  PlanCandidate['portions'][number],
+  'personId' | 'name' | 'factor' | 'kcal'
 >

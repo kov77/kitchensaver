@@ -5,5 +5,6 @@ export type ActionMenuItem = {
   label: string
   icon: keyof typeof ICON_NAMES
   isDisabled?: boolean
+  isDestructive?: boolean
   onPress: () => void
 }

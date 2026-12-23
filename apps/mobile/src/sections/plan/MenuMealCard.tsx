@@ -10,7 +10,7 @@ import { useOpen } from '@/utils/useOpen'
 import { CandidateWarnings } from './CandidateWarnings'
 import { MEAL_LABEL_KEYS, UNFILLED_REASON_LABEL_KEYS } from './constants'
 import { MealSummary } from './MealSummary'
-import { RecipePreviewSheet } from './RecipePreviewSheet'
+import { DishRecipeSheet } from './DishRecipeSheet'
 import { styles } from './MenuMealCard.styles'
 
 type MenuMealCardProps = {
@@ -80,7 +80,7 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         onPress={openRecipe}
       />
       {isRecipeOpen ? (
-        <RecipePreviewSheet
+        <DishRecipeSheet
           recipeVersionId={recipe.recipeVersionId}
           title={recipe.title}
           portions={portions}

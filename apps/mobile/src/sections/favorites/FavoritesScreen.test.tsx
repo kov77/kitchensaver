@@ -93,7 +93,10 @@ describe('FavoritesScreen', () => {
     await renderWithQuery(<FavoritesScreen />)
     await user.press(await screen.findByRole('tab', { name: 'Not for me' }))
 
-    await user.press(await screen.findByLabelText('Remove Bean stew'))
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Bean stew' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
 
     expect(apiClient.DELETE).toHaveBeenCalledTimes(1)
     expect(apiClient.DELETE).toHaveBeenCalledWith(
@@ -108,7 +111,10 @@ describe('FavoritesScreen', () => {
     jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
     await renderWithQuery(<FavoritesScreen />)
 
-    await user.press(await screen.findByLabelText('Remove Lemon chicken'))
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lemon chicken' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
 
     expect(apiClient.DELETE).toHaveBeenCalledWith(
       '/api/v1/favorites/{recipeId}',
@@ -124,7 +130,10 @@ describe('FavoritesScreen', () => {
       .mockResolvedValue(apiError(500, 'INTERNAL_ERROR'))
     await renderWithQuery(<FavoritesScreen />)
 
-    await user.press(await screen.findByLabelText('Remove Lemon chicken'))
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lemon chicken' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Remove' }))
 
     await waitFor(() =>
       expect(screen.getByText('Lemon chicken')).toBeOnTheScreen(),
@@ -132,6 +141,33 @@ describe('FavoritesScreen', () => {
     expect(
       await screen.findByText('The server had a problem. Please try again.'),
     ).toBeOnTheScreen()
+  })
+
+  it('opens a saved recipe from its card', async () => {
+    const user = userEvent.setup()
+    const favorites = page([recipe('r-1', 'Lemon chicken')])
+    jest
+      .mocked(apiClient.GET)
+      .mockImplementation(async (path) =>
+        path === '/api/v1/recipes/{recipeVersionId}'
+          ? new Promise(() => undefined)
+          : path === '/api/v1/favorites'
+            ? favorites
+            : page([]),
+      )
+    await renderWithQuery(<FavoritesScreen />)
+
+    await user.press(
+      await screen.findByRole('button', { name: /^Lemon chicken\./ }),
+    )
+
+    expect(
+      await screen.findByRole('header', { name: 'Lemon chicken' }),
+    ).toBeOnTheScreen()
+    expect(apiClient.GET).toHaveBeenCalledWith(
+      '/api/v1/recipes/{recipeVersionId}',
+      { params: { path: { recipeVersionId: 'r-1-version' } } },
+    )
   })
 
   it('loads the next page on request', async () => {
