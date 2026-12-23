@@ -51,7 +51,8 @@ beforeEach(() => {
 })
 
 describe('FavoritesScreen', () => {
-  it('lists the favorites and the not for me recipes with their details', async () => {
+  it('shows the favorites first and the not for me recipes on their own tab', async () => {
+    const user = userEvent.setup()
     answerLists(
       page([recipe('r-1', 'Lemon chicken')]),
       page([recipe('r-2', 'Bean stew')]),
@@ -59,19 +60,26 @@ describe('FavoritesScreen', () => {
     await renderWithQuery(<FavoritesScreen />)
 
     expect(await screen.findByText('Lemon chicken')).toBeOnTheScreen()
+    expect(screen.getByText('Mediterranean · 30 min')).toBeOnTheScreen()
+    expect(screen.queryByText('Bean stew')).not.toBeOnTheScreen()
+    expect(screen.getByRole('tab', { name: 'Liked' })).toBeSelected()
+
+    await user.press(screen.getByRole('tab', { name: 'Not for me' }))
+
     expect(await screen.findByText('Bean stew')).toBeOnTheScreen()
-    expect(screen.getAllByText('Mediterranean · 30 min')).toHaveLength(2)
-    expect(screen.getByText('Favorites')).toBeOnTheScreen()
-    expect(screen.getByText('Not for me')).toBeOnTheScreen()
+    expect(screen.queryByText('Lemon chicken')).not.toBeOnTheScreen()
+    expect(screen.getByRole('tab', { name: 'Not for me' })).toBeSelected()
   })
 
   it('says when a list is empty', async () => {
+    const user = userEvent.setup()
     answerLists(page([]), page([]))
     await renderWithQuery(<FavoritesScreen />)
 
     expect(
       await screen.findByText('No favorites yet. Add one from a meal.'),
     ).toBeOnTheScreen()
+    await user.press(screen.getByRole('tab', { name: 'Not for me' }))
     expect(await screen.findByText('Nothing here.')).toBeOnTheScreen()
   })
 
@@ -83,6 +91,7 @@ describe('FavoritesScreen', () => {
     )
     jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
     await renderWithQuery(<FavoritesScreen />)
+    await user.press(await screen.findByRole('tab', { name: 'Not for me' }))
 
     await user.press(await screen.findByLabelText('Remove Bean stew'))
 

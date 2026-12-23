@@ -1,5 +1,6 @@
 {
   "title": "Favoritos",
+  "tab-favorites": "Me gustan",
   "info": "Recetas que guardaste.",
   "failure": "No se pudieron cargar tus recetas.",
   "retry": "Reintentar",
