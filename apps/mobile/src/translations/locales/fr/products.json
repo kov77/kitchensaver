@@ -1,6 +1,6 @@
 {
   "title": "Mes produits",
-  "subtitle": "Indiquez ce qui est imprimé sur l’étiquette du produit que vous achetez.",
+  "info": "Indiquez ce qui est imprimé sur l’étiquette du produit que vous achetez.",
   "notice": "La vérification des allergènes d’un plan utilise uniquement le produit décrit ici. Si vous achetez un autre produit, ou si la recette sur l’emballage change, la vérification ne s’applique plus : confirmez à nouveau. Vos aliments à exclure et vos propres allergies sont vérifiés d’après le texte des ingrédients que vous saisissez, copiez-le donc depuis l’étiquette.",
   "retry": "Réessayer",
   "failure": "Impossible de charger vos produits.",
@@ -25,7 +25,7 @@
   "expired": "Expiré le {{date}}. Mettez-le à jour pour l’utiliser dans les plans.",
   "ingredients-printed": "Ingrédients saisis : {{text}}",
   "form-title": "Confirmer {{title}}",
-  "form-intro": "Copiez ce qui est imprimé sur l’emballage du produit que vous achetez. La confirmation ne compte que pour exactement ce produit.",
+  "form-info": "Copiez ce qui est imprimé sur l’emballage du produit que vous achetez. La confirmation ne compte que pour exactement ce produit.",
   "form-unavailable": "Cet aliment ne peut plus être confirmé.",
   "product-name-label": "Nom du produit",
   "barcode-label": "Code-barres (facultatif)",

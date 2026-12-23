@@ -1,11 +1,11 @@
 {
   "title": "Favoris",
-  "subtitle": "Les recettes que vous avez enregistrées.",
+  "info": "Les recettes que vous avez enregistrées.",
   "failure": "Impossible de charger vos recettes.",
   "retry": "Réessayer",
   "empty": "Aucun favori pour l’instant. Ajoutez-en un depuis un repas.",
   "not-for-me-title": "Pas pour moi",
-  "not-for-me-subtitle": "Les recettes que vous avez marquées comme non adaptées.",
+  "not-for-me-info": "Les recettes que vous avez marquées comme non adaptées.",
   "not-for-me-empty": "Rien ici.",
   "meta": "{{cuisine}} · {{minutes}} min",
   "remove": "Retirer",

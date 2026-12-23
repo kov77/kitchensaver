@@ -28,7 +28,7 @@ export function PeopleScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeader title={t('title')} subtitle={t('subtitle')} />
+      <ScreenHeader title={t('title')} info={t('info')} />
       {isPending ? <Spinner /> : null}
       {error && !people ? (
         <>

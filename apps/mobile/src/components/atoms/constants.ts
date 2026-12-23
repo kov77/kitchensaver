@@ -25,6 +25,8 @@ export const ICON_NAMES = {
   checked: 'checkmark-circle',
   expand: 'chevron-down',
   collapse: 'chevron-up',
+  info: 'information-circle-outline',
+  add: 'add',
 } as const satisfies Record<string, ComponentProps<typeof Ionicons>['name']>
 
 export const IMAGE_TRANSITION_MS = 150

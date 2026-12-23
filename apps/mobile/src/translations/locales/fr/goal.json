@@ -21,7 +21,7 @@
   "assumptions-unknown": "D’autres hypothèses de la méthode s’appliquent.",
   "errors-kcal": "Saisissez un nombre entier de calories entre 500 et 10 000.",
   "screen-title": "Objectif calorique quotidien",
-  "screen-subtitle": "Choisissez comment le définir. Vous pourrez le modifier plus tard.",
+  "screen-info": "Choisissez comment le définir. Vous pourrez le modifier plus tard.",
   "screen-save": "Enregistrer l’objectif",
   "screen-cancel": "Annuler",
   "screen-parameters-unavailable": "Les mesures enregistrées n’ont pas pu être chargées, le formulaire est donc vide.",

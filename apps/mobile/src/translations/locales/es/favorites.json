@@ -1,11 +1,11 @@
 {
   "title": "Favoritos",
-  "subtitle": "Recetas que guardaste.",
+  "info": "Recetas que guardaste.",
   "failure": "No se pudieron cargar tus recetas.",
   "retry": "Reintentar",
   "empty": "Aún no hay favoritos. Añade uno desde una comida.",
   "not-for-me-title": "No es para mí",
-  "not-for-me-subtitle": "Recetas que marcaste como no aptas para ti.",
+  "not-for-me-info": "Recetas que marcaste como no aptas para ti.",
   "not-for-me-empty": "No hay nada aquí.",
   "meta": "{{cuisine}} · {{minutes}} min",
   "remove": "Quitar",

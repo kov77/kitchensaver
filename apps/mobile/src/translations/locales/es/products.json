@@ -1,6 +1,6 @@
 {
   "title": "Mis productos",
-  "subtitle": "Indica lo que figura en la etiqueta del producto que compras.",
+  "info": "Indica lo que figura en la etiqueta del producto que compras.",
   "notice": "La comprobación de alérgenos de un plan usa solo el producto que describes aquí. Si compras otro producto, o cambia la receta del envase, la comprobación deja de aplicarse: confirma de nuevo. Tus alimentos excluidos y tus alergias propias se comprueban con el texto de ingredientes que escribas, así que cópialo de la etiqueta.",
   "retry": "Reintentar",
   "failure": "No se pudieron cargar tus productos.",
@@ -25,7 +25,7 @@
   "expired": "Caducó el {{date}}. Actualízalo para usarlo en los planes.",
   "ingredients-printed": "Ingredientes que escribiste: {{text}}",
   "form-title": "Confirmar {{title}}",
-  "form-intro": "Copia lo que figura en el envase del producto que compras. La confirmación cuenta solo para exactamente este producto.",
+  "form-info": "Copia lo que figura en el envase del producto que compras. La confirmación cuenta solo para exactamente este producto.",
   "form-unavailable": "Este alimento ya no se puede confirmar.",
   "product-name-label": "Nombre del producto",
   "barcode-label": "Código de barras (opcional)",

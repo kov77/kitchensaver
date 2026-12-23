@@ -1,10 +1,10 @@
 {
   "profile-title": "About you",
-  "profile-subtitle": "Tell us who the meal plans are for.",
+  "profile-info": "Tell us who the meal plans are for.",
   "next": "Continue",
   "log-out": "Log out",
   "goal-title": "Daily calorie goal",
-  "goal-subtitle": "This step is optional. You can set the goal later.",
+  "goal-info": "This step is optional. You can set the goal later.",
   "skip": "Skip for now",
   "skip-hint": "Without a daily calorie goal this person cannot join a plan yet. You can set the goal later.",
   "allergy-title": "Food allergies",

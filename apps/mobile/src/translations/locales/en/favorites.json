@@ -1,11 +1,11 @@
 {
   "title": "Favorites",
-  "subtitle": "Recipes you saved.",
+  "info": "Recipes you saved.",
   "failure": "Could not load your recipes.",
   "retry": "Try again",
   "empty": "No favorites yet. Add one from a meal.",
   "not-for-me-title": "Not for me",
-  "not-for-me-subtitle": "Recipes you marked as not for you.",
+  "not-for-me-info": "Recipes you marked as not for you.",
   "not-for-me-empty": "Nothing here.",
   "meta": "{{cuisine}} · {{minutes}} min",
   "remove": "Remove",

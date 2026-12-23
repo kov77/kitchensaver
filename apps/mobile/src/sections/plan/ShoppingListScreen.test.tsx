@@ -109,13 +109,16 @@ describe('ShoppingListScreen', () => {
     )
   })
 
-  it('explains that marked food leaves the list', async () => {
+  it('explains the list from the info button', async () => {
     respondWith({ items: [itemWith()] })
-
     await renderWithQuery(<ShoppingListScreen />)
 
+    await userEvent
+      .setup()
+      .press(await screen.findByRole('button', { name: 'About this screen' }))
+
     expect(
-      await screen.findByText(
+      screen.getByText(
         'Everything the chosen meals need. Mark what you bought or already have.',
       ),
     ).toBeTruthy()

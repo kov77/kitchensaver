@@ -159,7 +159,7 @@ export function PlanMenuStep({
     <>
       <ScreenHeader
         title={t('options-title')}
-        subtitle={t('options-subtitle')}
+        info={t('options-info')}
         back={{
           label: t('change-settings'),
           onPress: onChangeSettings,

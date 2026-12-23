@@ -21,7 +21,7 @@
   "assumptions-unknown": "Se aplican otras hipótesis del método.",
   "errors-kcal": "Introduce calorías enteras entre 500 y 10.000.",
   "screen-title": "Objetivo diario de calorías",
-  "screen-subtitle": "Elige cómo quieres fijarlo. Podrás cambiarlo después.",
+  "screen-info": "Elige cómo quieres fijarlo. Podrás cambiarlo después.",
   "screen-save": "Guardar objetivo",
   "screen-cancel": "Cancelar",
   "screen-parameters-unavailable": "No pudimos cargar las medidas guardadas, así que el formulario empieza vacío.",

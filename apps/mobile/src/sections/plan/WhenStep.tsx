@@ -7,6 +7,7 @@ import { Text } from '@/components/atoms/Text'
 import { FormChoiceField } from '@/components/molecules/FormChoiceField'
 import { FormDateField } from '@/components/molecules/FormDateField'
 import { FormMessage } from '@/components/molecules/FormMessage'
+import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { addYears } from '@/utils/dates'
 import { toOptions } from '@/utils/options'
 import { useHardwareBack } from '@/utils/useHardwareBack'
@@ -16,11 +17,9 @@ import {
   COOKING_TIMES,
   DAYS_LABEL_KEYS,
   PLAN_DAYS,
-  PLAN_STEP,
   START_DATE_YEARS_AHEAD,
 } from './constants'
 import { MealTypesField } from './MealTypesField'
-import { StepHeader } from './StepHeader'
 import { whenSchema, type WhenValues } from './schemas'
 import type { WhenDraft } from './types'
 import { toWhenDraft } from './utils'
@@ -64,10 +63,9 @@ export function WhenStep({
 
   return (
     <>
-      <StepHeader
-        step={PLAN_STEP.WHEN}
+      <ScreenHeader
         title={t('when-title')}
-        subtitle={t('when-subtitle')}
+        info={t('when-info')}
         back={{ label: t('back'), onPress: goBack, isDisabled: isGenerating }}
       />
       <FormDateField

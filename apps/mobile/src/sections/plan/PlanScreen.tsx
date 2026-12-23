@@ -20,7 +20,7 @@ import { useOpenValue } from '@/utils/useOpen'
 import { usePrefetchImages } from '@/utils/usePrefetchImages'
 
 import { AlternativesSheet } from './AlternativesSheet'
-import { MEAL_LABEL_KEYS, PLAN_STATUS_LABEL_KEYS } from './constants'
+import { MEAL_LABEL_KEYS } from './constants'
 import { DayStrip } from './DayStrip'
 import { MealSummary } from './MealSummary'
 import { styles } from './PlanScreen.styles'
@@ -28,7 +28,7 @@ import { ReplacementsSheet } from './ReplacementsSheet'
 import type { Replacement } from './types'
 import {
   getMealsOfDay,
-  getPlanHeading,
+  getPlanTitle,
   listPlanDays,
   listSlots,
   toSlotKey,
@@ -58,15 +58,11 @@ export function PlanScreen() {
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
   const { data: loadedPlan } = planQuery
-  const heading = loadedPlan
-    ? getPlanHeading(loadedPlan, t(PLAN_STATUS_LABEL_KEYS[loadedPlan.status]))
-    : undefined
 
   return (
     <AppScreen>
       <ScreenHeader
-        title={heading?.title}
-        subtitle={heading?.subtitle}
+        title={loadedPlan ? getPlanTitle(loadedPlan) : undefined}
         back={{ label: t('back'), onPress: goBack }}
       />
       <QueryContent
@@ -74,7 +70,7 @@ export function PlanScreen() {
         failureMessage={t('detail-failure')}
         retryLabel={t('retry')}
       >
-        {({ status, periodStart, days, extraPortions, mealTypes, meals }) => {
+        {({ status, periodStart, days, mealTypes, meals }) => {
           const planDays = listPlanDays(periodStart, days)
           const today = toIsoDate(new Date())
           const day =
@@ -96,11 +92,6 @@ export function PlanScreen() {
               {status === 'ARCHIVED' ? (
                 <Text variant="body" color="warning">
                   {t('detail-archived')}
-                </Text>
-              ) : null}
-              {extraPortions > 0 ? (
-                <Text variant="subtitle" color="textMuted">
-                  {t('detail-extra', { count: extraPortions })}
                 </Text>
               ) : null}
               {isEditable ? (

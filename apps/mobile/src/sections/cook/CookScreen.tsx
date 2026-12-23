@@ -38,14 +38,6 @@ export function CookScreen() {
     <AppScreen>
       <ScreenHeader
         title={loadedMeal?.recipe.title}
-        subtitle={
-          loadedMeal
-            ? t('meta', {
-                cuisine: loadedMeal.recipe.cuisine,
-                minutes: loadedMeal.recipe.totalMinutes,
-              })
-            : undefined
-        }
         back={{ label: t('back'), onPress: goBack }}
       />
       <QueryContent
@@ -57,8 +49,14 @@ export function CookScreen() {
           <>
             <CatalogImage images={meal.recipe.images} size="hero" />
             <Text variant="subtitle" color="textMuted">
-              {t('meta-active', { minutes: meal.recipe.activeMinutes })} ·{' '}
-              {t('servings', { count: meal.servingsNeeded })}
+              {[
+                t('meta', {
+                  cuisine: meal.recipe.cuisine,
+                  minutes: meal.recipe.totalMinutes,
+                }),
+                t('meta-active', { minutes: meal.recipe.activeMinutes }),
+                t('servings', { count: meal.servingsNeeded }),
+              ].join(' · ')}
             </Text>
             <ReviewNotice review={meal.review} portions={meal.portions} />
             <View style={styles.section}>

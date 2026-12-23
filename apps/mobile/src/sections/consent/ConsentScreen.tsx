@@ -47,7 +47,8 @@ export function ConsentScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeader title={t('title')} subtitle={t('subtitle')} />
+      <ScreenHeader title={t('title')} />
+      <Text variant="body">{t('intro')}</Text>
       {LEGAL_DOCUMENTS.map(({ id, titleKey, bodyKey }) => (
         <View key={id} style={styles.document}>
           <Text variant="label" accessibilityRole="header">

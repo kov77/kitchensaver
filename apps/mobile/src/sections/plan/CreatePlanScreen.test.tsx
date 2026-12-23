@@ -187,7 +187,7 @@ async function renderScreen(people: PersonListItem[] = [MAX]) {
 async function goToLastStep(user: ReturnType<typeof userEvent.setup>) {
   await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
   await user.press(screen.getByRole('button', { name: 'Next' }))
-  await screen.findByText('Step 2 of 2')
+  await screen.findByRole('header', { name: 'When?' })
 }
 
 let backSpy: jest.SpyInstance
@@ -291,7 +291,7 @@ describe('CreatePlanScreen', () => {
         'Pick at least one person. Extra portions are added on top of a person.',
       ),
     ).toBeTruthy()
-    expect(screen.getByText('Step 1 of 2')).toBeTruthy()
+    expect(screen.getByRole('header', { name: 'Who is eating?' })).toBeTruthy()
     expect(apiClient.POST).not.toHaveBeenCalled()
   })
 
@@ -492,7 +492,7 @@ describe('CreatePlanScreen', () => {
 describe('CreatePlanScreen going back', () => {
   it('leaves the flow from the first step', async () => {
     await renderScreen()
-    await screen.findByText('Step 1 of 2')
+    await screen.findByRole('header', { name: 'Who is eating?' })
 
     expect(await pressHardwareBack()).toBe(true)
 
@@ -502,7 +502,7 @@ describe('CreatePlanScreen going back', () => {
   it('opens the plans when there is nowhere to go back to', async () => {
     mockCanGoBack.mockReturnValue(false)
     await renderScreen()
-    await screen.findByText('Step 1 of 2')
+    await screen.findByRole('header', { name: 'Who is eating?' })
 
     await pressHardwareBack()
 
@@ -513,11 +513,13 @@ describe('CreatePlanScreen going back', () => {
     const user = await renderScreen()
     await user.press(await screen.findByRole('checkbox', { name: /^Max, 34/ }))
     await user.press(screen.getByRole('button', { name: 'Next' }))
-    await screen.findByText('Step 2 of 2')
+    await screen.findByRole('header', { name: 'When?' })
 
     expect(await pressHardwareBack()).toBe(true)
 
-    expect(await screen.findByText('Step 1 of 2')).toBeTruthy()
+    expect(
+      await screen.findByRole('header', { name: 'Who is eating?' }),
+    ).toBeTruthy()
     expect(
       screen.getByRole('checkbox', { name: /^Max, 34/ }).props
         .accessibilityState,
@@ -553,7 +555,7 @@ describe('CreatePlanScreen going back', () => {
     expect(await pressHardwareBack()).toBe(true)
     await user.press(screen.getByRole('button', { name: 'Back' }))
 
-    expect(screen.getByText('Step 2 of 2')).toBeTruthy()
+    expect(screen.getByRole('header', { name: 'When?' })).toBeTruthy()
     expect(apiClient.POST).toHaveBeenCalledTimes(1)
   })
 })
@@ -1099,7 +1101,7 @@ describe('CreatePlanScreen options', () => {
 
   async function openSettings(user: ReturnType<typeof userEvent.setup>) {
     await user.press(screen.getByRole('button', { name: 'Change settings' }))
-    await screen.findByText('Step 1 of 2')
+    await screen.findByRole('header', { name: 'Who is eating?' })
   }
 
   it('opens the settings and returns to the same menu without any request', async () => {
@@ -1152,7 +1154,9 @@ describe('CreatePlanScreen options', () => {
     )
 
     expect(await pressHardwareBack()).toBe(true)
-    expect(await screen.findByText('Step 1 of 2')).toBeTruthy()
+    expect(
+      await screen.findByRole('header', { name: 'Who is eating?' }),
+    ).toBeTruthy()
     expect(await pressHardwareBack()).toBe(true)
 
     expect(await screen.findByText('Choose a menu')).toBeTruthy()
@@ -1309,7 +1313,7 @@ describe('CreatePlanScreen options', () => {
       await screen.findByRole('button', { name: 'Reload options' }),
     )
 
-    expect(await screen.findByText('Step 2 of 2')).toBeTruthy()
+    expect(await screen.findByRole('header', { name: 'When?' })).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()
     expect(
       screen.queryByRole('button', { name: 'Back to the menu' }),
