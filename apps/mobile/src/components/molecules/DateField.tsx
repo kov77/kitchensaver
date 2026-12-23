@@ -15,7 +15,8 @@ import { BottomSheet } from './BottomSheet'
 import { styles } from './DateField.styles'
 
 type DateFieldProps = {
-  label: string
+  label?: string
+  accessibilityLabel?: string
   placeholder: string
   value: Date | null
   onChange: (date: Date) => void
@@ -26,6 +27,7 @@ type DateFieldProps = {
 
 export function DateField({
   label,
+  accessibilityLabel,
   placeholder,
   value,
   onChange,
@@ -39,6 +41,7 @@ export function DateField({
     isPicked: boolean
   }>()
   const displayValue = value ? formatDisplayDate(value) : placeholder
+  const name = label ?? accessibilityLabel ?? placeholder
   const startDate = value ?? maximumDate
 
   const openPicker = () => {
@@ -64,12 +67,14 @@ export function DateField({
 
   return (
     <View style={styles.container}>
-      <Text variant="label" color="textMuted">
-        {label}
-      </Text>
+      {label ? (
+        <Text variant="label" color="textMuted">
+          {label}
+        </Text>
+      ) : null}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${label}: ${displayValue}`}
+        accessibilityLabel={`${name}: ${displayValue}`}
         onPress={openPicker}
         style={[inputStyles.row, errorMessage && inputStyles.invalid]}
       >
@@ -84,7 +89,7 @@ export function DateField({
       ) : null}
       {draft ? (
         <BottomSheet
-          title={label}
+          title={name}
           closeLabel={t('date-picker-close')}
           onClose={closePicker}
           footer={
