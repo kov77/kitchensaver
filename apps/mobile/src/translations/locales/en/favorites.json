@@ -18,5 +18,5 @@
   "remove-title": "Remove “{{title}}” from favorites?",
   "remove-message": "You can add it again from a meal.",
   "not-for-me-remove-title": "Remove “{{title}}” from Not for me?",
-  "not-for-me-remove-message": "It can be suggested in new plans again."
+  "not-for-me-remove-message": "New plans will stop ranking it lower."
 }

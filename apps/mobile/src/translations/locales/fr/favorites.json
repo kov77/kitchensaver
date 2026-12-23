@@ -18,5 +18,5 @@
   "remove-title": "Retirer « {{title}} » des favoris ?",
   "remove-message": "Vous pourrez l’ajouter à nouveau depuis un repas.",
   "not-for-me-remove-title": "Retirer « {{title}} » de Pas pour moi ?",
-  "not-for-me-remove-message": "Elle pourra de nouveau être proposée dans de nouveaux plans."
+  "not-for-me-remove-message": "Les nouveaux plans cesseront de la placer plus bas."
 }

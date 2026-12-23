@@ -559,6 +559,22 @@ describe('ShoppingListScreen marks', () => {
     return user
   }
 
+  it('shows the picture of a food in its details', async () => {
+    await openHaveSheet(
+      itemWith({
+        images: [
+          {
+            url: 'https://images.example.test/catalog/v1/x-288.webp',
+            width: 288,
+            height: 288,
+          },
+        ],
+      }),
+    )
+
+    expect(screen.getAllByTestId('catalog-image')).toHaveLength(2)
+  })
+
   it('shows the meals that need a food and asks how much is at home with the needed amount filled in', async () => {
     const user = await openHaveSheet()
 
