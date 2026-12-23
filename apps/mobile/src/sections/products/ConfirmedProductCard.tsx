@@ -94,7 +94,7 @@ export function ConfirmedProductCard({
         <Button
           title={t('products:remove')}
           accessibilityLabel={t('products:remove-label', { title })}
-          variant="secondary"
+          variant="danger"
           isDisabled={isDisabled}
           isLoading={isRemoving}
           onPress={onRemove}
