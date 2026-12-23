@@ -83,6 +83,10 @@ export function getFavoriteIdsKey() {
   return [...RECIPE_MARKS_QUERY_KEY, 'favorite-ids'] as const
 }
 
+export function getDislikedIdsKey() {
+  return [...RECIPE_MARKS_QUERY_KEY, 'disliked-ids'] as const
+}
+
 export function getRecipeMarksKey(mark: RecipeMarkValue) {
   return [...RECIPE_MARKS_QUERY_KEY, mark] as const
 }

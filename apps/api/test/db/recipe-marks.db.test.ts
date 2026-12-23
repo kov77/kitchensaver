@@ -36,6 +36,11 @@ async function setup() {
       otherUser,
       RECIPE_MARK_PATHS.favorite,
     ),
+    otherDisliked: createRecipeMarksClient(
+      server,
+      otherUser,
+      RECIPE_MARK_PATHS.disliked,
+    ),
   }
 }
 
@@ -438,5 +443,44 @@ describe('GET /favorites/ids', () => {
       recipeIds: [othersOnly.recipeId],
     })
     expect(anonymous.status).toBe(401)
+  })
+})
+
+describe('GET /disliked-recipes/ids', () => {
+  test('lists the Not For Me recipe ids of the account only, oldest first', async () => {
+    const { prisma, server, favorites, disliked, otherDisliked } = await setup()
+    const first = await publishedRecipeVersion(prisma)
+    const second = await publishedRecipeVersion(prisma)
+    const favorite = await publishedRecipeVersion(prisma)
+    const othersOnly = await publishedRecipeVersion(prisma)
+    await disliked.add(first.recipeId)
+    await disliked.add(second.recipeId)
+    await favorites.add(favorite.recipeId)
+    await otherDisliked.add(othersOnly.recipeId)
+
+    const own = await disliked.ids()
+    const anonymous = await request(server).get('/api/v1/disliked-recipes/ids')
+
+    expect(own.status).toBe(200)
+    expect(own.body).toEqual({
+      recipeIds: [first.recipeId, second.recipeId],
+    })
+    expect((await otherDisliked.ids()).body).toEqual({
+      recipeIds: [othersOnly.recipeId],
+    })
+    expect(anonymous.status).toBe(401)
+  })
+
+  test('drops a recipe that moves to the favorites', async () => {
+    const { prisma, favorites, disliked } = await setup()
+    const recipe = await publishedRecipeVersion(prisma)
+    await disliked.add(recipe.recipeId)
+
+    await favorites.add(recipe.recipeId)
+
+    expect((await disliked.ids()).body).toEqual({ recipeIds: [] })
+    expect((await favorites.ids()).body).toEqual({
+      recipeIds: [recipe.recipeId],
+    })
   })
 })

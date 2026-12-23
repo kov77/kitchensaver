@@ -3802,7 +3802,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FavoriteIdsDto"
+                  "$ref": "#/components/schemas/RecipeMarkIdsDto"
                 }
               }
             }
@@ -3956,6 +3956,38 @@
           },
           "404": {
             "description": "RECIPE_NOT_FOUND"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "disliked-recipes"
+        ]
+      }
+    },
+    "/api/v1/disliked-recipes/ids": {
+      "get": {
+        "operationId": "DislikedRecipesController_ids",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeMarkIdsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid access token"
+          },
+          "403": {
+            "description": "CONSENT_REQUIRED"
           }
         },
         "security": [
@@ -7562,11 +7594,11 @@
           "nextCursor"
         ]
       },
-      "FavoriteIdsDto": {
+      "RecipeMarkIdsDto": {
         "type": "object",
         "properties": {
           "recipeIds": {
-            "description": "Every recipe in the favorites of the account, oldest mark first",
+            "description": "Every recipe in this list of the account, oldest mark first",
             "type": "array",
             "items": {
               "type": "string",

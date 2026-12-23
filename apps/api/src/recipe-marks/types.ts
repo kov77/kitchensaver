@@ -23,4 +23,8 @@ export type RecipeMarkStore = {
     accountId: string,
     recipeId: string,
   ): Promise<void>
+  recipeIds(
+    tx: Prisma.TransactionClient,
+    accountId: string,
+  ): Promise<{ recipeId: string }[]>
 }

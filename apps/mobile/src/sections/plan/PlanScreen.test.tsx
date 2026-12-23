@@ -102,7 +102,10 @@ const BEAN_STEW_CANDIDATE = {
 
 function respondWith(plan: PlanDetail) {
   jest.mocked(apiClient.GET).mockImplementation(((path: string) => {
-    if (path === '/api/v1/favorites/ids')
+    if (
+      path === '/api/v1/favorites/ids' ||
+      path === '/api/v1/disliked-recipes/ids'
+    )
       return Promise.resolve(apiResult(200, { recipeIds: [] }))
     if (path === CANDIDATES_PATH)
       return Promise.resolve(
@@ -311,7 +314,10 @@ describe('PlanScreen', () => {
       path: string,
       options: { params: { query?: { excludedCandidateIds?: string[] } } },
     ) => {
-      if (path === '/api/v1/favorites/ids')
+      if (
+        path === '/api/v1/favorites/ids' ||
+        path === '/api/v1/disliked-recipes/ids'
+      )
         return Promise.resolve(apiResult(200, { recipeIds: [] }))
       if (path !== CANDIDATES_PATH)
         return Promise.resolve(apiResult(200, planWith()))

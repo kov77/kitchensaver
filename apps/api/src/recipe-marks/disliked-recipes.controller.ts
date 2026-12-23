@@ -25,6 +25,7 @@ import {
   type ListRecipeMarksQuery,
   listRecipeMarksQuerySchema,
   RecipeMarkDto,
+  RecipeMarkIdsDto,
   RecipeMarkListDto,
 } from './recipe-marks.dto.js'
 import { RecipeMarksService } from './recipe-marks.service.js'
@@ -44,6 +45,12 @@ export class DislikedRecipesController {
     @Query({ schema: listRecipeMarksQuerySchema }) query: ListRecipeMarksQuery,
   ) {
     return this.recipeMarks.list('disliked', accountId, query)
+  }
+
+  @Get('ids')
+  @ApiOkResponse({ type: RecipeMarkIdsDto })
+  ids(@CurrentAccount() accountId: string) {
+    return this.recipeMarks.ids('disliked', accountId)
   }
 
   @Post()

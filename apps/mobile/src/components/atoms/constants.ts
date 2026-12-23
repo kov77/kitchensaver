@@ -15,6 +15,8 @@ export const ICON_NAMES = {
   next: 'chevron-forward',
   favorite: 'heart-outline',
   favoriteOn: 'heart',
+  notForMe: 'thumbs-down-outline',
+  notForMeOn: 'thumbs-down',
   swap: 'swap-horizontal',
   delete: 'trash-outline',
   unlocked: 'lock-open-outline',

@@ -48,13 +48,12 @@ export class RecipeMarkListDto {
   nextCursor: string | null
 }
 
-export class FavoriteIdsDto {
+export class RecipeMarkIdsDto {
   @ApiProperty({
     type: String,
     format: 'uuid',
     isArray: true,
-    description:
-      'Every recipe in the favorites of the account, oldest mark first',
+    description: 'Every recipe in this list of the account, oldest mark first',
   })
   recipeIds: string[]
 }

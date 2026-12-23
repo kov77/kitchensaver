@@ -20,6 +20,12 @@ const favoriteStore: RecipeMarkStore = {
   remove: async (tx, accountId, recipeId) => {
     await tx.favoriteRecipe.deleteMany({ where: { accountId, recipeId } })
   },
+  recipeIds: (tx, accountId) =>
+    tx.favoriteRecipe.findMany({
+      where: { accountId },
+      select: { recipeId: true },
+      orderBy: { id: 'asc' },
+    }),
 }
 
 const dislikedStore: RecipeMarkStore = {
@@ -40,6 +46,12 @@ const dislikedStore: RecipeMarkStore = {
   remove: async (tx, accountId, recipeId) => {
     await tx.dislikedRecipe.deleteMany({ where: { accountId, recipeId } })
   },
+  recipeIds: (tx, accountId) =>
+    tx.dislikedRecipe.findMany({
+      where: { accountId },
+      select: { recipeId: true },
+      orderBy: { id: 'asc' },
+    }),
 }
 
 export const RECIPE_MARK_STORES = {

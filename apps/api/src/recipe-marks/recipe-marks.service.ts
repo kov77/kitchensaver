@@ -42,12 +42,11 @@ export class RecipeMarksService {
     }
   }
 
-  async favoriteIds(accountId: string) {
-    const rows = await this.prisma.favoriteRecipe.findMany({
-      where: { accountId },
-      select: { recipeId: true },
-      orderBy: { id: 'asc' },
-    })
+  async ids(kind: RecipeMarkKind, accountId: string) {
+    const rows = await RECIPE_MARK_STORES[kind].own.recipeIds(
+      this.prisma,
+      accountId,
+    )
     return { recipeIds: rows.map(({ recipeId }) => recipeId) }
   }
 

@@ -205,5 +205,8 @@
   "shopping-tab-all": "Todo",
   "shopping-tabs-previous": "Secciones anteriores",
   "shopping-tabs-next": "Secciones siguientes",
-  "shopping-choose-plan": "Elegir un plan"
+  "shopping-choose-plan": "Elegir un plan",
+  "not-for-me-add-action": "No es para mí",
+  "not-for-me-remove-action": "Quitar de No es para mí",
+  "meal-state-not-for-me": "No es para mí"
 }
