@@ -6,6 +6,7 @@ import { usePlanReplacements } from '@/api/queries/usePlanReplacements'
 import { useSelectMenu } from '@/api/queries/useSelectMenu'
 import type { MenuSlot, PlanMeal } from '@/api/types'
 import { Button } from '@/components/atoms/Button'
+import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Checkbox } from '@/components/atoms/Checkbox'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
@@ -182,14 +183,15 @@ export function ReplacementsSheet({
                 </View>
               )
             }
-            const proposed = recipesById.get(slot.candidateId)?.title ?? ''
+            const proposed = recipesById.get(slot.candidateId)
+            const currentTitle = current ?? t('replace-nothing')
             return (
-              <View key={key} style={styles.slot}>
+              <View key={key} style={[styles.slot, styles.card]}>
                 <Checkbox
                   label={t('replace-change', {
                     place,
-                    current: current ?? t('replace-nothing'),
-                    proposed,
+                    current: currentTitle,
+                    proposed: proposed?.title ?? '',
                   })}
                   isChecked={!skipped.has(toChoiceKey(slot))}
                   onChange={() =>
@@ -197,7 +199,18 @@ export function ReplacementsSheet({
                       toggleInSet(previous, toChoiceKey(slot)),
                     )
                   }
-                />
+                >
+                  <CatalogImage images={proposed?.images ?? []} size="dish" />
+                  <View style={styles.text}>
+                    <Text variant="label" color="textMuted">
+                      {place}
+                    </Text>
+                    <Text variant="button">{proposed?.title ?? ''}</Text>
+                    <Text variant="subtitle" color="textMuted">
+                      {t('replace-instead', { title: currentTitle })}
+                    </Text>
+                  </View>
+                </Checkbox>
                 <CandidateWarnings
                   portions={slot.portions}
                   warnings={slot.warnings}

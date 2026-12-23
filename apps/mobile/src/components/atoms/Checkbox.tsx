@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 
 import { Text } from './Text'
@@ -8,9 +9,15 @@ type CheckboxProps = {
   label: string
   isChecked: boolean
   onChange: (isChecked: boolean) => void
+  children?: ReactNode
 }
 
-export function Checkbox({ label, isChecked, onChange }: CheckboxProps) {
+export function Checkbox({
+  label,
+  isChecked,
+  onChange,
+  children,
+}: CheckboxProps) {
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -26,9 +33,11 @@ export function Checkbox({ label, isChecked, onChange }: CheckboxProps) {
           </Text>
         ) : null}
       </View>
-      <Text variant="body" style={styles.label}>
-        {label}
-      </Text>
+      {children ?? (
+        <Text variant="body" style={styles.label}>
+          {label}
+        </Text>
+      )}
     </Pressable>
   )
 }
