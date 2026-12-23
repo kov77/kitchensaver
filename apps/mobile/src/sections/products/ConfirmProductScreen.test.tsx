@@ -73,6 +73,9 @@ describe('ConfirmProductScreen', () => {
     await renderWithQuery(<ConfirmProductScreen />)
 
     expect(await screen.findByText('Confirm Bread')).toBeTruthy()
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: 'About this screen' }))
     expect(
       screen.getByText(
         'Copy what is printed on the package of the product you buy. The confirmation counts only for exactly this product.',

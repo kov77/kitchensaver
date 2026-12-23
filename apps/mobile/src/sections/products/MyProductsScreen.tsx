@@ -30,7 +30,7 @@ export function MyProductsScreen() {
     <AppScreen>
       <ScreenHeader
         title={t('title')}
-        subtitle={t('subtitle')}
+        info={t('info')}
         back={{ label: t('back'), onPress: goBack }}
       />
       <Text variant="body" color="textMuted">

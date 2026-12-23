@@ -6,16 +6,9 @@ import type {
   MenuVariant,
 } from '@/api/types'
 
-import type {
-  COOKING_TIMES,
-  PLAN_DAYS,
-  PLAN_STEP,
-  PLAN_STEPS,
-} from './constants'
+import type { COOKING_TIMES, PLAN_DAYS, PLAN_STEP } from './constants'
 
-export type PlanStep = (typeof PLAN_STEPS)[number]
-
-type FlowStep = PlanStep | typeof PLAN_STEP.OPTIONS
+type FlowStep = (typeof PLAN_STEP)[keyof typeof PLAN_STEP]
 
 type PlanDays = (typeof PLAN_DAYS)[number]
 

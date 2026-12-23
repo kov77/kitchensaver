@@ -1,14 +1,50 @@
 import { render, screen, userEvent } from '@testing-library/react-native'
 
+import { IconButton } from '@/components/atoms/IconButton'
+
 import { ScreenHeader } from './ScreenHeader'
 
 describe('ScreenHeader', () => {
-  it('shows the title as a header with its subtitle', async () => {
-    await render(<ScreenHeader title="Plans" subtitle="Your week" />)
+  it('shows the title as a header without any button of its own', async () => {
+    await render(<ScreenHeader title="Plans" />)
 
     expect(screen.getByRole('header', { name: 'Plans' })).toBeTruthy()
-    expect(screen.getByText('Your week')).toBeTruthy()
     expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('explains the screen in a sheet from the info button', async () => {
+    const user = userEvent.setup()
+    await render(<ScreenHeader title="Plans" info="Your meal plans." />)
+    expect(screen.queryByText('Your meal plans.')).toBeNull()
+
+    await user.press(screen.getByRole('button', { name: 'About this screen' }))
+
+    expect(screen.getByText('Your meal plans.')).toBeTruthy()
+    expect(screen.getAllByRole('header', { name: 'Plans' })).toHaveLength(2)
+    await user.press(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByText('Your meal plans.')).toBeNull()
+  })
+
+  it('shows the actions of the screen beside the title', async () => {
+    const onPress = jest.fn()
+    await render(
+      <ScreenHeader
+        title="Shopping list"
+        actions={
+          <IconButton
+            icon="add"
+            accessibilityLabel="Add item"
+            onPress={onPress}
+          />
+        }
+      />,
+    )
+
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', { name: 'Add item' }))
+
+    expect(onPress).toHaveBeenCalledTimes(1)
   })
 
   it('goes back from the button beside the title', async () => {

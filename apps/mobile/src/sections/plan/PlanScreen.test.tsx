@@ -316,13 +316,13 @@ describe('PlanScreen', () => {
     expect(screen.getAllByTestId('catalog-image-placeholder')).toHaveLength(1)
   })
 
-  it('uses the label as the title and keeps the dates and the state under it', async () => {
+  it('uses the label as the title without the dates and the state under it', async () => {
     respondWith(planWith({ label: 'Week 50' }))
 
     await renderWithQuery(<PlanScreen />)
 
-    expect(await screen.findByText('Week 50')).toBeTruthy()
-    expect(screen.getByText('Dec 7 – Dec 8 · Saved')).toBeTruthy()
+    expect(await screen.findByRole('header', { name: 'Week 50' })).toBeTruthy()
+    expect(screen.queryByText(/Saved/)).toBeNull()
   })
 
   it('opens Cook Mode for the meal that was pressed', async () => {
@@ -386,12 +386,13 @@ describe('PlanScreen', () => {
     expect(screen.queryByText(/Extra portions/)).toBeNull()
   })
 
-  it('tells the number of extra portions', async () => {
+  it('leaves the number of extra portions to the recipe', async () => {
     respondWith(planWith({ extraPortions: 2 }))
 
     await renderWithQuery(<PlanScreen />)
 
-    expect(await screen.findByText('Extra portions: 2')).toBeTruthy()
+    expect(await screen.findByText('Lentil soup')).toBeTruthy()
+    expect(screen.queryByText(/Extra portions/)).toBeNull()
   })
 
   it('says it could not load and tries again on request', async () => {

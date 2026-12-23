@@ -73,7 +73,7 @@ export function GoalScreen() {
     <AppScreen>
       <ScreenHeader
         title={t('screen-title')}
-        subtitle={t('screen-subtitle')}
+        info={t('screen-info')}
         back={{ label: t('back'), onPress: goBack, isDisabled: isPending }}
       />
       {arePrefillUnavailable ? (

@@ -1,6 +1,6 @@
 {
   "title": "Avant de commencer",
-  "subtitle": "KitchenSaver est une application pour les adultes de 18 ans et plus. Veuillez lire et confirmer les points ci-dessous.",
+  "intro": "KitchenSaver est une application pour les adultes de 18 ans et plus. Veuillez lire et confirmer les points ci-dessous.",
   "self-confirmation-note": "Il s’agit d’une auto-déclaration, pas d’une vérification d’âge.",
   "adult-label": "J’ai 18 ans ou plus",
   "terms-label": "J’accepte les Conditions d’utilisation",

@@ -56,7 +56,7 @@ describe('WhenStep', () => {
   it('shows the last step with one dinner for today and no time limit', async () => {
     await renderStep()
 
-    expect(screen.getByText('Step 2 of 2')).toBeTruthy()
+    expect(screen.getByRole('header', { name: 'When?' })).toBeTruthy()
     expect(
       screen.getByRole('radio', { name: '1 day' }).props.accessibilityState,
     ).toMatchObject({ checked: true })

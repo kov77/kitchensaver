@@ -23,17 +23,17 @@ export function ShoppingTabScreen() {
   return (
     <AppScreen>
       <ScreenHeader
-        title={t('shopping-title')}
-        subtitle={
+        title={
           currentPlan
-            ? t('shopping-tab-plan', {
+            ? t('shopping-tab-title', {
                 period: formatPlanPeriod(
                   currentPlan.periodStart,
                   currentPlan.days,
                 ),
               })
-            : t('shopping-subtitle')
+            : t('shopping-title')
         }
+        info={t('shopping-info')}
       />
       {!plans && isError ? (
         <LoadFailure

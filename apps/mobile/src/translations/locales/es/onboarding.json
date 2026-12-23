@@ -1,10 +1,10 @@
 {
   "profile-title": "Sobre ti",
-  "profile-subtitle": "Cuéntanos para quién son los planes de comidas.",
+  "profile-info": "Cuéntanos para quién son los planes de comidas.",
   "next": "Continuar",
   "log-out": "Cerrar sesión",
   "goal-title": "Objetivo diario de calorías",
-  "goal-subtitle": "Este paso es opcional. Puedes fijar el objetivo más tarde.",
+  "goal-info": "Este paso es opcional. Puedes fijar el objetivo más tarde.",
   "skip": "Omitir por ahora",
   "skip-hint": "Sin un objetivo diario de calorías esta persona aún no puede unirse a un plan. Puedes fijarlo más tarde.",
   "allergy-title": "Alergias alimentarias",

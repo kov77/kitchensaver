@@ -13,7 +13,7 @@ export function PlansScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeader title={t('list-title')} subtitle={t('list-subtitle')} />
+      <ScreenHeader title={t('list-title')} info={t('list-info')} />
       <PlanSection
         status="saved"
         title={t('list-saved-title')}

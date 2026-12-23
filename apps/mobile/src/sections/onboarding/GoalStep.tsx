@@ -33,7 +33,7 @@ export function GoalStep({
     <>
       <ScreenHeader
         title={t('goal-title')}
-        subtitle={t('goal-subtitle')}
+        info={t('goal-info')}
         back={{ label: t('back'), onPress: onBack }}
       />
       <GoalEditor

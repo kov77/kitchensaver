@@ -189,9 +189,10 @@ describe('CookScreen', () => {
 
     expect(await screen.findByText('Lemon chicken')).toBeOnTheScreen()
     expect(
-      screen.getByText('Mediterranean · 25 min in total'),
+      screen.getByText(
+        /^Mediterranean · 25 min in total · .*Servings to cook: 3/,
+      ),
     ).toBeOnTheScreen()
-    expect(screen.getByText(/Servings to cook: 3/)).toBeOnTheScreen()
     expect(screen.getByText('1.5× portion, 700 of 720 kcal')).toBeOnTheScreen()
     expect(
       screen.getByText('Protein 45 g · Fat 22.5 g · Carbs 75 g'),

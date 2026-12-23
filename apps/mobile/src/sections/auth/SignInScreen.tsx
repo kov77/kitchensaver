@@ -37,10 +37,7 @@ export function SignInScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeader
-        title={t('sign-in-title')}
-        subtitle={t('sign-in-subtitle')}
-      />
+      <ScreenHeader title={t('sign-in-title')} />
       <FormTextField
         control={control}
         name="email"

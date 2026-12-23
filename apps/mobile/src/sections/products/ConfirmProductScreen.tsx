@@ -32,7 +32,7 @@ export function ConfirmProductScreen() {
     <AppScreen>
       <ScreenHeader
         title={food ? t('form-title', { title: food.name }) : undefined}
-        subtitle={food ? t('form-intro') : undefined}
+        info={t('form-info')}
         back={{
           label: t('back'),
           onPress: goBack,

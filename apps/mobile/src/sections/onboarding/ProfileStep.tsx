@@ -24,7 +24,7 @@ export function ProfileStep({
 
   return (
     <>
-      <ScreenHeader title={title} subtitle={t('profile-subtitle')} />
+      <ScreenHeader title={title} info={t('profile-info')} />
       <ProfileForm
         initialValues={initialValues}
         submitLabel={t('next')}

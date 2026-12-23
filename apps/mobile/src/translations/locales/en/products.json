@@ -1,6 +1,6 @@
 {
   "title": "My products",
-  "subtitle": "Tell us what is printed on the label of the product you buy.",
+  "info": "Tell us what is printed on the label of the product you buy.",
   "notice": "The allergen check of a plan uses only the product you describe here. If you buy another product, or the recipe on the package changes, the check no longer applies: confirm again. Your never-include foods and your own allergies are checked against the ingredient text you type, so copy it from the label.",
   "retry": "Try again",
   "failure": "Could not load your products.",
@@ -25,7 +25,7 @@
   "expired": "Expired on {{date}}. Update it to use it in plans.",
   "ingredients-printed": "Ingredients you typed: {{text}}",
   "form-title": "Confirm {{title}}",
-  "form-intro": "Copy what is printed on the package of the product you buy. The confirmation counts only for exactly this product.",
+  "form-info": "Copy what is printed on the package of the product you buy. The confirmation counts only for exactly this product.",
   "form-unavailable": "This food can no longer be confirmed.",
   "product-name-label": "Product name",
   "barcode-label": "Barcode (optional)",

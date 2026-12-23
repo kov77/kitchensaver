@@ -82,7 +82,7 @@ describe('PeopleStep', () => {
     await renderStep([READY])
 
     expect(await screen.findByText('Max · 34')).toBeTruthy()
-    expect(screen.getByText('Step 1 of 2')).toBeTruthy()
+    expect(screen.getByRole('header', { name: 'Who is eating?' })).toBeTruthy()
     expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/people', {
       params: { query: { status: 'active' } },
     })

@@ -374,17 +374,12 @@ export function toChoiceKey({
   return `${toSlotKey(slot)}|${candidateId}`
 }
 
-export function getPlanHeading(
-  {
-    label,
-    periodStart,
-    days,
-  }: Pick<PlanSummary, 'label' | 'periodStart' | 'days'>,
-  statusLabel: string,
-) {
-  const period = formatPlanPeriod(periodStart, days)
-  if (label === null) return { title: period, subtitle: statusLabel }
-  return { title: label, subtitle: `${period} · ${statusLabel}` }
+export function getPlanTitle({
+  label,
+  periodStart,
+  days,
+}: Pick<PlanSummary, 'label' | 'periodStart' | 'days'>) {
+  return label ?? formatPlanPeriod(periodStart, days)
 }
 
 export function isMarkSettled({

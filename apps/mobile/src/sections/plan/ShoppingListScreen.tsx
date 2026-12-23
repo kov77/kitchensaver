@@ -19,7 +19,7 @@ export function ShoppingListScreen() {
     <AppScreen>
       <ScreenHeader
         title={t('shopping-title')}
-        subtitle={t('shopping-subtitle')}
+        info={t('shopping-info')}
         back={{ label: t('back'), onPress: goBack }}
       />
       <ShoppingListContent planId={planId} />

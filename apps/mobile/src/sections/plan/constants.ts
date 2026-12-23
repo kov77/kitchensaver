@@ -49,8 +49,6 @@ export const PLAN_STEP = {
   OPTIONS: 'options',
 } as const
 
-export const PLAN_STEPS = [PLAN_STEP.PEOPLE, PLAN_STEP.WHEN] as const
-
 export const CANDIDATE_WARNING_KEYS = {
   PORTION_BOUNDED: 'warning-PORTION_BOUNDED',
   NO_RESTRICTIONS_CHECKED: 'warning-NO_RESTRICTIONS_CHECKED',

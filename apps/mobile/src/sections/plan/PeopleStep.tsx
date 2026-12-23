@@ -11,13 +11,13 @@ import { Text } from '@/components/atoms/Text'
 import { FormCheckbox } from '@/components/molecules/FormCheckbox'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { FormStepperField } from '@/components/molecules/FormStepperField'
+import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { getErrorMessage } from '@/utils/errors'
 import { useHardwareBack } from '@/utils/useHardwareBack'
 
-import { MAX_EXTRA_PORTIONS, PLAN_STEP } from './constants'
+import { MAX_EXTRA_PORTIONS } from './constants'
 import { ParticipantCard } from './ParticipantCard'
 import { styles } from './PlanSteps.styles'
-import { StepHeader } from './StepHeader'
 import { peopleSchema, type PeopleValues } from './schemas'
 import type { PeopleDraft } from './types'
 import { toPeopleDraft } from './utils'
@@ -135,10 +135,9 @@ export function PeopleStep({
 
   return (
     <>
-      <StepHeader
-        step={PLAN_STEP.PEOPLE}
+      <ScreenHeader
         title={t('people-title')}
-        subtitle={t('people-subtitle')}
+        info={t('people-info')}
         back={{ label: exitLabel, onPress: onExit }}
       />
       {isPending ? <Spinner /> : null}
