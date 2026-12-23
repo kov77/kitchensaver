@@ -101,6 +101,7 @@
   "menus-next": "Next menus",
   "menu-summary": "{{filled}} of {{total}} meals",
   "menu-unfilled-note": "Meals without a fitting recipe stay empty. Allergies and never-include items are never relaxed.",
+  "menu-small-pool": "{{meal}}: few recipes fit everyone ({{count}}), so some dishes repeat.",
   "menu-unfilled-NO_ELIGIBLE_RECIPE": "No recipe fits this meal.",
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "The meal already in the plan no longer fits.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} comes up {{count}} times.",

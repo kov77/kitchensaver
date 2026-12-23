@@ -20,7 +20,11 @@ import { useHardwareBack } from '@/utils/useHardwareBack'
 import { useOpenValue } from '@/utils/useOpen'
 
 import { AlternativesSheet } from './AlternativesSheet'
-import { EMPTY_MENU_CHOICE, VARIANT_EMPHASIS_LABEL_KEYS } from './constants'
+import {
+  EMPTY_MENU_CHOICE,
+  MEAL_LABEL_KEYS,
+  VARIANT_EMPHASIS_LABEL_KEYS,
+} from './constants'
 import { DayStrip } from './DayStrip'
 import { MealGaps } from './MealGaps'
 import { MenuMealCard } from './MenuMealCard'
@@ -29,6 +33,7 @@ import {
   applySwaps,
   buildMenuSelection,
   countExcluded,
+  findSmallPools,
   getFilledSlots,
   groupSlotsByDay,
   hasEmptyMeal,
@@ -226,6 +231,16 @@ export function PlanMenuStep({
                     {t('menu-warning-REPEATED_RECIPE', {
                       recipe: recipesById.get(recipeId)?.title ?? '',
                       count: repeatedSlots.length,
+                    })}
+                  </Text>
+                ),
+              )}
+              {findSmallPools(pools, shown).map(
+                ({ mealType, eligibleCount }) => (
+                  <Text key={mealType} variant="subtitle" color="warning">
+                    {t('menu-small-pool', {
+                      meal: t(MEAL_LABEL_KEYS[mealType]),
+                      count: eligibleCount,
                     })}
                   </Text>
                 ),

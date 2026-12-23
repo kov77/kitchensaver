@@ -29,6 +29,7 @@ import {
   createInitialFlowState,
   findItemReviewMeals,
   findMealGaps,
+  findSmallPools,
   findMealsToReview,
   findShortfall,
   getFilledSlots,
@@ -194,6 +195,50 @@ describe('planFlowReducer', () => {
     expect(state.step).toBe('when')
     expect(state.result).toBeNull()
     expect(state.draft.when).toEqual(threeDays)
+  })
+})
+
+describe('findSmallPools', () => {
+  const pool = (
+    mealType: MenuPool['mealType'],
+    eligibleCount: number,
+  ): MenuPool => ({
+    mealType,
+    consideredCount: 10,
+    eligibleCount,
+    excluded: [],
+  })
+  const filled = (mealDate: string, mealType: MenuPool['mealType']) => ({
+    mealDate,
+    mealType,
+    status: 'FILLED' as const,
+    locked: false,
+    candidateId: 'recipe-1',
+    servingsNeeded: 1,
+    portions: [],
+    warnings: [],
+  })
+  const variant: MenuVariant = {
+    emphasis: 'BALANCED',
+    slots: [
+      filled('2026-12-07', 'DINNER'),
+      filled('2026-12-08', 'DINNER'),
+      filled('2026-12-09', 'DINNER'),
+      filled('2026-12-07', 'LUNCH'),
+    ],
+    warnings: [],
+  }
+
+  it('names a meal type with fewer fitting recipes than meals, and only that one', () => {
+    expect(
+      findSmallPools([pool('DINNER', 2), pool('LUNCH', 1)], variant),
+    ).toEqual([pool('DINNER', 2)])
+  })
+
+  it('leaves out a meal type with enough recipes or with none at all', () => {
+    expect(
+      findSmallPools([pool('DINNER', 3), pool('LUNCH', 0)], variant),
+    ).toEqual([])
   })
 })
 

@@ -101,6 +101,7 @@
   "menus-next": "Menús siguientes",
   "menu-summary": "{{filled}} de {{total}} comidas",
   "menu-unfilled-note": "Las comidas sin receta adecuada quedan vacías. Las alergias y los ingredientes excluidos nunca se relajan.",
+  "menu-small-pool": "{{meal}}: pocas recetas encajan para todos ({{count}}), así que algunos platos se repiten.",
   "menu-unfilled-NO_ELIGIBLE_RECIPE": "Ninguna receta encaja con esta comida.",
   "menu-unfilled-LOCKED_RECIPE_NOT_ELIGIBLE": "La comida que ya está en el plan ya no encaja.",
   "menu-warning-REPEATED_RECIPE": "{{recipe}} aparece {{count}} veces.",

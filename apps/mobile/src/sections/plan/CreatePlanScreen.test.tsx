@@ -15,7 +15,7 @@ import { showToast } from '@/core/toast/toastStore'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
 import { renderWithQuery } from '@/test-utils/renderWithQuery'
-import { toIsoDate } from '@/utils/dates'
+import { addDays, toIsoDate } from '@/utils/dates'
 
 import { CreatePlanScreen } from './CreatePlanScreen'
 
@@ -678,6 +678,41 @@ describe('CreatePlanScreen options', () => {
     expect(dayChips[0]?.props.accessibilityState).toMatchObject({
       checked: true,
     })
+  })
+
+  it('warns when few recipes fit a meal type, so dishes repeat', async () => {
+    const nextDate = toIsoDate(addDays(new Date(), 1))
+    const user = await renderScreen()
+    getMenus.mockResolvedValue(
+      menusResult(
+        [
+          {
+            emphasis: 'BALANCED',
+            slots: [
+              filledSlot(LEMON_CHICKEN, 'DINNER', MENU_DATE),
+              filledSlot(LEMON_CHICKEN, 'DINNER', nextDate),
+            ],
+            warnings: [],
+          },
+        ],
+        [
+          {
+            mealType: 'DINNER',
+            consideredCount: 5,
+            eligibleCount: 1,
+            excluded: [],
+          },
+        ],
+      ),
+    )
+    await goToLastStep(user)
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
+
+    expect(
+      await screen.findByText(
+        'Dinner: few recipes fit everyone (1), so some dishes repeat.',
+      ),
+    ).toBeTruthy()
   })
 
   it('shows a meal that has no recipe and saves only the meals that have one', async () => {
