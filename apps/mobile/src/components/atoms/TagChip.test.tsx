@@ -1,5 +1,7 @@
 import { render, screen, userEvent } from '@testing-library/react-native'
 
+import { colors } from '@/theme/colors'
+
 import { TagChip } from './TagChip'
 
 function renderChip(isDisabled = false) {
@@ -48,5 +50,18 @@ describe('TagChip', () => {
 
     expect(onRemove).not.toHaveBeenCalled()
     expect(button.props.accessibilityState).toMatchObject({ disabled: true })
+  })
+
+  it('shows a hard restriction in the danger colour', async () => {
+    await render(
+      <TagChip
+        label="Peanuts"
+        removeLabel="Remove Peanuts"
+        variant="danger"
+        onRemove={jest.fn()}
+      />,
+    )
+
+    expect(screen.getByText('Peanuts')).toHaveStyle({ color: colors.danger })
   })
 })

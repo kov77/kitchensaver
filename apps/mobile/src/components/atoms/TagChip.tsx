@@ -8,6 +8,7 @@ type TagChipProps = {
   label: string
   removeLabel: string
   onRemove: () => void
+  variant?: 'neutral' | 'danger'
   isDisabled?: boolean
 }
 
@@ -15,11 +16,14 @@ export function TagChip({
   label,
   removeLabel,
   onRemove,
+  variant = 'neutral',
   isDisabled = false,
 }: TagChipProps) {
   return (
-    <View style={styles.chip}>
-      <Text variant="input">{label}</Text>
+    <View style={[styles.chip, styles[variant]]}>
+      <Text variant="input" color={variant === 'danger' ? 'danger' : 'text'}>
+        {label}
+      </Text>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={removeLabel}

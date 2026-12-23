@@ -14,7 +14,12 @@ export const styles = StyleSheet.create({
     minHeight: sizes.touchTargetMin,
     paddingLeft: spacing.lg,
     borderRadius: radius.control,
+  },
+  neutral: {
     backgroundColor: colors.surfaceMuted,
+  },
+  danger: {
+    backgroundColor: colors.dangerSoft,
   },
   remove: {
     alignItems: 'center',

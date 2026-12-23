@@ -11,7 +11,6 @@ import { DeletePerson } from './DeletePerson'
 import { ExclusionsCard } from './ExclusionsCard'
 import { GoalCard } from './GoalCard'
 import { PreferencesCard } from './PreferencesCard'
-import { ProfileHeader } from './ProfileHeader'
 
 type PersonDetailsProps = {
   person: PersonDetail
@@ -31,7 +30,6 @@ export function PersonDetails({
 
   return (
     <>
-      <ProfileHeader person={person} />
       {readinessHint ? (
         <Text variant="link" color="warning">
           {readinessHint}

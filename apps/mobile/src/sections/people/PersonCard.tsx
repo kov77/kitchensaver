@@ -56,11 +56,6 @@ export function PersonCard({
         </View>
       </Pressable>
       <IconButton
-        icon="edit"
-        accessibilityLabel={t('edit-label', { name })}
-        onPress={onPress}
-      />
-      <IconButton
         icon="remove"
         variant="danger"
         accessibilityLabel={t('delete-label', { name })}

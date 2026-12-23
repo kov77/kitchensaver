@@ -127,11 +127,12 @@ beforeEach(() => {
 })
 
 describe('PersonScreen', () => {
-  it('shows the name, age, birth date and goal of the person', async () => {
+  it('shows the name with its edit button and the goal, without an age line', async () => {
     await renderPerson()
 
     expect(await screen.findByRole('header', { name: 'Max' })).toBeTruthy()
-    expect(screen.getByText('34 years old · born Mar 4, 1992')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Edit profile' })).toBeTruthy()
+    expect(screen.queryByText(/years old/)).toBeNull()
     expect(screen.getByText('Lose weight · 2,100 kcal/day')).toBeTruthy()
   })
 
