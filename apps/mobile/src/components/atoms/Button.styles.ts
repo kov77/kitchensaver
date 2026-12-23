@@ -10,11 +10,19 @@ import { INACTIVE_OPACITY } from './constants'
 
 export const styles = StyleSheet.create({
   button: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: spacing.sm,
+    borderRadius: radius.control,
+  },
+  regular: {
     minHeight: sizes.buttonMinHeight,
     paddingHorizontal: spacing.xl,
-    borderRadius: radius.control,
+  },
+  compact: {
+    minHeight: sizes.touchTargetMin,
+    paddingHorizontal: spacing.lg,
   },
   primary: {
     backgroundColor: colors.brandPrimary,

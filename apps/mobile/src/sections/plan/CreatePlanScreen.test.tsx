@@ -771,7 +771,7 @@ describe('CreatePlanScreen options', () => {
       screen.getByRole('button', { name: 'More for Lemon chicken' }),
     )
     await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
-    const stew = await screen.findByRole('button', { name: /^Bean stew/ })
+    const stew = await screen.findByRole('button', { name: 'Choose Bean stew' })
     expect(screen.getAllByText('Contains: Milk · details')).toHaveLength(2)
     await user.press(stew)
 

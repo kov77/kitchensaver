@@ -1,14 +1,14 @@
-import { Pressable, View } from 'react-native'
+import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { usePlanCandidates } from '@/api/queries/usePlanCandidates'
 import type { MenuSlot, PlanCandidate } from '@/api/types'
+import { Button } from '@/components/atoms/Button'
 import { CatalogImage } from '@/components/atoms/CatalogImage'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
-import { TextLink } from '@/components/molecules/TextLink'
 import { getErrorMessage } from '@/utils/errors'
 import { useOpenValue } from '@/utils/useOpen'
 
@@ -73,33 +73,46 @@ export function AlternativesSheet({
             })
             return (
               <View key={candidateId} style={styles.option}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityState={{
-                    disabled: choosingId !== undefined,
-                    busy: choosingId === candidateId,
-                  }}
-                  disabled={choosingId !== undefined}
-                  onPress={() => onChoose(candidate)}
-                  style={styles.choice}
-                >
+                <View style={styles.details}>
                   <CatalogImage images={recipe.images} size="dish" />
                   <View style={styles.optionText}>
                     <Text variant="button">{recipe.title}</Text>
                     <Text variant="subtitle" color="textMuted">
                       {meta}
                     </Text>
+                    <CandidateWarnings
+                      portions={portions}
+                      warnings={warnings}
+                    />
                   </View>
-                  {choosingId === candidateId ? <Spinner /> : null}
-                </Pressable>
-                <TextLink
-                  label={t('recipe-open')}
-                  accessibilityLabel={t('recipe-open-label', {
-                    title: recipe.title,
-                  })}
-                  onPress={() => openRecipe(candidate)}
-                />
-                <CandidateWarnings portions={portions} warnings={warnings} />
+                </View>
+                <View style={styles.actions}>
+                  <View style={styles.action}>
+                    <Button
+                      title={t('recipe-view')}
+                      accessibilityLabel={t('recipe-open-label', {
+                        title: recipe.title,
+                      })}
+                      variant="secondary"
+                      size="compact"
+                      icon="recipe"
+                      isDisabled={choosingId !== undefined}
+                      onPress={() => openRecipe(candidate)}
+                    />
+                  </View>
+                  <View style={styles.action}>
+                    <Button
+                      title={t('swap-choose')}
+                      accessibilityLabel={t('swap-choose-label', {
+                        title: recipe.title,
+                      })}
+                      size="compact"
+                      isLoading={choosingId === candidateId}
+                      isDisabled={choosingId !== undefined}
+                      onPress={() => onChoose(candidate)}
+                    />
+                  </View>
+                </View>
               </View>
             )
           })}

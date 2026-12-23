@@ -180,7 +180,6 @@
   "shopping-own-delete-title": "¿Eliminar «{{name}}»?",
   "shopping-own-delete-message": "Sale de tu lista de la compra.",
   "shopping-own-delete-confirm": "Eliminar",
-  "recipe-open": "Receta",
   "recipe-open-label": "Receta de {{title}}",
   "recipe-close": "Cerrar",
   "recipe-failure": "No se pudo cargar la receta.",
@@ -194,5 +193,7 @@
   "recipe-view": "Ver receta",
   "meal-state-favorite": "En favoritos",
   "meal-state-kept": "Se mantiene al reemplazar platos",
-  "recipe-portions": "Porciones"
+  "recipe-portions": "Porciones",
+  "swap-choose": "Elegir",
+  "swap-choose-label": "Elegir {{title}}"
 }
