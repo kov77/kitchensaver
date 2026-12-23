@@ -2,6 +2,7 @@ import { colors } from './colors'
 
 const MIN_TEXT_CONTRAST = 4.5
 const MIN_BOUNDARY_CONTRAST = 3
+const MIN_FILL_CONTRAST = 1.1
 
 function getLuminance(hex: string) {
   const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {
@@ -27,6 +28,7 @@ describe('text contrast', () => {
     ['danger button', colors.textOnBrand, colors.danger],
     ['removal cross', colors.danger, colors.dangerSoft],
     ['secondary button', colors.brandPrimary, colors.surfaceMuted],
+    ['muted text on a chip or tab', colors.textMuted, colors.surfaceMuted],
     ['body text on a card', colors.text, colors.surface],
     ['body text on the screen', colors.text, colors.background],
     ['warning text on a card', colors.warning, colors.surface],
@@ -47,6 +49,17 @@ describe('boundary contrast', () => {
   ])('%s is visible', (_name, boundary, background) => {
     expect(getContrast(boundary, background)).toBeGreaterThanOrEqual(
       MIN_BOUNDARY_CONTRAST,
+    )
+  })
+})
+
+describe('filled controls', () => {
+  it.each([
+    ['a chip, tab or secondary button on the screen', colors.background],
+    ['a chip, tab or secondary button on a card', colors.surface],
+  ])('%s stands out from its background', (_name, background) => {
+    expect(getContrast(colors.surfaceMuted, background)).toBeGreaterThanOrEqual(
+      MIN_FILL_CONTRAST,
     )
   })
 })
