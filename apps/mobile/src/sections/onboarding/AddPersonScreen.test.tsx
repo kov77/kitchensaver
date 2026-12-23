@@ -2,7 +2,7 @@ import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
 import { BackHandler } from 'react-native'
 import { randomUUID } from 'expo-crypto'
 
-import { getPeopleListKey } from '@/api/queryKeys'
+import { PEOPLE_LIST_QUERY_KEY } from '@/api/constants'
 import type { PersonListItem } from '@/api/types'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
@@ -53,7 +53,6 @@ const NEW_PERSON: PersonListItem = {
   age: 36,
   goal: null,
   planReadiness: { ready: false, reasons: ['MISSING_GOAL'] },
-  archivedAt: null,
 }
 
 function press(role: 'button' | 'radio', name: string) {
@@ -182,7 +181,7 @@ describe('AddPersonScreen', () => {
   it('adds the new person to the cached list', async () => {
     mockPost.mockResolvedValue(apiResult(201, { person: NEW_PERSON }))
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(getPeopleListKey('all'), [
+    queryClient.setQueryData(PEOPLE_LIST_QUERY_KEY, [
       { ...NEW_PERSON, id: 'person-1', name: 'Max' },
     ])
     await renderWithQuery(<AddPersonScreen />, queryClient)
@@ -193,7 +192,7 @@ describe('AddPersonScreen', () => {
     await waitFor(() => expect(mockBack).toHaveBeenCalledTimes(1))
     expect(
       queryClient
-        .getQueryData<PersonListItem[]>(getPeopleListKey('all'))
+        .getQueryData<PersonListItem[]>(PEOPLE_LIST_QUERY_KEY)
         ?.map(({ name }) => name),
     ).toEqual(['Max', 'Alena'])
   })
@@ -240,7 +239,7 @@ describe('AddPersonScreen', () => {
     let respond: (response: unknown) => void = () => undefined
     mockPost.mockReturnValue(new Promise((resolve) => (respond = resolve)))
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(getPeopleListKey('all'), [])
+    queryClient.setQueryData(PEOPLE_LIST_QUERY_KEY, [])
     const screenUnderTest = await renderWithQuery(
       <AddPersonScreen />,
       queryClient,
@@ -253,7 +252,7 @@ describe('AddPersonScreen', () => {
 
     await waitFor(() =>
       expect(
-        queryClient.getQueryData<PersonListItem[]>(getPeopleListKey('all')),
+        queryClient.getQueryData<PersonListItem[]>(PEOPLE_LIST_QUERY_KEY),
       ).toEqual([NEW_PERSON]),
     )
     expect(mockBack).not.toHaveBeenCalled()

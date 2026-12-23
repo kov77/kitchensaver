@@ -59,7 +59,7 @@ export class PlansController {
   @ApiConflictResponse({ description: 'IDEMPOTENCY_KEY_REUSED' })
   @ApiUnprocessableEntityResponse({
     description:
-      'IDEMPOTENCY_KEY_INVALID, VALIDATION_FAILED, PERSON_NOT_READY, PERSON_ARCHIVED, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM',
+      'IDEMPOTENCY_KEY_INVALID, VALIDATION_FAILED, PERSON_NOT_READY, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM',
   })
   create(
     @CurrentAccount() accountId: string,
@@ -93,7 +93,7 @@ export class PlansController {
   })
   @ApiUnprocessableEntityResponse({
     description:
-      'VALIDATION_FAILED, a participant rule (PLAN_PARTICIPANT_*, PERSON_NOT_READY, PERSON_ARCHIVED), a composition rule or a calorie rule',
+      'VALIDATION_FAILED, a participant rule (PLAN_PARTICIPANT_*, PERSON_NOT_READY), a composition rule or a calorie rule',
   })
   update(
     @CurrentAccount() accountId: string,

@@ -18,13 +18,7 @@ import { PersonRow } from './PersonRow'
 export function PeopleScreen() {
   const { t } = useTranslation('people')
   const router = useRouter()
-  const {
-    data: people,
-    error,
-    isFetching,
-    isPending,
-    refetch,
-  } = usePeople({ status: 'active' })
+  const { data: people, error, isFetching, isPending, refetch } = usePeople()
 
   return (
     <AppScreen>

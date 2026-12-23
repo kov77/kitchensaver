@@ -1,5 +1,4 @@
 import {
-  PEOPLE_LIST_QUERY_KEY,
   PERSON_QUERY_KEY,
   PLANS_LIST_QUERY_KEY,
   PLANS_QUERY_KEY,
@@ -9,15 +8,10 @@ import {
 } from './constants'
 import type {
   MealType,
-  PeopleStatus,
   PlanListFilter,
   PreviewReplacementsBody,
   RecipeMarkValue,
 } from './types'
-
-export function getPeopleListKey(status: PeopleStatus) {
-  return [...PEOPLE_LIST_QUERY_KEY, status] as const
-}
 
 export function getPersonKey(personId: string) {
   return [...PERSON_QUERY_KEY, personId] as const

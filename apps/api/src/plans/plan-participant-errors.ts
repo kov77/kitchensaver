@@ -9,12 +9,3 @@ export function personNotReady({ id, readiness }: PersonForPlanning) {
     { personId: id, reasons: readiness.reasons },
   )
 }
-
-export function personArchived({ id }: PersonForPlanning) {
-  return new ApiException(
-    422,
-    'PERSON_ARCHIVED',
-    'An archived person cannot join a plan',
-    { personId: id },
-  )
-}

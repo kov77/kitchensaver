@@ -12,7 +12,6 @@ export interface PersonForPlanning {
   id: string
   name: string
   age: number
-  isArchived: boolean
   readiness: PlanReadiness
   goal: NutritionGoal | null
   bodyParameters: PersonBodyParameters | null

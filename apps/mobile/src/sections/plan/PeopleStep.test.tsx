@@ -4,7 +4,7 @@ import { BackHandler } from 'react-native'
 import { apiClient } from '@/api/apiClient'
 import type { PersonListItem } from '@/api/types'
 import { apiResult } from '@/test-utils/apiResult'
-import { getPeopleListKey } from '@/api/queryKeys'
+import { PEOPLE_LIST_QUERY_KEY } from '@/api/constants'
 import {
   createTestQueryClient,
   renderWithQuery,
@@ -23,7 +23,6 @@ const READY: PersonListItem = {
   age: 34,
   goal: { mode: 'MANUAL', goalType: 'MAINTAIN', dailyKcal: 2100 },
   planReadiness: { ready: true, reasons: [] },
-  archivedAt: null,
 }
 
 const NOT_READY: PersonListItem = {
@@ -32,7 +31,6 @@ const NOT_READY: PersonListItem = {
   age: 29,
   goal: null,
   planReadiness: { ready: false, reasons: ['MISSING_GOAL'] },
-  archivedAt: null,
 }
 
 const SECOND_READY: PersonListItem = {
@@ -78,14 +76,12 @@ beforeEach(() => {
 })
 
 describe('PeopleStep', () => {
-  it('asks only for active people and shows the step', async () => {
+  it('asks for the people and shows the step', async () => {
     await renderStep([READY])
 
     expect(await screen.findByText('Max · 34')).toBeTruthy()
     expect(screen.getByRole('header', { name: 'Who is eating?' })).toBeTruthy()
-    expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/people', {
-      params: { query: { status: 'active' } },
-    })
+    expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/people')
   })
 
   it('does not let a person who is not ready join and says why', async () => {
@@ -240,7 +236,7 @@ describe('PeopleStep', () => {
 
     expect(
       await screen.findByText(
-        'There are no active profiles yet. Add a profile in People to plan meals.',
+        'There are no profiles yet. Add a profile in People to plan meals.',
       ),
     ).toBeTruthy()
   })
@@ -276,7 +272,7 @@ describe('PeopleStep', () => {
 
   it('follows the people when the list changes after the first render', async () => {
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(getPeopleListKey('active'), [READY, SECOND_READY])
+    queryClient.setQueryData(PEOPLE_LIST_QUERY_KEY, [READY, SECOND_READY])
     jest.mocked(apiClient.GET).mockResolvedValue(apiResult(200, [SECOND_READY]))
     const { rendered, onNext } = renderPeopleStep(peopleDraft(), queryClient)
     await rendered

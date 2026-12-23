@@ -42,7 +42,6 @@ function livePerson(
     id: 'person-1',
     name: 'Anna',
     age: 30,
-    isArchived: false,
     readiness: { ready: true, reasons: [] },
     goal: null,
     bodyParameters: null,

@@ -154,8 +154,6 @@ const ROUTE_ACCESS: Record<string, RouteAccess> = {
   'GET /api/v1/people/{id}': PERSON,
   'PATCH /api/v1/people/{id}': PERSON,
   'DELETE /api/v1/people/{id}': PERSON,
-  'POST /api/v1/people/{id}/archive': PERSON,
-  'POST /api/v1/people/{id}/restore': PERSON,
   'GET /api/v1/people/{id}/goal': GOAL,
   'PUT /api/v1/people/{id}/goal': GOAL,
   'POST /api/v1/people/{id}/goals/estimate': GOAL,

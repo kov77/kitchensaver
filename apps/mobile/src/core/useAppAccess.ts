@@ -12,10 +12,7 @@ export function useAppAccess() {
     enabled: state.status === 'signedIn',
   })
   const isConsentComplete = me.data?.onboarding.complete
-  const people = usePeople({
-    status: 'all',
-    enabled: isConsentComplete === true,
-  })
+  const people = usePeople({ enabled: isConsentComplete === true })
 
   const isPeopleLoading = isConsentComplete === true && people.isPending
   const failedQuery = me.data ? people : me

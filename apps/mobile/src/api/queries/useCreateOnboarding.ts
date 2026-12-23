@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
-import { PEOPLE_QUERY_KEY } from '../constants'
-import { getPeopleListKey } from '../queryKeys'
+import { PEOPLE_LIST_QUERY_KEY, PEOPLE_QUERY_KEY } from '../constants'
 import type { OnboardingBody, PersonListItem } from '../types'
 import { unwrapResponse } from '../unwrapResponse'
 
@@ -25,7 +24,7 @@ export function useCreateOnboarding() {
       ),
     onSuccess: ({ person }) => {
       queryClient.setQueryData<PersonListItem[]>(
-        getPeopleListKey('all'),
+        PEOPLE_LIST_QUERY_KEY,
         (people = []) => [...people, person],
       )
       return queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY })

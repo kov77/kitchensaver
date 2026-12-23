@@ -3,7 +3,7 @@
   "back": "Back",
   "people-title": "Who is eating?",
   "people-info": "Pick the people to plan for. Add extra portions for guests if needed.",
-  "people-empty": "There are no active profiles yet. Add a profile in People to plan meals.",
+  "people-empty": "There are no profiles yet. Add a profile in People to plan meals.",
   "people-retry": "Try again",
   "kcal-label": "Calories for this plan (optional)",
   "kcal-placeholder": "Profile goal: {{kcal}} kcal/day",

@@ -3,7 +3,7 @@
   "back": "Atrás",
   "people-title": "¿Quién come?",
   "people-info": "Elige las personas para las que planificas. Añade porciones extra para invitados si hace falta.",
-  "people-empty": "Todavía no hay perfiles activos. Añade un perfil en Personas para planificar comidas.",
+  "people-empty": "Todavía no hay perfiles. Añade un perfil en Personas para planificar comidas.",
   "people-retry": "Reintentar",
   "kcal-label": "Calorías para este plan (opcional)",
   "kcal-placeholder": "Objetivo del perfil: {{kcal}} kcal/día",

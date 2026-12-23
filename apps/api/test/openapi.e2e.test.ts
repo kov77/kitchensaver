@@ -143,7 +143,8 @@ describe('OpenAPI documentation', () => {
     expect(
       body.paths['/api/v1/people/{id}'].delete.responses['204'],
     ).toBeDefined()
-    expect(body.paths['/api/v1/people/{id}/restore'].post).toBeDefined()
+    expect(body.paths['/api/v1/people/{id}/restore']).toBeUndefined()
+    expect(body.paths['/api/v1/people/{id}/archive']).toBeUndefined()
     const { schema } = people.post.requestBody.content['application/json']
     expect(schema.properties.name).toMatchObject({
       minLength: 1,
@@ -151,10 +152,6 @@ describe('OpenAPI documentation', () => {
     })
     expect(schema.required).toEqual(['name', 'dateOfBirth'])
     expect(schema.additionalProperties).toBe(false)
-    expect(
-      people.get.parameters.find(
-        ({ name }: { name: string }) => name === 'status',
-      ).schema.enum,
-    ).toEqual(['active', 'archived', 'all'])
+    expect(people.get.parameters ?? []).toEqual([])
   })
 })

@@ -31,8 +31,6 @@ export function createPeopleClient(
     create: (body: object) => send('post', '').send(body),
     get: (id: string) => send('get', `/${id}`),
     patch: (id: string, body: object) => send('patch', `/${id}`).send(body),
-    archive: (id: string) => send('post', `/${id}/archive`),
-    restore: (id: string) => send('post', `/${id}/restore`),
     remove: (id: string) => send('delete', `/${id}`),
     removalPreview: (id: string) => send('get', `/${id}/removal-preview`),
     removePerson: (id: string, body: object) =>

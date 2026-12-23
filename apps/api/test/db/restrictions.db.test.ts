@@ -691,16 +691,6 @@ describe.each(kinds)('$kind: isolation and lifecycle', (current) => {
     expect(response.status).toBe(401)
   })
 
-  test('an archived profile can still be edited', async () => {
-    const { asUser } = await setup()
-    const personId = await createPerson(asUser)
-    await asUser.archive(personId)
-
-    const response = await asUser.restrictions(kind).add(personId, body)
-
-    expect(response.status).toBe(201)
-  })
-
   test('deleting the profile deletes its rows', async () => {
     const { asUser, prisma } = await setup()
     const personId = await createPerson(asUser)

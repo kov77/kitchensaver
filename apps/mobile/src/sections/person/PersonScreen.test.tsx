@@ -1,10 +1,10 @@
 import { screen, userEvent, waitFor } from '@testing-library/react-native'
 
 import { apiClient } from '@/api/apiClient'
+import { PEOPLE_LIST_QUERY_KEY } from '@/api/constants'
 import {
   getBodyParametersKey,
   getExclusionsKey,
-  getPeopleListKey,
   getPersonKey,
   getPreferencesKey,
 } from '@/api/queryKeys'
@@ -51,7 +51,6 @@ const PERSON: PersonDetail = {
   dateOfBirth: '1992-03-04',
   goal: { mode: 'MANUAL', goalType: 'LOSE', dailyKcal: 2100 },
   planReadiness: { ready: true, reasons: [] },
-  archivedAt: null,
   allergyStatus: 'NONE',
   allergyStatusAt: '2026-11-01T10:00:00.000Z',
   capabilities: { goalEstimation: true },
@@ -443,7 +442,7 @@ describe('PersonScreen deleting the person', () => {
   it('removes the person with the plans of the preview, forgets the profile and goes back', async () => {
     jest.mocked(apiClient.POST).mockResolvedValue(apiResult(204))
     const queryClient = createTestQueryClient()
-    queryClient.setQueryData(getPeopleListKey('active'), [PERSON])
+    queryClient.setQueryData(PEOPLE_LIST_QUERY_KEY, [PERSON])
     await renderWithQuery(<PersonScreen />, queryClient)
     const user = await askToDelete()
 
@@ -466,7 +465,7 @@ describe('PersonScreen deleting the person', () => {
       queryClient.getQueryData(getPreferencesKey('person-1')),
     ).toBeUndefined()
     expect(
-      queryClient.getQueryState(getPeopleListKey('active'))?.isInvalidated,
+      queryClient.getQueryState(PEOPLE_LIST_QUERY_KEY)?.isInvalidated,
     ).toBe(true)
   })
 

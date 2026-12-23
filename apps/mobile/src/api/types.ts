@@ -11,10 +11,6 @@ export type PlanListFilter = NonNullable<
   NonNullable<paths['/api/v1/plans']['get']['parameters']['query']>['status']
 >
 
-export type PeopleStatus = NonNullable<
-  NonNullable<paths['/api/v1/people']['get']['parameters']['query']>['status']
->
-
 export type PersonListItem = Schemas['PersonListItemDto']
 
 export type PersonGoal = NonNullable<PersonListItem['goal']>

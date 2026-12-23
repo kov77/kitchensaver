@@ -6,7 +6,6 @@ import {
   HttpCode,
   Patch,
   Post,
-  Query,
 } from '@nestjs/common'
 import {
   ApiBearerAuth,
@@ -25,8 +24,6 @@ import { CurrentAccount } from '../auth/current-account.decorator.js'
 import {
   type CreatePersonRequest,
   createPersonSchema,
-  type ListPeopleQuery,
-  listPeopleQuerySchema,
   PersonDetailDto,
   PersonListItemDto,
   type UpdatePersonRequest,
@@ -45,12 +42,8 @@ export class PeopleController {
 
   @Get()
   @ApiOkResponse({ type: PersonListItemDto, isArray: true })
-  list(
-    @CurrentAccount() accountId: string,
-    @Query({ schema: listPeopleQuerySchema })
-    { status = 'active' }: ListPeopleQuery,
-  ) {
-    return this.people.list(accountId, status)
+  list(@CurrentAccount() accountId: string) {
+    return this.people.list(accountId)
   }
 
   @Post()
@@ -59,7 +52,7 @@ export class PeopleController {
     description: 'PERSON_AGE_NOT_SUPPORTED or VALIDATION_FAILED',
   })
   @ApiConflictResponse({
-    description: 'PROFILE_LIMIT_REACHED or PROFILE_TOTAL_LIMIT_REACHED',
+    description: 'PROFILE_LIMIT_REACHED',
   })
   create(
     @CurrentAccount() accountId: string,
@@ -89,30 +82,13 @@ export class PeopleController {
     return this.people.update(accountId, id, body)
   }
 
-  @Post(':id/archive')
-  @HttpCode(200)
-  @ApiOkResponse({ type: PersonDetailDto })
-  @ApiNotFoundResponse({ description: 'PERSON_NOT_FOUND' })
-  archive(@CurrentAccount() accountId: string, @PersonId() id: string) {
-    return this.people.archive(accountId, id)
-  }
-
-  @Post(':id/restore')
-  @HttpCode(200)
-  @ApiOkResponse({ type: PersonDetailDto })
-  @ApiNotFoundResponse({ description: 'PERSON_NOT_FOUND' })
-  @ApiConflictResponse({ description: 'PROFILE_LIMIT_REACHED' })
-  restore(@CurrentAccount() accountId: string, @PersonId() id: string) {
-    return this.people.restore(accountId, id)
-  }
-
   @Delete(':id')
   @HttpCode(204)
   @ApiNoContentResponse()
   @ApiNotFoundResponse({ description: 'PERSON_NOT_FOUND' })
   @ApiConflictResponse({
     description:
-      'PERSON_IN_ACTIVE_PLANS, details.planIds lists the plans that are not archived',
+      'PERSON_IN_ACTIVE_PLANS, details.planIds lists the plans of the person',
   })
   async remove(@CurrentAccount() accountId: string, @PersonId() id: string) {
     await this.people.remove(accountId, id)

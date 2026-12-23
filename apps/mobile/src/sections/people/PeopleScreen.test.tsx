@@ -28,7 +28,6 @@ const READY_PERSON: PersonListItem = {
   age: 34,
   goal: { mode: 'MANUAL', goalType: 'LOSE', dailyKcal: 2100 },
   planReadiness: { ready: true, reasons: [] },
-  archivedAt: null,
 }
 
 const NEW_PERSON: PersonListItem = {
@@ -37,7 +36,6 @@ const NEW_PERSON: PersonListItem = {
   age: 29,
   goal: null,
   planReadiness: { ready: false, reasons: ['MISSING_GOAL'] },
-  archivedAt: null,
 }
 
 function respondWith(status: number, data?: unknown) {
@@ -56,15 +54,13 @@ beforeEach(() => {
 })
 
 describe('PeopleScreen', () => {
-  it('asks only for active profiles', async () => {
+  it('asks for the profiles and says when there are none', async () => {
     respondWith(200, [])
 
     await renderPeople()
 
-    await screen.findByText('There are no active profiles yet.')
-    expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/people', {
-      params: { query: { status: 'active' } },
-    })
+    await screen.findByText('There are no profiles yet.')
+    expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/people')
   })
 
   it('shows each person with age and goal', async () => {
@@ -126,16 +122,6 @@ describe('PeopleScreen', () => {
       await screen.findByRole('button', {
         name: /alena, 29\..*Not ready to plan: add a daily calorie goal/,
       }),
-    ).toBeTruthy()
-  })
-
-  it('says so when there are no active profiles', async () => {
-    respondWith(200, [])
-
-    await renderPeople()
-
-    expect(
-      await screen.findByText('There are no active profiles yet.'),
     ).toBeTruthy()
   })
 

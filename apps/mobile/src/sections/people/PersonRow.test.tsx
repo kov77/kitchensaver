@@ -21,7 +21,6 @@ const ANNA: PersonListItem = {
   age: 34,
   goal: { mode: 'MANUAL', goalType: 'CUSTOM', dailyKcal: 2000 },
   planReadiness: { ready: true, reasons: [] },
-  archivedAt: null,
 }
 
 const PREVIEW = {
