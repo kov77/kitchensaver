@@ -58,67 +58,73 @@ export function PlanScreen() {
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
   const { data: loadedPlan } = planQuery
+  const planDays = loadedPlan
+    ? listPlanDays(loadedPlan.periodStart, loadedPlan.days)
+    : []
+  const today = toIsoDate(new Date())
+  const day =
+    planDays.find((planDay) => planDay === selectedDay) ??
+    planDays.find((planDay) => planDay === today) ??
+    planDays[0]
+  const isEditable =
+    loadedPlan !== undefined && loadedPlan.status !== 'ARCHIVED'
+  const isUnpinned = (slot: Parameters<typeof toSlotKey>[0]) =>
+    !pinnedKeys.has(toSlotKey(slot))
+  const mealTypes = loadedPlan?.mealTypes ?? []
+  const dayTargets = day ? listSlots([day], mealTypes).filter(isUnpinned) : []
+  const planTargets = listSlots(planDays, mealTypes).filter(isUnpinned)
+  const replaceDayTitle = day
+    ? t('replace-day', { day: formatDisplayDay(parseIsoDate(day)) })
+    : ''
 
   return (
     <AppScreen>
       <ScreenHeader
         title={loadedPlan ? getPlanTitle(loadedPlan) : undefined}
         back={{ label: t('back'), onPress: goBack }}
+        actions={
+          isEditable ? (
+            <>
+              <IconButton
+                icon="refresh"
+                accessibilityLabel={replaceDayTitle}
+                isDisabled={dayTargets.length === 0}
+                onPress={() =>
+                  openReplacement({
+                    title: replaceDayTitle,
+                    targets: dayTargets,
+                  })
+                }
+              />
+              <IconButton
+                icon="shuffle"
+                accessibilityLabel={t('replace-week')}
+                isDisabled={planTargets.length === 0}
+                onPress={() =>
+                  openReplacement({
+                    title: t('replace-week'),
+                    targets: planTargets,
+                  })
+                }
+              />
+            </>
+          ) : null
+        }
       />
       <QueryContent
         query={planQuery}
         failureMessage={t('detail-failure')}
         retryLabel={t('retry')}
       >
-        {({ status, periodStart, days, mealTypes, meals }) => {
-          const planDays = listPlanDays(periodStart, days)
-          const today = toIsoDate(new Date())
-          const day =
-            planDays.find((planDay) => planDay === selectedDay) ??
-            planDays.find((planDay) => planDay === today) ??
-            planDays[0] ??
-            periodStart
+        {({ status, meals }) => {
+          if (!day) return null
           const dayMeals = getMealsOfDay(meals, day)
-          const isEditable = status !== 'ARCHIVED'
-          const isUnpinned = (slot: Parameters<typeof toSlotKey>[0]) =>
-            !pinnedKeys.has(toSlotKey(slot))
-          const dayTargets = listSlots([day], mealTypes).filter(isUnpinned)
-          const planTargets = listSlots(planDays, mealTypes).filter(isUnpinned)
-          const replaceDayTitle = t('replace-day', {
-            day: formatDisplayDay(parseIsoDate(day)),
-          })
           return (
             <>
               {status === 'ARCHIVED' ? (
                 <Text variant="body" color="warning">
                   {t('detail-archived')}
                 </Text>
-              ) : null}
-              {isEditable ? (
-                <View style={styles.tools}>
-                  <IconButton
-                    icon="refresh"
-                    accessibilityLabel={replaceDayTitle}
-                    isDisabled={dayTargets.length === 0}
-                    onPress={() =>
-                      openReplacement({
-                        title: replaceDayTitle,
-                        targets: dayTargets,
-                      })
-                    }
-                  />
-                  <IconButton
-                    icon="shuffle"
-                    accessibilityLabel={t('replace-week')}
-                    isDisabled={planTargets.length === 0}
-                    onPress={() =>
-                      openReplacement({
-                        title: t('replace-week'),
-                        targets: planTargets,
-                      })
-                    }
-                  />
-                </View>
               ) : null}
               <DayStrip
                 days={planDays}
@@ -153,7 +159,7 @@ export function PlanScreen() {
                               onPress={() => openSwap(meal)}
                             />
                             <IconButton
-                              icon={isPinned ? 'pinOn' : 'pin'}
+                              icon={isPinned ? 'locked' : 'unlocked'}
                               accessibilityLabel={
                                 isPinned
                                   ? t('pin-remove', { title })
