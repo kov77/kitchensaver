@@ -203,5 +203,8 @@
   "gap-empty": "No dish yet",
   "gap-find": "Find a dish",
   "gap-find-label": "Find a dish for {{meal}}",
-  "meal-state-changed": "Just changed"
+  "meal-state-changed": "Just changed",
+  "shopping-tab-all": "All",
+  "shopping-tabs-previous": "Previous sections",
+  "shopping-tabs-next": "Next sections"
 }

@@ -37,6 +37,7 @@ import {
   SHOPPING_DEPARTMENTS,
   SHOPPING_HAVE_GRAMS,
   SHOPPING_MARK_STATES,
+  SHOPPING_TABS,
 } from './constants'
 import type { PeopleValues, WhenValues } from './schemas'
 import type {
@@ -46,6 +47,7 @@ import type {
   PlanDraft,
   PlanFlowAction,
   PlanFlowState,
+  ShoppingTab,
   WhenDraft,
 } from './types'
 
@@ -433,6 +435,30 @@ function isStillToBuy({ mark, reviewMealIds }: ShoppingListItem) {
 
 function shownDepartment({ department }: ShoppingListItem) {
   return SHOPPING_DEPARTMENTS.includes(department) ? department : 'OTHER'
+}
+
+export function chooseShoppingTab(
+  items: readonly ShoppingListItem[],
+  chosen: ShoppingTab,
+) {
+  const departments = groupShoppingItems(items).departments.map(
+    ({ department }) => department,
+  )
+  const tabs: ShoppingTab[] = [
+    SHOPPING_TABS.ALL,
+    ...departments,
+    SHOPPING_TABS.OWN,
+  ]
+  return { tabs, tab: tabs.includes(chosen) ? chosen : SHOPPING_TABS.ALL }
+}
+
+export function filterShoppingTab(
+  items: readonly ShoppingListItem[],
+  tab: ShoppingTab,
+) {
+  if (tab === SHOPPING_TABS.ALL) return items
+  if (tab === SHOPPING_TABS.OWN) return []
+  return items.filter((item) => shownDepartment(item) === tab)
 }
 
 export function groupShoppingItems(items: readonly ShoppingListItem[]) {

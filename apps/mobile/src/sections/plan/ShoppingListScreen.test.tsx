@@ -381,7 +381,7 @@ describe('ShoppingListScreen marks', () => {
       ],
     })
     await renderWithQuery(<ShoppingListScreen />)
-    await screen.findByText('Pantry')
+    await screen.findByRole('header', { name: 'Pantry' })
 
     const headers = screen.getAllByRole('header')
 
@@ -395,6 +395,42 @@ describe('ShoppingListScreen marks', () => {
     ).toBeLessThan(
       headers.findIndex(({ props }) => props.children === 'Pantry'),
     )
+  })
+
+  it('shows one store section at a time from its tab and own items on their tab', async () => {
+    respondWith({
+      items: [
+        itemWith({ foodKey: 'oil', name: 'Olive oil', department: 'PANTRY' }),
+        itemWith({ foodKey: 'pear', name: 'Pear', department: 'PRODUCE' }),
+      ],
+      manualItems: [
+        {
+          id: 'item-1',
+          name: 'Paper towels',
+          quantity: null,
+          collected: false,
+          revision: 1,
+          createdAt: '2026-12-22T10:00:00.000Z',
+        },
+      ],
+    })
+    const user = userEvent.setup()
+    await renderWithQuery(<ShoppingListScreen />)
+    expect(await screen.findByText('Olive oil · raw')).toBeTruthy()
+    expect(
+      screen.getAllByRole('radio').map(({ props }) => props.accessibilityLabel),
+    ).toEqual(['All', 'Fruit and vegetables', 'Pantry', 'My items'])
+
+    await user.press(screen.getByRole('radio', { name: 'Pantry' }))
+
+    expect(screen.getByText('Olive oil · raw')).toBeTruthy()
+    expect(screen.queryByText('Pear · raw')).toBeNull()
+    expect(screen.queryByText('Paper towels')).toBeNull()
+
+    await user.press(screen.getByRole('radio', { name: 'My items' }))
+
+    expect(screen.getByText('Paper towels')).toBeTruthy()
+    expect(screen.queryByText('Olive oil · raw')).toBeNull()
   })
 
   it('marks a food as bought with the amount shown and keeps the spinner until the list is fresh', async () => {
