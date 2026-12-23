@@ -80,4 +80,18 @@ describe('ChoiceField', () => {
 
     expect(screen.getByText('Sex')).toHaveStyle({ color: colors.text })
   })
+
+  it('leaves the title to its card and shows its hint', async () => {
+    await render(
+      <ChoiceField
+        hint="Counts the active work only."
+        options={OPTIONS}
+        value={null}
+        onChange={jest.fn()}
+      />,
+    )
+
+    expect(screen.queryByRole('header')).toBeNull()
+    expect(screen.getByText('Counts the active work only.')).toBeTruthy()
+  })
 })

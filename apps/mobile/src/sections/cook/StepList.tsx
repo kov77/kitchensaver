@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import type { MealIngredient, MealStep } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
+import { SectionCard } from '@/components/molecules/SectionCard'
 
 import { styles } from './Card.styles'
 
@@ -15,10 +16,7 @@ export function StepList({ steps, ingredients }: StepListProps) {
   const { t } = useTranslation('cook')
 
   return (
-    <View style={styles.card}>
-      <Text variant="button" accessibilityRole="header">
-        {t('steps-title')}
-      </Text>
+    <SectionCard title={t('steps-title')}>
       {steps.map(({ n, text, durationMinutes, attended, ingredientIds }) => {
         const temperatures = ingredients.filter(
           ({ localId, safety }) => safety && ingredientIds.includes(localId),
@@ -43,6 +41,6 @@ export function StepList({ steps, ingredients }: StepListProps) {
           </View>
         )
       })}
-    </View>
+    </SectionCard>
   )
 }

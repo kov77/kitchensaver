@@ -8,12 +8,14 @@ import { styles } from './TextField.styles'
 
 type TextFieldProps = TextInputProps & {
   label?: string
+  hint?: string
   errorMessage?: string
   accessory?: ReactNode
 }
 
 export function TextField({
   label,
+  hint,
   errorMessage,
   accessory,
   ...inputProps
@@ -34,6 +36,11 @@ export function TextField({
       {errorMessage ? (
         <Text variant="link" color="danger" accessibilityLiveRegion="polite">
           {errorMessage}
+        </Text>
+      ) : null}
+      {hint ? (
+        <Text variant="subtitle" color="textMuted">
+          {hint}
         </Text>
       ) : null}
     </View>

@@ -6,6 +6,9 @@ import { sizes } from '@/theme/sizes'
 import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
+  section: {
+    gap: spacing.sm,
+  },
   card: {
     gap: spacing.md,
     padding: spacing.lg,

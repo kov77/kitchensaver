@@ -21,7 +21,6 @@
   "portion-macros": "Protein {{protein}} g · Fat {{fat}} g · Carbs {{carbs}} g",
   "portion-not-checked": "Not checked against the profile.",
   "ingredients-title": "Ingredients",
-  "ingredients-subtitle": "Total for all {{count}} servings.",
   "ingredient-grams": "{{grams}} g",
   "ingredient-amount": "{{amount}} {{unit}} ({{grams}} g)",
   "ingredient-optional": "optional",

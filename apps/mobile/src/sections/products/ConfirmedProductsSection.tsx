@@ -6,7 +6,6 @@ import type { ProductConfirmation } from '@/api/types'
 import { Text } from '@/components/atoms/Text'
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog'
 import { FormMessage } from '@/components/molecules/FormMessage'
-import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { getErrorMessage } from '@/utils/errors'
 import { useOpenValue } from '@/utils/useOpen'
 import { useRerenderAt } from '@/utils/useRerenderAt'
@@ -44,7 +43,9 @@ export function ConfirmedProductsSection({
 
   return (
     <>
-      <ScreenHeader title={t('confirmed-title')} />
+      <Text variant="button" accessibilityRole="header">
+        {t('confirmed-title')}
+      </Text>
       {removal.error ? (
         <FormMessage message={getErrorMessage(removal.error)} />
       ) : null}

@@ -86,20 +86,16 @@ function PeopleForm({
         label={t('extra-toggle')}
       />
       {isExtraOn ? (
-        <>
-          <FormStepperField
-            control={control}
-            name="extraPortions"
-            label={t('extra-label')}
-            min={1}
-            max={MAX_EXTRA_PORTIONS}
-            decreaseLabel={t('extra-decrease')}
-            increaseLabel={t('extra-increase')}
-          />
-          <Text variant="subtitle" color="textMuted">
-            {t('extra-hint')}
-          </Text>
-        </>
+        <FormStepperField
+          control={control}
+          name="extraPortions"
+          label={t('extra-label')}
+          hint={t('extra-hint')}
+          min={1}
+          max={MAX_EXTRA_PORTIONS}
+          decreaseLabel={t('extra-decrease')}
+          increaseLabel={t('extra-increase')}
+        />
       ) : null}
       <Button title={t('next')} onPress={() => void submit()} />
     </>

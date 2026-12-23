@@ -71,4 +71,17 @@ describe('TextField', () => {
 
     expect(onChangeText).toHaveBeenCalledWith('a')
   })
+
+  it('shows its hint under the input next to the error', async () => {
+    await render(
+      <TextField
+        label="Calories"
+        hint="Leave empty to use the goal."
+        errorMessage="Enter a number."
+      />,
+    )
+
+    expect(screen.getByText('Leave empty to use the goal.')).toBeTruthy()
+    expect(screen.getByText('Enter a number.')).toBeTruthy()
+  })
 })

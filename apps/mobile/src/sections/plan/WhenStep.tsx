@@ -3,11 +3,11 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/atoms/Button'
-import { Text } from '@/components/atoms/Text'
 import { FormChoiceField } from '@/components/molecules/FormChoiceField'
 import { FormDateField } from '@/components/molecules/FormDateField'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
+import { SectionCard } from '@/components/molecules/SectionCard'
 import { addYears } from '@/utils/dates'
 import { toOptions } from '@/utils/options'
 import { useHardwareBack } from '@/utils/useHardwareBack'
@@ -76,24 +76,26 @@ export function WhenStep({
         minimumDate={today}
         maximumDate={addYears(today, START_DATE_YEARS_AHEAD)}
       />
-      <FormChoiceField
-        control={control}
-        name="days"
-        label={t('days-label')}
-        options={toOptions(PLAN_DAYS, (days) => t(DAYS_LABEL_KEYS[days]))}
-      />
-      <MealTypesField control={control} name="mealTypes" />
-      <FormChoiceField
-        control={control}
-        name="cookingTime"
-        label={t('cooking-time-label')}
-        options={toOptions(COOKING_TIMES, (time) =>
-          t(COOKING_TIME_LABEL_KEYS[time]),
-        )}
-      />
-      <Text variant="subtitle" color="textMuted">
-        {t('cooking-time-hint')}
-      </Text>
+      <SectionCard title={t('days-label')}>
+        <FormChoiceField
+          control={control}
+          name="days"
+          options={toOptions(PLAN_DAYS, (days) => t(DAYS_LABEL_KEYS[days]))}
+        />
+      </SectionCard>
+      <SectionCard title={t('meals-label')}>
+        <MealTypesField control={control} name="mealTypes" />
+      </SectionCard>
+      <SectionCard title={t('cooking-time-label')}>
+        <FormChoiceField
+          control={control}
+          name="cookingTime"
+          hint={t('cooking-time-hint')}
+          options={toOptions(COOKING_TIMES, (time) =>
+            t(COOKING_TIME_LABEL_KEYS[time]),
+          )}
+        />
+      </SectionCard>
       {errorMessage ? <FormMessage message={errorMessage} /> : null}
       <Button
         title={t('generate-options')}
