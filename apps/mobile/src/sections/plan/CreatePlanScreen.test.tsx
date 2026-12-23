@@ -696,6 +696,8 @@ describe('CreatePlanScreen options', () => {
 
     expect(await screen.findByText('1 of 2 meals')).toBeTruthy()
     expect(screen.getByText('No recipe fits this meal.')).toBeTruthy()
+    expect(screen.getByText('Meals without a dish: 1')).toBeTruthy()
+    expect(screen.getByRole('button', { name: /· Dinner$/ })).toBeTruthy()
     expect(
       screen.getByText(
         'Meals without a fitting recipe stay empty. Allergies and never-include items are never relaxed.',

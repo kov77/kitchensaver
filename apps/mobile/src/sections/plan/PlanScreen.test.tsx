@@ -168,7 +168,7 @@ describe('PlanScreen', () => {
     })
   })
 
-  it('shows one day at a time, also a day without a meal', async () => {
+  it('shows one day at a time and an empty meal as a place to fill', async () => {
     respondWith(planWith())
     await renderWithQuery(<PlanScreen />)
 
@@ -181,8 +181,64 @@ describe('PlanScreen', () => {
       .setup()
       .press(screen.getByRole('radio', { name: /^Tue, Dec 8$/ }))
 
-    expect(screen.getByText('No meal chosen for this day.')).toBeTruthy()
+    expect(screen.getAllByText('No dish yet')).toHaveLength(2)
+    expect(
+      screen.getByRole('button', { name: 'Find a dish for Dinner' }),
+    ).toBeTruthy()
     expect(screen.queryByText('Lentil soup')).toBeNull()
+  })
+
+  it('lists the meals without a dish and goes to the day of one', async () => {
+    respondWith(planWith())
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+
+    expect(await screen.findByText('Meals without a dish: 3')).toBeTruthy()
+    await user.press(
+      screen.getByRole('button', { name: 'Tue, Dec 8 · Dinner' }),
+    )
+
+    expect(
+      screen.getByRole('radio', { name: /^Tue, Dec 8$/ }).props
+        .accessibilityState,
+    ).toMatchObject({ checked: true })
+    expect(
+      screen.getByRole('button', { name: 'Find a dish for Dinner' }),
+    ).toBeTruthy()
+  })
+
+  it('fills an empty meal with a dish chosen from the others', async () => {
+    respondWith(planWith())
+    jest
+      .mocked(apiClient.POST)
+      .mockResolvedValue(apiResult(200, planWith({ revision: 4 })))
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: 'Tue, Dec 8 · Dinner' }),
+    )
+
+    await user.press(
+      screen.getByRole('button', { name: 'Find a dish for Dinner' }),
+    )
+    const choices = await screen.findAllByRole('button', {
+      name: 'Choose Bean stew',
+    })
+    expect(choices).toHaveLength(2)
+    await user.press(choices[1]!)
+
+    expect(apiClient.POST).toHaveBeenCalledWith(
+      '/api/v1/plans/{id}/select-candidate',
+      {
+        params: { path: { id: 'plan-1' } },
+        body: {
+          revision: 3,
+          mealDate: '2026-12-08',
+          mealType: 'DINNER',
+          candidateId: 'version-2',
+        },
+      },
+    )
   })
 
   it('swaps one meal of a saved plan with the plan revision', async () => {
@@ -434,7 +490,7 @@ describe('PlanScreen', () => {
 
     await renderWithQuery(<PlanScreen />)
 
-    await screen.findByText('No meal chosen for this day.')
+    await screen.findByText('Meals without a dish: 4')
     expect(screen.queryByRole('button', { name: 'Shopping list' })).toBeNull()
   })
 

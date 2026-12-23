@@ -70,7 +70,6 @@
   "status-SAVED": "Enregistré",
   "status-ACTIVE": "Actif",
   "detail-failure": "Impossible de charger ce plan.",
-  "day-empty": "Aucun repas choisi pour ce jour.",
   "meal-servings": "Portions : {{count}}",
   "meal-hint": "Ouvre la recette",
   "shopping-open": "Liste de courses",
@@ -198,5 +197,9 @@
   "swap-choose-label": "Choisir {{title}}",
   "list-drafts-empty": "Aucun brouillon. Un brouillon apparaît quand un plan est créé sans être encore enregistré.",
   "shopping-plans-previous": "Plans précédents",
-  "shopping-plans-next": "Plans suivants"
+  "shopping-plans-next": "Plans suivants",
+  "gaps-title": "Repas sans plat : {{count}}",
+  "gap-empty": "Pas encore de plat",
+  "gap-find": "Trouver un plat",
+  "gap-find-label": "Trouver un plat pour {{meal}}"
 }

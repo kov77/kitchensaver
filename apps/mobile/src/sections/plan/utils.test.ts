@@ -5,7 +5,6 @@ import type {
   MenuRecipe,
   MenuVariant,
   PlanCandidate,
-  PlanMeal,
   ShoppingItemMark,
   ShoppingListItem,
   ShoppingListMeal,
@@ -29,10 +28,10 @@ import {
   countExcluded,
   createInitialFlowState,
   findItemReviewMeals,
+  findMealGaps,
   findMealsToReview,
   findShortfall,
   getFilledSlots,
-  getMealsOfDay,
   getSelectedPersonIds,
   groupShoppingItems,
   groupSlotsByDay,
@@ -354,49 +353,31 @@ describe('listPlanDays', () => {
   })
 })
 
-describe('getMealsOfDay', () => {
-  function mealOf(mealDate: string, mealType: PlanMeal['mealType']): PlanMeal {
-    return {
-      id: `${mealDate}-${mealType}`,
-      mealDate,
-      mealType,
-      status: 'PLANNED',
-      recipe: {
-        images: [],
-        recipeId: 'recipe-1',
-        recipeVersionId: 'version-1',
-        slug: 'rice',
-        version: 1,
-        title: 'Rice',
-        cuisine: 'Any',
-        totalMinutes: 20,
-        kcalPerServing: 500,
-      },
-      servingsNeeded: 2,
-      portions: [],
-    }
-  }
-
-  it('keeps only the day and orders it from breakfast to snack', () => {
-    const meals = [
-      mealOf('2026-12-07', 'SNACK'),
-      mealOf('2026-12-08', 'DINNER'),
-      mealOf('2026-12-07', 'DINNER'),
-      mealOf('2026-12-07', 'BREAKFAST'),
-    ]
-
-    expect(getMealsOfDay(meals, '2026-12-07').map(({ id }) => id)).toEqual([
-      '2026-12-07-BREAKFAST',
-      '2026-12-07-DINNER',
-      '2026-12-07-SNACK',
+describe('findMealGaps', () => {
+  it('lists the meals of the plan without a dish, day by day from breakfast to snack', () => {
+    expect(
+      findMealGaps(
+        ['2026-12-07', '2026-12-08'],
+        ['DINNER', 'BREAKFAST'],
+        [
+          { mealDate: '2026-12-07', mealType: 'BREAKFAST' },
+          { mealDate: '2026-12-08', mealType: 'DINNER' },
+        ],
+      ),
+    ).toEqual([
+      { mealDate: '2026-12-07', mealType: 'DINNER' },
+      { mealDate: '2026-12-08', mealType: 'BREAKFAST' },
     ])
   })
 
-  it('returns nothing for a day without meals and leaves the input alone', () => {
-    const meals = [mealOf('2026-12-07', 'DINNER')]
-
-    expect(getMealsOfDay(meals, '2026-12-09')).toEqual([])
-    expect(meals).toHaveLength(1)
+  it('finds no gap in a full plan', () => {
+    expect(
+      findMealGaps(
+        ['2026-12-07'],
+        ['LUNCH'],
+        [{ mealDate: '2026-12-07', mealType: 'LUNCH' }],
+      ),
+    ).toEqual([])
   })
 })
 

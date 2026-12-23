@@ -70,7 +70,6 @@
   "status-SAVED": "Guardado",
   "status-ACTIVE": "Activo",
   "detail-failure": "No se pudo cargar este plan.",
-  "day-empty": "No hay comida elegida para este día.",
   "meal-servings": "Raciones: {{count}}",
   "meal-hint": "Abre la receta",
   "shopping-open": "Lista de la compra",
@@ -198,5 +197,9 @@
   "swap-choose-label": "Elegir {{title}}",
   "list-drafts-empty": "No hay borradores. Un borrador aparece cuando se crea un plan y aún no se guarda.",
   "shopping-plans-previous": "Planes anteriores",
-  "shopping-plans-next": "Planes siguientes"
+  "shopping-plans-next": "Planes siguientes",
+  "gaps-title": "Comidas sin plato: {{count}}",
+  "gap-empty": "Todavía sin plato",
+  "gap-find": "Buscar un plato",
+  "gap-find-label": "Buscar un plato para {{meal}}"
 }
