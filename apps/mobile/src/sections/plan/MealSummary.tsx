@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
@@ -20,6 +21,7 @@ type MealSummaryProps = {
   accessibilityHint: string
   isKept?: boolean
   isChanged?: boolean
+  details?: ReactNode
   actions: readonly ActionMenuItem[]
   onPress: () => void
 }
@@ -31,6 +33,7 @@ export function MealSummary({
   accessibilityHint,
   isKept = false,
   isChanged = false,
+  details,
   actions,
   onPress,
 }: MealSummaryProps) {
@@ -53,49 +56,53 @@ export function MealSummary({
   ].filter(Boolean)
 
   return (
-    <View style={styles.summary}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={[`${mealLabel}. ${title}. ${meta}`, ...states].join(
-          '. ',
-        )}
-        accessibilityHint={accessibilityHint}
-        onPress={onPress}
-        style={styles.pressable}
-      >
-        <CatalogImage images={images} size="dish" />
-        <View style={styles.text}>
-          <View style={styles.labelRow}>
-            <Text variant="label" color="textMuted">
-              {mealLabel}
+    <View style={styles.container}>
+      <View style={styles.summary}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={[
+            `${mealLabel}. ${title}. ${meta}`,
+            ...states,
+          ].join('. ')}
+          accessibilityHint={accessibilityHint}
+          onPress={onPress}
+          style={styles.pressable}
+        >
+          <CatalogImage images={images} size="dish" />
+          <View style={styles.text}>
+            <View style={styles.labelRow}>
+              <Text variant="label" color="textMuted">
+                {mealLabel}
+              </Text>
+              {favorite.isFavorite ? (
+                <Icon name="favoriteOn" size={sizes.badgeIcon} />
+              ) : null}
+              {isKept ? <Icon name="locked" size={sizes.badgeIcon} /> : null}
+            </View>
+            <Text variant="button">{title}</Text>
+            <Text variant="subtitle" color="textMuted">
+              {meta}
             </Text>
-            {favorite.isFavorite ? (
-              <Icon name="favoriteOn" size={sizes.badgeIcon} />
-            ) : null}
-            {isKept ? <Icon name="locked" size={sizes.badgeIcon} /> : null}
           </View>
-          <Text variant="button">{title}</Text>
-          <Text variant="subtitle" color="textMuted">
-            {meta}
-          </Text>
-        </View>
-      </Pressable>
-      <ActionMenu
-        accessibilityLabel={t('meal-actions', { title })}
-        isBusy={favorite.isPending}
-        items={[
-          {
-            key: 'favorite',
-            label: favorite.isFavorite
-              ? t('favorite-remove-action')
-              : t('favorite-add-action'),
-            icon: favorite.isFavorite ? 'favoriteOn' : 'favorite',
-            isDisabled: !favorite.isReady || favorite.isPending,
-            onPress: favorite.toggle,
-          },
-          ...actions,
-        ]}
-      />
+        </Pressable>
+        <ActionMenu
+          accessibilityLabel={t('meal-actions', { title })}
+          isBusy={favorite.isPending}
+          items={[
+            {
+              key: 'favorite',
+              label: favorite.isFavorite
+                ? t('favorite-remove-action')
+                : t('favorite-add-action'),
+              icon: favorite.isFavorite ? 'favoriteOn' : 'favorite',
+              isDisabled: !favorite.isReady || favorite.isPending,
+              onPress: favorite.toggle,
+            },
+            ...actions,
+          ]}
+        />
+      </View>
+      {details ? <View style={styles.details}>{details}</View> : null}
     </View>
   )
 }

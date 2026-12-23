@@ -54,6 +54,7 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         recipe={recipe}
         servingsNeeded={servingsNeeded}
         accessibilityHint={t('menu-meal-hint')}
+        details={<CandidateWarnings portions={portions} warnings={warnings} />}
         actions={[
           {
             key: 'recipe',
@@ -70,7 +71,6 @@ export function MenuMealCard({ slot, recipe, onSwap }: MenuMealCardProps) {
         ]}
         onPress={openRecipe}
       />
-      <CandidateWarnings portions={portions} warnings={warnings} />
       {isRecipeOpen ? (
         <RecipePreviewSheet
           recipeVersionId={recipe.recipeVersionId}
