@@ -202,5 +202,6 @@
   "gaps-title": "Repas sans plat : {{count}}",
   "gap-empty": "Pas encore de plat",
   "gap-find": "Trouver un plat",
-  "gap-find-label": "Trouver un plat pour {{meal}}"
+  "gap-find-label": "Trouver un plat pour {{meal}}",
+  "meal-state-changed": "Modifié à l’instant"
 }

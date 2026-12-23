@@ -36,6 +36,7 @@ type ReplacementsSheetProps = {
   targets: readonly SlotRef[]
   meals: readonly PlanMeal[]
   onPlanChanged: () => void
+  onApplied: (slots: readonly SlotRef[]) => void
   onClose: () => void
 }
 
@@ -46,6 +47,7 @@ export function ReplacementsSheet({
   targets,
   meals,
   onPlanChanged,
+  onApplied,
   onClose,
 }: ReplacementsSheetProps) {
   const { t } = useTranslation('plan')
@@ -108,7 +110,7 @@ export function ReplacementsSheet({
       {
         onSuccess: () => {
           showToast({ message: t('replace-applied') })
-          onClose()
+          onApplied(chosen)
         },
         onError: (applyError) => {
           if (isRevisionConflictError(applyError)) onPlanChanged()

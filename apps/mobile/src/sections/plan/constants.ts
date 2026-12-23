@@ -197,3 +197,5 @@ export const PLAN_LIST_TABS = {
   Extract<PlanListFilter, 'saved' | 'drafts'>,
   { labelKey: PlanKey; emptyKey: PlanKey }
 >
+
+export const CHANGED_MEAL_HIGHLIGHT_MS = 4000

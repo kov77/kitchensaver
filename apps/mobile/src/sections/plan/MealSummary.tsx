@@ -19,6 +19,7 @@ type MealSummaryProps = {
   servingsNeeded: number
   accessibilityHint: string
   isKept?: boolean
+  isChanged?: boolean
   actions: readonly ActionMenuItem[]
   onPress: () => void
 }
@@ -29,6 +30,7 @@ export function MealSummary({
   servingsNeeded,
   accessibilityHint,
   isKept = false,
+  isChanged = false,
   actions,
   onPress,
 }: MealSummaryProps) {
@@ -47,6 +49,7 @@ export function MealSummary({
   const states = [
     favorite.isFavorite ? t('meal-state-favorite') : null,
     isKept ? t('meal-state-kept') : null,
+    isChanged ? t('meal-state-changed') : null,
   ].filter(Boolean)
 
   return (
