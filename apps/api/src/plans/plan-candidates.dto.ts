@@ -101,7 +101,10 @@ export class PlanCandidatesDto {
   @ApiProperty({ enum: MEAL_TYPES }) mealType: string
   @ApiProperty({ type: CandidateDto, isArray: true })
   candidates: CandidateDto[]
-  @ApiProperty({ description: 'Recipes of this meal type that were examined' })
+  @ApiProperty({
+    description:
+      'Recipes of this meal type that were examined, without the excludedCandidateIds of the request',
+  })
   consideredCount: number
   @ApiProperty({ type: CandidateExclusionCountDto, isArray: true })
   excluded: CandidateExclusionCountDto[]

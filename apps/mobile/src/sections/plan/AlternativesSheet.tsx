@@ -51,11 +51,14 @@ export function AlternativesSheet({
 
   const showOthers = () => {
     if (!options) return
-    setExcludedIds(
-      [...excludedIds, ...options.map(({ candidateId }) => candidateId)].slice(
-        -MAX_EXCLUDED_CANDIDATES_PER_SLOT,
-      ),
-    )
+    const seen = [
+      ...excludedIds.slice(firstExcluded.length),
+      ...options.map(({ candidateId }) => candidateId),
+    ]
+    setExcludedIds([
+      ...firstExcluded,
+      ...seen.slice(-(MAX_EXCLUDED_CANDIDATES_PER_SLOT - firstExcluded.length)),
+    ])
   }
 
   return (
@@ -135,7 +138,7 @@ export function AlternativesSheet({
                       variant="secondary"
                       size="compact"
                       icon="recipe"
-                      isDisabled={choosingId !== undefined}
+                      isDisabled={isChoosing}
                       onPress={() => openRecipe(candidate)}
                     />
                   </View>
@@ -147,7 +150,7 @@ export function AlternativesSheet({
                       })}
                       size="compact"
                       isLoading={choosingId === candidateId}
-                      isDisabled={choosingId !== undefined}
+                      isDisabled={isChoosing}
                       onPress={() => onChoose(candidate)}
                     />
                   </View>

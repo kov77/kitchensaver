@@ -5924,7 +5924,7 @@
           },
           "consideredCount": {
             "type": "number",
-            "description": "Recipes of this meal type that were examined"
+            "description": "Recipes of this meal type that were examined, without the excludedCandidateIds of the request"
           },
           "excluded": {
             "type": "array",
