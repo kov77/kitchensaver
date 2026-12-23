@@ -50,7 +50,6 @@ const MAX: PersonListItem = {
   age: 34,
   goal: { mode: 'MANUAL', goalType: 'MAINTAIN', dailyKcal: 2100 },
   planReadiness: { ready: true, reasons: [] },
-  archivedAt: null,
 }
 
 const KCAL_LABEL = 'Calories for this plan (optional)'

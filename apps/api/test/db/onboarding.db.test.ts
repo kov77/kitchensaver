@@ -280,20 +280,6 @@ describe('Idempotency-Key', () => {
     expect(repeat.body.person.id).toBe(first.body.person.id)
   })
 
-  test('a repeat returns an archived profile as archived', async () => {
-    const { asUser, countProfiles, user } = await setup()
-    const key = randomUUID()
-    const first = await asUser.onboard(fullRequest, key)
-    await asUser.archive(first.body.person.id)
-
-    const repeat = await asUser.onboard(fullRequest, key)
-
-    expect(repeat.status).toBe(201)
-    expect(repeat.body.person.id).toBe(first.body.person.id)
-    expect(repeat.body.person.archivedAt).not.toBeNull()
-    expect(await countProfiles(user.accountId)).toBe(1)
-  })
-
   test('a repeat shows the profile as it is now', async () => {
     const { asUser } = await setup()
     const key = randomUUID()

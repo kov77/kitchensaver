@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common'
 
 export interface AccountLimits {
-  activeProfiles: number
-  totalProfiles: number
+  profiles: number
 }
 
-const FREE_LIMITS: AccountLimits = { activeProfiles: 2, totalProfiles: 20 }
+const FREE_LIMITS: AccountLimits = { profiles: 2 }
 
 @Injectable()
 export class EntitlementsService {

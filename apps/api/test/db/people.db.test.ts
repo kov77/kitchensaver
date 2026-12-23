@@ -73,7 +73,6 @@ describe('create and read', () => {
     expect(response.body).toMatchObject({
       name: 'Anna',
       dateOfBirth: adultBirthDate,
-      archivedAt: null,
       capabilities: { goalEstimation: true },
     })
     expect(response.body.age).toBeGreaterThanOrEqual(36)
@@ -228,20 +227,6 @@ describe('limits', () => {
     expect(response.body.code).toBe('PROFILE_LIMIT_REACHED')
   })
 
-  test('does not count archived profiles', async () => {
-    const { asUser } = await setup()
-    const first = await createPerson(asUser, 'One')
-    await createPerson(asUser, 'Two')
-    await asUser.archive(first.id)
-
-    const response = await asUser.create({
-      name: 'Three',
-      dateOfBirth: adultBirthDate,
-    })
-
-    expect(response.status).toBe(201)
-  })
-
   test('does not count deleted profiles', async () => {
     const { asUser } = await setup()
     const first = await createPerson(asUser, 'One')
@@ -286,83 +271,9 @@ describe('limits', () => {
       }),
     ).toBe(2)
   })
-
-  test('refuses a restore that would exceed the limit', async () => {
-    const { asUser } = await setup()
-    const first = await createPerson(asUser, 'One')
-    await createPerson(asUser, 'Two')
-    await asUser.archive(first.id)
-    await createPerson(asUser, 'Three')
-
-    const response = await asUser.restore(first.id)
-
-    expect(response.status).toBe(409)
-    expect(response.body.code).toBe('PROFILE_LIMIT_REACHED')
-    expect((await asUser.get(first.id)).body.archivedAt).not.toBeNull()
-  })
-
-  test('lets only the free slots through when archived profiles are restored in parallel', async () => {
-    const { asUser, prisma, user } = await setup()
-    const first = await createPerson(asUser, 'One')
-    const second = await createPerson(asUser, 'Two')
-    await asUser.archive(first.id)
-    await asUser.archive(second.id)
-    await createPerson(asUser, 'Three')
-
-    const responses = await Promise.all([
-      asUser.restore(first.id),
-      asUser.restore(second.id),
-    ])
-
-    expect(responses.map(({ status }) => status).sort()).toEqual([200, 409])
-    expect(
-      await prisma.personProfile.count({
-        where: { accountId: user.accountId, archivedAt: null },
-      }),
-    ).toBe(2)
-  })
 })
 
-describe('archive, restore and delete', () => {
-  test('hides an archived profile from the default list and shows it by status', async () => {
-    const { asUser } = await setup()
-    const { id } = await createPerson(asUser)
-
-    const archived = await asUser.archive(id)
-    const active = await asUser.list()
-    const onlyArchived = await asUser.list('?status=archived')
-    const all = await asUser.list('?status=all')
-
-    expect(archived.status).toBe(200)
-    expect(archived.body.archivedAt).not.toBeNull()
-    expect(active.body).toHaveLength(0)
-    expect(onlyArchived.body).toHaveLength(1)
-    expect(all.body).toHaveLength(1)
-  })
-
-  test('restores an archived profile', async () => {
-    const { asUser } = await setup()
-    const { id } = await createPerson(asUser)
-    await asUser.archive(id)
-
-    const response = await asUser.restore(id)
-
-    expect(response.status).toBe(200)
-    expect(response.body.archivedAt).toBeNull()
-  })
-
-  test('treats a repeated archive and restore as a no-op', async () => {
-    const { asUser } = await setup()
-    const { id } = await createPerson(asUser)
-
-    const restoreActive = await asUser.restore(id)
-    await asUser.archive(id)
-    const archiveAgain = await asUser.archive(id)
-
-    expect(restoreActive.status).toBe(200)
-    expect(archiveAgain.status).toBe(200)
-  })
-
+describe('delete', () => {
   test('deletes a profile permanently, including the date of birth', async () => {
     const { asUser, prisma } = await setup()
     const { id } = await createPerson(asUser)
@@ -372,15 +283,6 @@ describe('archive, restore and delete', () => {
     expect(response.status).toBe(204)
     expect((await asUser.get(id)).status).toBe(404)
     expect(await prisma.personProfile.count({ where: { id } })).toBe(0)
-  })
-
-  test('rejects a status filter it does not know', async () => {
-    const { asUser } = await setup()
-
-    const response = await asUser.list('?status=everything')
-
-    expect(response.status).toBe(422)
-    expect(response.body.code).toBe('VALIDATION_FAILED')
   })
 })
 
@@ -392,16 +294,13 @@ describe('access control', () => {
     const responses = await Promise.all([
       asOtherUser.get(id),
       asOtherUser.patch(id, { name: 'Hacked' }),
-      asOtherUser.archive(id),
-      asOtherUser.restore(id),
       asOtherUser.remove(id),
     ])
 
-    expect(responses.map(({ status }) => status)).toEqual(Array(5).fill(404))
+    expect(responses.map(({ status }) => status)).toEqual(Array(3).fill(404))
     expect(responses[0]?.body.code).toBe('PERSON_NOT_FOUND')
     expect((await asUser.get(id)).body).toMatchObject({
       name: 'Anna',
-      archivedAt: null,
     })
   })
 
@@ -409,7 +308,7 @@ describe('access control', () => {
     const { asUser, asOtherUser } = await setup()
     await createPerson(asUser)
 
-    const response = await asOtherUser.list('?status=all')
+    const response = await asOtherUser.list()
 
     expect(response.body).toEqual([])
   })

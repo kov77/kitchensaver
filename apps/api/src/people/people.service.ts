@@ -6,15 +6,11 @@ import { ApiException } from '../common/api-exception.js'
 import { EntitlementsService } from '../entitlements/entitlements.service.js'
 import { Prisma } from '../generated/prisma/client.js'
 import { PrismaService } from '../prisma/prisma.service.js'
-import {
-  assertActiveSlotAvailable,
-  assertCanCreateProfile,
-} from './profile-limits.js'
+import { assertCanCreateProfile } from './profile-limits.js'
 import { calculateAge } from './age.js'
 import { parseSupportedDateOfBirth } from './date-of-birth.js'
 import type {
   CreatePersonRequest,
-  ListPeopleQuery,
   PersonDetailDto,
   PersonListItemDto,
   UpdatePersonRequest,
@@ -39,7 +35,6 @@ function toListItem({
   id,
   name,
   dateOfBirth,
-  archivedAt,
   goal,
   allergyStatus,
 }: PersonWithGoal): PersonListItemDto {
@@ -54,7 +49,6 @@ function toListItem({
       goalType: goal.goalType,
     },
     planReadiness: planReadiness(age, goal, allergyStatus),
-    archivedAt: archivedAt?.toISOString() ?? null,
   }
 }
 
@@ -70,12 +64,6 @@ function toDetail(person: PersonWithGoal): PersonDetailDto {
     createdAt: createdAt.toISOString(),
   }
 }
-
-const ARCHIVED_FILTERS = {
-  active: { archivedAt: null },
-  archived: { archivedAt: { not: null } },
-  all: {},
-} satisfies Record<ListPeopleQuery['status'], Prisma.PersonProfileWhereInput>
 
 const lockTimeoutMetaSchema = zod.object({
   driverAdapterError: zod.object({
@@ -98,9 +86,9 @@ export class PeopleService {
     private readonly entitlements: EntitlementsService,
   ) {}
 
-  async list(accountId: string, status: ListPeopleQuery['status']) {
+  async list(accountId: string) {
     const people = await this.prisma.personProfile.findMany({
-      where: { accountId, ...ARCHIVED_FILTERS[status] },
+      where: { accountId },
       include: { goal: true },
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     })
@@ -177,32 +165,6 @@ export class PeopleService {
     return this.get(accountId, id)
   }
 
-  async archive(accountId: string, id: string) {
-    await this.prisma.personProfile.updateMany({
-      where: { id, accountId, archivedAt: null },
-      data: { archivedAt: new Date() },
-    })
-    return this.get(accountId, id)
-  }
-
-  async restore(accountId: string, id: string) {
-    const { activeProfiles } = await this.entitlements.getLimits(accountId)
-    await this.withAccountLock(accountId, async (tx) => {
-      const existing = await tx.personProfile.findFirst({
-        where: { id, accountId },
-        select: { archivedAt: true },
-      })
-      if (!existing) throw personNotFound()
-      if (!existing.archivedAt) return
-      await assertActiveSlotAvailable(tx, accountId, activeProfiles)
-      await tx.personProfile.updateMany({
-        where: { id, accountId },
-        data: { archivedAt: null },
-      })
-    })
-    return this.get(accountId, id)
-  }
-
   async remove(accountId: string, id: string) {
     await this.withAccountLock(accountId, async ({ personProfile }) => {
       const person = await personProfile.findFirst({
@@ -268,31 +230,28 @@ export class PeopleService {
       bodyParameters.map((body) => [body.personProfileId, body]),
     )
     const now = new Date()
-    return people.map(
-      ({ id, name, dateOfBirth, archivedAt, allergyStatus }) => {
-        const age = calculateAge(dateOfBirth, now)
-        const goal = goalByPerson.get(id) ?? null
-        return {
-          id,
-          name,
-          age,
-          isArchived: archivedAt !== null,
-          readiness: planReadiness(age, goal, allergyStatus),
-          goal,
-          bodyParameters: bodyByPerson.get(id) ?? null,
-          allergyStatus,
-          allergies: allergies.filter(
-            ({ personProfileId }) => personProfileId === id,
-          ),
-          exclusions: exclusions.filter(
-            ({ personProfileId }) => personProfileId === id,
-          ),
-          preferences: preferences.filter(
-            ({ personProfileId }) => personProfileId === id,
-          ),
-        }
-      },
-    )
+    return people.map(({ id, name, dateOfBirth, allergyStatus }) => {
+      const age = calculateAge(dateOfBirth, now)
+      const goal = goalByPerson.get(id) ?? null
+      return {
+        id,
+        name,
+        age,
+        readiness: planReadiness(age, goal, allergyStatus),
+        goal,
+        bodyParameters: bodyByPerson.get(id) ?? null,
+        allergyStatus,
+        allergies: allergies.filter(
+          ({ personProfileId }) => personProfileId === id,
+        ),
+        exclusions: exclusions.filter(
+          ({ personProfileId }) => personProfileId === id,
+        ),
+        preferences: preferences.filter(
+          ({ personProfileId }) => personProfileId === id,
+        ),
+      }
+    })
   }
 
   withAccountLock<T>(

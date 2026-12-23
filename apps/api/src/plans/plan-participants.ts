@@ -2,7 +2,7 @@ import { personNotFound } from '../people/people.errors.js'
 import type { PersonForPlanning } from '../people/types.js'
 import { maintenanceKcalFor } from '../nutrition-goals/goal-calculation.js'
 import { PLAN_SNAPSHOT_SCHEMA_VERSION } from './constants.js'
-import { personArchived, personNotReady } from './plan-participant-errors.js'
+import { personNotReady } from './plan-participant-errors.js'
 import {
   type KcalOverrideFields,
   type KcalOverrideInput,
@@ -14,7 +14,6 @@ export function buildParticipantRow(
   person: PersonForPlanning,
   overrideInput: KcalOverrideInput | undefined,
 ) {
-  if (person.isArchived) throw personArchived(person)
   if (!person.readiness.ready) throw personNotReady(person)
   const { goal, age, bodyParameters } = person
   const maintenanceKcal =

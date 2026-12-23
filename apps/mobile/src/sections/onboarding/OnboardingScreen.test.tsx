@@ -2,7 +2,7 @@ import { QueryClient } from '@tanstack/react-query'
 import { screen, userEvent, waitFor } from '@testing-library/react-native'
 import { randomUUID } from 'expo-crypto'
 
-import { getPeopleListKey } from '@/api/queryKeys'
+import { PEOPLE_LIST_QUERY_KEY } from '@/api/constants'
 import type { PersonListItem } from '@/api/types'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
@@ -433,7 +433,7 @@ describe('OnboardingScreen allergy step', () => {
 
     await screen.findByRole('button', { name: 'Finish' })
     expect(
-      queryClient.getQueryData<PersonListItem[]>(getPeopleListKey('all')),
+      queryClient.getQueryData<PersonListItem[]>(PEOPLE_LIST_QUERY_KEY),
     ).toEqual([PERSON])
   })
 
@@ -485,7 +485,7 @@ describe('OnboardingScreen allergy step', () => {
   })
 
   it('marks the cached profile list stale after a failure so a saved profile is found', async () => {
-    const peopleKey = getPeopleListKey('all')
+    const peopleKey = PEOPLE_LIST_QUERY_KEY
     queryClient.setQueryData(peopleKey, [])
     mockPost.mockResolvedValue(apiResult(409))
     await answer("I don't know")

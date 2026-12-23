@@ -125,22 +125,7 @@
     "/api/v1/people": {
       "get": {
         "operationId": "PeopleController_list",
-        "parameters": [
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "default": "active",
-              "type": "string",
-              "enum": [
-                "active",
-                "archived",
-                "all"
-              ]
-            }
-          }
-        ],
+        "parameters": [],
         "responses": {
           "200": {
             "description": "",
@@ -219,7 +204,7 @@
             "description": "CONSENT_REQUIRED"
           },
           "409": {
-            "description": "PROFILE_LIMIT_REACHED or PROFILE_TOTAL_LIMIT_REACHED"
+            "description": "PROFILE_LIMIT_REACHED"
           },
           "422": {
             "description": "PERSON_AGE_NOT_SUPPORTED or VALIDATION_FAILED"
@@ -372,98 +357,7 @@
             "description": "PERSON_NOT_FOUND"
           },
           "409": {
-            "description": "PERSON_IN_ACTIVE_PLANS, details.planIds lists the plans that are not archived"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "people"
-        ]
-      }
-    },
-    "/api/v1/people/{id}/archive": {
-      "post": {
-        "operationId": "PeopleController_archive",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PersonDetailDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid access token"
-          },
-          "403": {
-            "description": "CONSENT_REQUIRED"
-          },
-          "404": {
-            "description": "PERSON_NOT_FOUND"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "people"
-        ]
-      }
-    },
-    "/api/v1/people/{id}/restore": {
-      "post": {
-        "operationId": "PeopleController_restore",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PersonDetailDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing or invalid access token"
-          },
-          "403": {
-            "description": "CONSENT_REQUIRED"
-          },
-          "404": {
-            "description": "PERSON_NOT_FOUND"
-          },
-          "409": {
-            "description": "PROFILE_LIMIT_REACHED"
+            "description": "PERSON_IN_ACTIVE_PLANS, details.planIds lists the plans of the person"
           }
         },
         "security": [
@@ -2116,7 +2010,7 @@
             "description": "IDEMPOTENCY_KEY_REUSED"
           },
           "422": {
-            "description": "IDEMPOTENCY_KEY_INVALID, VALIDATION_FAILED, PERSON_NOT_READY, PERSON_ARCHIVED, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM"
+            "description": "IDEMPOTENCY_KEY_INVALID, VALIDATION_FAILED, PERSON_NOT_READY, PLAN_HAS_NO_PORTIONS, PLAN_MODE_REQUIRES_PARTICIPANTS, GOAL_KCAL_OUT_OF_RANGE or GOAL_KCAL_BELOW_MINIMUM"
           }
         },
         "security": [
@@ -2435,7 +2329,7 @@
             "description": "PLAN_REVISION_CONFLICT or PLAN_STATUS_TRANSITION_INVALID"
           },
           "422": {
-            "description": "VALIDATION_FAILED, a participant rule (PLAN_PARTICIPANT_*, PERSON_NOT_READY, PERSON_ARCHIVED), a composition rule or a calorie rule"
+            "description": "VALIDATION_FAILED, a participant rule (PLAN_PARTICIPANT_*, PERSON_NOT_READY), a composition rule or a calorie rule"
           }
         },
         "security": [
@@ -4463,7 +4357,7 @@
             "description": "CONSENT_REQUIRED"
           },
           "409": {
-            "description": "PROFILE_LIMIT_REACHED, PROFILE_TOTAL_LIMIT_REACHED or IDEMPOTENCY_KEY_REUSED"
+            "description": "PROFILE_LIMIT_REACHED or IDEMPOTENCY_KEY_REUSED"
           },
           "422": {
             "description": "IDEMPOTENCY_KEY_INVALID, PERSON_AGE_NOT_SUPPORTED, goal errors (see PUT /people/:id/goal) or VALIDATION_FAILED"
@@ -4651,11 +4545,6 @@
           },
           "planReadiness": {
             "$ref": "#/components/schemas/PlanReadinessDto"
-          },
-          "archivedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
           }
         },
         "required": [
@@ -4663,8 +4552,7 @@
           "name",
           "age",
           "goal",
-          "planReadiness",
-          "archivedAt"
+          "planReadiness"
         ]
       },
       "PersonCapabilitiesDto": {
@@ -4703,11 +4591,6 @@
           "planReadiness": {
             "$ref": "#/components/schemas/PlanReadinessDto"
           },
-          "archivedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
           "dateOfBirth": {
             "type": "string",
             "format": "date"
@@ -4741,7 +4624,6 @@
           "age",
           "goal",
           "planReadiness",
-          "archivedAt",
           "dateOfBirth",
           "allergyStatus",
           "allergyStatusAt",

@@ -116,13 +116,7 @@ export function PeopleStep({
   onExit,
 }: PeopleStepProps) {
   const { t } = useTranslation('plan')
-  const {
-    data: people,
-    error,
-    isFetching,
-    isPending,
-    refetch,
-  } = usePeople({ status: 'active' })
+  const { data: people, error, isFetching, isPending, refetch } = usePeople()
 
   useHardwareBack(() => {
     onExit()

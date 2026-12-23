@@ -136,20 +136,6 @@ describe('POST /plans', () => {
     })
   })
 
-  test('refuses an archived person', async () => {
-    const { peopleApi, plansApi } = await setup()
-    const personId = await createReadyPerson(peopleApi)
-    await peopleApi.archive(personId)
-
-    const response = await plansApi.create({
-      ...planDefaults,
-      participantIds: [personId],
-    })
-
-    expect(response.status).toBe(422)
-    expect(response.body.code).toBe('PERSON_ARCHIVED')
-  })
-
   test('answers 404 for a person of another account and creates nothing', async () => {
     const { otherPeopleApi, plansApi, prisma, user } = await setup()
     const foreignPersonId = await createReadyPerson(otherPeopleApi)
@@ -891,24 +877,17 @@ describe('PATCH /plans/:id', () => {
       expect(remove.body.code).toBe('PLAN_MODE_REQUIRES_PARTICIPANTS')
     })
 
-    test('refuses a person who is not ready or archived', async () => {
+    test('refuses a person who is not ready', async () => {
       const { peopleApi, plansApi } = await setup()
       const plan = await createPlan(plansApi, [], { extraPortions: 1 })
       const bare = await createBarePerson(peopleApi)
-      const archived = await createReadyPerson(peopleApi)
-      await peopleApi.archive(archived)
 
       const notReady = await plansApi.patch(plan.id, {
         revision: 1,
         addParticipantIds: [bare],
       })
-      const archivedPerson = await plansApi.patch(plan.id, {
-        revision: 1,
-        addParticipantIds: [archived],
-      })
 
       expect(notReady.body.code).toBe('PERSON_NOT_READY')
-      expect(archivedPerson.body.code).toBe('PERSON_ARCHIVED')
       expect((await plansApi.get(plan.id)).body.revision).toBe(1)
     })
 
@@ -1144,28 +1123,6 @@ describe('DELETE /people/:id with plans', () => {
     const response = await peopleApi.remove(foreign)
 
     expect(response.status).toBe(404)
-  })
-})
-
-describe('soft archive of a person', () => {
-  test('does not block, keeps the snapshot and cannot join a new plan', async () => {
-    const { peopleApi, plansApi } = await setup()
-    const personId = await createReadyPerson(peopleApi)
-    const plan = await createPlan(plansApi, [personId])
-
-    const archive = await peopleApi.archive(personId)
-    const stored = await plansApi.get(plan.id)
-    const later = await plansApi.create({
-      ...planDefaults,
-      participantIds: [personId],
-    })
-
-    expect(archive.status).toBe(200)
-    expect(stored.body.participants[0]).toMatchObject({
-      personId,
-      goal: { dailyKcal: 2000 },
-    })
-    expect(later.body.code).toBe('PERSON_ARCHIVED')
   })
 })
 

@@ -3,7 +3,7 @@
   "back": "Retour",
   "people-title": "Qui mange ?",
   "people-info": "Choisissez les personnes pour qui planifier. Ajoutez des portions pour des invités si besoin.",
-  "people-empty": "Aucun profil actif pour l’instant. Ajoutez un profil dans Personnes pour planifier des repas.",
+  "people-empty": "Aucun profil pour l’instant. Ajoutez un profil dans Personnes pour planifier des repas.",
   "people-retry": "Réessayer",
   "kcal-label": "Calories pour ce plan (facultatif)",
   "kcal-placeholder": "Objectif du profil : {{kcal}} kcal/jour",

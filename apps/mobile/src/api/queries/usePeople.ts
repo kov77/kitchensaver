@@ -1,25 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
-import { getPeopleListKey } from '../queryKeys'
-import type { PeopleStatus } from '../types'
+import { PEOPLE_LIST_QUERY_KEY } from '../constants'
 import { unwrapResponse } from '../unwrapResponse'
 
-type UsePeopleOptions = {
-  status: PeopleStatus
-  enabled?: boolean
-}
-
-export function usePeople({ status, enabled = true }: UsePeopleOptions) {
+export function usePeople({ enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
-    queryKey: getPeopleListKey(status),
+    queryKey: PEOPLE_LIST_QUERY_KEY,
     meta: { skipGlobalError: true },
     enabled,
-    queryFn: async () =>
-      unwrapResponse(
-        await apiClient.GET('/api/v1/people', {
-          params: { query: { status } },
-        }),
-      ),
+    queryFn: async () => unwrapResponse(await apiClient.GET('/api/v1/people')),
   })
 }

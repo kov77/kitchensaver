@@ -2,11 +2,8 @@ import { onlineManager, QueryClient } from '@tanstack/react-query'
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
 import { BackHandler } from 'react-native'
 
-import {
-  getBodyParametersKey,
-  getPeopleListKey,
-  getPersonKey,
-} from '@/api/queryKeys'
+import { PEOPLE_LIST_QUERY_KEY } from '@/api/constants'
+import { getBodyParametersKey, getPersonKey } from '@/api/queryKeys'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
 import {
@@ -158,7 +155,7 @@ describe('GoalScreen', () => {
   })
 
   it('refreshes the people list so the readiness hint can go away', async () => {
-    const peopleKey = getPeopleListKey('active')
+    const peopleKey = PEOPLE_LIST_QUERY_KEY
     queryClient.setQueryData(peopleKey, [])
     mockPut.mockResolvedValue(apiResult(200, { dailyKcal: 2200 }))
     await renderGoal()

@@ -130,16 +130,6 @@ describe('PUT /people/:id/allergy-status', () => {
     expect(accepted.status).toBe(200)
   })
 
-  test('works for an archived profile', async () => {
-    const { asUser } = await setup()
-    const personId = await createPerson(asUser)
-    await asUser.archive(personId)
-
-    const response = await asUser.setAllergyStatus(personId, unknown)
-
-    expect(response.status).toBe(200)
-  })
-
   test('hides the profile of another account', async () => {
     const { asUser, asOtherUser } = await setup()
     const personId = await createPerson(asUser)

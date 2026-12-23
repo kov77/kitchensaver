@@ -25,13 +25,8 @@ export const updatePersonSchema = zod
     { message: 'Provide name or dateOfBirth' },
   )
 
-export const listPeopleQuerySchema = zod.object({
-  status: zod.enum(['active', 'archived', 'all']).default('active'),
-})
-
 export type CreatePersonRequest = zod.infer<typeof createPersonSchema>
 export type UpdatePersonRequest = zod.infer<typeof updatePersonSchema>
-export type ListPeopleQuery = zod.infer<typeof listPeopleQuerySchema>
 
 export class GoalSummaryDto {
   @ApiProperty({ enum: GoalMode }) mode: GoalMode
@@ -60,8 +55,6 @@ export class PersonListItemDto {
   @ApiProperty({ type: GoalSummaryDto, nullable: true })
   goal: GoalSummaryDto | null
   @ApiProperty({ type: PlanReadinessDto }) planReadiness: PlanReadinessDto
-  @ApiProperty({ type: String, format: 'date-time', nullable: true })
-  archivedAt: string | null
 }
 
 export class PersonCapabilitiesDto {
