@@ -2,6 +2,7 @@ import {
   DISPLAY_DATE_FORMAT,
   DISPLAY_DATE_LOCALE,
   DISPLAY_DAY_FORMAT,
+  NO_BREAK_SPACE,
   PLAN_PERIOD_DAY_FORMAT,
 } from '@/core/constants'
 
@@ -62,7 +63,9 @@ export function formatPlanPeriod(periodStart: string, days: number) {
     DISPLAY_DATE_LOCALE,
     PLAN_PERIOD_DAY_FORMAT,
   )
+  const formatDay = (date: Date) =>
+    formatter.format(date).replaceAll(' ', NO_BREAK_SPACE)
   const start = parseIsoDate(periodStart)
-  if (days === 1) return formatter.format(start)
-  return `${formatter.format(start)} – ${formatter.format(addDays(start, days - 1))}`
+  if (days === 1) return formatDay(start)
+  return `${formatDay(start)} – ${formatDay(addDays(start, days - 1))}`
 }
