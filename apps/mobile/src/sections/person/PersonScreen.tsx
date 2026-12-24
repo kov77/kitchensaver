@@ -1,8 +1,13 @@
-import { useIsFetching } from '@tanstack/react-query'
+import { useIsFetching, useQueryClient } from '@tanstack/react-query'
 import { useLocalSearchParams } from 'expo-router'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { bodyParametersQuery } from '@/api/queries/useBodyParameters'
+import { exclusionsQuery } from '@/api/queries/useExclusions'
+import { usePeople } from '@/api/queries/usePeople'
 import { usePerson } from '@/api/queries/usePerson'
+import { preferencesQuery } from '@/api/queries/usePreferences'
 import { getPersonKey } from '@/api/queryKeys'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
@@ -30,6 +35,14 @@ export function PersonScreen() {
     isPending,
     refetch,
   } = usePerson({ personId, enabled: !isRemoved })
+  const queryClient = useQueryClient()
+  useEffect(() => {
+    void queryClient.prefetchQuery(bodyParametersQuery(personId))
+    void queryClient.prefetchQuery(exclusionsQuery(personId))
+    void queryClient.prefetchQuery(preferencesQuery(personId))
+  }, [queryClient, personId])
+  const { data: listedPeople } = usePeople({ enabled: false })
+  const listedName = listedPeople?.find(({ id }) => id === personId)?.name
   const loadingPersonQueries = useIsFetching({
     queryKey: getPersonKey(personId),
   })
@@ -44,7 +57,7 @@ export function PersonScreen() {
   return (
     <AppScreen>
       <ScreenHeader
-        title={person?.name}
+        title={person?.name ?? listedName}
         back={{ label: t('back'), onPress: goBack, isDisabled: isBusy }}
         actions={
           person ? <EditProfile person={person} isDisabled={isBusy} /> : null

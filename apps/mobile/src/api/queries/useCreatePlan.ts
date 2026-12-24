@@ -22,7 +22,8 @@ export function useCreatePlan() {
           params: { header: { 'Idempotency-Key': idempotencyKey } },
         }),
       ),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
+    },
   })
 }

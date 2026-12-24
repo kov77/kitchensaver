@@ -6,12 +6,16 @@ import { apiClient } from '@/api/apiClient'
 import { apiResult } from '@/test-utils/apiResult'
 import { createTestQueryClient } from '@/test-utils/renderWithQuery'
 
+import { PLANS_LIST_QUERY_KEY } from '../constants'
+import { getPlanKey } from '../queryKeys'
+
 import { useAddAllergies } from './useAddAllergies'
 import { useAddExclusion } from './useAddExclusion'
 import { useCreateOnboarding } from './useCreateOnboarding'
 import { useCreatePlan } from './useCreatePlan'
 import { useDeleteAllergy } from './useDeleteAllergy'
 import { useDeleteExclusion } from './useDeleteExclusion'
+import { useReloadPlan } from './useReloadPlan'
 import { useRemovePerson } from './useRemovePerson'
 import { useSavePlan } from './useSavePlan'
 import { useSelectMenu } from './useSelectMenu'
@@ -19,6 +23,7 @@ import { useSetAllergyStatus } from './useSetAllergyStatus'
 
 jest.mock('@/api/apiClient', () => ({
   apiClient: {
+    GET: jest.fn(),
     POST: jest.fn(),
     PUT: jest.fn(),
     PATCH: jest.fn(),
@@ -28,6 +33,8 @@ jest.mock('@/api/apiClient', () => ({
 
 const PERSON_ID = 'person-1'
 const PLAN_ID = 'plan-1'
+
+const ANSWER = { person: { id: PERSON_ID }, id: PLAN_ID }
 
 type Mutation<Variables> = {
   mutate: (variables: Variables) => void
@@ -88,8 +95,12 @@ const CASES = [
       body: {} as never,
     }),
   },
+]
+
+const PLAN_WRITES = [
   {
     name: 'creating a plan',
+    usesPlanAnswer: false,
     useStartable: withVariables(useCreatePlan, {
       idempotencyKey: 'key-2',
       body: {} as never,
@@ -97,10 +108,12 @@ const CASES = [
   },
   {
     name: 'saving a plan',
+    usesPlanAnswer: true,
     useStartable: withVariables(useSavePlan, { planId: PLAN_ID, revision: 2 }),
   },
   {
     name: 'selecting a menu',
+    usesPlanAnswer: true,
     useStartable: withVariables(useSelectMenu, {
       planId: PLAN_ID,
       body: { revision: 2, meals: [] },
@@ -122,12 +135,13 @@ function setup() {
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     )
   }
-  return { invalidate, refresh, wrapper }
+  return { queryClient, invalidate, refresh, wrapper }
 }
 
 beforeEach(() => {
   jest.clearAllMocks()
-  const answer = apiResult(200, { person: { id: PERSON_ID }, id: PLAN_ID })
+  const answer = apiResult(200, ANSWER)
+  jest.mocked(apiClient.GET).mockResolvedValue(answer)
   jest.mocked(apiClient.POST).mockResolvedValue(answer)
   jest.mocked(apiClient.PUT).mockResolvedValue(answer)
   jest.mocked(apiClient.PATCH).mockResolvedValue(answer)
@@ -149,4 +163,34 @@ describe('writes that change data on screen', () => {
       await waitFor(() => expect(result.current.isSuccess).toBe(true))
     },
   )
+})
+
+describe('plan writes', () => {
+  it.each(PLAN_WRITES)(
+    '$name finishes without waiting for the plan list and shows the plan of the answer',
+    async ({ useStartable, usesPlanAnswer }) => {
+      const { queryClient, invalidate, wrapper } = setup()
+      const { result } = await renderHook(useStartable, { wrapper })
+
+      result.current.start()
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true))
+      expect(invalidate).toHaveBeenCalledWith({
+        queryKey: PLANS_LIST_QUERY_KEY,
+      })
+      expect(queryClient.getQueryData(getPlanKey(PLAN_ID))).toEqual(
+        usesPlanAnswer ? ANSWER : undefined,
+      )
+    },
+  )
+
+  it('reading a plan again shows the plan of the answer', async () => {
+    const { queryClient, wrapper } = setup()
+    const { result } = await renderHook(useReloadPlan, { wrapper })
+
+    result.current.mutate(PLAN_ID)
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(queryClient.getQueryData(getPlanKey(PLAN_ID))).toEqual(ANSWER)
+  })
 })
