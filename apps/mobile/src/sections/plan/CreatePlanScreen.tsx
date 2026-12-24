@@ -1,10 +1,12 @@
 import { useRouter } from 'expo-router'
-import { useReducer } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useReducer, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useCreatePlan } from '@/api/queries/useCreatePlan'
 import { useDeletePlan } from '@/api/queries/useDeletePlan'
-import type { CreatePlanBody } from '@/api/types'
+import { planMenusQuery } from '@/api/queries/usePlanMenus'
+import type { CreatePlanBody, PlanDetail } from '@/api/types'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { AppScreen } from '@/components/templates/AppScreen'
 import { SCENARIO } from '@/core/constants'
@@ -12,7 +14,11 @@ import { startScenario } from '@/core/scenarioTimings'
 import { showToast } from '@/core/toast/toastStore'
 import { useAttemptKey } from '@/core/useAttemptKey'
 import { useLeave } from '@/core/useLeave'
-import { getErrorMessage, isKcalWarningError } from '@/utils/errors'
+import {
+  getErrorMessage,
+  isKcalWarningError,
+  isRateLimitedError,
+} from '@/utils/errors'
 
 import { PLAN_STEP } from './constants'
 import { PeopleStep } from './PeopleStep'
@@ -43,6 +49,8 @@ export function CreatePlanScreen() {
   } = useCreatePlan()
   const { getAttemptKey, clearAttemptKey } = useAttemptKey()
   const { mutate: deletePlan } = useDeletePlan()
+  const queryClient = useQueryClient()
+  const [isLoadingMenus, setIsLoadingMenus] = useState(false)
   const previousPlan = result && {
     id: result.plan.id,
     revision: result.choice.stored?.revision ?? result.plan.revision,
@@ -59,29 +67,62 @@ export function CreatePlanScreen() {
       { onError: () => showToast({ message: t('previous-draft-kept') }) },
     )
 
+  const showOptions = ({ id, revision, participants }: PlanDetail) => {
+    dispatch({
+      type: 'planCreated',
+      plan: {
+        id,
+        revision,
+        participants: participants.map(
+          ({ personId, name, effectiveTargets }) => ({
+            personId,
+            name,
+            effectiveTargets,
+          }),
+        ),
+      },
+    })
+    if (previousPlan && previousPlan.id !== id) {
+      deletePrevious(previousPlan)
+    }
+  }
+
+  const dropLimitedPlan = (
+    { id: planId, revision }: PlanDetail,
+    limitError: unknown,
+  ) => {
+    deletePlan(
+      { planId, revision },
+      { onError: () => showToast({ message: t('new-draft-kept') }) },
+    )
+    const reason = getErrorMessage(limitError)
+    dispatch({ type: 'limitReached' })
+    showToast({
+      message: result ? t('options-limited-kept', { reason }) : reason,
+      variant: 'error',
+    })
+  }
+
   const send = (body: CreatePlanBody) => {
     createPlan(
       { body, idempotencyKey: getAttemptKey(JSON.stringify(body)) },
       {
-        onSuccess: ({ id, revision, participants }) => {
+        onSuccess: (plan) => {
           clearAttemptKey()
-          dispatch({
-            type: 'planCreated',
-            plan: {
-              id,
-              revision,
-              participants: participants.map(
-                ({ personId, name, effectiveTargets }) => ({
-                  personId,
-                  name,
-                  effectiveTargets,
-                }),
-              ),
-            },
-          })
-          if (previousPlan && previousPlan.id !== id) {
-            deletePrevious(previousPlan)
-          }
+          setIsLoadingMenus(true)
+          queryClient
+            .fetchQuery(planMenusQuery(plan.id))
+            .then(
+              () => showOptions(plan),
+              (menusError: unknown) => {
+                if (isRateLimitedError(menusError)) {
+                  dropLimitedPlan(plan, menusError)
+                  return
+                }
+                showOptions(plan)
+              },
+            )
+            .finally(() => setIsLoadingMenus(false))
         },
       },
     )
@@ -109,7 +150,7 @@ export function CreatePlanScreen() {
       {step === PLAN_STEP.WHEN ? (
         <WhenStep
           initialWhen={draft.when}
-          isGenerating={isPending}
+          isGenerating={isPending || isLoadingMenus}
           errorMessage={
             error && warnedPersonId === undefined
               ? getErrorMessage(error)

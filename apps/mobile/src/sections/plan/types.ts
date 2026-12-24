@@ -103,6 +103,7 @@ export type PlanFlowAction =
   | { type: 'settingsClosed' }
   | { type: 'menuChosen'; choice: MenuChoice }
   | { type: 'planGone' }
+  | { type: 'limitReached' }
 
 export type Replacement = {
   title: string

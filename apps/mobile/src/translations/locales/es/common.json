@@ -6,6 +6,7 @@
   "errors-conflict": "No se pudo guardar en este momento. Inténtalo de nuevo.",
   "errors-unprocessable": "Revisa la información e inténtalo de nuevo.",
   "errors-too-many-requests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+  "errors-too-many-requests-wait": "Demasiadas solicitudes. Inténtalo de nuevo en {{count}} s.",
   "errors-server": "El servidor tuvo un problema. Inténtalo de nuevo.",
   "errors-unknown": "Algo salió mal. Inténtalo de nuevo.",
   "error-fallback-title": "Algo salió mal",

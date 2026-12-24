@@ -50,6 +50,8 @@
   "close-menu": "Close",
   "draft-kept": "The draft stays in your plans.",
   "previous-draft-kept": "The previous draft could not be deleted. It stays in your plans.",
+  "options-limited-kept": "{{reason}} Your previous options are still here.",
+  "new-draft-kept": "The new draft could not be deleted. It stays in your plans.",
   "reload-options": "Reload options",
   "save-plan": "Save plan",
   "candidate-meta": "{{cuisine}} · {{minutes}} min",

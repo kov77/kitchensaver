@@ -6,6 +6,7 @@
   "errors-conflict": "This could not be saved right now. Please try again.",
   "errors-unprocessable": "Please check the information and try again.",
   "errors-too-many-requests": "Too many requests. Please wait a moment and try again.",
+  "errors-too-many-requests-wait": "Too many requests. Try again in {{count}} s.",
   "errors-server": "The server had a problem. Please try again.",
   "errors-unknown": "Something went wrong. Please try again.",
   "error-fallback-title": "Something went wrong",

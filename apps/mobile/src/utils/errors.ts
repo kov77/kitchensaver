@@ -11,13 +11,23 @@ import {
   SHOPPING_ITEM_CONFLICT_ERROR_CODE,
 } from '@/core/constants'
 
+type ApiErrorDetails = {
+  personId?: string
+  retryAfterSeconds?: number
+}
+
 export class ApiRequestError extends Error {
+  readonly personId?: string
+  readonly retryAfterSeconds?: number
+
   constructor(
     readonly status: number,
     readonly code?: string,
-    readonly personId?: string,
+    { personId, retryAfterSeconds }: ApiErrorDetails = {},
   ) {
     super(`API request failed with status ${status}`)
+    this.personId = personId
+    this.retryAfterSeconds = retryAfterSeconds
   }
 }
 
@@ -64,7 +74,26 @@ export function getErrorMessage(error: unknown) {
   return i18next.t('errors-unknown')
 }
 
-function getApiErrorMessage({ status, code }: ApiRequestError) {
+export function isRateLimitedError(error: unknown) {
+  return (
+    error instanceof ApiRequestError &&
+    error.status === RESPONSE_STATUS_CODE.TOO_MANY_REQUESTS
+  )
+}
+
+function getApiErrorMessage({
+  status,
+  code,
+  retryAfterSeconds,
+}: ApiRequestError) {
+  if (
+    status === RESPONSE_STATUS_CODE.TOO_MANY_REQUESTS &&
+    retryAfterSeconds !== undefined
+  ) {
+    return i18next.t('errors-too-many-requests-wait', {
+      count: retryAfterSeconds,
+    })
+  }
   const codeMessageKey =
     code === undefined ? undefined : ERROR_CODE_MESSAGE_KEYS.get(code)
   if (codeMessageKey) return i18next.t(codeMessageKey)
