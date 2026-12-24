@@ -17,7 +17,6 @@ import { useDeleteAllergy } from './useDeleteAllergy'
 import { useDeleteExclusion } from './useDeleteExclusion'
 import { useReloadPlan } from './useReloadPlan'
 import { useRemovePerson } from './useRemovePerson'
-import { useSavePlan } from './useSavePlan'
 import { useSelectMenu } from './useSelectMenu'
 import { useSetAllergyStatus } from './useSetAllergyStatus'
 
@@ -105,11 +104,6 @@ const PLAN_WRITES = [
       idempotencyKey: 'key-2',
       body: {} as never,
     }),
-  },
-  {
-    name: 'saving a plan',
-    usesPlanAnswer: true,
-    useStartable: withVariables(useSavePlan, { planId: PLAN_ID, revision: 2 }),
   },
   {
     name: 'selecting a menu',

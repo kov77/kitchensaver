@@ -65,11 +65,6 @@ export type DraftPlan = Pick<PlanDetail, 'id' | 'revision'> & {
 
 type MenuEmphasis = MenuVariant['emphasis']
 
-type StoredMenu = {
-  revision: number
-  selectionKey: string
-}
-
 export type MenuSwap = {
   slot: FilledMenuSlot
   recipe: MenuRecipe
@@ -77,7 +72,6 @@ export type MenuSwap = {
 
 export type MenuChoice = {
   emphasis: MenuEmphasis | null
-  stored: StoredMenu | null
   day: string | null
   swaps: Readonly<Record<string, MenuSwap>>
 }

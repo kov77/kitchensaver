@@ -123,7 +123,6 @@ export const COOKING_TIME_LABEL_KEYS: Record<CookingTime, PlanKey> = {
 
 export const EMPTY_MENU_CHOICE: MenuChoice = {
   emphasis: null,
-  stored: null,
   day: null,
   swaps: {},
 }

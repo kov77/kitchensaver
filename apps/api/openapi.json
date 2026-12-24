@@ -2709,6 +2709,12 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "SAVED"
+                    ]
                   }
                 },
                 "required": [
@@ -2741,7 +2747,7 @@
             "description": "PLAN_NOT_FOUND"
           },
           "409": {
-            "description": "PLAN_REVISION_CONFLICT"
+            "description": "PLAN_REVISION_CONFLICT or PLAN_STATUS_TRANSITION_INVALID"
           },
           "422": {
             "description": "VALIDATION_FAILED, PLAN_SLOT_NOT_IN_PLAN or PLAN_CANDIDATE_NOT_AVAILABLE"

@@ -8,12 +8,10 @@ import type {
   MenuSlot,
   MenuVariant,
   PlanCandidate,
-  PlanMeal,
   PlanMealPortion,
   PlanStatus,
   PlanSummary,
   PutShoppingMarkBody,
-  SelectMenuBody,
   ShoppingItemMark,
   ShoppingListItem,
   ShoppingListMeal,
@@ -230,24 +228,6 @@ export function buildMenuSelection(variant: MenuVariant) {
     mealType,
     candidateId,
   }))
-}
-
-export function isSelectionStored(
-  storedMeals: readonly PlanMeal[],
-  selection: SelectMenuBody['meals'],
-) {
-  const stored = new Set(
-    storedMeals.map(
-      ({ mealDate, mealType, recipe: { recipeVersionId } }) =>
-        `${mealDate}|${mealType}|${recipeVersionId}`,
-    ),
-  )
-  return (
-    stored.size === selection.length &&
-    selection.every(({ mealDate, mealType, candidateId }) =>
-      stored.has(`${mealDate}|${mealType}|${candidateId}`),
-    )
-  )
 }
 
 export function groupSlotsByDay({ slots }: MenuVariant) {
