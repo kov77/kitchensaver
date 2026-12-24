@@ -13,7 +13,7 @@ import { computedSchema } from './catalog-review.js'
 import { ESTIMATE_SOURCE_PREFIX, type MEAL_RECIPE_ARGS } from './constants.js'
 import type { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 import { toCatalogImages } from '../catalog-images/image-urls.js'
-import { stepImagesOf } from '../catalog-images/technique-images.js'
+import { stepImagesOf } from '../catalog-images/step-images.js'
 import { toPlanningRecipe } from './planning-recipes.js'
 import { toIsoDate } from '../common/dates.js'
 
@@ -180,6 +180,7 @@ export function toMealRecipe(
         return {
           images: stepImagesOf(
             { slug: row.recipe.slug, version: row.version, localId, text },
+            row.images,
             imageBaseUrl,
           ),
           n,

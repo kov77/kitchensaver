@@ -5,11 +5,11 @@ import { describe, expect, test } from 'vitest'
 
 import { loadRecipeRecords } from '../../src/catalog/recipe-dataset.js'
 import {
-  techniqueManifest,
-  techniqueObjectKeyOf,
-} from '../../src/catalog-images/technique-images.js'
+  stepImageManifest,
+  stepImageObjectKeyOf,
+} from '../../src/catalog-images/step-images.js'
 import type { RetiredReason } from '../../src/generated/prisma/client.js'
-import { TEST_AUTH_ENV } from '../support/test-env.js'
+import { storeCatalogImage, TEST_IMAGE_BASE_URL } from '../support/catalog.js'
 import { setup } from '../support/plan-api.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
@@ -94,28 +94,40 @@ describe('GET /recipes/:recipeVersionId', () => {
     ])
   })
 
-  test('shows the reviewed technique photo only on the step it was reviewed for', async () => {
-    const [binding] = techniqueManifest.steps
-    const technique = techniqueManifest.techniques.find(
-      ({ key }) => key === binding?.technique,
+  test('shows the reviewed step photo, the dish photo on the serving step and nothing on an unknown step', async () => {
+    const { steps, images } = stepImageManifest
+    const dishStep = steps.find(({ kind }) => kind === 'RECIPE_DISH')
+    const imageStep = steps.find(
+      (binding) =>
+        binding.kind === 'IMAGE' && binding.recipe === dishStep?.recipe,
     )
+    const image =
+      imageStep?.kind === 'IMAGE'
+        ? images.find(({ key }) => key === imageStep.image)
+        : undefined
     const record = loadRecipeRecords(
       new URL('../../../../data/recipes/', import.meta.url).pathname,
-    ).find(({ slug }) => slug === binding?.recipe)
-    const reviewedText = record?.steps.find(({ id }) => id === binding?.step)
-      ?.text.en
-    if (!binding || !technique || !reviewedText) {
-      throw new Error('The manifest binding has no committed recipe step')
+    ).find(({ slug }) => slug === dishStep?.recipe)
+    const textOf = (stepId: string | undefined) =>
+      record?.steps.find(({ id }) => id === stepId)?.text.en
+    const imageText = textOf(imageStep?.step)
+    const dishText = textOf(dishStep?.step)
+    if (!dishStep || !imageStep || !image || !imageText || !dishText) {
+      throw new Error('The manifest has no recipe with a step and a dish photo')
     }
     const { server, user, prisma } = await setup()
     const recipe = await publishPlanningRecipe(prisma, {
-      slug: binding.recipe,
-      version: binding.version,
+      slug: dishStep.recipe,
+      version: dishStep.version,
       steps: [
-        { localId: binding.step, text: reviewedText },
-        { localId: 'another-step', text: reviewedText },
+        { localId: imageStep.step, text: imageText },
+        { localId: dishStep.step, text: dishText },
+        { localId: 'another-step', text: imageText },
       ],
       ingredients: [{ name: `cod ${randomUUID()}` }],
+    })
+    const dishImage = await storeCatalogImage(prisma, {
+      recipeVersionId: recipe.id,
     })
 
     const response = await request(server)
@@ -128,11 +140,12 @@ describe('GET /recipes/:recipeVersionId', () => {
     ).toEqual([
       [
         {
-          url: `${TEST_AUTH_ENV.CATALOG_IMAGE_BASE_URL}/${techniqueObjectKeyOf(technique)}`,
-          width: technique.width,
-          height: technique.height,
+          url: `${TEST_IMAGE_BASE_URL}/${stepImageObjectKeyOf(image)}`,
+          width: image.width,
+          height: image.height,
         },
       ],
+      [dishImage],
       [],
     ])
   })

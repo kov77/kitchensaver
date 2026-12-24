@@ -1,5 +1,6 @@
 import {
   HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
   S3ServiceException,
@@ -45,6 +46,16 @@ export function createR2Storage({
         }
         throw error
       }
+    },
+    async hasObjectsUnder(prefix) {
+      const { KeyCount } = await client.send(
+        new ListObjectsV2Command({
+          Bucket: R2_BUCKET,
+          Prefix: prefix,
+          MaxKeys: 1,
+        }),
+      )
+      return (KeyCount ?? 0) > 0
     },
     async put({ objectKey, bytes, sha256 }) {
       try {
