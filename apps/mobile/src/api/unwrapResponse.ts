@@ -6,7 +6,13 @@ type ApiResult<Data> = { data?: Data; error?: unknown; response: Response }
 
 const errorBodySchema = zod.object({
   code: zod.string(),
-  details: zod.object({ personId: zod.string() }).optional().catch(undefined),
+  details: zod
+    .object({
+      personId: zod.string().optional(),
+      retryAfterSeconds: zod.number().int().nonnegative().optional(),
+    })
+    .optional()
+    .catch(undefined),
 })
 
 function parseErrorBody(error: unknown) {
@@ -20,11 +26,7 @@ function getErrorCode(error: unknown) {
 
 function toRequestError({ error, response }: ApiResult<unknown>) {
   const body = parseErrorBody(error)
-  return new ApiRequestError(
-    response.status,
-    body?.code,
-    body?.details?.personId,
-  )
+  return new ApiRequestError(response.status, body?.code, body?.details)
 }
 
 export function hasErrorCode({ error }: ApiResult<unknown>, code: string) {

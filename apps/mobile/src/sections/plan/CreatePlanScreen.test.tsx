@@ -1442,6 +1442,65 @@ describe('CreatePlanScreen options', () => {
     )
   }
 
+  const LIMITED = () => apiError(429, 'RATE_LIMITED', { retryAfterSeconds: 40 })
+
+  it('deletes the new draft and keeps the settings when the options are refused for too many requests', async () => {
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+    const user = await renderScreen()
+    getMenus.mockResolvedValue(LIMITED())
+    await goToLastStep(user)
+
+    await user.press(screen.getByRole('button', { name: 'Generate options' }))
+
+    await waitFor(() =>
+      expect(showToast).toHaveBeenCalledWith({
+        message: 'Too many requests. Try again in 40 s.',
+        variant: 'error',
+      }),
+    )
+    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-1' }, query: { revision: 1 } },
+    })
+    expect(screen.getByRole('header', { name: 'When?' })).toBeTruthy()
+    expect(screen.queryByText('Choose a menu')).toBeNull()
+    expect(getMenus).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows the previous options and keeps their draft when new options are refused for too many requests', async () => {
+    createTwice()
+    jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
+    const user = await reachOptions()
+    getMenus.mockResolvedValueOnce(LIMITED())
+    await openSettings(user)
+    await user.press(screen.getByRole('button', { name: 'Next' }))
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Generate options' }),
+    )
+
+    expect(await screen.findByText('Lemon chicken')).toBeTruthy()
+    expect(showToast).toHaveBeenCalledWith({
+      message:
+        'Too many requests. Try again in 40 s. Your previous options are still here.',
+      variant: 'error',
+    })
+    expect(apiClient.DELETE).toHaveBeenCalledTimes(1)
+    expect(apiClient.DELETE).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-2' }, query: { revision: 1 } },
+    })
+    expect(getMenus).toHaveBeenCalledTimes(2)
+  })
+
+  it('switches menus without asking for new options', async () => {
+    const user = await reachOptions()
+
+    await user.press(screen.getByRole('radio', { name: /^More variety/ }))
+    await user.press(screen.getByRole('radio', { name: /^Balanced/ }))
+
+    expect(screen.getByText('Lemon chicken')).toBeTruthy()
+    expect(getMenus).toHaveBeenCalledTimes(1)
+  })
+
   it('deletes the previous draft only after the new one is created', async () => {
     createTwice()
     jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))

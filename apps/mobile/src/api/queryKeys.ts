@@ -1,5 +1,8 @@
+import type { QueryKey } from '@tanstack/react-query'
+
 import {
   PERSON_QUERY_KEY,
+  PLAN_MEAL_KEY_PART,
   PLANS_LIST_QUERY_KEY,
   PLANS_QUERY_KEY,
   PRODUCT_CONFIRMATIONS_QUERY_KEY,
@@ -76,7 +79,12 @@ export function getPlanReplacementsKey(
 }
 
 export function getPlanMealKey(planId: string, mealId: string) {
-  return [...getPlanKey(planId), 'meal', mealId] as const
+  return [...getPlanKey(planId), PLAN_MEAL_KEY_PART, mealId] as const
+}
+
+export function isPlanMealKey(queryKey: QueryKey) {
+  const [root, , part] = queryKey
+  return root === PLANS_QUERY_KEY[0] && part === PLAN_MEAL_KEY_PART
 }
 
 export function getFavoriteIdsKey() {

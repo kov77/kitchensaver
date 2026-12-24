@@ -50,6 +50,8 @@
   "close-menu": "Cerrar",
   "draft-kept": "El borrador sigue en tus planes.",
   "previous-draft-kept": "No se pudo eliminar el borrador anterior. Sigue en tus planes.",
+  "options-limited-kept": "{{reason}} Tus opciones anteriores siguen aquí.",
+  "new-draft-kept": "No se pudo eliminar el borrador nuevo. Sigue en tus planes.",
   "reload-options": "Recargar opciones",
   "save-plan": "Guardar plan",
   "candidate-meta": "{{cuisine}} · {{minutes}} min",

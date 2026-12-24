@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
-import { PLANS_QUERY_KEY, RECIPE_MARKS_QUERY_KEY } from '../constants'
+import { RECIPE_MARKS_QUERY_KEY } from '../constants'
+import { isPlanMealKey } from '../queryKeys'
 import { addRecipeMark } from '../recipeMarkRequests'
 import type { RecipeMarkValue } from '../types'
 
@@ -18,7 +19,9 @@ export function useSetRecipeMark() {
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: RECIPE_MARKS_QUERY_KEY }),
-        queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEY }),
+        queryClient.invalidateQueries({
+          predicate: ({ queryKey }) => isPlanMealKey(queryKey),
+        }),
       ])
     },
   })

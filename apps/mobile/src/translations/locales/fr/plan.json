@@ -50,6 +50,8 @@
   "close-menu": "Fermer",
   "draft-kept": "Le brouillon reste dans vos plans.",
   "previous-draft-kept": "Le brouillon précédent n’a pas pu être supprimé. Il reste dans vos plans.",
+  "options-limited-kept": "{{reason}} Vos options précédentes sont toujours là.",
+  "new-draft-kept": "Le nouveau brouillon n’a pas pu être supprimé. Il reste dans vos plans.",
   "reload-options": "Recharger les options",
   "save-plan": "Enregistrer le plan",
   "candidate-meta": "{{cuisine}} · {{minutes}} min",

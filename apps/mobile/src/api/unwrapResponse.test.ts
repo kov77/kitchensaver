@@ -161,3 +161,29 @@ describe('unwrapResponse errors with a person', () => {
     },
   )
 })
+
+describe('unwrapResponse errors with a wait time', () => {
+  const limited = (details: unknown) => ({
+    error: { code: 'RATE_LIMITED', details },
+    response: new Response(null, { status: 429 }),
+  })
+
+  it('keeps the seconds to wait that the server sent', () => {
+    const error = getThrown(() =>
+      unwrapResponse(limited({ retryAfterSeconds: 40 })),
+    )
+
+    expect(error).toMatchObject({ status: 429, retryAfterSeconds: 40 })
+  })
+
+  it.each([-1, 1.5, '40', null])(
+    'drops a wait time of %j',
+    (retryAfterSeconds) => {
+      const error = getThrown(() =>
+        unwrapResponse(limited({ retryAfterSeconds })),
+      )
+
+      expect(error).toHaveProperty('retryAfterSeconds', undefined)
+    },
+  )
+})

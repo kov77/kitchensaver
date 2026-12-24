@@ -21,6 +21,14 @@ describe('getErrorMessage', () => {
     expect(getErrorMessage(new ApiRequestError(status))).toBe(message)
   })
 
+  it('names the seconds to wait when the server sent them with too many requests', () => {
+    expect(
+      getErrorMessage(
+        new ApiRequestError(429, 'RATE_LIMITED', { retryAfterSeconds: 12 }),
+      ),
+    ).toBe('Too many requests. Try again in 12 s.')
+  })
+
   it.each([
     ['ALLERGY_ALREADY_EXISTS', 'This allergy is already on the list.'],
     [

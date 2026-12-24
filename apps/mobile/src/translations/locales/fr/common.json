@@ -6,6 +6,7 @@
   "errors-conflict": "L’enregistrement a échoué pour le moment. Veuillez réessayer.",
   "errors-unprocessable": "Vérifiez les informations et réessayez.",
   "errors-too-many-requests": "Trop de requêtes. Patientez un instant et réessayez.",
+  "errors-too-many-requests-wait": "Trop de requêtes. Réessayez dans {{count}} s.",
   "errors-server": "Le serveur a rencontré un problème. Veuillez réessayer.",
   "errors-unknown": "Une erreur s’est produite. Veuillez réessayer.",
   "error-fallback-title": "Une erreur s’est produite",

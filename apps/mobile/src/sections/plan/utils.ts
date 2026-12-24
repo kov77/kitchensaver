@@ -118,6 +118,8 @@ export function planFlowReducer(
         : state
     case 'planGone':
       return { ...state, step: PLAN_STEP.WHEN, result: null }
+    case 'limitReached':
+      return result ? { ...state, step: PLAN_STEP.OPTIONS } : state
   }
 }
 
