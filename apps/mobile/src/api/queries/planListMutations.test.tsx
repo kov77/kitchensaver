@@ -12,7 +12,6 @@ import { PLANS_LIST_QUERY_KEY } from '../constants'
 import { getPlanKey } from '../queryKeys'
 import { useDeletePlan } from './useDeletePlan'
 import { useCreatePlan } from './useCreatePlan'
-import { useSavePlan } from './useSavePlan'
 import { useSelectMenu } from './useSelectMenu'
 
 jest.mock('@/api/apiClient', () => ({
@@ -73,16 +72,6 @@ describe('plan writes refresh the list of plans', () => {
         ],
       },
     })
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })
-  })
-
-  it('after a plan is saved', async () => {
-    const { invalidate, wrapper } = setup()
-    const { result } = await renderHook(() => useSavePlan(), { wrapper })
-
-    result.current.mutate({ planId: 'plan-1', revision: 2 })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(invalidate).toHaveBeenCalledWith({ queryKey: PLANS_LIST_QUERY_KEY })

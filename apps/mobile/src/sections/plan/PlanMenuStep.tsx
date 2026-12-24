@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 
 import { usePlanMenus } from '@/api/queries/usePlanMenus'
 import { useReloadPlan } from '@/api/queries/useReloadPlan'
-import { useSavePlan } from '@/api/queries/useSavePlan'
 import { useSelectMenu } from '@/api/queries/useSelectMenu'
 import { Button } from '@/components/atoms/Button'
 import { Text } from '@/components/atoms/Text'
@@ -44,7 +43,6 @@ import {
   hasEmptyMeal,
   hasStoredMealThatNoLongerFits,
   hasUnknownRecipe,
-  isSelectionStored,
   toSlotKey,
   toSwap,
 } from './utils'
@@ -69,25 +67,18 @@ export function PlanMenuStep({
   onClose,
 }: PlanMenuStepProps) {
   const { t } = useTranslation('plan')
-  const {
-    emphasis: selectedEmphasis,
-    stored: storedMenu,
-    day: selectedDay,
-    swaps,
-  } = choice
+  const { emphasis: selectedEmphasis, day: selectedDay, swaps } = choice
   const menusQuery = usePlanMenus(planId)
   useScenarioReady(menusQuery.data !== undefined, [SCENARIO.MENU_GENERATE])
   const selectMenu = useSelectMenu()
-  const savePlan = useSavePlan()
   const reloadPlan = useReloadPlan()
   const [swapSlot, { open: openSwap, close: closeSwap }] =
     useOpenValue<MenuSlot>()
 
-  const isBusy =
-    selectMenu.isPending || savePlan.isPending || reloadPlan.isPending
+  const isBusy = selectMenu.isPending || reloadPlan.isPending
   const actionError = reloadPlan.isPending
     ? null
-    : (selectMenu.error ?? savePlan.error ?? reloadPlan.error)
+    : (selectMenu.error ?? reloadPlan.error)
   const canReload = isRevisionConflictError(actionError)
   const recipesById = new Map<string, MenuRecipe>(
     [
@@ -117,83 +108,48 @@ export function PlanMenuStep({
     return true
   })
 
-  const save = () => {
-    if (!selectedVariant || !menusQuery.data) return
-    savePlan.reset()
-    startScenario(SCENARIO.MENU_SAVE)
-    const meals = buildMenuSelection(selectedVariant)
-    const selectionKey = JSON.stringify(meals)
-    const storeChoice = (revision: number) =>
-      onChoiceChange({
-        ...choice,
-        emphasis: selectedVariant.emphasis,
-        stored: { revision, selectionKey },
-      })
-    let hasRecovered = false
-    const recover = (error: Error) => {
-      if (hasRecovered || !isRevisionConflictError(error)) return
-      hasRecovered = true
-      reloadPlan.mutate(planId, {
-        onSuccess: ({ status, revision, meals: storedMeals }) => {
-          if (status === 'SAVED' || status === 'ACTIVE') {
-            onSaved()
-            return
-          }
-          if (!isSelectionStored(storedMeals, meals)) return
-          selectMenu.reset()
-          savePlan.reset()
-          storeChoice(revision)
-          markSaved(revision)
-        },
-        onError: (reloadError) => {
-          if (isPlanNotFoundError(reloadError)) onPlanGone()
-        },
-      })
-    }
-    const markSaved = (revision: number) =>
-      savePlan.mutate(
-        { planId, revision },
-        { onSuccess: onSaved, onError: recover },
-      )
-    if (storedMenu?.selectionKey === selectionKey) {
-      markSaved(storedMenu.revision)
-      return
-    }
-    selectMenu.mutate(
-      {
-        planId,
-        body: {
-          revision: storedMenu?.revision ?? menusQuery.data.revision,
-          meals,
-        },
-      },
-      {
-        onSuccess: ({ revision: selectedRevision }) => {
-          storeChoice(selectedRevision)
-          markSaved(selectedRevision)
-        },
-        onError: recover,
-      },
-    )
-  }
-
-  const reload = () => {
+  const readPlanAgain = (onStillDraft?: () => void) =>
     reloadPlan.mutate(planId, {
       onSuccess: ({ status }) => {
         if (status === 'SAVED' || status === 'ACTIVE') {
+          selectMenu.reset()
           onSaved()
           return
         }
-        onChoiceChange(EMPTY_MENU_CHOICE)
-        selectMenu.reset()
-        savePlan.reset()
-        void menusQuery.refetch()
+        onStillDraft?.()
       },
       onError: (error) => {
         if (isPlanNotFoundError(error)) onPlanGone()
       },
     })
+
+  const save = () => {
+    if (!selectedVariant || !menusQuery.data) return
+    startScenario(SCENARIO.MENU_SAVE)
+    selectMenu.mutate(
+      {
+        planId,
+        body: {
+          revision: menusQuery.data.revision,
+          meals: buildMenuSelection(selectedVariant),
+          status: 'SAVED',
+        },
+      },
+      {
+        onSuccess: onSaved,
+        onError: (error) => {
+          if (isRevisionConflictError(error)) readPlanAgain()
+        },
+      },
+    )
   }
+
+  const reload = () =>
+    readPlanAgain(() => {
+      onChoiceChange(EMPTY_MENU_CHOICE)
+      selectMenu.reset()
+      void menusQuery.refetch()
+    })
 
   return (
     <>
@@ -243,7 +199,7 @@ export function PlanMenuStep({
                 previousLabel={t('menus-previous')}
                 nextLabel={t('menus-next')}
                 onChange={(emphasis) => {
-                  if (!isBusy && !storedMenu && emphasis !== shown.emphasis) {
+                  if (!isBusy && emphasis !== shown.emphasis) {
                     onChoiceChange({ ...choice, emphasis, swaps: {} })
                   }
                 }}
@@ -369,9 +325,7 @@ export function PlanMenuStep({
       <Button
         title={t('save-plan')}
         isDisabled={!canSave}
-        isLoading={
-          selectMenu.isPending || savePlan.isPending || reloadPlan.isPending
-        }
+        isLoading={isBusy}
         onPress={save}
       />
       <Button

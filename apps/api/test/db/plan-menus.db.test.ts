@@ -404,6 +404,76 @@ describe('POST /plans/:id/select-menu', () => {
     expect(response.body.revision).toBe(4)
   })
 
+  test('saves the plan together with its meals in one request', async () => {
+    const { plansApi, dish, plan } = await world()
+    const recipe = await dish()
+
+    const response = await plansApi.selectMenu(plan.id, {
+      revision: 1,
+      meals: [{ ...slot(FIRST_DAY), candidateId: recipe.id }],
+      status: 'SAVED',
+    })
+
+    expect(response.status).toBe(200)
+    expect(response.body).toMatchObject({ status: 'SAVED', revision: 2 })
+    const stored = await plansApi.get(plan.id)
+    expect(stored.body).toMatchObject({ status: 'SAVED', revision: 2 })
+    expect(stored.body.meals).toHaveLength(1)
+  })
+
+  test('keeps a saved plan saved when its meals are chosen again with the saved status', async () => {
+    const { plansApi, dish, plan } = await world()
+    const recipe = await dish()
+    await plansApi.patch(plan.id, { revision: 1, status: 'SAVED' })
+
+    const response = await plansApi.selectMenu(plan.id, {
+      revision: 2,
+      meals: [{ ...slot(FIRST_DAY), candidateId: recipe.id }],
+      status: 'SAVED',
+    })
+
+    expect(response.status).toBe(200)
+    expect(response.body).toMatchObject({ status: 'SAVED', revision: 3 })
+  })
+
+  test('refuses to move an active plan back to saved and writes nothing', async () => {
+    const { plansApi, prisma, dish, plan } = await world()
+    const recipe = await dish()
+    await plansApi.patch(plan.id, { revision: 1, status: 'SAVED' })
+    await plansApi.patch(plan.id, { revision: 2, status: 'ACTIVE' })
+
+    const response = await plansApi.selectMenu(plan.id, {
+      revision: 3,
+      meals: [{ ...slot(FIRST_DAY), candidateId: recipe.id }],
+      status: 'SAVED',
+    })
+
+    expect(response.status).toBe(409)
+    expect(response.body).toMatchObject({
+      code: 'PLAN_STATUS_TRANSITION_INVALID',
+    })
+    expect(await prisma.planMeal.count({ where: { planId: plan.id } })).toBe(0)
+    const stored = await plansApi.get(plan.id)
+    expect(stored.body).toMatchObject({ status: 'ACTIVE', revision: 3 })
+  })
+
+  test.each(['DRAFT', 'ACTIVE', 'saved'])(
+    'refuses the status %s when a menu is chosen',
+    async (status) => {
+      const { plansApi, dish, plan } = await world()
+      const recipe = await dish()
+
+      const response = await plansApi.selectMenu(plan.id, {
+        revision: 1,
+        meals: [{ ...slot(FIRST_DAY), candidateId: recipe.id }],
+        status,
+      })
+
+      expect(response.status).toBe(422)
+      expect(response.body.code).toBe('VALIDATION_FAILED')
+    },
+  )
+
   test('refuses a stale revision and writes nothing', async () => {
     const { plansApi, prisma, dish, plan } = await world()
     const recipe = await dish()

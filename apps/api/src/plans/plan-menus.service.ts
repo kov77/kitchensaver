@@ -8,6 +8,7 @@ import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { ProductConfirmationsService } from '../product-confirmations/product-confirmations.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
+import { assertStatusMove } from './plan-changes.js'
 import { storedPlanConfigSchema } from './plan-config.js'
 import { lockPlan, raiseRevision } from './plan-locks.js'
 import { toPlanMenus, toPlanReplacements } from './plan-menu-presenter.js'
@@ -119,7 +120,7 @@ export class PlanMenusService {
   async select(
     accountId: string,
     planId: string,
-    { revision, meals }: SelectMenuRequest,
+    { revision, meals, status }: SelectMenuRequest,
   ) {
     const foundRecipes = await this.catalog.findPlanningRecipesByIds(
       meals.map(({ candidateId }) => candidateId),
@@ -129,6 +130,7 @@ export class PlanMenusService {
       if (plan.currentRevision !== revision) {
         throw planRevisionConflict(plan.currentRevision)
       }
+      if (status !== undefined) assertStatusMove(plan.status, status)
       for (const { mealDate, mealType } of meals) {
         assertSlotInPlan(plan, mealDate, mealType)
       }
@@ -152,7 +154,13 @@ export class PlanMenusService {
       })
 
       await writePlanMeals(tx, { planId, accountId }, chosen)
-      await raiseRevision(tx, accountId, planId, revision)
+      await raiseRevision(
+        tx,
+        accountId,
+        planId,
+        revision,
+        status === undefined || status === plan.status ? {} : { status },
+      )
       return this.plans.findDetail(tx, accountId, planId)
     })
     return this.plans.present(stored)

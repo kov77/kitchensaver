@@ -25,8 +25,7 @@ const UNLIMITED = 1_000_000
 const STEPS = [
   'create',
   'menus',
-  'select-menu',
-  'save',
+  'select-and-save',
   'detail',
   'shopping',
 ] as const
@@ -39,8 +38,7 @@ type RunSamples = Record<Step, Sample>
 
 const COMBINED_STEPS: Record<string, readonly Step[]> = {
   'create + menus': ['create', 'menus'],
-  'select + save': ['select-menu', 'save'],
-  'select + save + detail': ['select-menu', 'save', 'detail'],
+  'select-and-save + detail': ['select-and-save', 'detail'],
 }
 
 let sqlStatements = 0
@@ -110,17 +108,15 @@ async function runPlan(
   expect(menus.status).toBe(200)
   const meals = toSlots(menus.body.variants[0].slots)
   expect(meals).toHaveLength(days * MEAL_TYPES.length)
-  const { result: selected, sample: select } = await measure(() =>
-    plansApi.selectMenu(planId, { revision: menus.body.revision, meals }),
-  )
-  expect(selected.status).toBe(200)
-  const { result: saved, sample: save } = await measure(() =>
-    plansApi.patch(planId, {
-      revision: selected.body.revision,
+  const { result: saved, sample: selectAndSave } = await measure(() =>
+    plansApi.selectMenu(planId, {
+      revision: menus.body.revision,
+      meals,
       status: 'SAVED',
     }),
   )
   expect(saved.status).toBe(200)
+  expect(saved.body.status).toBe('SAVED')
   const { sample: detail } = await measure(() => plansApi.get(planId))
   const { sample: shopping } = await measure(() =>
     plansApi.shoppingList(planId),
@@ -133,8 +129,7 @@ async function runPlan(
   return {
     create,
     menus: menusSample,
-    'select-menu': select,
-    save,
+    'select-and-save': selectAndSave,
     detail,
     shopping,
   }

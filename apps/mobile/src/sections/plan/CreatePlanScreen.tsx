@@ -53,7 +53,7 @@ export function CreatePlanScreen() {
   const [isLoadingMenus, setIsLoadingMenus] = useState(false)
   const previousPlan = result && {
     id: result.plan.id,
-    revision: result.choice.stored?.revision ?? result.plan.revision,
+    revision: result.plan.revision,
   }
 
   const leave = useLeave('/')

@@ -66,6 +66,7 @@ export const selectMenuSchema = zod.strictObject({
     .min(1)
     .max(MENU_LIMITS.maxSlots)
     .refine(hasUniqueSlots, { message: 'Each meal slot can appear only once' }),
+  status: zod.literal('SAVED').optional(),
 })
 
 const replacementSlotSchema = zod.strictObject({
