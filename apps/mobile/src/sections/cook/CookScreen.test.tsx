@@ -132,6 +132,7 @@ const MEAL: PlanMealDetail = {
   instructionsWithheld: false,
   steps: [
     {
+      images: [],
       n: 1,
       phase: 'PREP',
       attended: true,
@@ -140,6 +141,7 @@ const MEAL: PlanMealDetail = {
       ingredientIds: ['ingredient-0'],
     },
     {
+      images: [],
       n: 2,
       phase: 'COOK',
       attended: false,
@@ -421,6 +423,7 @@ describe('CookScreen', () => {
       withChanges({
         steps: [
           {
+            images: [],
             n: 1,
             phase: 'COOK',
             attended: true,

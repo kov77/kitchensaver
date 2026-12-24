@@ -10,6 +10,7 @@
     "strictPropertyInitialization": false,
     "outDir": "./dist",
     "rootDir": ".",
+    "resolveJsonModule": true,
     "sourceMap": true
   },
   "include": ["src", "test"]

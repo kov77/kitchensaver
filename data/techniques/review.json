@@ -1,0 +1,1046 @@
+{
+  "catalogCommit": "c79f04876f7ce32b71e7f9a110da8bd3915d7326",
+  "candidatesSha256": "e6f3d1b72677bea31e43d30c3b7c43db08602ea37aef03897e2bb86195ab6c33",
+  "reviewedOn": "2026-12-24",
+  "reasons": {
+    "STATE_ONLY": "the step names the ingredient as already cut or prepared; the picture shows an action the step does not ask for",
+    "SECONDARY_ACTION": "the picture shows a side task while the step is about another action, such as cooking raw meat or checking a temperature",
+    "WRONG_INGREDIENT": "the picture shows a different ingredient or mixture (corn vs flour tortilla, red vs white cabbage, plain eggs vs batter)",
+    "WRONG_SHAPE": "the picture shows a different cut than the step asks for",
+    "WRONG_METHOD": "the picture shows a different action than the step asks for"
+  },
+  "rejected": [
+    {
+      "recipe": "apple-cinnamon-baked-oatmeal",
+      "step": "s2",
+      "technique": "apple-grate",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "apple-cinnamon-baked-oatmeal",
+      "step": "s2",
+      "technique": "egg-whisk",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "apple-dijon-pork-medallions",
+      "step": "s2",
+      "technique": "potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "apple-dijon-pork-medallions",
+      "step": "s3",
+      "technique": "apple-slice-wedges",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "apple-raisin-bircher-muesli",
+      "step": "s2",
+      "technique": "apple-grate",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "apple-turkey-mustard-wrap",
+      "step": "s2",
+      "technique": "apple-slice-wedges",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "apple-turkey-mustard-wrap",
+      "step": "s3",
+      "technique": "tortilla-wrap-roll",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "apricot-almond-chickpea-couscous",
+      "step": "s2",
+      "technique": "apricot-chop",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "bacon-sandwich-with-tomato",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "baked-cod-tomatoes-olives",
+      "step": "s7",
+      "technique": "couscous-fluff",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "baked-eggplant-parmesan",
+      "step": "s2",
+      "technique": "eggplant-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "baked-fish-tacos",
+      "step": "s5",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "baked-tortilla-chips-and-salsa",
+      "step": "s2",
+      "technique": "tortilla-wedges",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "baked-turkey-meatballs-marinara",
+      "step": "s2",
+      "technique": "meatballs-form",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "banana-oat-pancakes",
+      "step": "s2",
+      "technique": "oats-simmer",
+      "reason": "WRONG_METHOD"
+    },
+    {
+      "recipe": "banana-peanut-butter-buckwheat-porridge",
+      "step": "s3",
+      "technique": "banana-mash",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "banana-tahini-toast",
+      "step": "s2",
+      "technique": "banana-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "bbq-chicken-quesadilla",
+      "step": "s2",
+      "technique": "chicken-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "bean-and-cabbage-tostadas",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "beef-and-beet-borscht",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "beef-and-beet-borscht",
+      "step": "s3",
+      "technique": "potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "beef-flank-tacos-with-red-onion-and-avocado",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "beef-kofta-pita",
+      "step": "s3",
+      "technique": "tomato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "beef-mushroom-orzo",
+      "step": "s2",
+      "technique": "mushroom-saute",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "berry-dutch-baby",
+      "step": "s3",
+      "technique": "egg-whisk",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "black-bean-stuffed-avocado",
+      "step": "s3",
+      "technique": "tomato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "black-bean-sweet-potato",
+      "step": "s3",
+      "technique": "avocado-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "black-bean-sweet-potato-enchiladas",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "black-beans-and-corn-stew-with-rice",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "black-beans-and-corn-stew-with-rice",
+      "step": "s3",
+      "technique": "rice-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "black-beans-tacos-with-bell-pepper-and-feta",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "braised-lemon-olive-chicken",
+      "step": "s2",
+      "technique": "onion-saute",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "broccoli-and-cheddar-breakfast-fold",
+      "step": "s3",
+      "technique": "cheddar-grate",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "buckwheat-crepes-with-turkey-and-spinach",
+      "step": "s2",
+      "technique": "egg-whisk",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "buckwheat-salad-with-goat-cheese-and-pear",
+      "step": "s3",
+      "technique": "pear-chunks",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "canned-salmon-sandwich-with-cucumber",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cashew-chicken-with-peppers",
+      "step": "s3",
+      "technique": "chicken-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cheddar-corn-breakfast-muffins",
+      "step": "s3",
+      "technique": "bell-pepper-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cheddar-sandwich-with-apple",
+      "step": "s3",
+      "technique": "apple-slice-wedges",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cherries-orange-and-chia-cooler",
+      "step": "s2",
+      "technique": "orange-cut",
+      "reason": "WRONG_METHOD"
+    },
+    {
+      "recipe": "chicken-and-egg-oyakodon",
+      "step": "s2",
+      "technique": "chicken-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-breast-and-olives-stew-with-quinoa",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-breast-and-olives-stew-with-quinoa",
+      "step": "s3",
+      "technique": "quinoa-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "chicken-grape-avocado-salad",
+      "step": "s2",
+      "technique": "celery-chop",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "chicken-lettuce-snack-rolls",
+      "step": "s2",
+      "technique": "avocado-mash",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-lettuce-snack-rolls",
+      "step": "s2",
+      "technique": "chicken-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-mushroom-buckwheat-skillet",
+      "step": "s2",
+      "technique": "chicken-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-pot-pie-with-puff-pastry",
+      "step": "s2",
+      "technique": "carrot-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-schnitzel-with-potato-salad",
+      "step": "s2",
+      "technique": "potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-thigh-and-mushrooms-stew-with-buckwheat",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-thigh-and-mushrooms-stew-with-buckwheat",
+      "step": "s3",
+      "technique": "buckwheat-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "chicken-thigh-and-mushrooms-stew-with-buckwheat",
+      "step": "s3",
+      "technique": "mushroom-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chicken-thigh-tacos-with-romaine-and-pineapple",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "chickpeas-and-cauliflower-stew-with-buckwheat",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chickpeas-and-cauliflower-stew-with-buckwheat",
+      "step": "s3",
+      "technique": "buckwheat-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "chickpeas-and-tomato-lunch-wrap",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chili-shrimp-with-zucchini-couscous",
+      "step": "s3",
+      "technique": "couscous-fluff",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chimichurri-steak-and-potatoes",
+      "step": "s2",
+      "technique": "potato-wedges",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chocolate-dipped-frozen-banana",
+      "step": "s2",
+      "technique": "banana-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "chocolate-dipped-frozen-banana",
+      "step": "s2",
+      "technique": "chocolate-melt",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "classic-beef-stew",
+      "step": "s1",
+      "technique": "celery-chop",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "coconut-chia-pudding",
+      "step": "s1",
+      "technique": "chia-soak",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "coconut-red-lentil-and-sweet-potato-curry",
+      "step": "s2",
+      "technique": "sweet-potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cod-tacos-with-cucumber-and-avocado",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "cooked-chicken-and-carrot-lunch-wrap",
+      "step": "s3",
+      "technique": "chicken-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cooked-chicken-and-pineapple-lunch-wrap",
+      "step": "s3",
+      "technique": "chicken-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "cornmeal-porridge-with-dates-and-almonds",
+      "step": "s3",
+      "technique": "dates-chop",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "crispy-chickpea-avocado-tacos",
+      "step": "s3",
+      "technique": "avocado-mash",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "crispy-chickpea-avocado-tacos",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "crispy-chickpea-avocado-tacos",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "crispy-tofu-tahini-wrap",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "crispy-tofu-tahini-wrap",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "crunchy-kidney-bean-and-carrot-salad",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "cucumber-hummus-toast",
+      "step": "s3",
+      "technique": "cucumber-ribbons",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "dark-chocolate-almond-dates",
+      "step": "s2",
+      "technique": "chocolate-melt",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "egg-salad-lettuce-wraps",
+      "step": "s2",
+      "technique": "celery-chop",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "feta-olive-pepper-bites",
+      "step": "s2",
+      "technique": "cheese-crumble",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "grapes-banana-and-cocoa-cooler",
+      "step": "s3",
+      "technique": "blender-pour",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "ground-beef-and-eggplant-stew-with-orzo",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "ground-beef-and-eggplant-stew-with-orzo",
+      "step": "s3",
+      "technique": "orzo-drain",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-beef-patties-with-cucumber-and-tahini",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-beef-patties-with-red-onion-and-cheddar",
+      "step": "s3",
+      "technique": "red-onion-slice",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-beef-patties-with-tomato-and-pesto",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-lamb-patties-with-cucumber-and-feta",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-lamb-patties-with-tomato-and-greek-yogurt",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-pork-patties-with-tomato-and-salsa-verde",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-turkey-and-carrot-stew-with-bulgur",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "ground-turkey-and-carrot-stew-with-bulgur",
+      "step": "s3",
+      "technique": "bulgur-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-turkey-and-carrot-stew-with-bulgur",
+      "step": "s3",
+      "technique": "carrot-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "ground-turkey-patties-with-cucumber-and-hummus",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "ground-turkey-tacos-with-tomato-and-cheddar",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "huevos-rancheros",
+      "step": "s2",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "kidney-beans-and-celery-soup-with-tomatoes-canned",
+      "step": "s2",
+      "technique": "celery-chop",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "kidney-beans-and-sweet-potato-stew-with-couscous",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "kidney-beans-and-sweet-potato-stew-with-couscous",
+      "step": "s3",
+      "technique": "couscous-fluff",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "kidney-beans-and-sweet-potato-stew-with-couscous",
+      "step": "s3",
+      "technique": "sweet-potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "lime-chicken-rice-noodle-salad",
+      "step": "s5",
+      "technique": "chicken-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "macaroni-salad-with-canned-salmon-and-celery",
+      "step": "s3",
+      "technique": "celery-chop",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "mini-caprese-skewers",
+      "step": "s2",
+      "technique": "cherry-tomato-halve",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "mozzarella-and-tomato-lunch-wrap",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "mushroom-and-goat-cheese-omelet",
+      "step": "s2",
+      "technique": "mushroom-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "mushrooms-tacos-with-cabbage-and-jack-cheese",
+      "step": "s3",
+      "technique": "mushroom-slice",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "mushrooms-tacos-with-cabbage-and-jack-cheese",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "mustard-salmon-potato-salad",
+      "step": "s2",
+      "technique": "potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "mustard-salmon-potato-salad",
+      "step": "s3",
+      "technique": "green-onion-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "oats-porridge-with-pear-and-walnuts",
+      "step": "s3",
+      "technique": "pear-chunks",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "one-pot-broccoli-mac-and-cheese",
+      "step": "s3",
+      "technique": "cheddar-grate",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "one-pot-lemon-chicken-orzo",
+      "step": "s5",
+      "technique": "spinach-wilt",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "orange-carrot-ginger-smoothie",
+      "step": "s2",
+      "technique": "orange-cut",
+      "reason": "WRONG_METHOD"
+    },
+    {
+      "recipe": "orange-pineapple-and-mint-cooler",
+      "step": "s2",
+      "technique": "orange-cut",
+      "reason": "WRONG_METHOD"
+    },
+    {
+      "recipe": "orange-salmon-edamame",
+      "step": "s2",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "oven-pork-tenderloin-with-sweet-potato-and-mushrooms",
+      "step": "s3",
+      "technique": "mushroom-slice",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "paprika-chickpea-skillet",
+      "step": "s2",
+      "technique": "garlic-mince",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "parmesan-popcorn",
+      "step": "s2",
+      "technique": "parmesan-grate",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "peanut-noodle-salad",
+      "step": "s2",
+      "technique": "cabbage-shred",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "pear-and-almonds-breakfast-cakes",
+      "step": "s3",
+      "technique": "pear-chunks",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pear-and-banana-breakfast-shake",
+      "step": "s2",
+      "technique": "pear-chunks",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pear-and-banana-breakfast-shake",
+      "step": "s3",
+      "technique": "blender-pour",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "pear-strawberries-and-almonds-cooler",
+      "step": "s2",
+      "technique": "pear-slice",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "pork-and-cabbage-yaki-udon",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pork-beans-ginger-noodles",
+      "step": "s2",
+      "technique": "noodles-drain",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "pork-carnitas-bowls",
+      "step": "s8",
+      "technique": "tortilla-warm",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pork-chops-with-apple-slaw",
+      "step": "s2",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pork-sausage-and-cabbage-stew-with-macaroni",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pork-sausage-and-cabbage-stew-with-macaroni",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pork-sausage-and-cabbage-stew-with-macaroni",
+      "step": "s3",
+      "technique": "macaroni-drain",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "pork-tenderloin-and-bell-pepper-stew-with-rice",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "pork-tenderloin-and-bell-pepper-stew-with-rice",
+      "step": "s3",
+      "technique": "rice-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "pork-tenderloin-tacos-with-cabbage-and-mango",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "roasted-beet-lentil-and-feta-salad",
+      "step": "s2",
+      "technique": "beet-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "roasted-beet-lentil-and-feta-salad",
+      "step": "s3",
+      "technique": "cheese-crumble",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "roasted-cauliflower-tacos",
+      "step": "s3",
+      "technique": "cabbage-shred",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "roasted-cauliflower-tacos",
+      "step": "s4",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "salmon-and-white-bean-smash",
+      "step": "s3",
+      "technique": "green-onion-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "salmon-tacos-with-cabbage-and-cucumber",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "sardines-sandwich-with-red-onion",
+      "step": "s3",
+      "technique": "red-onion-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "savory-oats-mushroom",
+      "step": "s3",
+      "technique": "parmesan-grate",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "sesame-tuna-steak-with-cucumber",
+      "step": "s3",
+      "technique": "cucumber-ribbons",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "sheet-pan-sausage-gnocchi",
+      "step": "s3",
+      "technique": "cherry-tomato-halve",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "shrimp-tacos-with-red-cabbage-and-avocado",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "skillet-lasagna-with-ricotta",
+      "step": "s3",
+      "technique": "lasagna-break",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "sliced-turkey-sandwich-with-pear",
+      "step": "s3",
+      "technique": "pear-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "smashed-chickpea-avocado-salad",
+      "step": "s2",
+      "technique": "celery-chop",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "smoked-salmon-and-cucumber-lunch-wrap",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "smoked-salmon-breakfast-crepes",
+      "step": "s2",
+      "technique": "egg-whisk",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "smoked-salmon-sandwich-with-tomato",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "soft-polenta-with-egg-and-cherry-tomatoes",
+      "step": "s3",
+      "technique": "cherry-tomato-halve",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "soft-scrambled-eggs-toast",
+      "step": "s4",
+      "technique": "green-onion-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "spaghetti-puttanesca",
+      "step": "s3",
+      "technique": "spaghetti-drain",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "spinach-mushroom-quesadilla",
+      "step": "s2",
+      "technique": "mushroom-slice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tagliatelle-with-ground-beef-and-mushrooms",
+      "step": "s3",
+      "technique": "mushroom-slice",
+      "reason": "WRONG_SHAPE"
+    },
+    {
+      "recipe": "thai-basil-turkey-with-rice",
+      "step": "s2",
+      "technique": "garlic-mince",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "three-bean-sweet-potato-chili",
+      "step": "s1",
+      "technique": "potato-peel",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "tofu-miso-soup-with-rice",
+      "step": "s2",
+      "technique": "tofu-cube",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tofu-sandwich-with-cucumber",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tofu-tacos-with-carrot-and-cilantro",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "tomato-soup-grilled-cheese",
+      "step": "s5",
+      "technique": "blender-pour",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "tuna-and-cucumber-lunch-wrap",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tuna-and-potato-nicoise-salad",
+      "step": "s2",
+      "technique": "potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tuna-beans-capers",
+      "step": "s3",
+      "technique": "cucumber-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tuna-sandwich-with-tomato",
+      "step": "s3",
+      "technique": "tomato-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "tuna-stuffed-zucchini-boats",
+      "step": "s3",
+      "technique": "tomato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "turkey-corn-lettuce-cups",
+      "step": "s3",
+      "technique": "avocado-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "turkey-egg-and-cheddar-breakfast-sandwich",
+      "step": "s2",
+      "technique": "toast-bread",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "turkey-meatloaf-and-mashed-potatoes",
+      "step": "s3",
+      "technique": "potato-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "warm-orange-chicken-couscous-salad",
+      "step": "s3",
+      "technique": "orange-cut",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "weeknight-beef-tacos",
+      "step": "s3",
+      "technique": "tortilla-warm",
+      "reason": "WRONG_INGREDIENT"
+    },
+    {
+      "recipe": "white-bean-pesto-skillet",
+      "step": "s2",
+      "technique": "cherry-tomato-halve",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "white-beans-and-cucumber-lunch-wrap",
+      "step": "s3",
+      "technique": "cucumber-slice-round",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "white-beans-and-zucchini-stew-with-quinoa",
+      "step": "s2",
+      "technique": "onion-dice",
+      "reason": "STATE_ONLY"
+    },
+    {
+      "recipe": "white-beans-and-zucchini-stew-with-quinoa",
+      "step": "s3",
+      "technique": "quinoa-cook",
+      "reason": "SECONDARY_ACTION"
+    },
+    {
+      "recipe": "white-beans-and-zucchini-stew-with-quinoa",
+      "step": "s3",
+      "technique": "zucchini-slice",
+      "reason": "STATE_ONLY"
+    }
+  ]
+}

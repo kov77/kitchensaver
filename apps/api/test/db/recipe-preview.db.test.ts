@@ -3,7 +3,13 @@ import { randomUUID } from 'node:crypto'
 import request from 'supertest'
 import { describe, expect, test } from 'vitest'
 
+import { loadRecipeRecords } from '../../src/catalog/recipe-dataset.js'
+import {
+  techniqueManifest,
+  techniqueObjectKeyOf,
+} from '../../src/catalog-images/technique-images.js'
 import type { RetiredReason } from '../../src/generated/prisma/client.js'
+import { TEST_AUTH_ENV } from '../support/test-env.js'
 import { setup } from '../support/plan-api.js'
 import { publishPlanningRecipe } from '../support/planning-recipes.js'
 
@@ -85,6 +91,49 @@ describe('GET /recipes/:recipeVersionId', () => {
     ).toEqual([
       [1, 'Rinse the rice.'],
       [2, 'Simmer for 20 minutes.'],
+    ])
+  })
+
+  test('shows the reviewed technique photo only on the step it was reviewed for', async () => {
+    const [binding] = techniqueManifest.steps
+    const technique = techniqueManifest.techniques.find(
+      ({ key }) => key === binding?.technique,
+    )
+    const record = loadRecipeRecords(
+      new URL('../../../../data/recipes/', import.meta.url).pathname,
+    ).find(({ slug }) => slug === binding?.recipe)
+    const reviewedText = record?.steps.find(({ id }) => id === binding?.step)
+      ?.text.en
+    if (!binding || !technique || !reviewedText) {
+      throw new Error('The manifest binding has no committed recipe step')
+    }
+    const { server, user, prisma } = await setup()
+    const recipe = await publishPlanningRecipe(prisma, {
+      slug: binding.recipe,
+      version: binding.version,
+      steps: [
+        { localId: binding.step, text: reviewedText },
+        { localId: 'another-step', text: reviewedText },
+      ],
+      ingredients: [{ name: `cod ${randomUUID()}` }],
+    })
+
+    const response = await request(server)
+      .get(`/api/v1/recipes/${recipe.id}`)
+      .set('Authorization', user.authorization)
+
+    expect(response.status).toBe(200)
+    expect(
+      response.body.steps.map(({ images }: { images: unknown[] }) => images),
+    ).toEqual([
+      [
+        {
+          url: `${TEST_AUTH_ENV.CATALOG_IMAGE_BASE_URL}/${techniqueObjectKeyOf(technique)}`,
+          width: technique.width,
+          height: technique.height,
+        },
+      ],
+      [],
     ])
   })
 

@@ -907,6 +907,7 @@ describe('CreatePlanScreen options', () => {
         ],
         steps: [
           {
+            images: [],
             n: 1,
             phase: 'COOK',
             attended: true,

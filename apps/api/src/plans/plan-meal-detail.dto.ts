@@ -119,6 +119,13 @@ export class MealIngredientDto {
 }
 
 export class MealStepDto {
+  @ApiProperty({
+    type: CatalogImageDto,
+    isArray: true,
+    description:
+      'Illustrative pictures of the cooking technique of this exact step, empty when none is reviewed for it',
+  })
+  images: CatalogImageDto[]
   @ApiProperty() n: number
   @ApiProperty({ enum: ['PREP', 'COOK', 'REST', 'SERVE'] }) phase: string
   @ApiProperty() attended: boolean

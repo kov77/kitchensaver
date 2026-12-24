@@ -6593,6 +6593,13 @@
       "MealStepDto": {
         "type": "object",
         "properties": {
+          "images": {
+            "description": "Illustrative pictures of the cooking technique of this exact step, empty when none is reviewed for it",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImageDto"
+            }
+          },
           "n": {
             "type": "number"
           },
@@ -6622,6 +6629,7 @@
           }
         },
         "required": [
+          "images",
           "n",
           "phase",
           "attended",
