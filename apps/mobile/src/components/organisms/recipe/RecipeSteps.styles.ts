@@ -6,6 +6,7 @@ import { spacing } from '@/theme/spacing'
 
 export const styles = StyleSheet.create({
   page: {
+    alignSelf: 'flex-start',
     gap: spacing.sm,
   },
   heading: {

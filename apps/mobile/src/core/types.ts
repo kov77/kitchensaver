@@ -88,7 +88,13 @@ export type RecipeIngredient = Pick<
 
 export type RecipeStep = Pick<
   MealStep,
-  'n' | 'phase' | 'text' | 'durationMinutes' | 'attended' | 'ingredientIds'
+  | 'images'
+  | 'n'
+  | 'phase'
+  | 'text'
+  | 'durationMinutes'
+  | 'attended'
+  | 'ingredientIds'
 >
 
 export type RecipePreviewData = RecipePreview
