@@ -17,7 +17,7 @@ import type {
   PreviewReplacementsRequest,
   SelectMenuRequest,
 } from './plan-menus.dto.js'
-import { writePlanMeal } from './plan-meal-write.js'
+import { writePlanMeals } from './plan-meal-write.js'
 import {
   findDislikedVersionIds,
   loadPlanParticipants,
@@ -151,13 +151,7 @@ export class PlanMenusService {
         maxMinutes,
       })
 
-      for (const { mealDate, mealType, candidate } of chosen) {
-        await writePlanMeal(
-          tx,
-          { planId, accountId, mealDate, mealType },
-          candidate,
-        )
-      }
+      await writePlanMeals(tx, { planId, accountId }, chosen)
       await raiseRevision(tx, accountId, planId, revision)
       return this.plans.findDetail(tx, accountId, planId)
     })
