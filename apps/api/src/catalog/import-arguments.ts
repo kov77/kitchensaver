@@ -177,15 +177,15 @@ export function parseImageUploadArguments(
   }
 }
 
-export interface TechniqueUploadArguments {
+export interface StepImageUploadArguments {
   sourceDirectory: string
   isCheck: boolean
   confirmBucket: string
 }
 
-export function parseTechniqueUploadArguments(
+export function parseStepImageUploadArguments(
   argv: readonly string[],
-): TechniqueUploadArguments {
+): StepImageUploadArguments {
   const usage = 'Usage: --source <directory> --confirm-bucket <name> [--check]'
   const { values, flags } = parseOptions(argv, {
     valueOptions: ['--source', '--confirm-bucket'],

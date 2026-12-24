@@ -20,6 +20,7 @@ export interface ImageCandidate extends ImageSize, StoredObject {
 export interface ImageStorage {
   findSha256(objectKey: string): Promise<string | null>
   put(object: StoredObject): Promise<'stored' | 'exists'>
+  hasObjectsUnder(prefix: string): Promise<boolean>
 }
 
 export interface ImageUploadReport {
@@ -35,8 +36,9 @@ export interface ObjectConflict {
   message: string
 }
 
-export interface TechniqueUploadReport {
+export interface StepImageUploadReport {
   uploaded: string[]
   alreadyStored: string[]
+  missingFiles: string[]
   conflicts: ObjectConflict[]
 }

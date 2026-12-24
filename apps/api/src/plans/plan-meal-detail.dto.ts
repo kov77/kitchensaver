@@ -123,7 +123,7 @@ export class MealStepDto {
     type: CatalogImageDto,
     isArray: true,
     description:
-      'Illustrative pictures of the cooking technique of this exact step, empty when none is reviewed for it',
+      'Illustrative pictures of this exact step: a technique or stage picture, or the picture of the finished dish for serving steps; empty when none is reviewed for it',
   })
   images: CatalogImageDto[]
   @ApiProperty() n: number

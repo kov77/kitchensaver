@@ -1,0 +1,11 @@
+{
+  "approvedTechniques": {
+    "archive": "KitchenSaver-Cooking-Techniques-Approved-01",
+    "catalogSha256": "c9d28a76d7430a9c1aab67ca5e36ea926d4b6472a538aa0867ed274d88743d4f"
+  },
+  "fullSteps": {
+    "archive": "KitchenSaver-Cooking-Steps-Full-500",
+    "stepPlanSha256": "970303083971b10c92743a41f232fba7828d4e6737d3c6d1b9710576f004e5d2",
+    "manifestSha256": "d7c9f16244aeae7af4e84f2ad497c38ebe8b8aa29e535d1612f5c9b99bad12ac"
+  }
+}

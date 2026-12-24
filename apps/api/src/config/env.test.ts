@@ -143,6 +143,28 @@ describe('validateR2StorageEnv', () => {
     expect(validateR2StorageEnv(storage)).toEqual(storage)
   })
 
+  it('reads the public image address without a trailing slash and ignores an empty one', () => {
+    expect(
+      validateR2StorageEnv({
+        ...storage,
+        CATALOG_IMAGE_BASE_URL: 'https://images.example.test/',
+      }).CATALOG_IMAGE_BASE_URL,
+    ).toBe('https://images.example.test')
+    expect(
+      validateR2StorageEnv({ ...storage, CATALOG_IMAGE_BASE_URL: '' })
+        .CATALOG_IMAGE_BASE_URL,
+    ).toBeUndefined()
+  })
+
+  it('refuses a public image address that is not https', () => {
+    expect(() =>
+      validateR2StorageEnv({
+        ...storage,
+        CATALOG_IMAGE_BASE_URL: 'http://images.example.test',
+      }),
+    ).toThrow(/CATALOG_IMAGE_BASE_URL/)
+  })
+
   it('names a missing bucket without printing any value', () => {
     expect(() =>
       validateR2StorageEnv({ ...storage, R2_BUCKET: undefined }),

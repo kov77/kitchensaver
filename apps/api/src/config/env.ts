@@ -1,5 +1,13 @@
 import * as zod from 'zod'
 
+const imageBaseUrlSchema = zod.preprocess(
+  (value) => (value === '' ? undefined : value),
+  zod
+    .url({ protocol: /^https$/ })
+    .transform((url) => url.replace(/\/+$/, ''))
+    .optional(),
+)
+
 const envSchema = zod.object({
   NODE_ENV: zod
     .enum(['development', 'test', 'production'])
@@ -9,13 +17,7 @@ const envSchema = zod.object({
   AUTH_JWKS_URL: zod.url({ protocol: /^https$/ }),
   AUTH_ISSUER: zod.string().min(1),
   AUTH_AUDIENCE: zod.string().min(1),
-  CATALOG_IMAGE_BASE_URL: zod.preprocess(
-    (value) => (value === '' ? undefined : value),
-    zod
-      .url({ protocol: /^https$/ })
-      .transform((url) => url.replace(/\/+$/, ''))
-      .optional(),
-  ),
+  CATALOG_IMAGE_BASE_URL: imageBaseUrlSchema,
 })
 
 export type Env = zod.infer<typeof envSchema>
@@ -25,6 +27,7 @@ const r2StorageEnvSchema = zod.object({
   R2_ACCESS_KEY_ID: zod.string().min(1),
   R2_SECRET_ACCESS_KEY: zod.string().min(1),
   R2_BUCKET: zod.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/),
+  CATALOG_IMAGE_BASE_URL: imageBaseUrlSchema,
 })
 
 const r2UploadEnvSchema = r2StorageEnvSchema.extend({

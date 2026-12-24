@@ -28,7 +28,7 @@
     "catalog:review": "node dist/catalog/review.cli.js",
     "catalog:release": "node dist/catalog/release.cli.js",
     "catalog:upload-images": "node dist/catalog-images/upload-images.cli.js",
-    "catalog:upload-technique-images": "node dist/catalog-images/upload-technique-images.cli.js"
+    "catalog:upload-step-images": "node dist/catalog-images/upload-step-images.cli.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1194.0",

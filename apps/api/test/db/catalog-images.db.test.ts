@@ -28,6 +28,7 @@ function fakeStorage(initial: Record<string, string> = {}) {
       objects.set(objectKey, sha256)
       return 'stored'
     },
+    hasObjectsUnder: async () => false,
   }
   return { storage, objects, puts }
 }
@@ -168,6 +169,7 @@ describe('uploading catalog images', () => {
         return answer
       },
       put: async () => 'exists',
+      hasObjectsUnder: async () => false,
     }
 
     const report = await uploadImages(prisma, storage, [candidate], {
@@ -193,6 +195,7 @@ describe('uploading catalog images', () => {
         return answer
       },
       put: async () => 'exists',
+      hasObjectsUnder: async () => false,
     }
 
     await expect(
