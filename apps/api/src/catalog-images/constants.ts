@@ -8,3 +8,5 @@ export const CATALOG_IMAGE_SELECT = {
   select: { objectKey: true, width: true, height: true },
   orderBy: { width: 'asc' },
 } as const
+
+export const TECHNIQUE_IMAGE_PREFIX = 'catalog/v1/techniques'

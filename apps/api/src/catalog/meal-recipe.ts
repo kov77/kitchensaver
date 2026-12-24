@@ -13,6 +13,7 @@ import { computedSchema } from './catalog-review.js'
 import { ESTIMATE_SOURCE_PREFIX, type MEAL_RECIPE_ARGS } from './constants.js'
 import type { CatalogImageDto } from '../catalog-images/catalog-images.dto.js'
 import { toCatalogImages } from '../catalog-images/image-urls.js'
+import { stepImagesOf } from '../catalog-images/technique-images.js'
 import { toPlanningRecipe } from './planning-recipes.js'
 import { toIsoDate } from '../common/dates.js'
 
@@ -49,6 +50,7 @@ export interface MealIngredient {
 }
 
 export interface MealStep {
+  images: CatalogImageDto[]
   n: number
   phase: StepPhase
   attended: boolean
@@ -166,20 +168,28 @@ export function toMealRecipe(
     ),
     steps: row.steps.map(
       ({
+        localId,
         n,
         phase,
         attended,
         durationMinutes,
         ingredientIds,
         translations,
-      }) => ({
-        n,
-        phase,
-        attended,
-        durationMinutes,
-        text: translations[0]?.text ?? '',
-        ingredientIds,
-      }),
+      }) => {
+        const text = translations[0]?.text ?? ''
+        return {
+          images: stepImagesOf(
+            { slug: row.recipe.slug, version: row.version, localId, text },
+            imageBaseUrl,
+          ),
+          n,
+          phase,
+          attended,
+          durationMinutes,
+          text,
+          ingredientIds,
+        }
+      },
     ),
     perServing: computed?.perServing ?? null,
     missingNutritionCount: computed ? computed.missing.length : null,

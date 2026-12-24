@@ -27,7 +27,14 @@ export interface IngredientSpec {
   safeTemperatureF?: number
 }
 
+export interface StepSpec {
+  localId: string
+  text: string
+}
+
 export interface PlanningRecipeSpec {
+  slug?: string
+  version?: number
   title?: string
   mealType?: MealType
   kcalPerServing?: number | null
@@ -35,7 +42,7 @@ export interface PlanningRecipeSpec {
   servings?: { base: number; min: number; max: number }
   technique?: string
   structure?: string
-  steps?: string[]
+  steps?: (string | StepSpec)[]
   ingredients: IngredientSpec[]
 }
 
@@ -105,6 +112,8 @@ async function createIngredientFood(
 export async function publishPlanningRecipe(
   prisma: PrismaClient,
   {
+    slug = `test-${randomUUID()}`,
+    version: versionNumber = 1,
     title = `Dish ${randomUUID()}`,
     mealType = 'DINNER',
     kcalPerServing = 500,
@@ -116,15 +125,23 @@ export async function publishPlanningRecipe(
     ingredients,
   }: PlanningRecipeSpec,
 ) {
-  const version = await createRecipeVersion(prisma, {
-    mealType,
-    totalMinutes,
-    activeMinutes: totalMinutes,
-    unattendedMinutes: 0,
-    servings: servings.base,
-    servingsMin: servings.min,
-    servingsMax: servings.max,
+  const { id: recipeId } = await prisma.recipe.create({
+    data: { slug, kind: 'DISH' },
   })
+  const version = await createRecipeVersion(
+    prisma,
+    {
+      version: versionNumber,
+      mealType,
+      totalMinutes,
+      activeMinutes: totalMinutes,
+      unattendedMinutes: 0,
+      servings: servings.base,
+      servingsMin: servings.min,
+      servingsMax: servings.max,
+    },
+    { recipeId },
+  )
   const component = await prisma.recipeComponent.create({
     data: { recipeVersionId: version.id, key: 'main', position: 0 },
   })
@@ -160,11 +177,13 @@ export async function publishPlanningRecipe(
       })
     }
   }
-  for (const [index, text] of steps.entries()) {
+  for (const [index, spec] of steps.entries()) {
+    const { localId, text } =
+      typeof spec === 'string' ? { localId: `step-${index}`, text: spec } : spec
     const step = await prisma.recipeStep.create({
       data: {
         recipeVersionId: version.id,
-        localId: `step-${index}`,
+        localId,
         n: index + 1,
         phase: 'COOK',
         attended: true,
