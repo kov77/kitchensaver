@@ -343,6 +343,38 @@ describe('PlanScreen', () => {
     )
   })
 
+  it('shows the plan of the answer after a dish is chosen, without reading the plan again', async () => {
+    respondWith(planWith())
+    jest.mocked(apiClient.POST).mockResolvedValue(
+      apiResult(
+        200,
+        planWith({
+          revision: 4,
+          meals: [mealWith({ recipe: BEAN_STEW_CANDIDATE.recipe })],
+        }),
+      ),
+    )
+    const user = userEvent.setup()
+    await renderWithQuery(<PlanScreen />)
+    await user.press(
+      await screen.findByRole('button', { name: 'More for Lentil soup' }),
+    )
+    await user.press(screen.getByRole('menuitem', { name: 'Other dishes' }))
+
+    await user.press(
+      await screen.findByRole('button', { name: 'Choose Bean stew' }),
+    )
+
+    expect(await screen.findByText('Bean stew')).toBeTruthy()
+    expect(
+      jest
+        .mocked(apiClient.GET)
+        .mock.calls.filter(
+          (call: unknown[]) => call[0] === '/api/v1/plans/{id}',
+        ),
+    ).toHaveLength(1)
+  })
+
   it('swaps one meal of a saved plan with the plan revision', async () => {
     respondWith(planWith())
     jest

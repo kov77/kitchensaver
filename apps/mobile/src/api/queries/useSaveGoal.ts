@@ -4,7 +4,8 @@ import type { GoalDraft } from '@/core/types'
 import { toSaveGoalBody } from '@/utils/goal'
 
 import { apiClient } from '../apiClient'
-import { PEOPLE_QUERY_KEY } from '../constants'
+import { PEOPLE_LIST_QUERY_KEY } from '../constants'
+import { getPersonKey } from '../queryKeys'
 import { unwrapResponse } from '../unwrapResponse'
 
 export function useSaveGoal(personId: string) {
@@ -20,6 +21,12 @@ export function useSaveGoal(personId: string) {
         }),
       ),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: PEOPLE_QUERY_KEY }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: getPersonKey(personId),
+          exact: true,
+        }),
+        queryClient.invalidateQueries({ queryKey: PEOPLE_LIST_QUERY_KEY }),
+      ]),
   })
 }
