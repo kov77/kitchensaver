@@ -25,19 +25,23 @@ function isUsable(
   )
 }
 
+export function isAwaitingLabel({
+  allergenMetadata,
+}: Pick<CheckedIngredient, 'allergenMetadata'>) {
+  return (
+    allergenMetadata.status === 'UNKNOWN' &&
+    allergenMetadata.reason === 'BRAND_DEPENDENT'
+  )
+}
+
 export function applyProductConfirmations(
   ingredients: readonly CheckedIngredient[],
   confirmations: readonly ProductConfirmation[],
   now: Date,
 ): CheckedIngredient[] {
   return ingredients.map((ingredient) => {
-    const { foodKey, foodRevision, allergenMetadata } = ingredient
-    if (
-      allergenMetadata.status !== 'UNKNOWN' ||
-      allergenMetadata.reason !== 'BRAND_DEPENDENT'
-    ) {
-      return ingredient
-    }
+    const { foodKey, foodRevision } = ingredient
+    if (!isAwaitingLabel(ingredient)) return ingredient
     const current = confirmations.filter(
       (confirmation) =>
         confirmation.foodKey === foodKey &&

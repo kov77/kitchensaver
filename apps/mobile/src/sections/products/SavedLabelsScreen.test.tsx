@@ -6,7 +6,7 @@ import { apiResult } from '@/test-utils/apiResult'
 import { renderWithQuery } from '@/test-utils/renderWithQuery'
 
 import { BREAD, BREAD_CONFIRMATION, SOY_SAUCE } from './fixtures'
-import { MyProductsScreen } from './MyProductsScreen'
+import { SavedLabelsScreen } from './SavedLabelsScreen'
 
 const mockPush = jest.fn()
 const mockBack = jest.fn()
@@ -26,6 +26,8 @@ jest.mock('expo-router', () => ({
   }),
 }))
 
+const SEARCH_LABEL = 'Search foods'
+
 function answerWith(
   confirmations: (typeof BREAD_CONFIRMATION)[],
   foods = [BREAD, SOY_SAUCE],
@@ -44,11 +46,11 @@ beforeEach(() => {
   mockCanGoBack = true
 })
 
-describe('MyProductsScreen', () => {
+describe('SavedLabelsScreen', () => {
   it('warns that the check applies only to the described product', async () => {
     answerWith([])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText(/uses only the product you describe here/),
@@ -58,28 +60,45 @@ describe('MyProductsScreen', () => {
     ).toBeTruthy()
   })
 
-  it('lists the foods that can be confirmed with how many dishes use them', async () => {
+  it('lists no catalog food until a search is typed', async () => {
     answerWith([])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
-    expect(await screen.findByText('Bread')).toBeTruthy()
-    expect(screen.getByText('Dishes that use it: 7')).toBeTruthy()
-    expect(
-      screen.getByText(
-        'Dishes where it is the only product left to confirm: 3',
-      ),
-    ).toBeTruthy()
-    expect(screen.getByText('Soy sauce')).toBeTruthy()
-    expect(screen.getByText('Dishes that use it: 15')).toBeTruthy()
-    expect(screen.getAllByText(/only product left to confirm/)).toHaveLength(1)
-    expect(screen.getByText('No products confirmed yet.')).toBeTruthy()
+    expect(await screen.findByText('No labels saved yet.')).toBeTruthy()
+    expect(screen.getByLabelText(SEARCH_LABEL)).toBeTruthy()
+    expect(screen.queryByText('Bread')).toBeNull()
+    expect(screen.queryByText('Soy sauce')).toBeNull()
+    expect(screen.queryByText(/Dishes/)).toBeNull()
+  })
+
+  it('finds the foods whose name holds the search, ignoring the case', async () => {
+    answerWith([])
+    await renderWithQuery(<SavedLabelsScreen />)
+
+    await userEvent
+      .setup()
+      .type(await screen.findByLabelText(SEARCH_LABEL), 'SAUCE')
+
+    expect(await screen.findByText('Soy sauce')).toBeTruthy()
+    expect(screen.queryByText('Bread')).toBeNull()
+  })
+
+  it('says when no food matches the search', async () => {
+    answerWith([])
+    await renderWithQuery(<SavedLabelsScreen />)
+
+    await userEvent
+      .setup()
+      .type(await screen.findByLabelText(SEARCH_LABEL), 'cheese')
+
+    expect(await screen.findByText('No food matches this search.')).toBeTruthy()
   })
 
   it('shows a confirmed product with its allergens and the text that was typed', async () => {
     answerWith([BREAD_CONFIRMATION])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(await screen.findByText('Brand loaf')).toBeTruthy()
     expect(
@@ -97,7 +116,7 @@ describe('MyProductsScreen', () => {
   it('names a label without a product name after its food', async () => {
     answerWith([{ ...BREAD_CONFIRMATION, productName: null }])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByRole('button', { name: 'Remove Bread' }),
@@ -108,7 +127,7 @@ describe('MyProductsScreen', () => {
   it('names a label whose food left the dishes and has no product name', async () => {
     answerWith([{ ...BREAD_CONFIRMATION, productName: null }], [SOY_SAUCE])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText('A food no longer used in dishes'),
@@ -117,16 +136,19 @@ describe('MyProductsScreen', () => {
 
   it('does not offer a food again once it is confirmed', async () => {
     answerWith([BREAD_CONFIRMATION])
-
-    await renderWithQuery(<MyProductsScreen />)
-
+    await renderWithQuery(<SavedLabelsScreen />)
     await screen.findByText('Brand loaf')
+
+    await userEvent.setup().type(screen.getByLabelText(SEARCH_LABEL), 'a')
+
     expect(
-      screen.queryByRole('button', { name: 'Confirm product for Bread' }),
-    ).toBeNull()
-    expect(
-      screen.getByRole('button', { name: 'Confirm product for Soy sauce' }),
+      await screen.findByRole('button', {
+        name: 'Check the label of Soy sauce',
+      }),
     ).toBeTruthy()
+    expect(
+      screen.queryByRole('button', { name: 'Check the label of Bread' }),
+    ).toBeNull()
   })
 
   it('says when a confirmation has expired', async () => {
@@ -134,7 +156,7 @@ describe('MyProductsScreen', () => {
       { ...BREAD_CONFIRMATION, expiresAt: '2020-01-01T12:00:00.000Z' },
     ])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText(
@@ -145,11 +167,13 @@ describe('MyProductsScreen', () => {
 
   it('opens the form of the food that was pressed', async () => {
     answerWith([BREAD_CONFIRMATION])
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
+    const user = userEvent.setup()
+    await user.type(await screen.findByLabelText(SEARCH_LABEL), 'soy')
 
-    await userEvent.setup().press(
+    await user.press(
       await screen.findByRole('button', {
-        name: 'Confirm product for Soy sauce',
+        name: 'Check the label of Soy sauce',
       }),
     )
 
@@ -161,7 +185,7 @@ describe('MyProductsScreen', () => {
 
   it('opens the form again to update a confirmed product', async () => {
     answerWith([BREAD_CONFIRMATION])
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     await userEvent
       .setup()
@@ -176,7 +200,7 @@ describe('MyProductsScreen', () => {
   it('removes a confirmation only after the dialog is confirmed', async () => {
     answerWith([BREAD_CONFIRMATION])
     jest.mocked(apiClient.DELETE).mockResolvedValue(apiResult(204))
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
     const user = userEvent.setup()
 
     await user.press(
@@ -202,7 +226,7 @@ describe('MyProductsScreen', () => {
 
   it('keeps the confirmation when the dialog is cancelled', async () => {
     answerWith([BREAD_CONFIRMATION])
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
     const user = userEvent.setup()
 
     await user.press(
@@ -219,7 +243,7 @@ describe('MyProductsScreen', () => {
     jest
       .mocked(apiClient.DELETE)
       .mockResolvedValue(apiError(404, 'FOOD_NOT_FOUND'))
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
     const user = userEvent.setup()
 
     await user.press(
@@ -235,7 +259,7 @@ describe('MyProductsScreen', () => {
   it('offers to try again when the products cannot be loaded', async () => {
     jest.mocked(apiClient.GET).mockResolvedValue(apiError(500, 'INTERNAL'))
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText('Could not load your products.'),
@@ -246,7 +270,7 @@ describe('MyProductsScreen', () => {
   it('says a confirmation of an older revision is outdated and offers to update it', async () => {
     answerWith([{ ...BREAD_CONFIRMATION, foodRevision: 1 }])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText(
@@ -266,7 +290,7 @@ describe('MyProductsScreen', () => {
           : apiResult(200, { items: [BREAD_CONFIRMATION] }),
       )
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(await screen.findByText('Brand loaf')).toBeTruthy()
     expect(
@@ -293,7 +317,7 @@ describe('MyProductsScreen', () => {
           : apiResult(200, { items: [BREAD_CONFIRMATION] }),
       )
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText(
@@ -306,7 +330,7 @@ describe('MyProductsScreen', () => {
   it('does not call a confirmation current when its food left the catalog', async () => {
     answerWith([BREAD_CONFIRMATION], [SOY_SAUCE])
 
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
 
     expect(
       await screen.findByText(
@@ -318,7 +342,7 @@ describe('MyProductsScreen', () => {
 
   it('goes back, or to the start when there is nowhere to go back to', async () => {
     answerWith([])
-    await renderWithQuery(<MyProductsScreen />)
+    await renderWithQuery(<SavedLabelsScreen />)
     const user = userEvent.setup()
 
     await user.press(await screen.findByRole('button', { name: 'Back' }))

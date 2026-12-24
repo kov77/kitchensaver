@@ -13,7 +13,7 @@ import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
 import { ConfirmableFoodsSection } from './ConfirmableFoodsSection'
 import { ConfirmedProductsSection } from './ConfirmedProductsSection'
 
-export function MyProductsScreen() {
+export function SavedLabelsScreen() {
   const { t } = useTranslation('products')
   const router = useRouter()
   const foods = useConfirmableFoods()

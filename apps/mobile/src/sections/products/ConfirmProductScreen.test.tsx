@@ -223,7 +223,7 @@ describe('ConfirmProductScreen', () => {
       .setup()
       .press(await screen.findByRole('button', { name: 'Back' }))
 
-    expect(mockReplace).toHaveBeenCalledWith('/my-products')
+    expect(mockReplace).toHaveBeenCalledWith('/saved-labels')
   })
 
   it('says so when the food can no longer be confirmed', async () => {

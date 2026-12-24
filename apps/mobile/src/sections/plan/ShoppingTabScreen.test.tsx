@@ -54,6 +54,7 @@ function answer(plans: PlanSummary[]) {
               unmeasured: false,
               mealIds: [],
               reviewMealIds: [],
+              labelCheckMealIds: [],
               department: 'GRAINS_PASTA_LEGUMES',
               contributions: [],
               mark: null,

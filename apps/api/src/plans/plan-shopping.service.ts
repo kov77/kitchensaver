@@ -7,7 +7,7 @@ import { PeopleService } from '../people/people.service.js'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { ProductConfirmationsService } from '../product-confirmations/product-confirmations.service.js'
 import { PARTICIPANT_ORDER } from './constants.js'
-import { reviewMeal } from './plan-meal-detail.js'
+import { findLabelCheckFoodKeys, reviewMeal } from './plan-meal-detail.js'
 import { checkMeal, loadCheckableParticipants } from './plan-meal-review.js'
 import type { PlanShoppingListDto } from './plan-shopping.dto.js'
 import {
@@ -73,13 +73,19 @@ export class PlanShoppingService {
         throw new Error('A plan meal points to an unknown recipe')
       }
       const recipe = confirmMealRecipe(storedRecipe, confirmations, now)
+      const checks = checkMeal(recipe, checkable)
       const review = reviewMeal({
         recipe,
         participantIds,
-        checks: checkMeal(recipe, checkable),
+        checks,
         extraPortions: plan.extraPortions,
       })
-      return [{ meal, recipe, servingsNeeded, review }]
+      const labelFoodKeys = findLabelCheckFoodKeys({
+        recipe,
+        participantIds,
+        checks,
+      })
+      return [{ meal, recipe, servingsNeeded, review, labelFoodKeys }]
     })
 
     const meals = cookings.map(({ meal, recipe, review }) =>
@@ -102,6 +108,9 @@ export class PlanShoppingService {
         newestFoodFacts(cookings.flatMap(({ recipe }) => recipe.ingredients)),
         new Map(
           marks.map((mark) => [foodImageKey(mark.foodKey, mark.form), mark]),
+        ),
+        new Map(
+          cookings.map(({ meal, labelFoodKeys }) => [meal.id, labelFoodKeys]),
         ),
       ),
       manualItems: manualItems.map(toShoppingManualItem),

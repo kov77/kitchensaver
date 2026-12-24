@@ -71,6 +71,7 @@ function itemWith(changes: Partial<ShoppingListItem> = {}): ShoppingListItem {
     unmeasured: false,
     mealIds: ['meal-1'],
     reviewMealIds: [],
+    labelCheckMealIds: [],
     contributions: [
       { mealId: 'meal-1', requiredG: 250, optionalG: 0, unmeasured: false },
     ],
@@ -278,6 +279,41 @@ describe('ShoppingListScreen', () => {
     await renderWithQuery(<ShoppingListScreen />)
 
     expect(await screen.findByText('Recipe withdrawn for safety')).toBeTruthy()
+  })
+
+  it('asks for the label only of the food a meal waits for and opens its form', async () => {
+    respondWith({
+      meals: [reviewMeal()],
+      items: [
+        itemWith({
+          foodKey: 'food:pesto',
+          name: 'Pesto',
+          reviewMealIds: ['meal-1'],
+          labelCheckMealIds: ['meal-1'],
+        }),
+        itemWith({ reviewMealIds: ['meal-1'] }),
+      ],
+    })
+    await renderWithQuery(<ShoppingListScreen />)
+
+    await userEvent.setup().press(
+      await screen.findByRole('button', {
+        name: 'Check the label of Pesto',
+      }),
+    )
+
+    expect(
+      screen.getAllByText(
+        'Its allergens depend on the brand. Check the label of the product you buy.',
+      ),
+    ).toHaveLength(1)
+    expect(
+      screen.queryByRole('button', { name: 'Check the label of Rice' }),
+    ).toBeNull()
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/confirm-product/[foodKey]',
+      params: { foodKey: 'food:pesto' },
+    })
   })
 
   it('says there is nothing to buy when no meal is chosen', async () => {

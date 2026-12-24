@@ -68,6 +68,14 @@ export class ShoppingListItemDto {
   })
   reviewMealIds: string[]
   @ApiProperty({
+    type: String,
+    isArray: true,
+    format: 'uuid',
+    description:
+      'The meals among reviewMealIds that wait for the label of this food: its allergen status depends on the brand and no current confirmation of the account covers it',
+  })
+  labelCheckMealIds: string[]
+  @ApiProperty({
     type: ShoppingContributionDto,
     isArray: true,
     description:

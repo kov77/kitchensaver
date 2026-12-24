@@ -6,7 +6,10 @@ import {
   MILLISECONDS_PER_DAY,
   PRODUCT_CONFIRMATION_VALID_DAYS,
 } from './constants.js'
-import { applyProductConfirmations } from './product-confirmation.js'
+import {
+  applyProductConfirmations,
+  isAwaitingLabel,
+} from './product-confirmation.js'
 import { checkSharedMeal } from './shared-meal.js'
 import { allergenCodeArbitrary } from './test-support/allergen-arbitraries.js'
 import type {
@@ -414,5 +417,39 @@ describe('the check after a confirmation', () => {
         },
       ),
     )
+  })
+})
+
+describe('isAwaitingLabel', () => {
+  test('is true only for an unknown status that depends on the brand', () => {
+    expect(
+      isAwaitingLabel({
+        allergenMetadata: {
+          status: 'UNKNOWN',
+          reason: 'BRAND_DEPENDENT',
+          possibleAllergens: [],
+        },
+      }),
+    ).toBe(true)
+    expect(
+      isAwaitingLabel({
+        allergenMetadata: {
+          status: 'UNKNOWN',
+          reason: 'DATA_GAP',
+          possibleAllergens: [],
+        },
+      }),
+    ).toBe(false)
+    expect(
+      isAwaitingLabel({
+        allergenMetadata: {
+          status: 'KNOWN',
+          evidence: 'LABEL',
+          allergens: [],
+          mayContain: [],
+          otherAllergenLabels: [],
+        },
+      }),
+    ).toBe(false)
   })
 })

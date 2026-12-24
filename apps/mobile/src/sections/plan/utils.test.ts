@@ -456,6 +456,7 @@ describe('shopping list review helpers', () => {
       unmeasured: false,
       mealIds: ['meal-1', 'meal-2', 'meal-3'],
       reviewMealIds,
+      labelCheckMealIds: [],
       contributions: [],
       mark: null,
     }
@@ -771,6 +772,7 @@ describe('shopping marks', () => {
       unmeasured: false,
       mealIds: ['meal-1'],
       reviewMealIds: [],
+      labelCheckMealIds: [],
       contributions: [],
       mark: null,
       ...changes,

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router'
 import { Pressable, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
@@ -24,11 +25,22 @@ type ShoppingItemRowProps = {
 
 export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
   const { t } = useTranslation('plan')
+  const router = useRouter()
   const labelSlot = useSlotLabel()
   const amountText = useShoppingAmountText()
   const [isOpen, { open, close }] = useOpen()
   const { isBusy, pendingState, markAs, putBack } = useItemMark(planId, item)
-  const { images, name, form, requiredG, optionalG, unmeasured, mark } = item
+  const {
+    foodKey,
+    images,
+    name,
+    form,
+    requiredG,
+    optionalG,
+    unmeasured,
+    mark,
+    labelCheckMealIds,
+  } = item
   const reviewMeals = findItemReviewMeals(item, meals)
   const title = t('shopping-item-name', {
     name,
@@ -41,6 +53,8 @@ export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
           meals: reviewMeals.map(labelSlot).join('; '),
         })
       : null
+  const labelReason =
+    labelCheckMealIds.length > 0 ? t('shopping-label-reason') : null
   const shortfallMark = findShortfall(item)
   const isTicked = mark !== null && isMarkSettled(mark)
   const shortfall = shortfallMark
@@ -73,6 +87,7 @@ export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
             amount,
             unmeasured ? t('shopping-unmeasured') : null,
             check,
+            labelReason,
             shortfall,
           ]
             .filter(Boolean)
@@ -94,6 +109,11 @@ export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
                 {check}
               </Text>
             ) : null}
+            {labelReason ? (
+              <Text variant="subtitle" color="warning">
+                {labelReason}
+              </Text>
+            ) : null}
             {shortfall ? (
               <Text variant="subtitle" color="warning">
                 {shortfall}
@@ -102,6 +122,19 @@ export function ShoppingItemRow({ planId, item, meals }: ShoppingItemRowProps) {
           </FoodWithThumbnail>
         </Pressable>
       </View>
+      {labelReason ? (
+        <Button
+          title={t('shopping-check-label')}
+          accessibilityLabel={t('shopping-check-label-a11y', { name })}
+          variant="secondary"
+          onPress={() =>
+            router.push({
+              pathname: '/confirm-product/[foodKey]',
+              params: { foodKey },
+            })
+          }
+        />
+      ) : null}
       {shortfallMark ? (
         <Button
           title={t('shopping-enough')}
