@@ -25,18 +25,20 @@ export function useSelectCandidate() {
           body,
         }),
       ),
-    onSettled: async (_meal, _error, { planId }) => {
+    onSettled: async (plan, _error, { planId }) => {
       await queryClient.invalidateQueries({
         queryKey: getPlanKey(planId),
         refetchType: 'none',
       })
-      await Promise.all([
-        queryClient.invalidateQueries({
-          queryKey: getPlanKey(planId),
-          exact: true,
-        }),
-        queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
-      ])
+      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
+      if (plan) {
+        queryClient.setQueryData(getPlanKey(planId), plan)
+        return
+      }
+      await queryClient.invalidateQueries({
+        queryKey: getPlanKey(planId),
+        exact: true,
+      })
     },
   })
 }

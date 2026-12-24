@@ -6,8 +6,8 @@ import { apiClient } from '@/api/apiClient'
 import { apiResult } from '@/test-utils/apiResult'
 import { createTestQueryClient } from '@/test-utils/renderWithQuery'
 
-import { PLANS_LIST_QUERY_KEY } from '../constants'
-import { getPlanKey } from '../queryKeys'
+import { PEOPLE_LIST_QUERY_KEY, PLANS_LIST_QUERY_KEY } from '../constants'
+import { getExclusionsKey, getPersonKey, getPlanKey } from '../queryKeys'
 
 import { useAddAllergies } from './useAddAllergies'
 import { useAddExclusion } from './useAddExclusion'
@@ -17,6 +17,7 @@ import { useDeleteAllergy } from './useDeleteAllergy'
 import { useDeleteExclusion } from './useDeleteExclusion'
 import { useReloadPlan } from './useReloadPlan'
 import { useRemovePerson } from './useRemovePerson'
+import { useSaveGoal } from './useSaveGoal'
 import { useSelectMenu } from './useSelectMenu'
 import { useSetAllergyStatus } from './useSetAllergyStatus'
 
@@ -186,5 +187,41 @@ describe('plan writes', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     expect(queryClient.getQueryData(getPlanKey(PLAN_ID))).toEqual(ANSWER)
+  })
+})
+
+describe('saving a goal', () => {
+  it('refreshes the person and the people list, not the other sections of the person', async () => {
+    const queryClient = createTestQueryClient()
+    const sectionKey = getExclusionsKey(PERSON_ID)
+    for (const queryKey of [
+      getPersonKey(PERSON_ID),
+      PEOPLE_LIST_QUERY_KEY,
+      sectionKey,
+    ]) {
+      queryClient.setQueryData(queryKey, {})
+    }
+    const { result } = await renderHook(() => useSaveGoal(PERSON_ID), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={queryClient}>
+          {children}
+        </QueryClientProvider>
+      ),
+    })
+
+    result.current.mutate({
+      mode: 'MANUAL',
+      goalType: 'CUSTOM',
+      dailyKcal: 2000,
+    })
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    expect(
+      queryClient.getQueryState(getPersonKey(PERSON_ID))?.isInvalidated,
+    ).toBe(true)
+    expect(
+      queryClient.getQueryState(PEOPLE_LIST_QUERY_KEY)?.isInvalidated,
+    ).toBe(true)
+    expect(queryClient.getQueryState(sectionKey)?.isInvalidated).toBe(false)
   })
 })
