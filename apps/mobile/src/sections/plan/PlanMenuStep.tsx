@@ -25,6 +25,7 @@ import {
   MEAL_LABEL_KEYS,
   VARIANT_EMPHASIS_LABEL_KEYS,
 } from './constants'
+import { DayCalories } from './DayCalories'
 import { DayStrip } from './DayStrip'
 import { MealGaps } from './MealGaps'
 import { MenuMealCard } from './MenuMealCard'
@@ -55,7 +56,7 @@ type PlanMenuStepProps = {
 }
 
 export function PlanMenuStep({
-  plan: { id: planId },
+  plan: { id: planId, participants },
   choice,
   onChoiceChange,
   onSaved,
@@ -280,6 +281,12 @@ export function PlanMenuStep({
                       }}
                     />
                   ))}
+                  <DayCalories
+                    participants={participants}
+                    portions={day.slots.flatMap((slot) =>
+                      slot.status === 'FILLED' ? slot.portions : [],
+                    )}
+                  />
                 </>
               ) : null}
               <Text variant="subtitle" color="textMuted">

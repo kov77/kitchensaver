@@ -68,7 +68,22 @@ function kcalWarning(personId = 'person-1') {
   } as never
 }
 
-const CREATED_PLAN = { id: 'plan-1', revision: 1 }
+const CREATED_PLAN = {
+  id: 'plan-1',
+  revision: 1,
+  participants: [
+    {
+      personId: 'person-1',
+      name: 'Max',
+      effectiveTargets: {
+        dailyKcal: 2000,
+        proteinG: null,
+        fatG: null,
+        carbsG: null,
+      },
+    },
+  ],
+}
 
 const MENU_DATE = toIsoDate(new Date())
 
@@ -625,6 +640,18 @@ describe('CreatePlanScreen options', () => {
         'No known conflict with the profiles. This is not a guarantee, always check the labels.',
       ),
     ).toBeTruthy()
+  })
+
+  it('shows the daily goal, the planned part and the portions of each person', async () => {
+    await reachOptions()
+
+    expect(await screen.findByText('Calories for this day')).toBeTruthy()
+    expect(screen.getByText('Daily goal: 2,000 kcal')).toBeTruthy()
+    expect(
+      screen.getByText('Planned for these meals: 700 kcal (35% of the goal)'),
+    ).toBeTruthy()
+    expect(screen.getByText('Portions in the menu: 700 kcal')).toBeTruthy()
+    expect(screen.getByText(/Planned, not eaten/)).toBeTruthy()
   })
 
   it('saves the first menu when no other one was picked', async () => {
@@ -1337,7 +1364,9 @@ describe('CreatePlanScreen options', () => {
       '/api/v1/plans': jest
         .fn()
         .mockResolvedValueOnce(apiResult(201, CREATED_PLAN))
-        .mockResolvedValueOnce(apiResult(201, { id: 'plan-2', revision: 1 })),
+        .mockResolvedValueOnce(
+          apiResult(201, { ...CREATED_PLAN, id: 'plan-2' }),
+        ),
     })
   }
 

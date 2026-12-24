@@ -20,6 +20,7 @@ import { usePrefetchImages } from '@/utils/usePrefetchImages'
 
 import { AlternativesSheet } from './AlternativesSheet'
 import { CHANGED_MEAL_HIGHLIGHT_MS } from './constants'
+import { DayCalories } from './DayCalories'
 import { DayStrip } from './DayStrip'
 import { EmptyMealCard } from './EmptyMealCard'
 import { MealGaps } from './MealGaps'
@@ -133,7 +134,7 @@ export function PlanScreen() {
         failureMessage={t('detail-failure')}
         retryLabel={t('retry')}
       >
-        {({ meals }) => {
+        {({ meals, participants }) => {
           if (!day) return null
           const mealsByKey = new Map(
             meals.map((meal) => [toSlotKey(meal), meal]),
@@ -210,6 +211,12 @@ export function PlanScreen() {
                   </View>
                 )
               })}
+              <DayCalories
+                participants={participants}
+                portions={meals
+                  .filter(({ mealDate }) => mealDate === day)
+                  .flatMap(({ portions }) => portions)}
+              />
             </>
           )
         }}

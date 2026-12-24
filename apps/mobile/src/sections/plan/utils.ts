@@ -8,6 +8,7 @@ import type {
   MenuSlot,
   MenuVariant,
   PlanCandidate,
+  PlanMealPortion,
   PlanStatus,
   PlanSummary,
   PutShoppingMarkBody,
@@ -41,8 +42,10 @@ import {
 } from './constants'
 import type { PeopleValues, WhenValues } from './schemas'
 import type {
+  CalorieParticipant,
   MenuSwap,
   ParticipantDrafts,
+  PersonDayCalories,
   PeopleDraft,
   PlanDraft,
   PlanFlowAction,
@@ -307,6 +310,37 @@ export function listShoppablePlans(plans: readonly PlanSummary[], today: Date) {
       first.plan.periodStart.localeCompare(second.plan.periodStart),
     )
   return shoppable.map(({ plan }) => plan)
+}
+
+function sumKcal(values: readonly number[]) {
+  return values.reduce((total, kcal) => total + kcal, 0)
+}
+
+export function summarizeDayCalories(
+  participants: readonly CalorieParticipant[],
+  portions: readonly Pick<
+    PlanMealPortion,
+    'personId' | 'kcal' | 'targetKcal' | 'bound'
+  >[],
+): PersonDayCalories[] {
+  return participants.flatMap(
+    ({ personId, name, effectiveTargets: { dailyKcal } }) => {
+      const own = portions.filter((portion) => portion.personId === personId)
+      if (own.length === 0) return []
+      const plannedKcal = sumKcal(own.map(({ targetKcal }) => targetKcal))
+      return [
+        {
+          personId,
+          name,
+          dailyKcal,
+          plannedKcal,
+          plannedPercent: Math.round((plannedKcal / dailyKcal) * 100),
+          portionsKcal: sumKcal(own.map(({ kcal }) => kcal)),
+          hasBoundedPortion: own.some(({ bound }) => bound !== null),
+        },
+      ]
+    },
+  )
 }
 
 export function toSlotKey({
