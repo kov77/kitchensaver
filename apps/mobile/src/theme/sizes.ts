@@ -13,7 +13,7 @@ export const sizes = {
   menuShadowOffset: 4,
   menuElevation: 6,
   dishThumbnail: 72,
-  dishHeroAspectRatio: 4 / 3,
+  photoAspectRatio: 4 / 3,
   illustration: 56,
   illustrationIcon: 30,
   stepDot: 8,
