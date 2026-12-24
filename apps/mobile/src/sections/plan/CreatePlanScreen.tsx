@@ -48,7 +48,10 @@ export function CreatePlanScreen() {
 
   const leave = useLeave('/')
 
-  const deletePrevious = ({ id: planId, revision }: DraftPlan) =>
+  const deletePrevious = ({
+    id: planId,
+    revision,
+  }: Pick<DraftPlan, 'id' | 'revision'>) =>
     deletePlan(
       { planId, revision },
       { onError: () => showToast({ message: t('previous-draft-kept') }) },
@@ -58,9 +61,22 @@ export function CreatePlanScreen() {
     createPlan(
       { body, idempotencyKey: getAttemptKey(JSON.stringify(body)) },
       {
-        onSuccess: ({ id, revision }) => {
+        onSuccess: ({ id, revision, participants }) => {
           clearAttemptKey()
-          dispatch({ type: 'planCreated', plan: { id, revision } })
+          dispatch({
+            type: 'planCreated',
+            plan: {
+              id,
+              revision,
+              participants: participants.map(
+                ({ personId, name, effectiveTargets }) => ({
+                  personId,
+                  name,
+                  effectiveTargets,
+                }),
+              ),
+            },
+          })
           if (previousPlan && previousPlan.id !== id) {
             deletePrevious(previousPlan)
           }

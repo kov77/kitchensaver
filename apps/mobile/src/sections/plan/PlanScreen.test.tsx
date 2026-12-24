@@ -55,6 +55,48 @@ function mealWith(changes: Partial<PlanMeal> = {}): PlanMeal {
   }
 }
 
+function participantWith(
+  personId: string,
+  name: string,
+  dailyKcal: number,
+): PlanDetail['participants'][number] {
+  return {
+    personId,
+    name,
+    selectedAt: '2026-12-06T10:00:00.000Z',
+    goal: {
+      mode: 'MANUAL',
+      goalType: 'MAINTAIN',
+      dailyKcal,
+      proteinG: null,
+      fatG: null,
+      carbsG: null,
+      maintenanceKcal: null,
+      goalRevision: 1,
+    },
+    restrictions: { allergyStatus: 'NONE', allergies: [], exclusions: [] },
+    preferences: [],
+    dailyKcalOverride: null,
+    kcalWarningConfirmedFor: null,
+    effectiveTargets: { dailyKcal, proteinG: null, fatG: null, carbsG: null },
+  }
+}
+
+function portionWith(
+  personId: string,
+  targetKcal: number,
+  kcal: number,
+): PlanMeal['portions'][number] {
+  return {
+    personId,
+    factor: kcal / 500,
+    kcal,
+    targetKcal,
+    deviationRatio: (kcal - targetKcal) / targetKcal,
+    bound: null,
+  }
+}
+
 function planWith(changes: Partial<PlanDetail> = {}): PlanDetail {
   return {
     id: 'plan-1',
@@ -190,6 +232,44 @@ describe('PlanScreen', () => {
       screen.getByRole('button', { name: 'Find a dish for Dinner' }),
     ).toBeTruthy()
     expect(screen.queryByText('Lentil soup')).toBeNull()
+  })
+
+  it('shows the goal, the planned part and the portions of each person for the chosen day only', async () => {
+    respondWith(
+      planWith({
+        participants: [
+          participantWith('person-1', 'Anna', 2000),
+          participantWith('person-2', 'Ben', 2400),
+        ],
+        meals: [
+          mealWith({
+            portions: [
+              portionWith('person-1', 600, 625),
+              portionWith('person-2', 720, 750),
+            ],
+          }),
+          mealWith({
+            id: 'meal-2',
+            mealDate: '2026-12-08',
+            portions: [portionWith('person-1', 600, 500)],
+          }),
+        ],
+      }),
+    )
+    await renderWithQuery(<PlanScreen />)
+
+    expect(await screen.findByText('Calories for this day')).toBeTruthy()
+    expect(screen.getByText('Daily goal: 2,000 kcal')).toBeTruthy()
+    expect(screen.getByText('Daily goal: 2,400 kcal')).toBeTruthy()
+    expect(
+      screen.getByText('Planned for these meals: 600 kcal (30% of the goal)'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText('Planned for these meals: 720 kcal (30% of the goal)'),
+    ).toBeTruthy()
+    expect(screen.getByText('Portions in the menu: 625 kcal')).toBeTruthy()
+    expect(screen.getByText('Portions in the menu: 750 kcal')).toBeTruthy()
+    expect(screen.getByText(/Planned, not eaten/)).toBeTruthy()
   })
 
   it('lists the meals without a dish and goes to the day of one', async () => {

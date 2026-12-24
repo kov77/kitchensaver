@@ -4,6 +4,8 @@ import type {
   MenuRecipe,
   MenuSlot,
   MenuVariant,
+  PlanDetail,
+  PlanParticipant,
   ShoppingDepartment,
 } from '@/api/types'
 
@@ -19,6 +21,16 @@ type FlowStep = (typeof PLAN_STEP)[keyof typeof PLAN_STEP]
 type PlanDays = (typeof PLAN_DAYS)[number]
 
 export type CookingTime = (typeof COOKING_TIMES)[number]
+
+export type PersonDayCalories = {
+  personId: string
+  name: string
+  dailyKcal: number
+  plannedKcal: number
+  plannedPercent: number
+  portionsKcal: number
+  hasBoundedPortion: boolean
+}
 
 type ParticipantDraft = { isSelected: boolean; kcal: string }
 
@@ -42,7 +54,14 @@ export type PlanDraft = {
   when: WhenDraft
 }
 
-export type DraftPlan = { id: string; revision: number }
+export type CalorieParticipant = Pick<
+  PlanParticipant,
+  'personId' | 'name' | 'effectiveTargets'
+>
+
+export type DraftPlan = Pick<PlanDetail, 'id' | 'revision'> & {
+  participants: CalorieParticipant[]
+}
 
 type MenuEmphasis = MenuVariant['emphasis']
 

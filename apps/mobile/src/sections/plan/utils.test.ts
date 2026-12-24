@@ -43,6 +43,7 @@ import {
   listShoppablePlans,
   planFlowReducer,
   sortManualItems,
+  summarizeDayCalories,
   toMarkBody,
   toSlotKey,
   toSwap,
@@ -81,7 +82,7 @@ describe('createInitialFlowState', () => {
 
 describe('planFlowReducer', () => {
   const initial = createInitialFlowState(TODAY)
-  const plan: DraftPlan = { id: 'plan-1', revision: 1 }
+  const plan: DraftPlan = { id: 'plan-1', revision: 1, participants: [] }
   const people: PeopleDraft = {
     participants: { 'p-1': { isSelected: true, kcal: '' } },
     hasExtraPortions: true,
@@ -176,10 +177,14 @@ describe('planFlowReducer', () => {
 
     const state = planFlowReducer(requested, {
       type: 'planCreated',
-      plan: { id: 'plan-2', revision: 1 },
+      plan: { id: 'plan-2', revision: 1, participants: [] },
     })
 
-    expect(state.result?.plan).toEqual({ id: 'plan-2', revision: 1 })
+    expect(state.result?.plan).toEqual({
+      id: 'plan-2',
+      revision: 1,
+      participants: [],
+    })
     expect(state.result?.submittedDraft.when.cookingTime).toBe('15')
     expect(state.result?.choice).toEqual(EMPTY_MENU_CHOICE)
   })
@@ -906,5 +911,92 @@ describe('shopping marks', () => {
         ({ id }) => id,
       ),
     ).toEqual(['b', 'a', 'c'])
+  })
+})
+
+describe('summarizeDayCalories', () => {
+  function person(personId: string, dailyKcal: number) {
+    return {
+      personId,
+      name: personId,
+      effectiveTargets: { dailyKcal, proteinG: null, fatG: null, carbsG: null },
+    }
+  }
+
+  function portion(
+    personId: string,
+    targetKcal: number,
+    kcal: number,
+    bound: 'MIN' | 'MAX' | null = null,
+  ) {
+    return { personId, targetKcal, kcal, bound }
+  }
+
+  it('keeps the goal, the planned part and the portions apart', () => {
+    const [summary] = summarizeDayCalories(
+      [person('anna', 2000)],
+      [
+        portion('anna', 500, 450),
+        portion('anna', 700, 750),
+        portion('anna', 600, 600),
+      ],
+    )
+
+    expect(summary).toEqual({
+      personId: 'anna',
+      name: 'anna',
+      dailyKcal: 2000,
+      plannedKcal: 1800,
+      plannedPercent: 90,
+      portionsKcal: 1800,
+      hasBoundedPortion: false,
+    })
+  })
+
+  it('counts only the meals that have a dish', () => {
+    const [summary] = summarizeDayCalories(
+      [person('anna', 2000)],
+      [portion('anna', 600, 625)],
+    )
+
+    expect(summary).toMatchObject({
+      plannedKcal: 600,
+      plannedPercent: 30,
+      portionsKcal: 625,
+    })
+  })
+
+  it('uses the goal of each person and leaves out a person without a portion', () => {
+    const summaries = summarizeDayCalories(
+      [person('anna', 2000), person('ben', 2600), person('cleo', 1800)],
+      [portion('anna', 600, 600), portion('ben', 780, 800)],
+    )
+
+    expect(
+      summaries.map(({ personId, plannedPercent }) => [
+        personId,
+        plannedPercent,
+      ]),
+    ).toEqual([
+      ['anna', 30],
+      ['ben', 30],
+    ])
+  })
+
+  it('says when a portion is held at its smallest or largest size', () => {
+    const [summary] = summarizeDayCalories(
+      [person('anna', 3200)],
+      [portion('anna', 1120, 1000, 'MAX')],
+    )
+
+    expect(summary).toMatchObject({
+      plannedKcal: 1120,
+      portionsKcal: 1000,
+      hasBoundedPortion: true,
+    })
+  })
+
+  it('gives nothing for a day without a dish', () => {
+    expect(summarizeDayCalories([person('anna', 2000)], [])).toEqual([])
   })
 })
