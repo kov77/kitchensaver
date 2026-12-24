@@ -77,16 +77,13 @@ describe('product confirmations', () => {
     const { prisma, own } = await setup()
     const { foodKey } = await brandDependentFood(prisma)
 
-    const response = await own.confirm(
-      confirmationBody(foodKey, { barcode: '4006381333931' }),
-    )
+    const response = await own.confirm(confirmationBody(foodKey))
 
     expect(response.status).toBe(200)
     expect(response.body).toMatchObject({
       foodKey,
       foodRevision: 1,
       productName: 'Test bread',
-      barcode: '4006381333931',
       allergens: [],
       mayContain: [],
       ingredientsText: 'Rice flour, water, yeast, salt',
@@ -95,7 +92,60 @@ describe('product confirmations', () => {
     expect(Date.parse(response.body.expiresAt) - confirmedAt).toBe(
       PRODUCT_CONFIRMATION_VALID_DAYS * MILLISECONDS_PER_DAY,
     )
+    expect(response.body).not.toHaveProperty('barcode')
     expect((await own.list()).body.items).toEqual([response.body])
+  })
+
+  test('confirms a label without a product name', async () => {
+    const { prisma, own } = await setup()
+    const { foodKey } = await brandDependentFood(prisma)
+    const { productName: _productName, ...body } = confirmationBody(foodKey)
+
+    const response = await own.confirm(body)
+
+    expect(response.status).toBe(200)
+    expect(response.body.productName).toBeNull()
+  })
+
+  test('an update without the name keeps the stored name and barcode', async () => {
+    const { prisma, user, own } = await setup()
+    const { foodKey } = await brandDependentFood(prisma)
+    await own.confirm(confirmationBody(foodKey, { productName: 'Old bread' }))
+    await prisma.productConfirmation.update({
+      where: { accountId_foodKey: { accountId: user.accountId, foodKey } },
+      data: { barcode: '4006381333931' },
+    })
+    const { productName: _productName, ...body } = confirmationBody(foodKey, {
+      ingredientsText: 'Wheat flour, water',
+    })
+
+    const response = await own.confirm(body)
+
+    expect(response.status).toBe(200)
+    expect(response.body).toMatchObject({
+      productName: 'Old bread',
+      ingredientsText: 'Wheat flour, water',
+    })
+    const row = await prisma.productConfirmation.findUniqueOrThrow({
+      where: { accountId_foodKey: { accountId: user.accountId, foodKey } },
+    })
+    expect(row).toMatchObject({
+      productName: 'Old bread',
+      barcode: '4006381333931',
+    })
+  })
+
+  test('an update with a null name clears the stored name', async () => {
+    const { prisma, own } = await setup()
+    const { foodKey } = await brandDependentFood(prisma)
+    await own.confirm(confirmationBody(foodKey, { productName: 'Old bread' }))
+
+    const response = await own.confirm(
+      confirmationBody(foodKey, { productName: null }),
+    )
+
+    expect(response.status).toBe(200)
+    expect(response.body.productName).toBeNull()
   })
 
   test('stores the answers as declared and may contain allergens', async () => {
@@ -128,7 +178,6 @@ describe('product confirmations', () => {
     const second = await own.confirm(
       confirmationBody(foodKey, {
         productName: 'Other bread',
-        barcode: null,
         ingredientsText: 'Wheat flour, water',
         declarations: declarationsOf({ WHEAT: 'CONTAINS' }),
       }),
@@ -137,7 +186,6 @@ describe('product confirmations', () => {
     expect(second.status).toBe(200)
     expect(second.body).toMatchObject({
       productName: 'Other bread',
-      barcode: null,
       allergens: ['WHEAT'],
     })
     expect(Date.parse(second.body.confirmedAt)).toBeGreaterThanOrEqual(
@@ -229,8 +277,7 @@ describe('product confirmations', () => {
     ['a NUL character in the text', { ingredientsText: 'flour\0' }],
     ['an empty product name', { productName: '' }],
     ['a too long product name', { productName: 'a'.repeat(121) }],
-    ['a short barcode', { barcode: '1234567' }],
-    ['a barcode with letters', { barcode: '12345678A' }],
+    ['a barcode', { barcode: '4006381333931' }],
     ['an extra field', { accountId: randomUUID() }],
     ['a malformed food key', { foodKey: 'Bread' }],
   ])('answers 422 VALIDATION_FAILED for %s', async (_name, overrides) => {
@@ -404,6 +451,17 @@ describe('database guard of product confirmations', () => {
         }),
       ).rejects.toThrow(/needs a reviewed or published food/)
     }
+  })
+
+  test('accepts a row without a product name', async () => {
+    const { prisma, user } = await setup()
+    const { data } = await confirmationData(prisma, user.accountId)
+
+    const row = await prisma.productConfirmation.create({
+      data: { ...data, productName: null },
+    })
+
+    expect(row.productName).toBeNull()
   })
 
   test('refuses a second confirmation of one food in one account', async () => {

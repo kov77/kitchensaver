@@ -127,7 +127,6 @@ export class ProductConfirmationsService {
     {
       foodKey,
       productName,
-      barcode,
       ingredientsText,
       declarations,
     }: ConfirmProductRequest,
@@ -153,7 +152,6 @@ export class ProductConfirmationsService {
         foodRevision: food.revision,
         confirmedAt: new Date(),
         productName,
-        barcode,
         allergens: allergensWith(declarations, 'CONTAINS'),
         mayContain: allergensWith(declarations, 'MAY_CONTAIN'),
         ingredientsText,

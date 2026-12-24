@@ -49,13 +49,8 @@ export function ConfirmProductForm({
         control={control}
         name="productName"
         label={t('product-name-label')}
+        hint={t('product-name-hint')}
         autoCapitalize="sentences"
-      />
-      <FormTextField
-        control={control}
-        name="barcode"
-        label={t('barcode-label')}
-        keyboardType="number-pad"
       />
       <FormTextField
         control={control}

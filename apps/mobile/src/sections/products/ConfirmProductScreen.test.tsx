@@ -52,10 +52,11 @@ function getChip(name: string, group: 'contains' | 'mayContain') {
   })
 }
 
+const NAME_LABEL = 'Name on the package (optional)'
+
 async function fillRequiredFields(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(await screen.findByLabelText('Product name'), 'Brand loaf')
   await user.type(
-    screen.getByLabelText('Ingredients, as printed on the label'),
+    await screen.findByLabelText('Ingredients, as printed on the label'),
     'wheat flour, water',
   )
 }
@@ -88,7 +89,7 @@ describe('ConfirmProductScreen', () => {
     await user.press(await screen.findByRole('button', { name: 'Save' }))
 
     expect(await screen.findAllByText('This field is required.')).toHaveLength(
-      3,
+      2,
     )
     expect(apiClient.POST).not.toHaveBeenCalled()
   })
@@ -115,6 +116,7 @@ describe('ConfirmProductScreen', () => {
     await renderWithQuery(<ConfirmProductScreen />)
     const user = userEvent.setup()
     await fillRequiredFields(user)
+    await user.type(screen.getByLabelText(NAME_LABEL), 'Brand loaf')
     await user.press(getChip('Wheat', 'contains'))
     await user.press(getChip('Sesame', 'mayContain'))
     await user.press(
@@ -132,7 +134,6 @@ describe('ConfirmProductScreen', () => {
         body: {
           foodKey: 'food:bread',
           productName: 'Brand loaf',
-          barcode: null,
           ingredientsText: 'wheat flour, water',
           declarations: ALLERGEN_CODES.map((allergen) => ({
             allergen,

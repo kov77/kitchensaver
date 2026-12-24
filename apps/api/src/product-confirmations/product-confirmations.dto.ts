@@ -5,7 +5,6 @@ import * as zod from 'zod'
 import { FOOD_KEY_MAX_LENGTH, FOOD_KEY_PATTERN } from '../catalog/constants.js'
 import { AllergenCode } from '../generated/prisma/client.js'
 import {
-  BARCODE_PATTERN,
   DECLARATION_STATUSES,
   INGREDIENTS_TEXT_MAX_LENGTH,
   PRODUCT_NAME_MAX_LENGTH,
@@ -37,8 +36,7 @@ const declarationSchema = zod.strictObject({
 
 export const confirmProductSchema = zod.strictObject({
   foodKey: zod.string().max(FOOD_KEY_MAX_LENGTH).regex(FOOD_KEY_PATTERN),
-  productName: boundedText(PRODUCT_NAME_MAX_LENGTH),
-  barcode: zod.string().regex(BARCODE_PATTERN).nullable().default(null),
+  productName: boundedText(PRODUCT_NAME_MAX_LENGTH).nullable().optional(),
   ingredientsText: labelTextSchema,
   declarations: zod
     .array(declarationSchema)
@@ -60,14 +58,15 @@ export class DeclarationDto {
 
 export class ConfirmProductDto {
   @ApiProperty({ example: 'food:bread' }) foodKey: string
-  @ApiProperty({ maxLength: PRODUCT_NAME_MAX_LENGTH }) productName: string
   @ApiProperty({
     type: String,
+    maxLength: PRODUCT_NAME_MAX_LENGTH,
     nullable: true,
     required: false,
-    description: '8 to 14 digits',
+    description:
+      'The name printed on the package; null clears it, leaving it out keeps the stored name',
   })
-  barcode?: string | null
+  productName?: string | null
   @ApiProperty({
     maxLength: INGREDIENTS_TEXT_MAX_LENGTH,
     description:
@@ -86,8 +85,12 @@ export class ConfirmProductDto {
 export class ProductConfirmationDto {
   @ApiProperty() foodKey: string
   @ApiProperty() foodRevision: number
-  @ApiProperty() productName: string
-  @ApiProperty({ type: String, nullable: true }) barcode: string | null
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'The name printed on the package; null when none was given',
+  })
+  productName: string | null
   @ApiProperty({ enum: AllergenCode, isArray: true }) allergens: AllergenCode[]
   @ApiProperty({ enum: AllergenCode, isArray: true })
   mayContain: AllergenCode[]

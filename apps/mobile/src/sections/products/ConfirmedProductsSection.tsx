@@ -58,18 +58,17 @@ export function ConfirmedProductsSection({
         {confirmations.map((confirmation) => {
           const { foodKey, productName } = confirmation
           const food = findFood(catalog, foodKey)
+          const title = food?.name ?? productName ?? t('unlisted-food')
           return (
             <ConfirmedProductCard
               key={foodKey}
               confirmation={confirmation}
-              foodName={food?.name}
+              title={title}
               validity={getValidity(confirmation, catalog, now)}
               isDisabled={removal.isPending}
               isRemoving={removal.isPending && removal.variables === foodKey}
               onUpdate={food ? () => onUpdate(foodKey) : undefined}
-              onRemove={() =>
-                askToRemove({ foodKey, title: food?.name ?? productName })
-              }
+              onRemove={() => askToRemove({ foodKey, title })}
             />
           )
         })}

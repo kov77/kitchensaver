@@ -3546,15 +3546,10 @@
                     "pattern": "^food:[a-z0-9]+(-[a-z0-9]+)*$"
                   },
                   "productName": {
+                    "nullable": true,
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 120
-                  },
-                  "barcode": {
-                    "default": null,
-                    "nullable": true,
-                    "type": "string",
-                    "pattern": "^[0-9]{8,14}$"
                   },
                   "ingredientsText": {
                     "type": "string",
@@ -3605,7 +3600,6 @@
                 },
                 "required": [
                   "foodKey",
-                  "productName",
                   "ingredientsText",
                   "declarations"
                 ],
@@ -7403,11 +7397,9 @@
             "type": "number"
           },
           "productName": {
-            "type": "string"
-          },
-          "barcode": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The name printed on the package; null when none was given"
           },
           "allergens": {
             "type": "array",
@@ -7475,7 +7467,6 @@
           "foodKey",
           "foodRevision",
           "productName",
-          "barcode",
           "allergens",
           "mayContain",
           "ingredientsText",

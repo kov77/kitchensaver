@@ -777,7 +777,7 @@ model ProductConfirmation {
   accountId       String         @db.Uuid
   foodKey         String
   foodRevision    Int
-  productName     String
+  productName     String?
   barcode         String?
   allergens       AllergenCode[] @default([])
   mayContain      AllergenCode[] @default([])

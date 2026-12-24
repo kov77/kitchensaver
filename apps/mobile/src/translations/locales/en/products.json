@@ -27,8 +27,8 @@
   "form-title": "Confirm {{title}}",
   "form-intro": "Copy what is printed on the package of the product you buy. The confirmation counts only for exactly this product.",
   "form-unavailable": "This food can no longer be confirmed.",
-  "product-name-label": "Product name",
-  "barcode-label": "Barcode (optional)",
+  "product-name-label": "Name on the package (optional)",
+  "product-name-hint": "Add it if you want to tell this brand apart from others.",
   "ingredients-label": "Ingredients, as printed on the label",
   "contains-label": "Contains",
   "may-contain-label": "May contain",
@@ -36,8 +36,8 @@
   "save": "Save",
   "errors-name-too-long": "Use at most {{max}} characters.",
   "errors-ingredients-too-long": "Use at most {{max}} characters.",
-  "errors-barcode": "Enter 8 to 14 digits.",
   "stale": "Outdated: the food changed. Update it to use it in plans.",
+  "unlisted-food": "A food no longer used in dishes",
   "back": "Back",
   "chip-label": "{{group}}: {{allergen}}"
 }

@@ -13,7 +13,7 @@ import type { ConfirmationValidity } from './types'
 
 type ConfirmedProductCardProps = {
   confirmation: ProductConfirmation
-  foodName: string | undefined
+  title: string
   validity: ConfirmationValidity
   isRemoving: boolean
   isDisabled: boolean
@@ -23,7 +23,7 @@ type ConfirmedProductCardProps = {
 
 export function ConfirmedProductCard({
   confirmation,
-  foodName,
+  title,
   validity,
   isRemoving,
   isDisabled,
@@ -39,7 +39,6 @@ export function ConfirmedProductCard({
     confirmedAt,
     expiresAt,
   } = confirmation
-  const title = foodName ?? productName
   const date = formatDisplayDate(new Date(expiresAt))
   const checked = formatDisplayDate(new Date(confirmedAt))
   const validityMessage = {
@@ -54,10 +53,10 @@ export function ConfirmedProductCard({
   return (
     <View style={styles.card}>
       <FoodWithThumbnail images={confirmation.images}>
-        <Text variant="button">{productName}</Text>
-        {foodName ? (
+        <Text variant="button">{title}</Text>
+        {productName && productName !== title ? (
           <Text variant="subtitle" color="textMuted">
-            {foodName}
+            {productName}
           </Text>
         ) : null}
       </FoodWithThumbnail>
