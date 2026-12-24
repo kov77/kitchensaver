@@ -23,7 +23,6 @@ export const BREAD_CONFIRMATION: ProductConfirmation = {
   foodKey: 'food:bread',
   foodRevision: 2,
   productName: 'Brand loaf',
-  barcode: null,
   allergens: ['WHEAT'],
   mayContain: ['SESAME'],
   ingredientsText: 'wheat flour, water, salt',

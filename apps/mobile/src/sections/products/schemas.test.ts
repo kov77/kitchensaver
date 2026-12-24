@@ -4,7 +4,6 @@ import { confirmProductSchema } from './schemas'
 
 const VALID = {
   productName: 'Brand loaf',
-  barcode: '',
   ingredientsText: 'wheat flour, water',
   contains: [],
   mayContain: [],
@@ -17,31 +16,23 @@ function issueMessages(values: object) {
 }
 
 describe('confirmProductSchema', () => {
-  it('accepts a filled form without a barcode', () => {
+  it('accepts a filled form', () => {
     expect(confirmProductSchema.safeParse(VALID).success).toBe(true)
   })
 
-  it('accepts a barcode of 8 to 14 digits only', () => {
-    const accepted = ['12345678', '12345678901234']
-    const rejected = ['1234567', '123456789012345', '1234abcd', '1234 5678']
+  it('accepts a form without a product name and trims a blank one', () => {
+    const result = confirmProductSchema.safeParse({
+      ...VALID,
+      productName: '   ',
+    })
 
-    for (const barcode of accepted) {
-      expect(
-        confirmProductSchema.safeParse({ ...VALID, barcode }).success,
-      ).toBe(true)
-    }
-    for (const barcode of rejected) {
-      expect(issueMessages({ ...VALID, barcode })).toEqual([
-        i18next.t('products:errors-barcode'),
-      ])
-    }
+    expect(result.success && result.data.productName).toBe('')
   })
 
-  it('asks for the required fields with the shared text', () => {
-    const required = i18next.t('common:errors-required')
-
-    expect(issueMessages({ ...VALID, productName: '   ' })).toEqual([required])
-    expect(issueMessages({ ...VALID, ingredientsText: '' })).toEqual([required])
+  it('asks for the ingredient text with the shared text', () => {
+    expect(issueMessages({ ...VALID, ingredientsText: '' })).toEqual([
+      i18next.t('common:errors-required'),
+    ])
   })
 
   it('rejects an ingredient text without a letter or a digit', () => {

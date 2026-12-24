@@ -29,18 +29,11 @@ function getStatus(
 
 export function buildConfirmProductBody(
   foodKey: string,
-  {
-    productName,
-    barcode,
-    ingredientsText,
-    contains,
-    mayContain,
-  }: ConfirmProductValues,
+  { productName, ingredientsText, contains, mayContain }: ConfirmProductValues,
 ): ConfirmProductBody {
   return {
     foodKey,
-    productName,
-    barcode: barcode === '' ? null : barcode,
+    productName: productName === '' ? null : productName,
     ingredientsText,
     declarations: ALLERGEN_CODES.map((allergen) => ({
       allergen,
@@ -54,7 +47,6 @@ export function toFormValues(
 ): ConfirmProductValues {
   return {
     productName: confirmation?.productName ?? '',
-    barcode: confirmation?.barcode ?? '',
     ingredientsText: confirmation?.ingredientsText ?? '',
     contains: confirmation?.allergens ?? [],
     mayContain: confirmation?.mayContain ?? [],

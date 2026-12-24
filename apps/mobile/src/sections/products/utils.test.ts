@@ -13,7 +13,6 @@ import {
 
 const VALUES: ConfirmProductValues = {
   productName: 'Brand loaf',
-  barcode: '',
   ingredientsText: 'wheat flour, water, salt',
   contains: ['WHEAT'],
   mayContain: ['SESAME'],
@@ -25,7 +24,6 @@ const CONFIRMATION: ProductConfirmation = {
   foodKey: 'food:bread',
   foodRevision: 2,
   productName: 'Brand loaf',
-  barcode: '12345678',
   allergens: ['WHEAT'],
   mayContain: ['SESAME'],
   ingredientsText: 'wheat flour, water',
@@ -50,12 +48,11 @@ describe('buildConfirmProductBody', () => {
     ])
   })
 
-  it('sends an empty barcode as null', () => {
-    expect(buildConfirmProductBody('food:bread', VALUES).barcode).toBeNull()
+  it('sends an empty product name as null so a cleared name is removed', () => {
     expect(
-      buildConfirmProductBody('food:bread', { ...VALUES, barcode: '12345678' })
-        .barcode,
-    ).toBe('12345678')
+      buildConfirmProductBody('food:bread', { ...VALUES, productName: '' })
+        .productName,
+    ).toBeNull()
   })
 
   it('keeps the text and the food as typed', () => {
@@ -71,7 +68,6 @@ describe('toFormValues', () => {
   it('starts empty for a food that is not confirmed', () => {
     expect(toFormValues(undefined)).toEqual({
       productName: '',
-      barcode: '',
       ingredientsText: '',
       contains: [],
       mayContain: [],
@@ -82,7 +78,6 @@ describe('toFormValues', () => {
   it('fills the fields from a confirmation but asks to read the label again', () => {
     expect(toFormValues(CONFIRMATION)).toEqual({
       productName: 'Brand loaf',
-      barcode: '12345678',
       ingredientsText: 'wheat flour, water',
       contains: ['WHEAT'],
       mayContain: ['SESAME'],

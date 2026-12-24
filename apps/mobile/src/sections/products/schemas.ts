@@ -3,10 +3,8 @@ import * as zod from 'zod'
 import { ALLERGEN_CODES } from '@/components/organisms/allergy/constants'
 import type { AllergenCode } from '@/core/types'
 import { lazyMessage, REQUIRED_MESSAGE } from '@/utils/messages'
-import { requiredText } from '@/utils/schemas'
 
 import {
-  BARCODE_PATTERN,
   INGREDIENTS_TEXT_MAX_LENGTH,
   LETTER_OR_DIGIT_PATTERN,
   PRODUCT_NAME_MAX_LENGTH,
@@ -19,18 +17,14 @@ const allergenCodes = zod.array(
 )
 
 export const confirmProductSchema = zod.object({
-  productName: requiredText.max(
-    PRODUCT_NAME_MAX_LENGTH,
-    lazyMessage('products:errors-name-too-long', {
-      max: PRODUCT_NAME_MAX_LENGTH,
-    }),
-  ),
-  barcode: zod
+  productName: zod
     .string()
     .trim()
-    .refine(
-      (barcode) => barcode === '' || BARCODE_PATTERN.test(barcode),
-      lazyMessage('products:errors-barcode'),
+    .max(
+      PRODUCT_NAME_MAX_LENGTH,
+      lazyMessage('products:errors-name-too-long', {
+        max: PRODUCT_NAME_MAX_LENGTH,
+      }),
     ),
   ingredientsText: zod
     .string()

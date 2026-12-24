@@ -27,8 +27,8 @@
   "form-title": "Confirmar {{title}}",
   "form-intro": "Copia lo que figura en el envase del producto que compras. La confirmación cuenta solo para exactamente este producto.",
   "form-unavailable": "Este alimento ya no se puede confirmar.",
-  "product-name-label": "Nombre del producto",
-  "barcode-label": "Código de barras (opcional)",
+  "product-name-label": "Nombre en el envase (opcional)",
+  "product-name-hint": "Añádelo si quieres distinguir esta marca de otras.",
   "ingredients-label": "Ingredientes, tal como figuran en la etiqueta",
   "contains-label": "Contiene",
   "may-contain-label": "Puede contener",
@@ -36,8 +36,8 @@
   "save": "Guardar",
   "errors-name-too-long": "Usa como máximo {{max}} caracteres.",
   "errors-ingredients-too-long": "Usa como máximo {{max}} caracteres.",
-  "errors-barcode": "Introduce de 8 a 14 dígitos.",
   "stale": "Desactualizado: el alimento cambió. Actualízalo para usarlo en los planes.",
+  "unlisted-food": "Un alimento que ya no se usa en platos",
   "back": "Atrás",
   "chip-label": "{{group}}: {{allergen}}"
 }

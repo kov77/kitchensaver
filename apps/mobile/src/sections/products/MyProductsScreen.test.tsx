@@ -94,6 +94,27 @@ describe('MyProductsScreen', () => {
     ).toBeTruthy()
   })
 
+  it('names a label without a product name after its food', async () => {
+    answerWith([{ ...BREAD_CONFIRMATION, productName: null }])
+
+    await renderWithQuery(<MyProductsScreen />)
+
+    expect(
+      await screen.findByRole('button', { name: 'Remove Bread' }),
+    ).toBeTruthy()
+    expect(screen.queryByText('Brand loaf')).toBeNull()
+  })
+
+  it('names a label whose food left the dishes and has no product name', async () => {
+    answerWith([{ ...BREAD_CONFIRMATION, productName: null }], [SOY_SAUCE])
+
+    await renderWithQuery(<MyProductsScreen />)
+
+    expect(
+      await screen.findByText('A food no longer used in dishes'),
+    ).toBeTruthy()
+  })
+
   it('does not offer a food again once it is confirmed', async () => {
     answerWith([BREAD_CONFIRMATION])
 

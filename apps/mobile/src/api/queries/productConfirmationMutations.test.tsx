@@ -19,7 +19,6 @@ jest.mock('@/api/apiClient', () => ({
 const BODY: ConfirmProductBody = {
   foodKey: 'food:bread',
   productName: 'Brand loaf',
-  barcode: null,
   ingredientsText: 'wheat flour',
   declarations: [{ allergen: 'WHEAT', status: 'CONTAINS' }],
 }
