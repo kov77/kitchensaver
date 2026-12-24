@@ -177,6 +177,27 @@ export function parseImageUploadArguments(
   }
 }
 
+export interface TechniqueUploadArguments {
+  sourceDirectory: string
+  isCheck: boolean
+  confirmBucket: string
+}
+
+export function parseTechniqueUploadArguments(
+  argv: readonly string[],
+): TechniqueUploadArguments {
+  const usage = 'Usage: --source <directory> --confirm-bucket <name> [--check]'
+  const { values, flags } = parseOptions(argv, {
+    valueOptions: ['--source', '--confirm-bucket'],
+    flagOptions: ['--check'],
+    usage,
+  })
+  const sourceDirectory = values.get('--source')
+  const confirmBucket = values.get('--confirm-bucket')
+  if (!sourceDirectory || !confirmBucket) throw new Error(usage)
+  return { sourceDirectory, isCheck: flags.has('--check'), confirmBucket }
+}
+
 export function databaseNameOf(connectionUrl: string) {
   return new URL(connectionUrl).pathname.slice(1)
 }

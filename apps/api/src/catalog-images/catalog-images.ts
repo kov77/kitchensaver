@@ -12,6 +12,7 @@ import type {
   ImageOwner,
   ImageStorage,
   ImageUploadReport,
+  StoredObject,
 } from './types.js'
 import { webpSize } from './webp.js'
 
@@ -159,12 +160,12 @@ async function findOwnerId(prisma: PrismaClient, owner: ImageOwner) {
   return version ? { recipeVersionId: version.id } : null
 }
 
-async function storeObject(storage: ImageStorage, candidate: ImageCandidate) {
-  const outcome = await storage.put(candidate)
+export async function storeObject(storage: ImageStorage, object: StoredObject) {
+  const outcome = await storage.put(object)
   if (outcome === 'stored') return
-  if ((await storage.findSha256(candidate.objectKey)) !== candidate.sha256) {
+  if ((await storage.findSha256(object.objectKey)) !== object.sha256) {
     throw new Error(
-      `${candidate.objectKey} appeared in the bucket with different content`,
+      `${object.objectKey} appeared in the bucket with different content`,
     )
   }
 }

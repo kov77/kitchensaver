@@ -5,7 +5,7 @@ import {
   S3ServiceException,
 } from '@aws-sdk/client-s3'
 
-import type { R2UploadEnv } from '../config/env.js'
+import type { R2StorageEnv } from '../config/env.js'
 import { IMAGE_CACHE_CONTROL, IMAGE_CONTENT_TYPE } from './constants.js'
 import type { ImageStorage } from './types.js'
 
@@ -18,7 +18,7 @@ export function createR2Storage({
   R2_ACCESS_KEY_ID,
   R2_SECRET_ACCESS_KEY,
   R2_BUCKET,
-}: R2UploadEnv): ImageStorage {
+}: R2StorageEnv): ImageStorage {
   const client = new S3Client({
     region: 'auto',
     requestChecksumCalculation: 'WHEN_REQUIRED',

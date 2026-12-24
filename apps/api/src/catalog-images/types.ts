@@ -7,16 +7,19 @@ export type ImageOwner =
   | { kind: 'recipe'; slug: string; version: number }
   | { kind: 'food'; foodKey: string; revision: number }
 
-export interface ImageCandidate extends ImageSize {
-  owner: ImageOwner
+export interface StoredObject {
+  objectKey: string
   bytes: Buffer
   sha256: string
-  objectKey: string
+}
+
+export interface ImageCandidate extends ImageSize, StoredObject {
+  owner: ImageOwner
 }
 
 export interface ImageStorage {
   findSha256(objectKey: string): Promise<string | null>
-  put(candidate: ImageCandidate): Promise<'stored' | 'exists'>
+  put(object: StoredObject): Promise<'stored' | 'exists'>
 }
 
 export interface ImageUploadReport {
@@ -24,5 +27,16 @@ export interface ImageUploadReport {
   recorded: string[]
   alreadyStored: string[]
   missingOwner: string[]
-  conflicts: { objectKey: string; message: string }[]
+  conflicts: ObjectConflict[]
+}
+
+export interface ObjectConflict {
+  objectKey: string
+  message: string
+}
+
+export interface TechniqueUploadReport {
+  uploaded: string[]
+  alreadyStored: string[]
+  conflicts: ObjectConflict[]
 }
