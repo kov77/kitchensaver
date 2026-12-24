@@ -23,13 +23,9 @@ export function useSelectMenu() {
           body,
         }),
       ),
-    onSuccess: (_plan, { planId }) =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
-        queryClient.invalidateQueries({
-          queryKey: getPlanKey(planId),
-          exact: true,
-        }),
-      ]),
+    onSuccess: (plan, { planId }) => {
+      queryClient.setQueryData(getPlanKey(planId), plan)
+      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
+    },
   })
 }

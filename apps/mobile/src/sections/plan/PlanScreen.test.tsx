@@ -2,11 +2,15 @@ import { act, screen, userEvent, waitFor } from '@testing-library/react-native'
 import { AppState, type AppStateStatus } from 'react-native'
 
 import { apiClient } from '@/api/apiClient'
+import { getPlanKey } from '@/api/queryKeys'
 import type { PlanDetail, PlanMeal } from '@/api/types'
 import { apiError } from '@/test-utils/apiError'
 import { apiResult } from '@/test-utils/apiResult'
 import { showToast } from '@/core/toast/toastStore'
-import { renderWithQuery } from '@/test-utils/renderWithQuery'
+import {
+  createTestQueryClient,
+  renderWithQuery,
+} from '@/test-utils/renderWithQuery'
 
 import { CHANGED_MEAL_HIGHLIGHT_MS } from './constants'
 import { PlanScreen } from './PlanScreen'
@@ -212,6 +216,20 @@ describe('PlanScreen', () => {
     expect(apiClient.GET).toHaveBeenCalledWith('/api/v1/plans/{id}', {
       params: { path: { id: 'plan-1' } },
     })
+  })
+
+  it('shows a plan written a moment ago without reading it again', async () => {
+    respondWith(planWith())
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(getPlanKey('plan-1'), planWith())
+
+    await renderWithQuery(<PlanScreen />, queryClient)
+
+    expect(await screen.findByText('Lentil soup')).toBeTruthy()
+    expect(apiClient.GET).not.toHaveBeenCalledWith(
+      '/api/v1/plans/{id}',
+      expect.anything(),
+    )
   })
 
   it('shows one day at a time and an empty meal as a place to fill', async () => {

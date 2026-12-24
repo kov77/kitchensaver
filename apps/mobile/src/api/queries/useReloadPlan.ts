@@ -1,9 +1,12 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
+import { getPlanKey } from '../queryKeys'
 import { unwrapResponse } from '../unwrapResponse'
 
 export function useReloadPlan() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     meta: { skipGlobalError: true },
     mutationFn: async (planId: string) =>
@@ -12,5 +15,8 @@ export function useReloadPlan() {
           params: { path: { id: planId } },
         }),
       ),
+    onSuccess: (plan, planId) => {
+      queryClient.setQueryData(getPlanKey(planId), plan)
+    },
   })
 }

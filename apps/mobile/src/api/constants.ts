@@ -11,3 +11,5 @@ export const PRODUCT_CONFIRMATIONS_QUERY_KEY = [
   'product-confirmations',
 ] as const
 export const CLIENT_REQUEST_ID_HEADER = 'X-Client-Request-Id'
+
+export const CACHED_READ_STALE_MS = 30_000

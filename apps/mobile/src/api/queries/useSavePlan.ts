@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import { apiClient } from '../apiClient'
 import { PLANS_LIST_QUERY_KEY } from '../constants'
+import { getPlanKey } from '../queryKeys'
 import { unwrapResponse } from '../unwrapResponse'
 
 type SavePlanVariables = {
@@ -21,7 +22,9 @@ export function useSavePlan() {
           body: { revision, status: 'SAVED' },
         }),
       ),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY }),
+    onSuccess: (plan, { planId }) => {
+      queryClient.setQueryData(getPlanKey(planId), plan)
+      void queryClient.invalidateQueries({ queryKey: PLANS_LIST_QUERY_KEY })
+    },
   })
 }

@@ -144,6 +144,43 @@ describe('PersonScreen', () => {
     })
   })
 
+  it('asks for the profile sections while the person is still loading, once each', async () => {
+    respondWith({ person: new Promise<ApiResult>(() => undefined) as never })
+    await renderPerson()
+
+    await waitFor(() =>
+      expect(requestedPaths).toEqual(
+        expect.arrayContaining([
+          '/api/v1/people/{id}/body-parameters',
+          '/api/v1/people/{id}/exclusions',
+          '/api/v1/people/{id}/preferences',
+        ]),
+      ),
+    )
+    expect(screen.queryByText('Lose weight · 2,100 kcal/day')).toBeNull()
+  })
+
+  it('names the person from the people list while the profile loads', async () => {
+    respondWith({ person: new Promise<ApiResult>(() => undefined) as never })
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(PEOPLE_LIST_QUERY_KEY, [PERSON])
+
+    await renderWithQuery(<PersonScreen />, queryClient)
+
+    expect(await screen.findByRole('header', { name: 'Max' })).toBeTruthy()
+  })
+
+  it('does not ask twice for a profile section that the card shows', async () => {
+    await renderPerson()
+    await screen.findByText('Lose weight · 2,100 kcal/day')
+
+    expect(
+      requestedPaths.filter(
+        (path) => path === '/api/v1/people/{id}/exclusions',
+      ),
+    ).toHaveLength(1)
+  })
+
   it('shows the excluded foods and the food ratings of the person', async () => {
     respondWith({
       exclusions: apiResult(200, [
