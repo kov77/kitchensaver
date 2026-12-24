@@ -8,6 +8,8 @@ import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { Text } from '@/components/atoms/Text'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
+import { SCENARIO } from '@/core/constants'
+import { startScenario } from '@/core/scenarioTimings'
 
 import { PlanRow } from './PlanRow'
 import { styles } from './PlansScreen.styles'
@@ -51,12 +53,13 @@ export function PlanSection({ status, emptyText }: PlanSectionProps) {
         <PlanRow
           key={plan.id}
           plan={plan}
-          onOpen={() =>
+          onOpen={() => {
+            startScenario(SCENARIO.PLAN_OPEN)
             router.push({
               pathname: '/plan/[planId]',
               params: { planId: plan.id },
             })
-          }
+          }}
         />
       ))}
       {hasNextPage ? (

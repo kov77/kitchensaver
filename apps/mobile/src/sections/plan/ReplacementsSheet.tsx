@@ -13,7 +13,10 @@ import { Text } from '@/components/atoms/Text'
 import { BottomSheet } from '@/components/molecules/BottomSheet'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { LoadFailure } from '@/components/molecules/LoadFailure'
+import { SCENARIO } from '@/core/constants'
+import { startScenario } from '@/core/scenarioTimings'
 import { showToast } from '@/core/toast/toastStore'
+import { useScenarioReady } from '@/core/useScenarioReady'
 import { formatDisplayDay, parseIsoDate } from '@/utils/dates'
 import { getErrorMessage, isRevisionConflictError } from '@/utils/errors'
 import { toggleInSet } from '@/utils/sets'
@@ -67,6 +70,7 @@ export function ReplacementsSheet({
       excludedCandidateIds: [...(excludedBySlot[toSlotKey(slot)] ?? [])],
     })),
   })
+  useScenarioReady(data !== undefined, [SCENARIO.PLAN_REPLACE])
   const recipesById = new Map(
     (data?.recipes ?? []).map((recipe) => [recipe.recipeVersionId, recipe]),
   )
@@ -77,6 +81,7 @@ export function ReplacementsSheet({
   const chosen = changes.filter((change) => !skipped.has(toChoiceKey(change)))
 
   const showOthers = () => {
+    startScenario(SCENARIO.PLAN_REPLACE)
     setExcludedBySlot((previous) =>
       Object.fromEntries([
         ...Object.entries(previous),

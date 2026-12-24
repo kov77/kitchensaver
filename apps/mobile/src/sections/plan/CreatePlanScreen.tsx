@@ -7,6 +7,8 @@ import { useDeletePlan } from '@/api/queries/useDeletePlan'
 import type { CreatePlanBody } from '@/api/types'
 import { KcalWarningDialog } from '@/components/organisms/goal/KcalWarningDialog'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { SCENARIO } from '@/core/constants'
+import { startScenario } from '@/core/scenarioTimings'
 import { showToast } from '@/core/toast/toastStore'
 import { useAttemptKey } from '@/core/useAttemptKey'
 import { useLeave } from '@/core/useLeave'
@@ -114,6 +116,7 @@ export function CreatePlanScreen() {
               : null
           }
           onGenerate={(when) => {
+            startScenario(SCENARIO.MENU_GENERATE)
             dispatch({ type: 'generateRequested', when })
             send(buildCreatePlanBody({ ...draft, when }))
           }}

@@ -10,6 +10,8 @@ import { FooterLink } from '@/components/molecules/FooterLink'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { SCENARIO } from '@/core/constants'
+import { startScenario } from '@/core/scenarioTimings'
 import { getErrorMessage } from '@/utils/errors'
 
 import { styles } from './PeopleScreen.styles'
@@ -46,12 +48,13 @@ export function PeopleScreen() {
             <PersonRow
               key={person.id}
               person={person}
-              onOpen={() =>
+              onOpen={() => {
+                startScenario(SCENARIO.PERSON_OPEN)
                 router.push({
                   pathname: '/person/[personId]',
                   params: { personId: person.id },
                 })
-              }
+              }}
             />
           ))}
         </View>

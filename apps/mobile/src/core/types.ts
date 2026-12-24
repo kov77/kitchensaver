@@ -10,6 +10,10 @@ import type {
   StoredBodyParameters,
 } from '@/api/types'
 
+import type { SCENARIO } from './constants'
+
+export type ScenarioName = (typeof SCENARIO)[keyof typeof SCENARIO]
+
 export type AppAccess =
   | 'loading'
   | 'unavailable'

@@ -11,8 +11,11 @@ import { IconButton } from '@/components/atoms/IconButton'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { SCENARIO } from '@/core/constants'
+import { startScenario } from '@/core/scenarioTimings'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { useRefetchOnForeground } from '@/core/useRefetchOnForeground'
+import { useScenarioReady } from '@/core/useScenarioReady'
 import { formatDisplayDay, parseIsoDate, toIsoDate } from '@/utils/dates'
 import { toggleInSet } from '@/utils/sets'
 import { useOpenValue } from '@/utils/useOpen'
@@ -48,6 +51,10 @@ export function PlanScreen() {
   const router = useRouter()
   const planQuery = usePlan(planId)
   useRefetchOnForeground(planQuery.refetch)
+  useScenarioReady(planQuery.data !== undefined, [
+    SCENARIO.PLAN_OPEN,
+    SCENARIO.MENU_SAVE,
+  ])
   usePrefetchImages(
     (planQuery.data?.meals ?? []).flatMap(({ recipe: { images } }) =>
       images.slice(0, 1).map(({ url }) => url),
@@ -78,6 +85,10 @@ export function PlanScreen() {
     setHighlightedKeys(new Set(slots.map(toSlotKey)))
   const [replacement, { open: openReplacement, close: closeReplacement }] =
     useOpenValue<Replacement>()
+  const startReplacement = (value: Replacement) => {
+    startScenario(SCENARIO.PLAN_REPLACE)
+    openReplacement(value)
+  }
   const { data: loadedPlan } = planQuery
   const planDays = loadedPlan
     ? listPlanDays(loadedPlan.periodStart, loadedPlan.days)
@@ -108,7 +119,7 @@ export function PlanScreen() {
                 accessibilityLabel={replaceDayTitle}
                 isDisabled={dayTargets.length === 0}
                 onPress={() =>
-                  openReplacement({
+                  startReplacement({
                     title: replaceDayTitle,
                     targets: dayTargets,
                   })
@@ -119,7 +130,7 @@ export function PlanScreen() {
                 accessibilityLabel={t('replace-week')}
                 isDisabled={planTargets.length === 0}
                 onPress={() =>
-                  openReplacement({
+                  startReplacement({
                     title: t('replace-week'),
                     targets: planTargets,
                   })

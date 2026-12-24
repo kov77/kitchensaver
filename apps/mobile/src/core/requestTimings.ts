@@ -2,6 +2,7 @@ import type { RequestTiming } from '@/api/types'
 import { percentile } from '@/utils/numbers'
 
 import { MAX_TIMING_SAMPLES, TIMING_SUMMARY_EVERY } from './constants'
+import { areTimingsEnabled, noteScenarioRequest } from './scenarioTimings'
 
 export type RouteTimingSummary = {
   route: string
@@ -65,7 +66,8 @@ function formatSummary({
 }
 
 export function recordRequestTiming(timing: RequestTiming) {
-  if (!__DEV__) return
+  if (!areTimingsEnabled()) return
+  noteScenarioRequest(timing)
   samples.push(timing)
   if (samples.length > MAX_TIMING_SAMPLES) samples.shift()
   recordedCount += 1
