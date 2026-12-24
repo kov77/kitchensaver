@@ -22,7 +22,12 @@ export const styles = StyleSheet.create({
   },
   hero: {
     width: '100%',
-    aspectRatio: sizes.dishHeroAspectRatio,
+    aspectRatio: sizes.photoAspectRatio,
+    borderRadius: radius.card,
+  },
+  step: {
+    width: '100%',
+    aspectRatio: sizes.photoAspectRatio,
     borderRadius: radius.card,
   },
 })

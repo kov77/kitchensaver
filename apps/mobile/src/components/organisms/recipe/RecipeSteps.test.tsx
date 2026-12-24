@@ -58,6 +58,7 @@ describe('RecipeSteps', () => {
       { uri: ONION_PHOTO.url, width: 480, height: 360 },
     ])
     expect(screen.getAllByTestId('catalog-image', HIDDEN_PAGES)).toHaveLength(1)
+    expect(screen.getByTestId('catalog-image').props.contentFit).toBe('contain')
     expect(
       screen.getAllByTestId('catalog-image-placeholder', HIDDEN_PAGES),
     ).toHaveLength(1)

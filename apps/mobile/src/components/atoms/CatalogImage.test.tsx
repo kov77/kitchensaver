@@ -22,6 +22,12 @@ describe('CatalogImage', () => {
     expect(screen.queryByTestId('catalog-image-placeholder')).toBeNull()
   })
 
+  it('fits a step picture whole into its frame so a square dish photo is not cropped', async () => {
+    await render(<CatalogImage images={[IMAGE]} size="step" />)
+
+    expect(screen.getByTestId('catalog-image').props.contentFit).toBe('contain')
+  })
+
   it('keeps the same space when there is no picture', async () => {
     await render(<CatalogImage images={[]} size="food" />)
 

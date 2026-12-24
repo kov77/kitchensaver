@@ -35,6 +35,13 @@ export const ICON_NAMES = {
 
 export const IMAGE_TRANSITION_MS = 150
 
+export const CATALOG_IMAGE_FITS = {
+  food: 'cover',
+  dish: 'cover',
+  hero: 'cover',
+  step: 'contain',
+} as const
+
 export const ILLUSTRATION_NAMES = {
   prepare: 'knife',
   cook: 'stove',

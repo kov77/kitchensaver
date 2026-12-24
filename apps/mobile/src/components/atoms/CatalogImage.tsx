@@ -2,7 +2,7 @@ import { Image } from 'expo-image'
 import { View } from 'react-native'
 
 import { styles } from './CatalogImage.styles'
-import { IMAGE_TRANSITION_MS } from './constants'
+import { CATALOG_IMAGE_FITS, IMAGE_TRANSITION_MS } from './constants'
 
 type CatalogImageSource = {
   url: string
@@ -12,7 +12,7 @@ type CatalogImageSource = {
 
 type CatalogImageProps = {
   images: readonly CatalogImageSource[]
-  size: 'food' | 'dish' | 'hero'
+  size: keyof typeof CATALOG_IMAGE_FITS
   onError?: () => void
 }
 
@@ -40,7 +40,7 @@ export function CatalogImage({ images, size, onError }: CatalogImageProps) {
       }))}
       recyclingKey={first.url}
       cachePolicy="memory-disk"
-      contentFit="cover"
+      contentFit={CATALOG_IMAGE_FITS[size]}
       transition={IMAGE_TRANSITION_MS}
       accessible={false}
       onError={onError}

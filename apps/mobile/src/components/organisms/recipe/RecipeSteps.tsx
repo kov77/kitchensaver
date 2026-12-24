@@ -93,7 +93,7 @@ export function RecipeSteps({ steps, ingredients }: RecipeStepsProps) {
               {photos.length > 0 ? (
                 <CatalogImage
                   images={isCurrent ? photos : []}
-                  size="hero"
+                  size="step"
                   onError={() =>
                     setFailedPhotos(
                       (failed) =>
