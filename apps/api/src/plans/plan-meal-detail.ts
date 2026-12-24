@@ -1,4 +1,6 @@
 import {
+  type CheckedIngredient,
+  isAwaitingLabel,
   isVerifiedComposition,
   OUTPUT_DECIMALS,
   roundTo,
@@ -114,6 +116,33 @@ function personReasons(
     }
     return []
   })
+}
+
+export function findLabelCheckFoodKeys({
+  recipe: { checked },
+  participantIds,
+  checks,
+}: Pick<ReviewInput, 'participantIds' | 'checks'> & {
+  recipe: Pick<ReviewRecipe, 'checked'>
+}) {
+  const results = [...checks.values()].map(({ result }) => result)
+  if (results.some(({ verdict }) => verdict === 'BLOCKED')) {
+    return new Set<string>()
+  }
+  const waiting = checked.ingredients.filter(isAwaitingLabel)
+  const flaggedIds = new Set(
+    results
+      .filter(({ verdict }) => verdict === 'NEEDS_VERIFICATION')
+      .flatMap(({ reasons }) => reasons)
+      .flatMap(({ ingredientId }) => (ingredientId ? [ingredientId] : [])),
+  )
+  const needsLabel = (ingredient: CheckedIngredient) =>
+    participantIds.length === 0 || flaggedIds.has(ingredient.id)
+  return new Set(
+    waiting
+      .filter(needsLabel)
+      .flatMap(({ foodKey }) => (foodKey ? [foodKey] : [])),
+  )
 }
 
 function hasUnverifiedIngredient({ checked }: ReviewRecipe) {

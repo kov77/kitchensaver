@@ -156,6 +156,7 @@ export function toShoppingListItems(
   meals: readonly ShoppingListMealDto[],
   facts: ReadonlyMap<string, FoodFacts>,
   marks: ReadonlyMap<string, ShoppingMark>,
+  labelFoodKeysByMeal: ReadonlyMap<string, ReadonlySet<string>>,
 ): ShoppingListItemDto[] {
   const reviewMealIds = new Set(
     meals.filter(({ review }) => review.required).map(({ mealId }) => mealId),
@@ -169,6 +170,11 @@ export function toShoppingListItems(
       department,
       mark: toItemMark(item, marks.get(key)),
       reviewMealIds: item.mealIds.filter((mealId) => reviewMealIds.has(mealId)),
+      labelCheckMealIds: item.mealIds.filter(
+        (mealId) =>
+          reviewMealIds.has(mealId) &&
+          labelFoodKeysByMeal.get(mealId)?.has(item.foodKey),
+      ),
     }
   })
 }

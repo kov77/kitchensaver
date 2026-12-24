@@ -54,6 +54,20 @@ export function toFormValues(
   }
 }
 
+export function searchConfirmableFoods(
+  foods: readonly ConfirmableFood[],
+  search: string,
+  confirmedFoodKeys: ReadonlySet<string>,
+): ConfirmableFood[] | null {
+  const term = search.trim().toLocaleLowerCase('en-US')
+  if (term === '') return null
+  return foods.filter(
+    ({ foodKey, name }) =>
+      !confirmedFoodKeys.has(foodKey) &&
+      name.toLocaleLowerCase('en-US').includes(term),
+  )
+}
+
 export function findFood(
   { status, foods }: FoodCatalogState,
   foodKey: string,

@@ -79,7 +79,7 @@ function dish(
 }
 
 describe('GET /product-confirmations/foods', () => {
-  test('lists a brand-dependent food with its name and the dishes that use it', async () => {
+  test('lists a brand-dependent food with its name and pictures but no catalog counts', async () => {
     const { prisma, foods } = await setup()
     const bread = await brandDependentFood(prisma)
     const sauce = await brandDependentFood(prisma)
@@ -103,13 +103,12 @@ describe('GET /product-confirmations/foods', () => {
       foodKey: bread.food.foodKey,
       foodRevision: 1,
       name: bread.name,
-      recipeCount: 2,
-      onlyUnverifiedCount: 1,
       images: [breadImage],
     })
-    expect(byKey.get(sauce.food.foodKey)).toMatchObject({
-      recipeCount: 1,
-      onlyUnverifiedCount: 0,
+    expect(byKey.get(sauce.food.foodKey)).toEqual({
+      foodKey: sauce.food.foodKey,
+      foodRevision: 1,
+      name: sauce.name,
       images: [],
     })
   })
@@ -160,7 +159,7 @@ describe('GET /product-confirmations/foods', () => {
     expect(keys).not.toContain(retiredOnly.food.foodKey)
   })
 
-  test('offers the latest revision and counts only the dishes pinned to it', async () => {
+  test('offers the latest revision', async () => {
     const { prisma, foods } = await setup()
     const first = await brandDependentFood(prisma)
     const second = await brandDependentFood(prisma, {
@@ -174,11 +173,7 @@ describe('GET /product-confirmations/foods', () => {
       ({ foodKey }: { foodKey: string }) => foodKey === first.food.foodKey,
     )
 
-    expect(item).toMatchObject({
-      foodRevision: 2,
-      name: first.name,
-      recipeCount: 1,
-    })
+    expect(item).toMatchObject({ foodRevision: 2, name: first.name })
   })
 
   test('ignores a draft revision that is newer than the reviewed one', async () => {
@@ -195,7 +190,7 @@ describe('GET /product-confirmations/foods', () => {
       ({ foodKey }: { foodKey: string }) => foodKey === first.food.foodKey,
     )
 
-    expect(item).toMatchObject({ foodRevision: 1, recipeCount: 1 })
+    expect(item).toMatchObject({ foodRevision: 1 })
   })
 
   test('names a food without an English alias by its key', async () => {
@@ -210,16 +205,22 @@ describe('GET /product-confirmations/foods', () => {
     expect(item).toMatchObject({ name: nameless.food.foodKey })
   })
 
-  test('counts a dish once when it holds the same food twice', async () => {
+  test('counts a dish once in the order when it holds the same food more than once', async () => {
     const { prisma, foods } = await setup()
-    const bread = await brandDependentFood(prisma)
-    await dish(prisma, bread, bread)
+    const repeated = await brandDependentFood(prisma)
+    const common = await brandDependentFood(prisma)
+    await dish(prisma, repeated, repeated, repeated)
+    await dish(prisma, common)
+    await dish(prisma, common)
 
-    const item = (await foods.foods()).body.items.find(
-      ({ foodKey }: { foodKey: string }) => foodKey === bread.food.foodKey,
+    const keys = (await foods.foods()).body.items.map(
+      ({ foodKey }: { foodKey: string }) => foodKey,
     )
 
-    expect(item).toMatchObject({ recipeCount: 1, onlyUnverifiedCount: 1 })
+    expect(keys.indexOf(common.food.foodKey)).toBeGreaterThanOrEqual(0)
+    expect(keys.indexOf(common.food.foodKey)).toBeLessThan(
+      keys.indexOf(repeated.food.foodKey),
+    )
   })
 
   test('leaves out a food that only a component recipe uses', async () => {

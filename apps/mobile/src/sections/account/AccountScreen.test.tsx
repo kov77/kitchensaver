@@ -28,9 +28,9 @@ describe('AccountScreen', () => {
 
     await userEvent
       .setup()
-      .press(screen.getByRole('button', { name: 'My products' }))
+      .press(screen.getByRole('button', { name: 'Saved labels' }))
 
-    expect(mockPush).toHaveBeenCalledWith('/my-products')
+    expect(mockPush).toHaveBeenCalledWith('/saved-labels')
   })
 
   it('signs out', async () => {

@@ -20,9 +20,9 @@ export function AccountScreen() {
         back={{ label: t('back'), onPress: goBack }}
       />
       <Button
-        title={t('my-products')}
+        title={t('saved-labels')}
         variant="secondary"
-        onPress={() => router.push('/my-products')}
+        onPress={() => router.push('/saved-labels')}
       />
       <Button
         title={t('log-out')}

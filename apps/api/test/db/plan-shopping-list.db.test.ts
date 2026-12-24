@@ -70,6 +70,7 @@ describe('GET /plans/:id/shopping-list', () => {
         unmeasured: false,
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
+        labelCheckMealIds: [],
         images: [],
         mark: null,
         contributions: [
@@ -91,6 +92,7 @@ describe('GET /plans/:id/shopping-list', () => {
         unmeasured: false,
         mealIds: [meals[0]?.id],
         reviewMealIds: [],
+        labelCheckMealIds: [],
         images: [],
         mark: null,
         contributions: [

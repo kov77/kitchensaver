@@ -23,14 +23,6 @@ export function ConfirmableFoodCard({
     <View style={styles.card}>
       <FoodWithThumbnail images={food.images}>
         <Text variant="button">{food.name}</Text>
-        <Text variant="subtitle" color="textMuted">
-          {t('food-dishes', { count: food.recipeCount })}
-        </Text>
-        {food.onlyUnverifiedCount > 0 ? (
-          <Text variant="subtitle" color="textMuted">
-            {t('food-dishes-only', { count: food.onlyUnverifiedCount })}
-          </Text>
-        ) : null}
       </FoodWithThumbnail>
       <Button
         title={t('confirm')}

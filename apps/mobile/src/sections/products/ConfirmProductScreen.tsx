@@ -21,7 +21,7 @@ export function ConfirmProductScreen() {
   const confirmations = useProductConfirmations()
   const confirmProduct = useConfirmProduct()
 
-  const { goBack, leave } = useLeaveScreen('/my-products', {
+  const { goBack, leave } = useLeaveScreen('/saved-labels', {
     isBlocked: confirmProduct.isPending,
   })
   const food = foods.data?.items.find(

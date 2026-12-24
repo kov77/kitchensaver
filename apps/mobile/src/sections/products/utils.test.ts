@@ -1,12 +1,13 @@
 import type { ProductConfirmation } from '@/api/types'
 
-import { BREAD } from './fixtures'
+import { BREAD, SOY_SAUCE } from './fixtures'
 
 import type { ConfirmProductValues } from './schemas'
 import {
   buildConfirmProductBody,
   findNextExpiry,
   getValidity,
+  searchConfirmableFoods,
   toFormValues,
   toggleDeclaration,
 } from './utils'
@@ -61,6 +62,26 @@ describe('buildConfirmProductBody', () => {
       productName: 'Brand loaf',
       ingredientsText: 'wheat flour, water, salt',
     })
+  })
+})
+
+describe('searchConfirmableFoods', () => {
+  const NONE_CONFIRMED = new Set<string>()
+
+  it('finds nothing to show before a search is typed', () => {
+    expect(searchConfirmableFoods([BREAD], '   ', NONE_CONFIRMED)).toBeNull()
+  })
+
+  it('matches part of the name without regard to case or spaces around', () => {
+    expect(
+      searchConfirmableFoods([BREAD, SOY_SAUCE], '  SAU ', NONE_CONFIRMED),
+    ).toEqual([SOY_SAUCE])
+  })
+
+  it('leaves out a food that already has a label', () => {
+    expect(
+      searchConfirmableFoods([BREAD, SOY_SAUCE], 'a', new Set([BREAD.foodKey])),
+    ).toEqual([SOY_SAUCE])
   })
 })
 

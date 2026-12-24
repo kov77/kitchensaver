@@ -5,8 +5,6 @@ export const BREAD: ConfirmableFood = {
   foodKey: 'food:bread',
   foodRevision: 2,
   name: 'Bread',
-  recipeCount: 7,
-  onlyUnverifiedCount: 3,
 }
 
 export const SOY_SAUCE: ConfirmableFood = {
@@ -14,8 +12,6 @@ export const SOY_SAUCE: ConfirmableFood = {
   foodKey: 'food:soy-sauce',
   foodRevision: 1,
   name: 'Soy sauce',
-  recipeCount: 15,
-  onlyUnverifiedCount: 0,
 }
 
 export const BREAD_CONFIRMATION: ProductConfirmation = {

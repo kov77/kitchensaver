@@ -1,8 +1,13 @@
-import type { SharedMealParticipantResult } from '@kitchensaver/nutrition'
+import type {
+  CheckedIngredient,
+  CheckReason,
+  SharedMealParticipantResult,
+} from '@kitchensaver/nutrition'
 import { describe, expect, test } from 'vitest'
 
 import type { MealRecipe } from '../catalog/meal-recipe.js'
 import {
+  findLabelCheckFoodKeys,
   portionMacros,
   reviewMeal,
   roundPerServing,
@@ -16,12 +21,13 @@ const PERSON_ID = '0196d1a0-0000-7000-8000-000000000001'
 
 function checkOf(
   verdict: SharedMealParticipantResult['result']['verdict'],
+  reasons: CheckReason[] = [],
 ): SharedMealParticipantResult {
   return {
     personId: PERSON_ID,
     result: {
       verdict,
-      reasons: [],
+      reasons,
       badge: {
         allergens: [],
         mayContainAllergens: [],
@@ -127,6 +133,96 @@ describe('reviewMeal', () => {
       reasons: [],
       warnings: ['NO_RESTRICTIONS_CHECKED', 'EXTRA_PORTIONS_NOT_CHECKED'],
     })
+  })
+})
+
+describe('findLabelCheckFoodKeys', () => {
+  const brandDependent: CheckedIngredient = {
+    id: 'line-pesto',
+    names: ['pesto'],
+    foodKey: 'food:pesto',
+    foodRevision: 1,
+    allergenMetadata: {
+      status: 'UNKNOWN',
+      reason: 'BRAND_DEPENDENT',
+      possibleAllergens: [{ code: 'MILK', basis: 'TYPICAL_FORMULATION' }],
+    },
+  }
+  const dataGap: CheckedIngredient = {
+    id: 'line-spice',
+    names: ['spice'],
+    foodKey: 'food:spice',
+    foodRevision: 1,
+    allergenMetadata: {
+      status: 'UNKNOWN',
+      reason: 'DATA_GAP',
+      possibleAllergens: [],
+    },
+  }
+  const recipe = { checked: { ingredients: [brandDependent, dataGap] } }
+  const unverified = (ingredientId: string): CheckReason => ({
+    code: 'INGREDIENT_COMPOSITION_UNVERIFIED',
+    ingredientId,
+  })
+
+  function labelKeys(check: SharedMealParticipantResult) {
+    return findLabelCheckFoodKeys({
+      recipe,
+      participantIds: [PERSON_ID],
+      checks: new Map([[PERSON_ID, check]]),
+    })
+  }
+
+  test('names a brand-dependent food that a person waits for', () => {
+    const check = checkOf('NEEDS_VERIFICATION', [
+      unverified(brandDependent.id),
+      unverified(dataGap.id),
+    ])
+
+    expect(labelKeys(check)).toEqual(new Set(['food:pesto']))
+  })
+
+  test('names nothing when nobody waits for the food', () => {
+    expect(labelKeys(checkOf('NO_KNOWN_CONFLICT'))).toEqual(new Set())
+    expect(
+      labelKeys(checkOf('NEEDS_VERIFICATION', [unverified(dataGap.id)])),
+    ).toEqual(new Set())
+  })
+
+  test('names nothing when the meal is blocked, a label cannot clear it', () => {
+    const check = checkOf('BLOCKED', [
+      { code: 'ALLERGEN_PRESENT', ingredientId: dataGap.id },
+      unverified(brandDependent.id),
+    ])
+
+    expect(labelKeys(check)).toEqual(new Set())
+  })
+
+  test('names nothing when another person is blocked from the meal', () => {
+    const otherPersonId = '0196d1a0-0000-7000-8000-000000000002'
+    const blocked = checkOf('BLOCKED', [
+      { code: 'ALLERGEN_PRESENT', ingredientId: dataGap.id },
+    ])
+
+    expect(
+      findLabelCheckFoodKeys({
+        recipe,
+        participantIds: [PERSON_ID, otherPersonId],
+        checks: new Map([
+          [
+            PERSON_ID,
+            checkOf('NEEDS_VERIFICATION', [unverified(brandDependent.id)]),
+          ],
+          [otherPersonId, { ...blocked, personId: otherPersonId }],
+        ]),
+      }),
+    ).toEqual(new Set())
+  })
+
+  test('names every brand-dependent food of a meal that nobody was checked for', () => {
+    expect(
+      findLabelCheckFoodKeys({ recipe, participantIds: [], checks: new Map() }),
+    ).toEqual(new Set(['food:pesto']))
   })
 })
 

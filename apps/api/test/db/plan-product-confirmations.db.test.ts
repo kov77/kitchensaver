@@ -243,4 +243,99 @@ describe('product confirmations in plans', () => {
     ])
     expect([again.meal.required, again.list.required]).toEqual([false, false])
   })
+
+  test('the shopping list asks for the label of exactly the food a saved meal waits for', async () => {
+    const { plansApi, confirmations, recipe, foodKey, plan } = await world()
+    await confirmations.confirm(confirmationBody(foodKey))
+    const saved = await plansApi.selectCandidate(plan.id, {
+      revision: 1,
+      ...SLOT,
+      candidateId: recipe.id,
+    })
+    const mealId: string = saved.body.meals[0].id
+    const labelChecks = async () => {
+      const { body } = await plansApi.shoppingList(plan.id)
+      return Object.fromEntries(
+        body.items.map(
+          (item: { foodKey: string; labelCheckMealIds: string[] }) => [
+            item.foodKey === foodKey ? 'label' : 'other',
+            item.labelCheckMealIds,
+          ],
+        ),
+      )
+    }
+
+    const confirmed = await labelChecks()
+    await confirmations.remove(foodKey)
+    const removed = await labelChecks()
+
+    expect(confirmed).toEqual({ label: [], other: [] })
+    expect(removed).toEqual({ label: [mealId], other: [] })
+  })
+
+  test('the shopping list keeps asking for the label when only another account confirmed it or the label expired', async () => {
+    const {
+      plansApi,
+      prisma,
+      user,
+      confirmations,
+      otherConfirmations,
+      recipe,
+      foodKey,
+      plan,
+    } = await world()
+    await confirmations.confirm(confirmationBody(foodKey))
+    const saved = await plansApi.selectCandidate(plan.id, {
+      revision: 1,
+      ...SLOT,
+      candidateId: recipe.id,
+    })
+    const mealId: string = saved.body.meals[0].id
+    const labelCheckOf = async () => {
+      const { body } = await plansApi.shoppingList(plan.id)
+      const item = body.items.find(
+        (candidate: { foodKey: string }) => candidate.foodKey === foodKey,
+      )
+      return item.labelCheckMealIds
+    }
+    await confirmations.remove(foodKey)
+    await otherConfirmations.confirm(confirmationBody(foodKey))
+
+    const otherAccountOnly = await labelCheckOf()
+    await confirmations.confirm(confirmationBody(foodKey))
+    await prisma.productConfirmation.updateMany({
+      where: { accountId: user.accountId },
+      data: {
+        confirmedAt: new Date(
+          Date.now() -
+            PRODUCT_CONFIRMATION_VALID_DAYS * MILLISECONDS_PER_DAY -
+            1_000,
+        ),
+      },
+    })
+    const expired = await labelCheckOf()
+
+    expect(otherAccountOnly).toEqual([mealId])
+    expect(expired).toEqual([mealId])
+  })
+
+  test('the shopping list asks for no label when nobody in the plan has a restriction', async () => {
+    const { plansApi, recipe, plan } = await world({
+      allergies: noAllergies,
+    })
+    await plansApi.selectCandidate(plan.id, {
+      revision: 1,
+      ...SLOT,
+      candidateId: recipe.id,
+    })
+
+    const { body } = await plansApi.shoppingList(plan.id)
+
+    expect(
+      body.items.map(
+        ({ labelCheckMealIds }: { labelCheckMealIds: string[] }) =>
+          labelCheckMealIds,
+      ),
+    ).toEqual([[], []])
+  })
 })
