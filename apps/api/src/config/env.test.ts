@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { validateEnv, validateR2UploadEnv } from './env.js'
+import {
+  validateEnv,
+  validateR2StorageEnv,
+  validateR2UploadEnv,
+} from './env.js'
 
 const validEnv = {
   DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
@@ -124,5 +128,24 @@ describe('validateR2UploadEnv', () => {
     expect(message).toContain('R2_SECRET_ACCESS_KEY')
     expect(message).toContain('R2_ACCOUNT_ID')
     expect(message).not.toContain('secret-value')
+  })
+})
+
+describe('validateR2StorageEnv', () => {
+  const storage = {
+    R2_ACCOUNT_ID: '0123456789abcdef0123456789abcdef',
+    R2_ACCESS_KEY_ID: 'access-key',
+    R2_SECRET_ACCESS_KEY: 'secret-value',
+    R2_BUCKET: 'kitchensaver-catalog-dev',
+  }
+
+  it('needs only the bucket credentials, not a database', () => {
+    expect(validateR2StorageEnv(storage)).toEqual(storage)
+  })
+
+  it('names a missing bucket without printing any value', () => {
+    expect(() =>
+      validateR2StorageEnv({ ...storage, R2_BUCKET: undefined }),
+    ).toThrow(/^Invalid upload configuration: R2_BUCKET$/)
   })
 })

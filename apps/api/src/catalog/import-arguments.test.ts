@@ -8,6 +8,7 @@ import {
   parseRecipeImportArguments,
   parseReleaseArguments,
   parseReviewArguments,
+  parseTechniqueUploadArguments,
 } from './import-arguments.js'
 
 const complete = [
@@ -290,6 +291,36 @@ describe('parseImageUploadArguments', () => {
   it('refuses an option given twice', () => {
     expect(() =>
       parseImageUploadArguments([...base, '--confirm-bucket', 'other']),
+    ).toThrow(/Usage/)
+  })
+})
+
+describe('parseTechniqueUploadArguments', () => {
+  const base = [
+    '--source',
+    'techniques/webp',
+    '--confirm-bucket',
+    'kitchensaver-catalog-dev',
+  ]
+
+  it('reads the source, the bucket and a check without a database', () => {
+    expect(parseTechniqueUploadArguments([...base, '--check'])).toEqual({
+      sourceDirectory: 'techniques/webp',
+      isCheck: true,
+      confirmBucket: 'kitchensaver-catalog-dev',
+    })
+    expect(parseTechniqueUploadArguments(base).isCheck).toBe(false)
+  })
+
+  it('needs the bucket to be confirmed', () => {
+    expect(() => parseTechniqueUploadArguments(base.slice(0, 2))).toThrow(
+      /Usage/,
+    )
+  })
+
+  it('refuses an option of the recipe image upload', () => {
+    expect(() =>
+      parseTechniqueUploadArguments([...base, '--release', 'release']),
     ).toThrow(/Usage/)
   })
 })
