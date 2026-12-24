@@ -30,6 +30,21 @@ export const MAX_TIMER_DELAY_MS = 2_147_483_647
 export const MAX_TIMING_SAMPLES = 500
 
 export const TIMING_SUMMARY_EVERY = 20
+
+export const SCENARIO_SUMMARY_EVERY = 10
+
+export const SCENARIO_TIMEOUT_MS = 60_000
+
+export const SCENARIO = {
+  PERSON_OPEN: 'person-open',
+  PLAN_OPEN: 'plan-open',
+  MENU_GENERATE: 'menu-generate',
+  MENU_SAVE: 'menu-save',
+  PLAN_REPLACE: 'plan-replace',
+} as const
+
+export const TIMINGS_FLAG = 'on'
+
 export const MAX_VISIBLE_TOASTS = 3
 
 export const NETWORK_ERROR_PATTERN = /network request failed|failed to fetch/i

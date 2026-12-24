@@ -11,6 +11,9 @@ import { FormMessage } from '@/components/molecules/FormMessage'
 import { QueryContent } from '@/components/molecules/QueryContent'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import type { MenuRecipe, MenuSlot } from '@/api/types'
+import { SCENARIO } from '@/core/constants'
+import { startScenario } from '@/core/scenarioTimings'
+import { useScenarioReady } from '@/core/useScenarioReady'
 import {
   getErrorMessage,
   isPlanNotFoundError,
@@ -72,6 +75,7 @@ export function PlanMenuStep({
     swaps,
   } = choice
   const menusQuery = usePlanMenus(planId)
+  useScenarioReady(menusQuery.data !== undefined, [SCENARIO.MENU_GENERATE])
   const selectMenu = useSelectMenu()
   const savePlan = useSavePlan()
   const reloadPlan = useReloadPlan()
@@ -113,6 +117,7 @@ export function PlanMenuStep({
   const save = () => {
     if (!selectedVariant || !menusQuery.data) return
     savePlan.reset()
+    startScenario(SCENARIO.MENU_SAVE)
     const meals = buildMenuSelection(selectedVariant)
     const selectionKey = JSON.stringify(meals)
     if (storedMenu?.selectionKey === selectionKey) {

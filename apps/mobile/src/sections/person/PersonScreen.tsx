@@ -1,14 +1,18 @@
+import { useIsFetching } from '@tanstack/react-query'
 import { useLocalSearchParams } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 
 import { usePerson } from '@/api/queries/usePerson'
+import { getPersonKey } from '@/api/queryKeys'
 import { Button } from '@/components/atoms/Button'
 import { Spinner } from '@/components/atoms/Spinner'
 import { FormMessage } from '@/components/molecules/FormMessage'
 import { ScreenHeader } from '@/components/molecules/ScreenHeader'
 import { AppScreen } from '@/components/templates/AppScreen'
+import { SCENARIO } from '@/core/constants'
 import { useLeaveScreen } from '@/core/useLeaveScreen'
 import { usePersonRemoval } from '@/core/usePersonRemoval'
+import { useScenarioReady } from '@/core/useScenarioReady'
 import { getErrorMessage } from '@/utils/errors'
 
 import { EditProfile } from './EditProfile'
@@ -26,6 +30,12 @@ export function PersonScreen() {
     isPending,
     refetch,
   } = usePerson({ personId, enabled: !isRemoved })
+  const loadingPersonQueries = useIsFetching({
+    queryKey: getPersonKey(personId),
+  })
+  useScenarioReady(person !== undefined && loadingPersonQueries === 0, [
+    SCENARIO.PERSON_OPEN,
+  ])
 
   const { goBack, leave } = useLeaveScreen('/people', { isBlocked: isBusy })
 
