@@ -312,6 +312,46 @@ describe('POST /plans/:id/select-menu', () => {
     expect(stored.body.meals).toEqual(response.body.meals)
   })
 
+  test('gives every written meal the portions of its own dish for every participant', async () => {
+    const { plansApi, peopleApi, dish, personId } = await world()
+    const secondPersonId = await createReadyPerson(peopleApi, undefined, 'Ben')
+    const plan = await createPlan(plansApi, [personId, secondPersonId])
+    const kcalByDay = new Map<string, number>([
+      [FIRST_DAY, 150],
+      [SECOND_DAY, 200],
+      [THIRD_DAY, 250],
+    ])
+    const meals = await Promise.all(
+      [...kcalByDay].map(async ([mealDate, kcalPerServing]) => ({
+        ...slot(mealDate),
+        candidateId: (await dish({ kcalPerServing })).id,
+      })),
+    )
+
+    const response = await plansApi.selectMenu(plan.id, {
+      revision: 1,
+      meals,
+    })
+
+    expect(response.status).toBe(200)
+    expect(response.body.meals).toHaveLength(3)
+    const expectOwnPortions = ({
+      mealDate,
+      portions,
+    }: {
+      mealDate: string
+      portions: { personId: string; factor: number; kcal: number }[]
+    }) => {
+      expect(portions.map((portion) => portion.personId).sort()).toEqual(
+        [personId, secondPersonId].sort(),
+      )
+      for (const { factor, kcal } of portions) {
+        expect(kcal / factor).toBeCloseTo(kcalByDay.get(mealDate) ?? 0, -1)
+      }
+    }
+    response.body.meals.forEach(expectOwnPortions)
+  })
+
   test('replaces only the chosen slots', async () => {
     const { plansApi, dish, plan } = await world()
     const old = await dish()
@@ -322,11 +362,14 @@ describe('POST /plans/:id/select-menu', () => {
       ...slot(FIRST_DAY),
       candidateId: old.id,
     })
-    await plansApi.selectCandidate(plan.id, {
+    const before = await plansApi.selectCandidate(plan.id, {
       revision: 2,
       ...slot(THIRD_DAY),
       candidateId: untouched.id,
     })
+    const untouchedMealId = before.body.meals.find(
+      ({ mealDate }: { mealDate: string }) => mealDate === THIRD_DAY,
+    ).id
 
     const response = await plansApi.selectMenu(plan.id, {
       revision: 3,
@@ -352,6 +395,12 @@ describe('POST /plans/:id/select-menu', () => {
       [SECOND_DAY, replacement.id],
       [THIRD_DAY, untouched.id],
     ])
+    expect(response.body.meals[2].id).toBe(untouchedMealId)
+    expect(
+      response.body.meals.map(
+        ({ portions }: { portions: unknown[] }) => portions.length,
+      ),
+    ).toEqual([1, 1, 1])
     expect(response.body.revision).toBe(4)
   })
 

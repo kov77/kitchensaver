@@ -1136,23 +1136,86 @@ describe('CreatePlanScreen options', () => {
     })
   })
 
-  it('opens the plan after a conflict when the reloaded plan is already saved', async () => {
+  it('opens the plan after a conflict when the plan read again is already saved', async () => {
     routePost({
       [SELECT_PATH]: jest
         .fn()
         .mockResolvedValue(apiError(409, 'PLAN_REVISION_CONFLICT')),
     })
     getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 5, status: 'SAVED' }),
+      apiResult(200, { id: 'plan-1', revision: 5, status: 'SAVED', meals: [] }),
     )
     const user = await reachOptions()
     await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
-    await user.press(
-      await screen.findByRole('button', { name: 'Reload options' }),
-    )
 
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(getPlan).toHaveBeenCalledTimes(1)
+    expect(apiClient.PATCH).not.toHaveBeenCalled()
+  })
+
+  it('marks the plan saved without choosing the menu again when the answer to the choice was lost', async () => {
+    const select = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError('Network request failed'))
+      .mockResolvedValueOnce(apiError(409, 'PLAN_REVISION_CONFLICT'))
+    routePost({ [SELECT_PATH]: select })
+    getPlan.mockResolvedValue(
+      apiResult(200, {
+        id: 'plan-1',
+        revision: 2,
+        status: 'DRAFT',
+        meals: [
+          {
+            mealDate: MENU_DATE,
+            mealType: 'DINNER',
+            recipe: { recipeVersionId: 'recipe-version-1' },
+          },
+        ],
+      }),
+    )
+    jest.mocked(apiClient.PATCH).mockResolvedValue(apiResult(200, savedPlan(3)))
+    const user = await reachOptions()
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await waitFor(() => expect(select).toHaveBeenCalledTimes(1))
+    await screen.findByRole('button', { name: 'Save plan' })
+
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(select).toHaveBeenCalledTimes(2)
+    expect(apiClient.PATCH).toHaveBeenCalledTimes(1)
+    expect(apiClient.PATCH).toHaveBeenCalledWith('/api/v1/plans/{id}', {
+      params: { path: { id: 'plan-1' } },
+      body: { revision: 2, status: 'SAVED' },
+    })
+    expect(screen.queryByRole('button', { name: 'Reload options' })).toBeNull()
+  })
+
+  it('opens the plan when the answer to marking it saved was lost', async () => {
+    routePost({
+      [SELECT_PATH]: jest
+        .fn()
+        .mockResolvedValue(apiResult(200, { id: 'plan-1', revision: 2 })),
+    })
+    jest
+      .mocked(apiClient.PATCH)
+      .mockRejectedValueOnce(new TypeError('Network request failed'))
+      .mockResolvedValueOnce(apiError(409, 'PLAN_REVISION_CONFLICT'))
+    getPlan.mockResolvedValue(apiResult(200, { ...savedPlan(3), meals: [] }))
+    const user = await reachOptions()
+    await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+    await waitFor(() => expect(apiClient.PATCH).toHaveBeenCalledTimes(1))
+    await screen.findByRole('button', { name: 'Save plan' })
+
+    await user.press(screen.getByRole('button', { name: 'Save plan' }))
+
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(PLAN_ROUTE))
+    expect(apiClient.PATCH).toHaveBeenCalledTimes(2)
+    expect(postedPaths().filter((path) => path === SELECT_PATH)).toHaveLength(1)
   })
 
   it('reloads the plan after a revision conflict and saves with the new revision', async () => {
@@ -1162,7 +1225,7 @@ describe('CreatePlanScreen options', () => {
       .mockResolvedValueOnce(apiResult(200, { id: 'plan-1', revision: 6 }))
     routePost({ [SELECT_PATH]: select })
     getPlan.mockResolvedValue(
-      apiResult(200, { id: 'plan-1', revision: 5, status: 'DRAFT' }),
+      apiResult(200, { id: 'plan-1', revision: 5, status: 'DRAFT', meals: [] }),
     )
     getMenus
       .mockResolvedValueOnce(menusResult([BALANCED_MENU], [], 1))
@@ -1453,10 +1516,8 @@ describe('CreatePlanScreen options', () => {
     getPlan.mockResolvedValue(apiError(404, 'PLAN_NOT_FOUND'))
     const user = await reachOptions()
     await user.press(await screen.findByRole('radio', { name: /^Balanced/ }))
+
     await user.press(screen.getByRole('button', { name: 'Save plan' }))
-    await user.press(
-      await screen.findByRole('button', { name: 'Reload options' }),
-    )
 
     expect(await screen.findByRole('header', { name: 'When?' })).toBeTruthy()
     expect(showToast).not.toHaveBeenCalled()
