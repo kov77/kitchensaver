@@ -14,6 +14,7 @@ type IllustrationProps = {
 export function Illustration({ name }: IllustrationProps) {
   return (
     <View
+      testID="illustration"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={styles.badge}

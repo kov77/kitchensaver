@@ -13,9 +13,10 @@ type CatalogImageSource = {
 type CatalogImageProps = {
   images: readonly CatalogImageSource[]
   size: 'food' | 'dish' | 'hero'
+  onError?: () => void
 }
 
-export function CatalogImage({ images, size }: CatalogImageProps) {
+export function CatalogImage({ images, size, onError }: CatalogImageProps) {
   const style = [styles.image, styles[size]]
   const [first] = images
 
@@ -42,6 +43,7 @@ export function CatalogImage({ images, size }: CatalogImageProps) {
       contentFit="cover"
       transition={IMAGE_TRANSITION_MS}
       accessible={false}
+      onError={onError}
       style={style}
     />
   )
